@@ -19,7 +19,9 @@ name of the repo. --name overrides the rule once, and pages.json remembers it.
 
 publish adds two things to the copy and nothing else: a tag that keeps search engines from listing
 the page, and a round button at the bottom left that leads to the homepage, artifacts.html. The
-homepage lists every page under its kind, with its sentence and the day its content last changed.
+homepage lists every page under its kind, with its sentence and the day its content last changed,
+and has the picture and a short list of the same links in a column at its left, as the pages have
+their mark and their contents there.
 That day is the day the source file was written. --keep-date leaves it as it was, for a publish
 that changes how a page is built and not what it says, such as a newer kit.
 Its picture and its tab icon are scaled copies of icon/icon_full.png and icon/icon.png, made again
@@ -73,42 +75,62 @@ BUTTON = """<a id="site-home" href="artifacts.html" title="All pages" aria-label
 """
 
 HOME_CSS = """
-/* the light background is the background of the picture at the top, so the picture has no edge */
-:root{--bg:#f9f6f5;--fg:#1d1d1f;--muted:#6b6f76;--line:#e4e1da;--link:#2f5bd3;--results:#2f5bd3;--meeting:#1f8a5b;--review:#b4532a}
-@media (prefers-color-scheme: dark){:root{--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--link:#8fb2ff;--results:#8fb2ff;--meeting:#6fcf9f;--review:#e59a72}}
+/* The page is laid out like the pages it lists: a column at the left with the picture and a short list of
+   the pages, and the full list beside it. The light background is the background of the picture. */
+:root{--bg:#f9f6f5;--fg:#1d1d1f;--muted:#6b6f76;--line:#e4e1da;--soft:#efebe7;--link:#2f5bd3;--results:var(--fg);--meeting:#1f8a5b;--review:#b4532a;
+  --ui:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--soft:#23252a;--link:#8fb2ff;--meeting:#6fcf9f;--review:#e59a72}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
-main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
-h1{margin:0;line-height:0}
-h1 img{display:block;width:240px;max-width:70%;height:auto;border-radius:10px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:14px 0 8px}
-header p{margin:0}
-.sort{font:13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted)}
+a{color:var(--link);text-decoration:none}
+svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1090px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:28px 0 40px;font:13.5px/1.45 var(--ui)}
+.mark{display:block;margin:0 0 12px}
+.mark img{display:block;width:100%;max-width:240px;height:auto;border-radius:10px}
+.about{margin:0;color:var(--muted)}
+.part{display:flex;align-items:center;gap:7px;margin:18px 0 4px;font-weight:600;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.part svg{width:15px;height:15px}
+ol,ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}
+nav li a{display:block;padding:2px 8px;border-radius:6px;color:var(--fg)}
+nav li a:hover{background:var(--soft)}
+main{max-width:720px;padding:30px 0 64px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+h1{font-size:28px;line-height:1.2;margin:0}
+.sort{font:13px/1.4 var(--ui);color:var(--muted)}
 .sort button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin-left:10px;cursor:pointer;border-bottom:1.5px solid transparent}
 .sort button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
-h2{font:600 13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:40px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
-h2 svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-ul{list-style:none;margin:0;padding:0}
-li{padding:14px 0;border-bottom:1px solid var(--line)}
+h2{display:flex;align-items:center;gap:8px;font:600 13px/1.4 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:36px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+h2 svg{width:18px;height:18px}
+main li{padding:10px 0}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-a{color:var(--link);text-decoration:none;font-weight:600}
-a:hover{text-decoration:underline}
-time{flex:none;font:13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted);white-space:nowrap}
-p{margin:2px 0 0;color:var(--muted)}
+.top a{font-weight:600}
+.top a:hover{text-decoration:underline}
+time{flex:none;font:13px/1.4 var(--ui);color:var(--muted);white-space:nowrap}
+main p{margin:2px 0 0;color:var(--muted)}
+/* On a narrow screen the column goes on top and keeps the picture and the sentence; the full list follows at once. */
+@media (max-width:900px){
+  .layout{display:block;padding:0 16px}
+  nav{position:static;max-height:none;overflow:visible;padding:24px 0 0}
+  nav .part,nav ol{display:none}
+  .mark img{width:220px}
+  main{padding-top:22px}
+}
 """
 
 HOME_JS = """
 (function(){
   var buttons = document.querySelectorAll('.sort button');
   function sort(by){
-    document.querySelectorAll('ul').forEach(function(ul){
-      var rows = Array.prototype.slice.call(ul.children);
+    document.querySelectorAll('[data-sort]').forEach(function(list){
+      var rows = Array.prototype.slice.call(list.children);
       rows.sort(function(a, b){
         if(by === 'name') return a.dataset.title.localeCompare(b.dataset.title);
         return b.dataset.modified.localeCompare(a.dataset.modified) || a.dataset.title.localeCompare(b.dataset.title);
       });
-      rows.forEach(function(r){ ul.appendChild(r); });
+      rows.forEach(function(r){ list.appendChild(r); });
     });
     buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.by === by)); });
     try{ localStorage.setItem('artifacts-sort', by); }catch(e){}
@@ -117,6 +139,8 @@ HOME_JS = """
   var by = null;
   try{ by = localStorage.getItem('artifacts-sort'); }catch(e){}
   if(by === 'name') sort(by);
+  // The picture leads to the top of the page and leaves the address alone.
+  document.querySelector('.mark').addEventListener('click', function(e){ e.preventDefault(); window.scrollTo(0, 0); });
 })();
 """
 
@@ -295,8 +319,6 @@ def dead_links(record):
                         bad.append(f'{here}: {href}: {target}.html has no place called "{frag}"')
                     continue
                 tab, _, place = frag.partition("/")
-                if "/" not in frag and "--" in frag:
-                    tab, _, place = frag.partition("--")   # the older form, still read
                 if frag and tab not in there:
                     bad.append(f'{here}: {href}: {target}.html has no tab "{tab}" (it has {", ".join(there)})')
                 elif place and not has_id(there[tab], place):
@@ -313,21 +335,23 @@ def report_links(record):
 
 
 def write_home(record):
-    groups = []
+    groups, short = [], []
     for kind, heading in KINDS.items():
         rows = sorted(((n, e) for n, e in record.items() if e["kind"] == kind),
                       key=lambda ne: (ne[1]["modified"], ne[1]["title"]), reverse=True)
         if not rows:
             continue
-        items = []
+        items, links = [], []
         for name, e in rows:
+            data = f'data-title="{H.escape(e["title"].lower(), quote=True)}" data-modified="{e["modified"]}"'
             items.append(
-                f'<li data-title="{H.escape(e["title"].lower(), quote=True)}" data-modified="{e["modified"]}">'
-                f'<div class="top"><a href="{name}.html">{H.escape(e["title"])}</a>'
+                f'<li {data}><div class="top"><a href="{name}.html">{H.escape(e["title"])}</a>'
                 f'<time datetime="{e["modified"][:10]}" title="Last modified">{day(e["modified"])}</time></div>'
                 f'<p>{H.escape(e["description"])}</p></li>')
+            links.append(f'<li {data}><a href="{name}.html">{H.escape(e["title"])}</a></li>')
         mark = f'<svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--{kind})">{MARKS[kind]}</svg>'
-        groups.append(f"<h2>{mark}{heading}</h2>\n<ul>\n" + "\n".join(items) + "\n</ul>")
+        groups.append(f'<h2 id="{kind}">{mark}{heading}</h2>\n<ul data-sort>\n' + "\n".join(items) + "\n</ul>")
+        short.append(f'<div class="part">{mark}{heading}</div>\n<ol data-sort>\n' + "\n".join(links) + "\n</ol>")
     sizes = write_icons()
     w, h = sizes["icon_full.png"]
     page = f"""<!doctype html>
@@ -342,15 +366,21 @@ def write_home(record):
 <link rel="apple-touch-icon" href="icon.png">
 <style>{HOME_CSS}</style>
 </head>
-<body>
+<body id="top">
+<div class="layout">
+<nav aria-label="Pages">
+<a class="mark" href="#top" title="Back to the top"><img src="icon_full.png" width="{w}" height="{h}" alt="Artifacts"></a>
+<p class="about">{H.escape(ABOUT)}</p>
+{chr(10).join(short)}
+</nav>
 <main>
-<h1><img src="icon_full.png" width="{w}" height="{h}" alt="Artifacts"></h1>
 <header>
-<p>{H.escape(ABOUT)}</p>
+<h1>Artifacts</h1>
 <div class="sort">Sort by<button type="button" data-by="modified" aria-pressed="true">last modified</button><button type="button" data-by="name" aria-pressed="false">name</button></div>
 </header>
 {chr(10).join(groups) if groups else "<p>Nothing is published yet.</p>"}
 </main>
+</div>
 <script>{HOME_JS}</script>
 </body>
 </html>
@@ -361,7 +391,6 @@ def write_home(record):
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' + NOINDEX + "\n"
         f'<meta http-equiv="refresh" content="0; url={HOME}.html">\n<title>Artifacts</title>\n</head>\n'
         f'<body><a href="{HOME}.html">Artifacts</a></body>\n</html>\n', encoding="utf-8")
-
 
 def commit(message, no_commit):
     if no_commit:

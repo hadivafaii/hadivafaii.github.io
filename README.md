@@ -56,15 +56,22 @@ A link from one published page to another is the full address, with the place af
 
 Any of these can be sent to a colleague. `status` and `publish` follow every
 such link in `docs/` and list the ones that lead nowhere, along with any link to a Claude
-artifact. A review also still reads `#key--id`, the form these addresses had on claude.ai.
+artifact. A review writes the place into the address after every click on a tab or a chapter,
+so the address bar always holds a link to where the reader is. The form `#key--id`, which these
+addresses had on claude.ai, is no longer read.
 
 ## The homepage
 
-`artifacts.html` lists the pages under their kind, each with its sentence and the day its
-content last changed, sorted by that day or by name. The picture at its top left and the
-icon in the browser tab are scaled copies of `icon/icon_full.png` and `icon/icon.png`. The
-tool makes a copy again when its original is newer, which needs Pillow
-(`python3 -m pip install pillow`). The sentence under the picture is `ABOUT` in `site.py`.
+`artifacts.html` is laid out like the pages it lists. A column at the left holds the picture
+(a link back to the top), one sentence that says what the site is (`ABOUT` in `site.py`), and
+the contents: the three kinds, each with its mark and short links to its pages. The main column
+lists the pages under their kind, each with its sentence and the day its content last changed.
+Both lists sort by that day or by name. On a narrow screen the column moves to the top and
+keeps the picture and the sentence only.
+
+The picture and the icon in the browser tab are scaled copies of `icon/icon_full.png` and
+`icon/icon.png`. The tool makes a copy again when its original is newer, which needs Pillow
+(`python3 -m pip install pillow`).
 
 ## How drift is caught
 

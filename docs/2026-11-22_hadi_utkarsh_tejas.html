@@ -261,9 +261,6 @@ details.deriv[open] > summary{margin-bottom:6px;color:var(--bridge)}
 .eq.key{border:1.2px solid var(--fg);border-radius:4px;padding:12px 14px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
 /* Colours that follow the theme inside math: \htmlClass{k-fg}{...} */
 .katex .k-fg,.katex .k-fg *{color:var(--fg)!important}
-/* A link to a page that has no address yet (draft builds only) */
-a[data-unpub]{opacity:.55;cursor:default}
-.sitenav a[data-unpub]{border-style:dashed}
 /* The sentence that states the verification pass */
 .verified{font-family:var(--font-ui);font-size:14.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--key);padding-left:12px;margin:1em 0 1.4em}
 /* The reading guide: one column, a card per page, small tables of numbers */
@@ -1506,8 +1503,8 @@ A flat model passes if its error on the held-out pair stays within 1.5 times its
 </script>
 <script id="page-js">
 /* The todo list. Its data is the JSON in #page-data, and every element with a data-todos attribute shows it
-   (data-todos="p2" shows only the todos of that chapter). Edits stay in this browser until Save writes the whole page out again: to
-   the file on disk when the page is open as a file, or as a new version when it is a Claude artifact. The
+   (data-todos="p2" shows only the todos of that chapter). Edits stay in this browser until Save writes the whole page out again,
+   to the file on disk. Only a page opened as a file can be edited: at a web address the list is read-only. The
    page can write itself because this script, which runs first, keeps the content of #page-root as text
    before anything changes it. A page without scripts still shows the list, as plain lines. */
 (function(){
@@ -1517,10 +1514,7 @@ A flat model passes if its error on the held-out pair stays within 1.5 times its
   if(!dataEl) return;
   var saved = JSON.parse(dataEl.textContent);
   var KEY = 'meeting-todos:' + saved.key;
-  function hosted(){ return !!(window.claude && window.claude.use); }
-  var LOCAL = location.protocol === 'file:';
-  var FRAMED = (function(){ try{ return window.self !== window.top; }catch(e){ return true; } })();   /* a download does nothing inside a host's frame */
-  var canEdit = LOCAL;                   /* a file is edited in place; on claude.ai, editing waits until the host says this viewer may save; at any other web address the list is read-only */
+  var canEdit = location.protocol === 'file:';   /* a file is edited in place; at a web address the list is read-only */
   var ops = [], state, fileHandle = null, stored = false, busy = false, note = '', undoOps = null, undoT = 0;
   var BIN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M6 4.5V3h4v1.5M4 4.5l.6 8.1a1 1 0 0 0 1 .9h4.8a1 1 0 0 0 1-.9l.6-8.1M6.6 7.2v3.6M9.4 7.2v3.6"/></svg>';
 
@@ -1837,35 +1831,17 @@ A flat model passes if its error on the held-out pair stays within 1.5 times its
   function saveNow(){
     var st = next();
     undoOps = null; busy = true; draw();
-    if(hosted()){
-      window.claude.use('artifact').then(function(a){
-        if(!a) throw {code: 'not_granted'};
-        return a.publish(pageText(st));
-      }).then(function(){ wrote(st, 'Saved'); }).catch(function(e){
-        var c = e && e.code;
-        if(c === 'conflict') failed('Someone else saved first. The page is reloading.');
-        else if(c === 'not_writer' || c === 'not_granted' || c === 'not_declared'){ canEdit = false; failed('You can read this page but not change it.'); }
-        else failed('Could not save. Your changes are kept in this browser.');
-      });
-    }else if(LOCAL && window.showSaveFilePicker){
+    if(window.showSaveFilePicker){
       var had = !!fileHandle;
       toFile(st).catch(function(e){
         if(e && e.name === 'AbortError') failed('Unsaved changes');
         else if(had || stored){ fileHandle = null; stored = false; idb(function(s){ return s.delete(saved.key); }); failed('Could not write the file. Click Save to choose it again.'); }
         else download(st);
       });
-    }else if(FRAMED) failed('Saving is not available in this view. Your changes are kept in this browser.');
-    else download(st);
+    }else download(st);
   }
 
-  function gate(){
-    canEdit = false; draw();
-    window.claude.use('user').then(function(u){ return u ? u.canEdit() : false; }).then(function(ok){ canEdit = !!ok; draw(); },
-      function(){ canEdit = false; draw(); });
-  }
   draw();
-  if(hosted()) gate();
-  else if(!LOCAL) window.addEventListener('load', function(){ if(hosted()) gate(); });
 })();
 
 
