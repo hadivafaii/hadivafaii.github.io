@@ -21,7 +21,8 @@ publish adds two things to the copy and nothing else: a tag that keeps search en
 the page, and a round button at the bottom left that leads to the homepage, artifacts.html. The
 homepage lists every page under its kind, with its sentence and the day its content last changed,
 and has the picture and a short list of the same links in a column at its left, as the pages have
-their mark and their contents there. README.md holds the same list as tables, in the same order,
+their mark and their contents there. Each link has the page's own tab icon before it, read from the copy
+in docs/. README.md holds the same list as tables, in the same order,
 and the tool writes it again whenever it writes the homepage.
 That day is the day the source file was written. --keep-date leaves it as it was, for a publish
 that changes how a page is built and not what it says, such as a newer kit.
@@ -96,7 +97,7 @@ nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padd
 .part svg{width:15px;height:15px}
 ol,ul{list-style:none;margin:0;padding:0}
 nav li{margin:2px 0}
-nav li a{display:block;padding:2px 8px;border-radius:6px;color:var(--fg)}
+nav li a{display:flex;gap:7px;padding:2px 8px;border-radius:6px;color:var(--fg)}
 nav li a:hover{background:var(--soft)}
 main{max-width:720px;padding:30px 0 64px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
@@ -104,14 +105,18 @@ h1{font-size:28px;line-height:1.2;margin:0}
 .sort{font:13px/1.4 var(--ui);color:var(--muted)}
 .sort button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin-left:10px;cursor:pointer;border-bottom:1.5px solid transparent}
 .sort button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
-h2{display:flex;align-items:center;gap:8px;font:600 13px/1.4 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:36px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:9px;font:600 13px/1.4 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:36px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
 h2 svg{width:18px;height:18px}
 main li{padding:10px 0}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.top a{font-weight:600}
+.top a{display:flex;gap:9px;font-weight:600}
 .top a:hover{text-decoration:underline}
 time{flex:none;font:13px/1.4 var(--ui);color:var(--muted);white-space:nowrap}
-main p{margin:2px 0 0;color:var(--muted)}
+main p{margin:2px 0 0 27px;color:var(--muted)}
+/* A page's own icon before its title, the one its browser tab shows. The text beside it lines up with the
+   heading of its group, and a long title wraps beside the icon. */
+.ico{flex:none;width:18px;height:18px;margin-top:4px;border-radius:22%;background:center/contain no-repeat}
+nav .ico{width:15px;height:15px;margin-top:2px}
 /* On a narrow screen the column goes on top and keeps the picture and the sentence; the full list follows at once. */
 @media (max-width:900px){
   .layout{display:block;padding:0 16px}
@@ -363,21 +368,43 @@ def write_list(record):
     readme.write_text(head + LIST[0] + "\n" + "\n".join(out) + LIST[1] + rest.split(LIST[1])[1], encoding="utf-8")
 
 
+def icon_of(name):
+    """The address of a published page's own tab icon: the SVG one when the page has several."""
+    page = DOCS / f"{name}.html"
+    head = page.read_text(encoding="utf-8").split("</head>")[0] if page.exists() else ""
+    tags = re.findall(r'<link\b[^>]*\brel="icon"[^>]*>', head)
+    for tag in sorted(tags, key=lambda t: "image/svg+xml" not in t):
+        m = re.search(r'\bhref="([^"]*)"', tag)
+        href = H.unescape(m.group(1)) if m else ""
+        if href and not re.search(r'["\\\s]', href):   # it goes into url("...") in the homepage's styles
+            return href
+    return ""
+
+
 def write_home(record):
     write_list(record)
     groups, short = [], []
+    icons = {}   # the address of an icon and its class; pages with the same icon share one
+
+    def icon(name):
+        """The page's own icon, drawn small before its title. Each icon is in the styles once."""
+        href = icon_of(name)
+        cls = " " + icons.setdefault(href, f"i{len(icons)}") if href else ""
+        return f'<span class="ico{cls}" aria-hidden="true"></span>'
+
     for kind, heading, rows in grouped(record):
         items, links = [], []
         for name, e in rows:
             data = f'data-title="{H.escape(e["title"].lower(), quote=True)}" data-modified="{e["modified"]}"'
             items.append(
-                f'<li {data}><div class="top"><a href="{name}.html">{H.escape(e["title"])}</a>'
+                f'<li {data}><div class="top"><a href="{name}.html">{icon(name)}{H.escape(e["title"])}</a>'
                 f'<time datetime="{e["modified"][:10]}" title="Last modified">{day(e["modified"])}</time></div>'
                 f'<p>{H.escape(e["description"])}</p></li>')
-            links.append(f'<li {data}><a href="{name}.html">{H.escape(e["title"])}</a></li>')
+            links.append(f'<li {data}><a href="{name}.html">{icon(name)}{H.escape(e["title"])}</a></li>')
         mark = f'<svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--{kind})">{MARKS[kind]}</svg>'
         groups.append(f'<h2 id="{kind}">{mark}{heading}</h2>\n<ul data-sort>\n' + "\n".join(items) + "\n</ul>")
         short.append(f'<div class="part">{mark}{heading}</div>\n<ol data-sort>\n' + "\n".join(links) + "\n</ol>")
+    icon_css = "".join(f'.{cls}{{background-image:url("{href}")}}\n' for href, cls in icons.items())
     sizes = write_icons()
     w, h = sizes["icon_full.png"]
     page = f"""<!doctype html>
@@ -390,7 +417,7 @@ def write_home(record):
 <title>Artifacts</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<style>{HOME_CSS}</style>
+<style>{HOME_CSS}{icon_css}</style>
 </head>
 <body id="top">
 <div class="layout">

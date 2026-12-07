@@ -97,6 +97,9 @@ addresses had on claude.ai, is no longer read.
 (a link back to the top), one sentence that says what the site is (`ABOUT` in `site.py`), and
 the contents: the three kinds, each with its mark and short links to its pages. The main column
 lists the pages under their kind, each with its sentence and the day its content last changed.
+In both lists a page's title has the page's own icon before it, the one its browser tab shows.
+The tool reads it from the page's copy in `docs/`, so a page whose icon changes shows the new
+one at its next publish.
 Both lists sort by that day or by name. On a narrow screen the column moves to the top and
 keeps the picture and the sentence only.
 
