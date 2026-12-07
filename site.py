@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""Publish built HTML pages to https://hadivafaii.github.io and keep its homepage.
+
+    python3 site.py publish FILE [--name N] [--kind K] [--title T] [--description D] [--no-commit]
+    python3 site.py publish --all [--no-commit]   every page whose source changed since its last publish
+    python3 site.py status                        which pages are current and which are behind
+    python3 site.py remove NAME [--no-commit]
+    python3 site.py home [--no-commit]            write the homepage again
+
+A page has one source: the built file where it lives, in whatever repo or folder that is. This
+repo holds a copy of it in docs/, which GitHub Pages serves, and nobody edits that copy. pages.json
+records, for each published page, its source, the commit and fingerprint of the source at the last
+publish, its kind and its one-sentence description. `status` compares every source with that
+fingerprint, so a page that changed since its last publish is listed as behind.
+
+The address is https://hadivafaii.github.io/NAME.html. NAME is the file's name; for a file called
+site.html it is the folder's name without "html-"; for a results summary it is "results-" and the
+name of the repo. --name overrides the rule once, and pages.json remembers it.
+
+publish adds two things to the copy and nothing else: a tag that keeps search engines from listing
+the page, and a round button at the bottom left that leads to the homepage, artifacts.html. The
+homepage lists every page under its kind, with its sentence and the day its content last changed.
+
+publish, remove and home commit and push this repo unless --no-commit is given. Sources are stored
+relative to the folder that holds this repo, which is the same on every laptop.
+"""
+import datetime
+import hashlib
+import html as H
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+ROOT = pathlib.Path(__file__).resolve().parent
+BASE = ROOT.parent
+DOCS = ROOT / "docs"
+RECORD = ROOT / "pages.json"
+SITE = "https://hadivafaii.github.io"
+HOME = "artifacts"
+KINDS = {"results": "Results summaries", "meeting": "Meeting summaries", "review": "Literature reviews"}
+RESERVED = {HOME, "index"}
+STAMP = 1   # raise it when NOINDEX or BUTTON changes; status then lists every page as behind
+
+NOINDEX = '<meta name="robots" content="noindex">'
+BUTTON = """<a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
+<style>
+#site-home{position:fixed;z-index:2147483000;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
+#site-home:hover,#site-home:focus-visible{color:#1d1d1f}
+#site-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #site-home{background:#26282d;color:#9a9fa8}:root:not([data-theme="light"]) #site-home:hover{color:#e8e6e1}}
+:root[data-theme="dark"] #site-home{background:#26282d;color:#9a9fa8}
+:root[data-theme="dark"] #site-home:hover{color:#e8e6e1}
+@media print{#site-home{display:none}}
+</style>
+"""
+
+HOME_CSS = """
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6f76;--line:#e4e1da;--link:#2f5bd3}
+@media (prefers-color-scheme: dark){:root{--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--link:#8fb2ff}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:48px 16px 64px}
+h1{font-size:28px;line-height:1.2;margin:0}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+.sort{font:13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted)}
+.sort button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin-left:10px;cursor:pointer;border-bottom:1.5px solid transparent}
+.sort button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+h2{font:600 13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:40px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+a{color:var(--link);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+time{flex:none;font:13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted);white-space:nowrap}
+p{margin:2px 0 0;color:var(--muted)}
+"""
+
+HOME_JS = """
+(function(){
+  var buttons = document.querySelectorAll('.sort button');
+  function sort(by){
+    document.querySelectorAll('ul').forEach(function(ul){
+      var rows = Array.prototype.slice.call(ul.children);
+      rows.sort(function(a, b){
+        if(by === 'name') return a.dataset.title.localeCompare(b.dataset.title);
+        return b.dataset.modified.localeCompare(a.dataset.modified) || a.dataset.title.localeCompare(b.dataset.title);
+      });
+      rows.forEach(function(r){ ul.appendChild(r); });
+    });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.by === by)); });
+    try{ localStorage.setItem('artifacts-sort', by); }catch(e){}
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ sort(b.dataset.by); }); });
+  var by = null;
+  try{ by = localStorage.getItem('artifacts-sort'); }catch(e){}
+  if(by === 'name') sort(by);
+})();
+"""
+
+
+def fail(message):
+    raise SystemExit("FAILED: " + message)
+
+
+def git(cwd, *args):
+    """The output of a git command, or None when it fails (no repo, no git)."""
+    try:
+        done = subprocess.run(["git", *args], cwd=cwd, text=True, capture_output=True)
+    except OSError:
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def load():
+    return json.loads(RECORD.read_text(encoding="utf-8")) if RECORD.exists() else {}
+
+
+def save(record):
+    RECORD.write_text(json.dumps(record, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def key_of(path):
+    """How pages.json names a source: relative to the folder that holds this repo when it is inside it."""
+    try:
+        return path.relative_to(BASE).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def path_of(key):
+    return (BASE / key) if not pathlib.PurePosixPath(key).is_absolute() else pathlib.Path(key)
+
+
+def fingerprint(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def origin(path):
+    """The source's repo ("org/name"), the last commit that changed it, and whether it has uncommitted changes."""
+    top = git(path.parent, "rev-parse", "--show-toplevel")
+    if not top:
+        return {"repo": None, "commit": None, "uncommitted": False}
+    m = re.search(r"github\.com[:/](.+?)(?:\.git)?$", git(top, "remote", "get-url", "origin") or "")
+    return {"repo": m.group(1) if m else pathlib.Path(top).name,
+            "commit": git(top, "log", "-1", "--format=%h", "--", str(path)) or None,
+            "uncommitted": bool(git(top, "status", "--porcelain", "--", str(path)))}
+
+
+def guess_kind(path, text):
+    if 'id="page-data"' in text and "data-todos" in text:
+        return "meeting"
+    config = path.parent / "site.json"
+    if config.exists():
+        try:
+            kinds = {d.get("kind") for d in json.loads(config.read_text(encoding="utf-8")).get("pages", {}).values()}
+        except (ValueError, AttributeError):
+            kinds = set()
+        if kinds & {"results", "summary"}:
+            return "results"
+    return "review"
+
+
+def default_name(path, kind):
+    if kind == "results":
+        top = git(path.parent, "rev-parse", "--show-toplevel")
+        return "results-" + pathlib.Path(top).name if top else "results-" + path.parent.name
+    if path.name not in ("site.html", "index.html", "artifact.html"):
+        return path.stem
+    return re.sub(r"^html-", "", path.parent.name)
+
+
+def title_of(text):
+    m = re.search(r"<title>(.*?)</title>", text, flags=re.S | re.I)
+    return re.sub(r"^[^\w(]+", "", H.unescape(m.group(1)).strip()) if m else ""
+
+
+def meta_description(text):
+    m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', text, flags=re.I)
+    return H.unescape(m.group(1)).strip() if m else ""
+
+
+def stamp(text):
+    """The published copy: the source with the no-index tag and the home button added."""
+    if 'id="site-home"' in text:
+        fail("this file is already a published copy; publish its source")
+    head = re.search(r"<head[^>]*>", text, flags=re.I)
+    end = text.lower().rfind("</body>")
+    if not head or end < 0:
+        fail("the file has no <head> or no </body>: it is not a complete HTML page")
+    if not re.search(r'<meta\s+name="robots"', text[:end], flags=re.I):
+        text = text[:head.end()] + "\n" + NOINDEX + text[head.end():]
+        end += len(NOINDEX) + 1
+    return text[:end] + BUTTON + text[end:]
+
+
+def state(name, entry):
+    """current, or the reason the published copy is behind its source."""
+    source = path_of(entry["source"])
+    if not source.exists():
+        return "source missing"
+    if not (DOCS / f"{name}.html").exists():
+        return "copy missing"
+    if fingerprint(source) != entry["sha256"]:
+        return "behind"
+    if entry.get("stamp") != STAMP:
+        return "behind (the button or tag changed)"
+    return "current"
+
+
+def day(stamp_):
+    return datetime.datetime.fromisoformat(stamp_).strftime("%b %-d, %Y")
+
+
+def write_home(record):
+    groups = []
+    for kind, heading in KINDS.items():
+        rows = sorted(((n, e) for n, e in record.items() if e["kind"] == kind),
+                      key=lambda ne: (ne[1]["modified"], ne[1]["title"]), reverse=True)
+        if not rows:
+            continue
+        items = []
+        for name, e in rows:
+            items.append(
+                f'<li data-title="{H.escape(e["title"].lower(), quote=True)}" data-modified="{e["modified"]}">'
+                f'<div class="top"><a href="{name}.html">{H.escape(e["title"])}</a>'
+                f'<time datetime="{e["modified"][:10]}" title="Last modified">{day(e["modified"])}</time></div>'
+                f'<p>{H.escape(e["description"])}</p></li>')
+        groups.append(f"<h2>{heading}</h2>\n<ul>\n" + "\n".join(items) + "\n</ul>")
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{NOINDEX}
+<title>Artifacts</title>
+<style>{HOME_CSS}</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Artifacts</h1>
+<div class="sort">Sort by<button type="button" data-by="modified" aria-pressed="true">last modified</button><button type="button" data-by="name" aria-pressed="false">name</button></div>
+</header>
+{chr(10).join(groups) if groups else "<p>Nothing is published yet.</p>"}
+</main>
+<script>{HOME_JS}</script>
+</body>
+</html>
+"""
+    DOCS.mkdir(exist_ok=True)
+    (DOCS / f"{HOME}.html").write_text(page, encoding="utf-8")
+    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    (DOCS / "index.html").write_text(
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' + NOINDEX + "\n"
+        f'<meta http-equiv="refresh" content="0; url={HOME}.html">\n<title>Artifacts</title>\n</head>\n'
+        f'<body><a href="{HOME}.html">Artifacts</a></body>\n</html>\n', encoding="utf-8")
+
+
+def commit(message, no_commit):
+    if no_commit:
+        print("written, not committed (--no-commit)")
+        return
+    if git(ROOT, "add", "-A", ".") is None:
+        fail("git add did not work here; commit and push this repo on the commit laptop")
+    if not git(ROOT, "status", "--porcelain"):
+        print("nothing changed")
+        return
+    for args in (["commit", "-q", "-m", message], ["push", "-q", "-u", "origin", "main"]):
+        done = subprocess.run(["git", *args], cwd=ROOT)
+        if done.returncode:
+            fail("git %s did not work; the files are written, so commit and push by hand" % args[0])
+    print("committed and pushed")
+
+
+def publish_one(source, record, name=None, kind=None, title=None, description=None):
+    source = source.resolve()
+    if not source.is_file():
+        fail(f"{source} is not a file")
+    text = source.read_text(encoding="utf-8")
+    key = key_of(source)
+    known = next((n for n, e in record.items() if e["source"] == key), None)
+    old = record.get(known, {})
+    kind = kind or old.get("kind") or guess_kind(source, text)
+    if kind not in KINDS:
+        fail(f'--kind must be one of {", ".join(KINDS)}')
+    name = name or known or default_name(source, kind)
+    name = re.sub(r"\.html$", "", name)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name) or name in RESERVED:
+        fail(f'"{name}" cannot be a page name: use letters, digits, ".", "_" and "-", and not "{HOME}" or "index"')
+    if name in record and record[name]["source"] != key:
+        fail(f'the name "{name}" belongs to {record[name]["source"]}; pass another --name')
+    if known and known != name:
+        (DOCS / f"{known}.html").unlink(missing_ok=True)
+        del record[known]
+        print(f"renamed: {known} -> {name} (the old address is gone)")
+    title = title or old.get("title") or title_of(text)
+    description = description or old.get("description") or meta_description(text)
+    if not title:
+        fail("the page has no <title>; pass --title")
+    if not description:
+        fail('pass --description "one sentence that says what the page is"')
+    sha = fingerprint(source)
+    entry = dict(old, kind=kind, title=title, description=" ".join(description.split()), source=key, sha256=sha,
+                 stamp=STAMP, **origin(source))
+    if old.get("sha256") != sha or "modified" not in entry:
+        entry["modified"] = datetime.datetime.fromtimestamp(source.stat().st_mtime).isoformat(timespec="minutes")
+    DOCS.mkdir(exist_ok=True)
+    (DOCS / f"{name}.html").write_text(stamp(text), encoding="utf-8")
+    record[name] = entry
+    where = f'{entry["repo"]}@{entry["commit"]}' if entry["commit"] else key
+    print(f"{SITE}/{name}.html  <-  {key}" + ("  (the source has uncommitted changes)" if entry["uncommitted"] else ""))
+    return f"{name} from {where}"
+
+
+def options(argv, names, switches):
+    out, rest, i = {}, [], 0
+    while i < len(argv):
+        a = argv[i]
+        if a in switches:
+            out[a[2:].replace("-", "_")] = True
+        elif a in names:
+            if i + 1 >= len(argv):
+                fail(f"{a} needs a value")
+            out[a[2:]] = argv[i + 1]
+            i += 1
+        elif a.startswith("--"):
+            fail(f"unknown option {a}")
+        else:
+            rest.append(a)
+        i += 1
+    return out, rest
+
+
+def cmd_publish(argv):
+    opts, files = options(argv, {"--name", "--kind", "--title", "--description"}, {"--all", "--no-commit"})
+    record = load()
+    if opts.get("all"):
+        if files or set(opts) - {"all", "no_commit"}:
+            fail("--all takes no file and no other option")
+        behind = [n for n, e in sorted(record.items()) if state(n, e) not in ("current", "source missing")]
+        missing = [n for n, e in sorted(record.items()) if state(n, e) == "source missing"]
+        for n in missing:
+            print(f"skipped {n}: its source {record[n]['source']} is not here")
+        if not behind:
+            print("every page is current")
+        done = [publish_one(path_of(record[n]["source"]), record) for n in behind]
+    else:
+        if len(files) != 1:
+            fail("give one file, or --all")
+        done = [publish_one(pathlib.Path(files[0]), record, opts.get("name"), opts.get("kind"), opts.get("title"),
+                            opts.get("description"))]
+    save(record)
+    write_home(record)
+    if done:
+        commit("Publish " + "; ".join(done), opts.get("no_commit"))
+    return 0
+
+
+def cmd_status(argv):
+    if argv:
+        fail("status takes no argument")
+    record, bad = load(), 0
+    for name, entry in sorted(record.items()):
+        s = state(name, entry)
+        bad += s != "current"
+        print(f"{s:<16} {name:<40} {entry['source']}")
+    print("every page is current" if record and not bad else
+          "nothing is published yet" if not record else
+          f"{bad} of {len(record)} pages need attention: python3 site.py publish --all")
+    return 1 if bad else 0
+
+
+def cmd_remove(argv):
+    opts, names = options(argv, set(), {"--no-commit"})
+    record = load()
+    if len(names) != 1 or re.sub(r"\.html$", "", names[0]) not in record:
+        fail("give the name of one published page: " + ", ".join(sorted(record)))
+    name = re.sub(r"\.html$", "", names[0])
+    (DOCS / f"{name}.html").unlink(missing_ok=True)
+    del record[name]
+    save(record)
+    write_home(record)
+    print(f"removed {SITE}/{name}.html")
+    commit(f"Remove {name}", opts.get("no_commit"))
+    return 0
+
+
+def cmd_home(argv):
+    opts, rest = options(argv, set(), {"--no-commit"})
+    if rest:
+        fail("home takes no argument")
+    write_home(load())
+    print(f"wrote docs/{HOME}.html")
+    commit("Write the homepage again", opts.get("no_commit"))
+    return 0
+
+
+def main(argv):
+    commands = {"publish": cmd_publish, "status": cmd_status, "remove": cmd_remove, "home": cmd_home}
+    if not argv or argv[0] not in commands:
+        print(__doc__)
+        return 2
+    return commands[argv[0]](argv[1:])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

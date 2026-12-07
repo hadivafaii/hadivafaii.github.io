@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Artifacts</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6f76;--line:#e4e1da;--link:#2f5bd3}
+@media (prefers-color-scheme: dark){:root{--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--link:#8fb2ff}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:48px 16px 64px}
+h1{font-size:28px;line-height:1.2;margin:0}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+.sort{font:13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted)}
+.sort button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin-left:10px;cursor:pointer;border-bottom:1.5px solid transparent}
+.sort button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+h2{font:600 13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:40px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+a{color:var(--link);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+time{flex:none;font:13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted);white-space:nowrap}
+p{margin:2px 0 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Artifacts</h1>
+<div class="sort">Sort by<button type="button" data-by="modified" aria-pressed="true">last modified</button><button type="button" data-by="name" aria-pressed="false">name</button></div>
+</header>
+<h2>Results summaries</h2>
+<ul>
+<li data-title="diffusion against jepa" data-modified="2026-12-03T13:42"><div class="top"><a href="results-diffusion-planning.html">Diffusion against JEPA</a><time datetime="2026-12-03" title="Last modified">Dec 3, 2026</time></div><p>Planning with video diffusion against planning with a JEPA world model, trained on the same data and scored by the same test: the results so far.</p></li>
+</ul>
+<h2>Meeting summaries</h2>
+<ul>
+<li data-title="sunday research meeting, nov 29, 2026" data-modified="2026-12-01T00:01"><div class="top"><a href="2026-11-29_hadi_utkarsh_tejas.html">Sunday research meeting, Nov 29, 2026</a><time datetime="2026-12-01" title="Last modified">Dec 1, 2026</time></div><p>Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said.</p></li>
+<li data-title="sunday research meeting, nov 22, 2026" data-modified="2026-12-01T00:00"><div class="top"><a href="2026-11-22_hadi_utkarsh_tejas.html">Sunday research meeting, Nov 22, 2026</a><time datetime="2026-12-01" title="Last modified">Dec 1, 2026</time></div><p>Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said.</p></li>
+</ul>
+<h2>Literature reviews</h2>
+<ul>
+<li data-title="jepa world models that plan" data-modified="2026-11-30T16:38"><div class="top"><a href="litrev-jepawm.html">JEPA world models that plan</a><time datetime="2026-11-30" title="Last modified">Nov 30, 2026</time></div><p>134 papers from July to October 2026 on how joint-embedding world models are used for planning, where they fail, and how they are tested.</p></li>
+<li data-title="generative world models and planners" data-modified="2026-11-30T16:38"><div class="top"><a href="litrev-genwm.html">Generative world models and planners</a><time datetime="2026-11-30" title="Last modified">Nov 30, 2026</time></div><p>289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space.</p></li>
+</ul>
+</main>
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.sort button');
+  function sort(by){
+    document.querySelectorAll('ul').forEach(function(ul){
+      var rows = Array.prototype.slice.call(ul.children);
+      rows.sort(function(a, b){
+        if(by === 'name') return a.dataset.title.localeCompare(b.dataset.title);
+        return b.dataset.modified.localeCompare(a.dataset.modified) || a.dataset.title.localeCompare(b.dataset.title);
+      });
+      rows.forEach(function(r){ ul.appendChild(r); });
+    });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.by === by)); });
+    try{ localStorage.setItem('artifacts-sort', by); }catch(e){}
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ sort(b.dataset.by); }); });
+  var by = null;
+  try{ by = localStorage.getItem('artifacts-sort'); }catch(e){}
+  if(by === 'name') sort(by);
+})();
+</script>
+</body>
+</html>

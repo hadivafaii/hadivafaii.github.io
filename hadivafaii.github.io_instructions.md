@@ -1,0 +1,34 @@
+# hadivafaii.github.io instructions
+
+This repo is the public site <https://hadivafaii.github.io>. `README.md` has the commands
+and the address rule. This file has the rules for agents. Hadi is referred to in the third
+person.
+
+## Rules
+
+- **Everything here is public.** The repo is public and GitHub Pages serves `docs/` to
+  anyone. Publish a page only when Hadi asks for it, or when the project's own
+  instructions say that the page is published here.
+- **Never edit a file in `docs/` by hand.** Change the source where it lives, rebuild it
+  there, and run `python3 site.py publish <built file>`. A hand edit is overwritten by the
+  next publish, and `status` cannot see it.
+- **Commit the source before publishing it.** `pages.json` records the source's commit, so
+  the published copy can be traced back. The tool says so when the source has uncommitted
+  changes.
+- **A page's address does not change.** Other pages and people link to it. Rename a page
+  only when Hadi asks, and tell him the old address stops working.
+- **Run `python3 site.py status` before you say a page is published**, and report its
+  result. After a push, the page is live about a minute later; open it to confirm.
+- **A change to the button or the tag** that `site.py` adds to every copy needs `STAMP`
+  raised by one, then `python3 site.py publish --all`.
+- **The todo list of a meeting page is read-only here.** It stays editable when the page is
+  open as a file.
+
+## Git
+
+This folder sits beside the three workspaces and follows their git setup. Its history is
+in `~/.git-histories/hadivafaii/hadivafaii.github.io.git` on the commit laptop, and `.git`
+here is a one-line pointer to it. Only the commit laptop commits and pushes, so `publish`
+works only there. On another laptop, edit the sources and leave the publish to the commit
+laptop. Never create a `.git` folder inside this Drive folder. The repo has one branch,
+`main`.
