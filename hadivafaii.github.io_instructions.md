@@ -28,6 +28,10 @@ person.
   result. After a push, the page is live about a minute later; open it to confirm.
 - **A change to the button or the tag** that `site.py` adds to every copy needs `STAMP`
   raised by one, then `python3 site.py publish --all`.
+- **The list of pages in `README.md` is written by `site.py`,** between its two markers, in the
+  order of the homepage. Never edit it by hand: change `pages.json` or publish, and the tool
+  writes it again. It is the one list of what is on the site, so other repos link to it
+  and do not keep a list of their own.
 - **The homepage's pictures come from `icon/`.** To change one, replace `icon/icon.png` (the
   tab icon) or `icon/icon_full.png` (the picture at the top left) and run
   `python3 site.py home`. Never edit the scaled copies in `docs/`.

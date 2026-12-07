@@ -10,6 +10,37 @@ built somewhere else, in the repo or folder where its work lives. This repo hold
 of each built page in `docs/`, which GitHub Pages serves, and the tool that makes the
 copies. Nobody edits a copy.
 
+## Pages
+
+Every page on the site, in the order of the homepage: by kind, and within a kind the page
+whose content changed last comes first. `site.py` writes this list from `pages.json` whenever
+it writes the homepage, so do not edit it here. Sources are paths from the folder that holds
+Hadi's workspaces.
+
+<!-- pages: site.py writes this list, do not edit it -->
+**Results summaries**
+
+| Page | What it is | Last changed | Source |
+|---|---|---|---|
+| [Diffusion against JEPA](https://hadivafaii.github.io/results-diffusion-planning.html) | Planning with video diffusion against planning with a JEPA world model, trained on the same data and scored by the same test: the results so far. | Dec 3, 2026 | `proj-hsc/code/diffusion-planning/results/html-summary/site.html` |
+| [T-Gate introduction](https://hadivafaii.github.io/dataset-t-gate.html) | An introduction to the T-Gate dataset, a planning task in which one small visual detail decides which of two routes works: why it exists, how it was made, and what the first results say. | Nov 29, 2026 | `proj-hsc/code/diffusion-planning/results/html-tgate-intro/index.html` |
+
+**Meeting summaries**
+
+| Page | What it is | Last changed | Source |
+|---|---|---|---|
+| [Sunday research meeting, Nov 29, 2026](https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html) | Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said. | Dec 1, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-29_hadi_utkarsh_tejas.html` |
+| [Sunday research meeting, Nov 22, 2026](https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas.html) | Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said. | Dec 1, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-22_hadi_utkarsh_tejas.html` |
+
+**Literature reviews**
+
+| Page | What it is | Last changed | Source |
+|---|---|---|---|
+| [JEPA world models that plan](https://hadivafaii.github.io/litrev-jepawm.html) | 134 papers from July to October 2026 on how joint-embedding world models are used for planning, where they fail, and how they are tested. | Nov 30, 2026 | `proj-hsc/html/html-jepa-marathon/site.html` |
+| [Generative world models and planners](https://hadivafaii.github.io/litrev-genwm.html) | 289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space. | Nov 30, 2026 | `proj-hsc/html/html-litrev-genwm/site.html` |
+| [Planning with World Models](https://hadivafaii.github.io/tutorial-planning.html) | A crash course on planning with world models: what planning is, how a planner uses a learned model, and what Push-T measures. | Nov 24, 2026 | `proj-hsc/html/html-litrev-planning/html/planning-crash-course.html` |
+<!-- /pages -->
+
 ## Commands
 
 Run them from this folder.
@@ -19,10 +50,10 @@ python3 site.py publish <built file>     # publish a page, or publish it again a
 python3 site.py status                   # which pages are behind their source, and which links between pages lead nowhere
 python3 site.py publish --all            # publish every page that is behind
 python3 site.py remove <name>            # take a page down
-python3 site.py home                     # write the homepage again
+python3 site.py home                     # write the homepage and the list above again
 ```
 
-`publish` copies the file to `docs/`, writes the homepage again, commits and pushes. The
+`publish` copies the file to `docs/`, writes the homepage and the list above again, commits and pushes. The
 page is live about a minute later. The homepage shows the day each page's content last
 changed, which is the day its source file was written. Add `--keep-date` to a publish that
 changes how a page is built and not what it says, such as a newer kit.

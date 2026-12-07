@@ -21,7 +21,8 @@ publish adds two things to the copy and nothing else: a tag that keeps search en
 the page, and a round button at the bottom left that leads to the homepage, artifacts.html. The
 homepage lists every page under its kind, with its sentence and the day its content last changed,
 and has the picture and a short list of the same links in a column at its left, as the pages have
-their mark and their contents there.
+their mark and their contents there. README.md holds the same list as tables, in the same order,
+and the tool writes it again whenever it writes the homepage.
 That day is the day the source file was written. --keep-date leaves it as it was, for a publish
 that changes how a page is built and not what it says, such as a newer kit.
 Its picture and its tab icon are scaled copies of icon/icon_full.png and icon/icon.png, made again
@@ -53,6 +54,7 @@ HOME = "artifacts"
 KINDS = {"results": "Results summaries", "meeting": "Meeting summaries", "review": "Literature reviews"}
 RESERVED = {HOME, "index"}
 STAMP = 1   # raise it when NOINDEX or BUTTON changes; status then lists every page as behind
+LIST = ("<!-- pages: site.py writes this list, do not edit it -->", "<!-- /pages -->")   # in README.md
 ABOUT = "Research notes from Hadi Vafaii and collaborators: results, meetings and literature reviews."
 ICONS = {"icon.png": 192, "icon_full.png": 720}   # a file of icon/ and the width in pixels of its copy in docs/
 MARKS = {   # the drawing beside each heading of the homepage
@@ -334,13 +336,37 @@ def report_links(record):
     return len(bad)
 
 
-def write_home(record):
-    groups, short = [], []
+def grouped(record):
+    """The pages in the order of the homepage: by kind, then the last changed first."""
     for kind, heading in KINDS.items():
         rows = sorted(((n, e) for n, e in record.items() if e["kind"] == kind),
                       key=lambda ne: (ne[1]["modified"], ne[1]["title"]), reverse=True)
-        if not rows:
-            continue
+        if rows:
+            yield kind, heading, rows
+
+
+def write_list(record):
+    """The list of pages in README.md, between its two markers: the homepage's content as tables."""
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8") if readme.exists() else ""
+    if text.count(LIST[0]) != 1 or text.count(LIST[1]) != 1:
+        print("README.md does not hold the two markers of the page list, so the list is not written")
+        return
+    cell = lambda t: t.replace("|", "\\|")
+    out = []
+    for kind, heading, rows in grouped(record):
+        out += [f"**{heading}**", "", "| Page | What it is | Last changed | Source |", "|---|---|---|---|"]
+        out += [f'| [{cell(e["title"])}]({SITE}/{name}.html) | {cell(e["description"])} | {day(e["modified"])} '
+                f'| `{e["source"]}` |' for name, e in rows]
+        out.append("")
+    head, rest = text.split(LIST[0])
+    readme.write_text(head + LIST[0] + "\n" + "\n".join(out) + LIST[1] + rest.split(LIST[1])[1], encoding="utf-8")
+
+
+def write_home(record):
+    write_list(record)
+    groups, short = [], []
+    for kind, heading, rows in grouped(record):
         items, links = [], []
         for name, e in rows:
             data = f'data-title="{H.escape(e["title"].lower(), quote=True)}" data-modified="{e["modified"]}"'
