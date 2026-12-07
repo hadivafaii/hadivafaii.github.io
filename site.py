@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Publish built HTML pages to https://hadivafaii.github.io and keep its homepage.
 
-    python3 site.py publish FILE [--name N] [--kind K] [--title T] [--description D] [--no-commit]
-    python3 site.py publish --all [--no-commit]   every page whose source changed since its last publish
+    python3 site.py publish FILE [--name N] [--kind K] [--title T] [--description D] [--keep-date] [--no-commit]
+    python3 site.py publish --all [--keep-date] [--no-commit]   every page whose source changed since its last publish
     python3 site.py status                        which pages are current and which are behind
     python3 site.py remove NAME [--no-commit]
     python3 site.py home [--no-commit]            write the homepage again
@@ -20,6 +20,14 @@ name of the repo. --name overrides the rule once, and pages.json remembers it.
 publish adds two things to the copy and nothing else: a tag that keeps search engines from listing
 the page, and a round button at the bottom left that leads to the homepage, artifacts.html. The
 homepage lists every page under its kind, with its sentence and the day its content last changed.
+That day is the day the source file was written. --keep-date leaves it as it was, for a publish
+that changes how a page is built and not what it says, such as a newer kit.
+Its picture and its tab icon are scaled copies of icon/icon_full.png and icon/icon.png, made again
+whenever an original is newer than its copy (this needs Pillow).
+
+A link from one published page to another is NAME.html, NAME.html#id for a place in a single page,
+NAME.html#key for a tab of a review and NAME.html#key/id for a chapter of that tab. `status` and
+`publish` follow every such link in docs/ and list the ones that lead nowhere.
 
 publish, remove and home commit and push this repo unless --no-commit is given. Sources are stored
 relative to the folder that holds this repo, which is the same on every laptop.
@@ -43,6 +51,13 @@ HOME = "artifacts"
 KINDS = {"results": "Results summaries", "meeting": "Meeting summaries", "review": "Literature reviews"}
 RESERVED = {HOME, "index"}
 STAMP = 1   # raise it when NOINDEX or BUTTON changes; status then lists every page as behind
+ABOUT = "Research notes from Hadi Vafaii and collaborators: results, meetings and literature reviews."
+ICONS = {"icon.png": 192, "icon_full.png": 720}   # a file of icon/ and the width in pixels of its copy in docs/
+MARKS = {   # the drawing beside each heading of the homepage
+    "results": '<path d="M3 21h18M6 18v-7M12 18V5M18 18v-10"/>',
+    "meeting": '<path d="M4 5h16v11h-9l-5 4v-4H4z"/>',
+    "review": '<path d="M12 6.5C10 5 7 4.5 3.5 4.5V18c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2V4.5C17 4.5 14 5 12 6.5zM12 6.5V20"/>',
+}
 
 NOINDEX = '<meta name="robots" content="noindex">'
 BUTTON = """<a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
@@ -58,18 +73,22 @@ BUTTON = """<a id="site-home" href="artifacts.html" title="All pages" aria-label
 """
 
 HOME_CSS = """
-:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6f76;--line:#e4e1da;--link:#2f5bd3}
-@media (prefers-color-scheme: dark){:root{--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--link:#8fb2ff}}
+/* the light background is the background of the picture at the top, so the picture has no edge */
+:root{--bg:#f9f6f5;--fg:#1d1d1f;--muted:#6b6f76;--line:#e4e1da;--link:#2f5bd3;--results:#2f5bd3;--meeting:#1f8a5b;--review:#b4532a}
+@media (prefers-color-scheme: dark){:root{--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--link:#8fb2ff;--results:#8fb2ff;--meeting:#6fcf9f;--review:#e59a72}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
-main{max-width:720px;margin:0 auto;padding:48px 16px 64px}
-h1{font-size:28px;line-height:1.2;margin:0}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+h1{margin:0;line-height:0}
+h1 img{display:block;width:240px;max-width:70%;height:auto;border-radius:10px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:14px 0 8px}
+header p{margin:0}
 .sort{font:13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted)}
 .sort button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin-left:10px;cursor:pointer;border-bottom:1.5px solid transparent}
 .sort button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
-h2{font:600 13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:40px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2{font:600 13px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:40px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+h2 svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 ul{list-style:none;margin:0;padding:0}
 li{padding:14px 0;border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
@@ -215,6 +234,84 @@ def day(stamp_):
     return datetime.datetime.fromisoformat(stamp_).strftime("%b %-d, %Y")
 
 
+def write_icons():
+    """Scaled copies of the pictures of icon/ in docs/, made again when an original is newer. Returns their sizes."""
+    DOCS.mkdir(exist_ok=True)
+    sizes = {}
+    for name, width in ICONS.items():
+        original, copy = ROOT / "icon" / name, DOCS / name
+        if not original.exists():
+            fail(f"icon/{name} is missing: the homepage shows it")
+        try:
+            from PIL import Image
+        except ImportError:
+            fail(f"Pillow is needed to scale icon/{name}: python3 -m pip install pillow")
+        if not copy.exists() or copy.stat().st_mtime < original.stat().st_mtime:
+            picture = Image.open(original).convert("RGB")
+            picture = picture.resize((width, round(picture.height * width / picture.width)), Image.LANCZOS)
+            picture.save(copy, "PNG", optimize=True)
+            print(f"wrote docs/{name} from icon/{name}")
+        with Image.open(copy) as picture:
+            sizes[name] = picture.size
+    return sizes
+
+
+def parts(text):
+    """The pages inside a published file: one per tab of a review, under its key, or the file itself under ""."""
+    found = {m.group(1): json.loads(m.group(2)) for m in
+             re.finditer(r'<script type="application/json" id="kit-page-([^"]+)">(.*?)</script>', text, flags=re.S)}
+    return found or {"": text}
+
+
+def has_id(page, name):
+    return name == "top" or re.search(r'\sid=(["\'])' + re.escape(name) + r"\1", page) is not None
+
+
+def dead_links(record):
+    """Every link from a published page to a published page that leads nowhere, and how many were followed."""
+    files = {n: parts((DOCS / f"{n}.html").read_text(encoding="utf-8")) for n in record if (DOCS / f"{n}.html").exists()}
+    bad, count = [], 0
+    for name, pages in sorted(files.items()):
+        for key, page in pages.items():
+            here = f"{name}.html" + (f" (tab {key})" if key else "")
+            for href in sorted(set(re.findall(r'href="([^"]+)"', page))):
+                href = H.unescape(href)
+                if "claude.ai/artifact" in href:
+                    bad.append(f"{here}: {href} is a Claude artifact; link the page on this site")
+                    continue
+                m = re.fullmatch(r"(?:" + re.escape(SITE) + r"/|\./)?([A-Za-z0-9][A-Za-z0-9._-]*)\.html(?:#(.*))?", href)
+                if not m or (m.group(1) == HOME and not href.startswith(SITE) and not m.group(2)):
+                    continue   # the home button
+                count += 1
+                target, frag = m.group(1), m.group(2) or ""
+                if target == HOME:
+                    continue
+                if target not in files:
+                    bad.append(f"{here}: {href}: {target}.html is not published")
+                    continue
+                there = files[target]
+                if "" in there:
+                    if frag and not has_id(there[""], frag):
+                        bad.append(f'{here}: {href}: {target}.html has no place called "{frag}"')
+                    continue
+                tab, _, place = frag.partition("/")
+                if "/" not in frag and "--" in frag:
+                    tab, _, place = frag.partition("--")   # the older form, still read
+                if frag and tab not in there:
+                    bad.append(f'{here}: {href}: {target}.html has no tab "{tab}" (it has {", ".join(there)})')
+                elif place and not has_id(there[tab], place):
+                    bad.append(f'{here}: {href}: the tab "{tab}" of {target}.html has no place called "{place}"')
+    return bad, count
+
+
+def report_links(record):
+    bad, count = dead_links(record)
+    for line in bad:
+        print("dead link  " + line)
+    print(f"links between pages: {count} followed, " + (f"{len(bad)} lead nowhere" if bad else "all lead somewhere"))
+    return len(bad)
+
+
 def write_home(record):
     groups = []
     for kind, heading in KINDS.items():
@@ -229,7 +326,10 @@ def write_home(record):
                 f'<div class="top"><a href="{name}.html">{H.escape(e["title"])}</a>'
                 f'<time datetime="{e["modified"][:10]}" title="Last modified">{day(e["modified"])}</time></div>'
                 f'<p>{H.escape(e["description"])}</p></li>')
-        groups.append(f"<h2>{heading}</h2>\n<ul>\n" + "\n".join(items) + "\n</ul>")
+        mark = f'<svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--{kind})">{MARKS[kind]}</svg>'
+        groups.append(f"<h2>{mark}{heading}</h2>\n<ul>\n" + "\n".join(items) + "\n</ul>")
+    sizes = write_icons()
+    w, h = sizes["icon_full.png"]
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -238,12 +338,15 @@ def write_home(record):
 <meta name="color-scheme" content="light dark">
 {NOINDEX}
 <title>Artifacts</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>{HOME_CSS}</style>
 </head>
 <body>
 <main>
+<h1><img src="icon_full.png" width="{w}" height="{h}" alt="Artifacts"></h1>
 <header>
-<h1>Artifacts</h1>
+<p>{H.escape(ABOUT)}</p>
 <div class="sort">Sort by<button type="button" data-by="modified" aria-pressed="true">last modified</button><button type="button" data-by="name" aria-pressed="false">name</button></div>
 </header>
 {chr(10).join(groups) if groups else "<p>Nothing is published yet.</p>"}
@@ -252,7 +355,6 @@ def write_home(record):
 </body>
 </html>
 """
-    DOCS.mkdir(exist_ok=True)
     (DOCS / f"{HOME}.html").write_text(page, encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS / "index.html").write_text(
@@ -277,7 +379,7 @@ def commit(message, no_commit):
     print("committed and pushed")
 
 
-def publish_one(source, record, name=None, kind=None, title=None, description=None):
+def publish_one(source, record, name=None, kind=None, title=None, description=None, keep_date=False):
     source = source.resolve()
     if not source.is_file():
         fail(f"{source} is not a file")
@@ -307,7 +409,7 @@ def publish_one(source, record, name=None, kind=None, title=None, description=No
     sha = fingerprint(source)
     entry = dict(old, kind=kind, title=title, description=" ".join(description.split()), source=key, sha256=sha,
                  stamp=STAMP, **origin(source))
-    if old.get("sha256") != sha or "modified" not in entry:
+    if "modified" not in entry or (old.get("sha256") != sha and not keep_date):
         entry["modified"] = datetime.datetime.fromtimestamp(source.stat().st_mtime).isoformat(timespec="minutes")
     DOCS.mkdir(exist_ok=True)
     (DOCS / f"{name}.html").write_text(stamp(text), encoding="utf-8")
@@ -337,25 +439,26 @@ def options(argv, names, switches):
 
 
 def cmd_publish(argv):
-    opts, files = options(argv, {"--name", "--kind", "--title", "--description"}, {"--all", "--no-commit"})
+    opts, files = options(argv, {"--name", "--kind", "--title", "--description"}, {"--all", "--keep-date", "--no-commit"})
     record = load()
     if opts.get("all"):
-        if files or set(opts) - {"all", "no_commit"}:
-            fail("--all takes no file and no other option")
+        if files or set(opts) - {"all", "keep_date", "no_commit"}:
+            fail("--all takes no file, and only --keep-date and --no-commit beside it")
         behind = [n for n, e in sorted(record.items()) if state(n, e) not in ("current", "source missing")]
         missing = [n for n, e in sorted(record.items()) if state(n, e) == "source missing"]
         for n in missing:
             print(f"skipped {n}: its source {record[n]['source']} is not here")
         if not behind:
             print("every page is current")
-        done = [publish_one(path_of(record[n]["source"]), record) for n in behind]
+        done = [publish_one(path_of(record[n]["source"]), record, keep_date=opts.get("keep_date")) for n in behind]
     else:
         if len(files) != 1:
             fail("give one file, or --all")
         done = [publish_one(pathlib.Path(files[0]), record, opts.get("name"), opts.get("kind"), opts.get("title"),
-                            opts.get("description"))]
+                            opts.get("description"), opts.get("keep_date"))]
     save(record)
     write_home(record)
+    report_links(record)
     if done:
         commit("Publish " + "; ".join(done), opts.get("no_commit"))
     return 0
@@ -372,7 +475,8 @@ def cmd_status(argv):
     print("every page is current" if record and not bad else
           "nothing is published yet" if not record else
           f"{bad} of {len(record)} pages need attention: python3 site.py publish --all")
-    return 1 if bad else 0
+    dead = report_links(record)
+    return 1 if bad or dead else 0
 
 
 def cmd_remove(argv):
