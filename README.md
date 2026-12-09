@@ -37,7 +37,7 @@ Hadi's workspaces.
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
-| [Generative world models and planners](https://hadivafaii.github.io/litrev-genwm.html) | 289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space. | Dec 8, 2026 | `proj-hsc/html/html-litrev-genwm/site.html` |
+| [Generative world models and planners](https://hadivafaii.github.io/litrev-genwm.html) | 289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space. | Dec 9, 2026 | `proj-hsc/html/html-litrev-genwm/site.html` |
 | [JEPA world models that plan](https://hadivafaii.github.io/litrev-jepawm.html) | 134 papers from July to October 2026 on how joint-embedding world models are used for planning, where they fail, and how they are tested. | Dec 8, 2026 | `proj-hsc/html/html-jepa-marathon/site.html` |
 | [Planning with World Models](https://hadivafaii.github.io/tutorial-planning.html) | A crash course on planning with world models: what planning is, how a planner uses a learned model, and what Push-T measures. | Nov 24, 2026 | `proj-hsc/html/html-litrev-planning/html/planning-crash-course.html` |
 <!-- /pages -->
