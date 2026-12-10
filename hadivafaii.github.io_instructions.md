@@ -12,6 +12,10 @@ person.
 - **Everything here is public.** The repo is public and GitHub Pages serves `docs/` to
   anyone. Publish a page only when Hadi asks for it, or when the project's own
   instructions say that the page is published here.
+- **Publish again after every change to a page that is already here** (Hadi, Dec 9 and Dec 10, 2026). Whenever
+  Hadi asks for a change to an existing HTML page, rebuild it, commit its source and publish it again in
+  the same turn, without asking, so that he can check the change online and never has to open the
+  local file. A published page is never left behind its source.
 - **Never edit a file in `docs/` by hand.** Change the source where it lives, rebuild it
   there, and run `python3 site.py publish <built file>`. A hand edit is overwritten by the
   next publish, and `status` cannot see it.
