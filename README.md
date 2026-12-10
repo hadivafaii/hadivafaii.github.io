@@ -22,8 +22,8 @@ Hadi's workspaces.
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
-| [Diffusion against JEPA](https://hadivafaii.github.io/results-diffusion-planning.html) | Planning with video diffusion against planning with a JEPA world model, trained on the same data and scored by the same test: the final results. | Dec 9, 2026 | `proj-hsc/code/diffusion-planning/results/html-summary/site.html` |
 | [Value iteration on a frozen LeWM](https://hadivafaii.github.io/results-lewm-value-iter.html) | Planning with a frozen LeWM world model on Push-T by value iteration on a graph of its latent states, against LeWM's own planner and a planner that shortens its plans: the results so far. | Dec 9, 2026 | `proj-hsc/code/lewm-value-iter/results/html-summary/site.html` |
+| [Diffusion against JEPA](https://hadivafaii.github.io/results-diffusion-planning.html) | Planning with video diffusion against planning with a JEPA world model, trained on the same data and scored by the same test: the final results. | Dec 9, 2026 | `proj-hsc/code/diffusion-planning/results/html-summary/site.html` |
 | [T-Gate introduction](https://hadivafaii.github.io/dataset-t-gate.html) | An introduction to the T-Gate dataset, a planning task in which one small visual detail decides which of two routes works: why it exists, how it was made, and what the first results say. | Nov 29, 2026 | `proj-hsc/code/diffusion-planning/results/html-tgate-intro/index.html` |
 
 **Meeting summaries**
