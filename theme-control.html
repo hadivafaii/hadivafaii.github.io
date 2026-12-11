@@ -1,0 +1,133 @@
+<style id="kit-theme-style">
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+#kit-theme-control{
+  --theme-surface:#fff;--theme-ink:#1d1d1f;--theme-muted:#6b6f76;--theme-edge:#e4e1da;--theme-soft:#f3f1ec;
+  position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));
+  z-index:2147483647;font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--theme-ink);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #kit-theme-control{--theme-surface:#26282d;--theme-ink:#e8e6e1;--theme-muted:#9a9fa8;--theme-edge:#42444b;--theme-soft:#36383e}
+}
+:root[data-theme="dark"] #kit-theme-control{--theme-surface:#26282d;--theme-ink:#e8e6e1;--theme-muted:#9a9fa8;--theme-edge:#42444b;--theme-soft:#36383e}
+#kit-theme-control button{box-sizing:border-box;appearance:none;font:inherit;cursor:pointer}
+#kit-theme-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;color:var(--theme-muted);background:var(--theme-surface);box-shadow:0 2px 12px rgba(0,0,0,.16)}
+#kit-theme-button svg{display:block;width:21px;height:21px}
+#kit-theme-button:hover{color:var(--theme-ink)}
+#kit-theme-control button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#kit-theme-options{position:absolute;top:calc(100% + 6px);left:0;min-width:132px;box-sizing:border-box;padding:4px;border:1px solid var(--theme-edge);border-radius:12px;background:var(--theme-surface);box-shadow:0 3px 18px rgba(0,0,0,.18)}
+#kit-theme-options[hidden]{display:none}
+#kit-theme-options button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:36px;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:var(--theme-ink);text-align:left}
+#kit-theme-options button:is(:hover,:focus-visible,[aria-pressed="true"]){background:var(--theme-soft)}
+#kit-theme-options button[aria-pressed="true"]::after{content:"✓";margin-left:16px}
+@media(pointer:coarse){#kit-theme-button::before{content:"";position:absolute;inset:-2px;border-radius:50%}#kit-theme-options button{min-height:44px}}
+@media print{#kit-theme-control{display:none}}
+</style>
+<script id="kit-theme-script">
+(function(){
+  'use strict';
+  var root = document.documentElement, key = 'html-maker.theme';
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  var modes = ['system', 'light', 'dark'];
+  var mode = 'system', button, options;
+  function normalize(value){ return modes.indexOf(value) < 0 ? 'system' : value; }
+  // A bundled page shares the outer file's one button, including when storage is unavailable.
+  if(window.parent !== window && window.name.indexOf('kit-page:') === 0){
+    try{
+      var inherited = window.parent.document.documentElement.getAttribute('data-theme');
+      if(inherited === 'light' || inherited === 'dark') root.setAttribute('data-theme', inherited);
+    }catch(error){}
+    return;
+  }
+  function stored(){
+    try{ return normalize(window.localStorage.getItem(key)); }catch(error){ return mode; }
+  }
+  function label(value){ return value.charAt(0).toUpperCase() + value.slice(1); }
+  function apply(value){
+    mode = normalize(value);
+    if(mode === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    if(button){
+      button.title = 'Theme: ' + label(mode);
+      button.setAttribute('aria-label', 'Choose theme. Current setting: ' + label(mode));
+      options.querySelectorAll('button').forEach(function(choice){
+        choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === mode));
+      });
+    }
+    var effective = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
+    window.dispatchEvent(new CustomEvent('kit-theme-change', {detail:{preference:mode, theme:effective}}));
+  }
+  apply(stored());
+  window.addEventListener('storage', function(event){
+    if((event.key === key || event.key === null) && event.storageArea === window.localStorage) apply(stored());
+  });
+  window.addEventListener('pageshow', function(event){ if(event.persisted) apply(stored()); });
+  system.addEventListener('change', function(){ if(mode === 'system') apply(mode); });
+  function mount(){
+    if(document.getElementById('kit-theme-control')) return;
+    var control = document.createElement('div');
+    control.id = 'kit-theme-control';
+    button = document.createElement('button');
+    button.id = 'kit-theme-button';
+    button.type = 'button';
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-controls','kit-theme-options');
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>';
+    options = document.createElement('div');
+    options.id = 'kit-theme-options';
+    options.hidden = true;
+    options.setAttribute('role','group');
+    options.setAttribute('aria-label','Theme');
+    function close(restoreFocus){
+      if(options.hidden) return;
+      options.hidden = true;
+      button.setAttribute('aria-expanded','false');
+      if(restoreFocus) button.focus({preventScroll:true});
+    }
+    modes.forEach(function(value){
+      var choice = document.createElement('button');
+      choice.type = 'button';
+      choice.textContent = label(value);
+      choice.dataset.themeChoice = value;
+      choice.addEventListener('click', function(){
+        try{ window.localStorage.setItem(key, value); }catch(error){}
+        apply(value);
+        close(true);
+      });
+      options.appendChild(choice);
+    });
+    button.addEventListener('click', function(){
+      if(!options.hidden){ close(true); return; }
+      options.hidden = false;
+      button.setAttribute('aria-expanded','true');
+      options.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    });
+    control.addEventListener('keydown', function(event){
+      if(event.key === 'Escape' && !options.hidden){
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
+      }
+    });
+    control.addEventListener('focusout', function(event){
+      // WebKit can report no focus target when a reader clicks a button in this menu.
+      if(event.relatedTarget && !control.contains(event.relatedTarget)) close(false);
+    });
+    document.addEventListener('pointerdown', function(event){ if(!control.contains(event.target)) close(false); }, true);
+    window.addEventListener('blur', function(){ close(false); });
+    control.append(button, options);
+    var sheet = document.querySelector('.gloss-sheet');
+    var dialog = sheet && sheet.querySelector('[role="dialog"][aria-modal="true"]');
+    function placeControl(){
+      // Screen readers expose only the active modal's descendants while its glossary is open.
+      var host = dialog && !sheet.hidden ? dialog : document.body;
+      if(control.parentElement !== host) host.insertBefore(control, host.firstChild);
+    }
+    placeControl();
+    if(dialog) new MutationObserver(placeControl).observe(sheet, {attributes:true, attributeFilter:['hidden']});
+    apply(mode);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+  else mount();
+})();
+</script>

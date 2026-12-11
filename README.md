@@ -105,6 +105,10 @@ one at its next publish.
 Both lists sort by that day or by name. On a narrow screen the column moves to the top and
 keeps the picture and the sentence only.
 
+The round button at the top left shares the reader's System, Light or Dark setting with
+the published pages. The homepage build inlines `theme-control.html`, the site's copy of
+html-maker's `assets/kit/theme-control.html`.
+
 The picture and the icon in the browser tab are scaled copies of `icon/icon_full.png` and
 `icon/icon.png`. The tool makes a copy again when its original is newer, which needs Pillow
 (`python3 -m pip install pillow`).

@@ -83,7 +83,8 @@ HOME_CSS = """
    the pages, and the full list beside it. The light background is the background of the picture. */
 :root{--bg:#f9f6f5;--fg:#1d1d1f;--muted:#6b6f76;--line:#e4e1da;--soft:#efebe7;--link:#2f5bd3;--results:var(--fg);--meeting:#1f8a5b;--review:#b4532a;
   --ui:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
-@media (prefers-color-scheme: dark){:root{--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--soft:#23252a;--link:#8fb2ff;--meeting:#6fcf9f;--review:#e59a72}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--soft:#23252a;--link:#8fb2ff;--meeting:#6fcf9f;--review:#e59a72}}
+:root[data-theme="dark"]{--bg:#141518;--fg:#e8e6e1;--muted:#9a9fa8;--line:#2e3036;--soft:#23252a;--link:#8fb2ff;--meeting:#6fcf9f;--review:#e59a72}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
@@ -113,7 +114,8 @@ main li{padding:10px 0}
 .top a{display:flex;gap:9px;font-weight:600}
 .top a:hover{text-decoration:underline}
 .pub:any-link{color:var(--pub-light)}
-@media (prefers-color-scheme:dark){.pub:any-link{color:var(--pub-dark)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pub:any-link{color:var(--pub-dark)}}
+:root[data-theme="dark"] .pub:any-link{color:var(--pub-dark)}
 .pub .label::after{content:"↗" / "";font-size:.72em;margin-left:.12em;vertical-align:.28em}
 .pub .label{min-width:0}
 time{flex:none;font:13px/1.4 var(--ui);color:var(--muted);white-space:nowrap}
@@ -122,12 +124,18 @@ main p{margin:2px 0 0 27px;color:var(--muted)}
    heading of its group, and a long title wraps beside the icon. */
 .ico{flex:none;width:18px;height:18px;margin-top:4px;border-radius:22%;background:center/contain no-repeat}
 nav .ico{width:15px;height:15px;margin-top:2px}
+/* When the left margin is narrow, keep the sticky picture below the theme button. */
+@media (min-width:901px) and (max-width:1200px){
+  nav{top:calc(64px + env(safe-area-inset-top,0px));max-height:calc(100vh - 64px - env(safe-area-inset-top,0px));padding-top:0}
+}
 /* On a narrow screen the column goes on top and keeps the picture and the sentence; the full list follows at once. */
 @media (max-width:900px){
+  html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
   .layout{display:block;padding:0 16px}
   nav{position:static;max-height:none;overflow:visible;padding:24px 0 0}
   nav .part,nav ol{display:none}
-  .mark img{width:220px}
+  .mark{margin-left:calc(48px + env(safe-area-inset-left,0px))}
+  .mark img{width:220px;max-width:100%}
   main{padding-top:22px}
 }
 """
@@ -430,12 +438,15 @@ def write_home(record):
     icon_css = "".join(f'.{cls}{{background-image:url("{href}")}}\n' for href, cls in icons.items())
     sizes = write_icons()
     w, h = sizes["icon_full.png"]
+    # Inline the same html-maker control used by the published pages.
+    theme_control = (ROOT / "theme-control.html").read_text(encoding="utf-8")
     page = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+{theme_control}
 {NOINDEX}
 <title>Artifacts</title>
 <link rel="icon" type="image/png" href="icon.png">
