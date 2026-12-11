@@ -459,6 +459,11 @@ button.todo-box:hover::before,button.todo-box:hover::after{opacity:.35}
   .eq{font-size:.95em}
   .tbl.ev td.lab,.tbl.ev td.where{width:auto}
 }
+details.production-notes{margin:2em 0 0;border:1px solid var(--border);border-radius:8px;padding:.55em .85em;background:var(--card)}
+details.production-notes > summary{display:list-item;cursor:pointer;color:var(--muted);font:600 14px/1.5 var(--font-ui)}
+details.production-notes > summary:focus-visible{outline:2px solid var(--doc,var(--accent));outline-offset:3px}
+details.production-notes[open] > summary{color:var(--fg);margin-bottom:.7em}
+details.production-notes > :last-child{margin-bottom:0}
 </style>
 </head>
 <body data-tab="meeting">
@@ -483,7 +488,7 @@ button.todo-box:hover::before,button.todo-box:hover::after{opacity:.35}
 <li><a href="#p4">8 Problem 4 · Controls for the video planner</a></li>
 <li class="part">Record</li>
 <li><a href="#papers">9 Papers mentioned</a></li>
-<li><a href="#method">10 How this page was made</a></li>
+<li><a href="#method">How this page was made</a></li>
 </ol>
 </div>
 </nav>
@@ -516,7 +521,7 @@ button.todo-box:hover::before,button.todo-box:hover::after{opacity:.35}
 <li><a href="#p4">8 Problem 4 · Controls for the video planner</a></li>
 <li class="part">Record</li>
 <li><a href="#papers">9 Papers mentioned</a></li>
-<li><a href="#method">10 How this page was made</a></li>
+<li><a href="#method">How this page was made</a></li>
 </ol></details>
 
 <section>
@@ -715,12 +720,12 @@ button.todo-box:hover::before,button.todo-box:hover::after{opacity:.35}
 </tbody></table></div>
 </section>
 
-<section>
-<h2 id="method"><span class="pn">Part IV · Record</span>10 How this page was made</h2>
+<details class="production-notes" id="method">
+<summary>How this page was made</summary>
 <p>An AI agent made this page on December 1, 2026, from the transcript of the meeting of November 29. Quotes are verbatim, with punctuation tidied. Square brackets mark a word that corrects a transcription error. Statements outside quotation marks are paraphrases. Nobody read the counts in <a href="#results">chapter 4</a> or the LIBERO-Agent scores aloud, so the page takes them from screenshots of the screens shared in the meeting. The agent checked every paper link against the title of the paper, and the descriptions in the paper table follow the abstracts.</p>
 <p>The page leaves out the opening conversation on cryptography and the passages that are not about research. It could not open the meeting's chat. The links posted there are therefore missing: the two papers on contrastive representations and the post on fine-tuning π0.5.</p>
 <p>The todo list holds the action items of the meeting. Each one is narrow enough for the week before the next meeting. Anyone who opens the page as a file can tick, change, add or remove a todo. Edits stay in the browser until Save writes the whole page out again, to the file on disk. On the published page the list is read-only.</p>
-</section>
+</details>
 </div>
 
 </main>
@@ -1314,6 +1319,34 @@ button.todo-box:hover::before,button.todo-box:hover::after{opacity:.35}
       if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
+  // A fragment can name the disclosure itself or a heading inside it.
+  function revealProductionNotes(target){
+    if(!target || !target.closest('details.production-notes')) return false;
+    let opened = false;
+    for(let box = target.closest('details'); box; box = box.parentElement.closest('details')){
+      if(!box.open){ box.open = true; opened = true; }
+    }
+    return opened;
+  }
+  window.kitRevealProductionNotes = revealProductionNotes;
+  function fragmentTarget(hash){
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch { return null; }
+  }
+  function revealHash(){
+    const target = fragmentTarget(location.hash);
+    if(revealProductionNotes(target)) target.scrollIntoView();
+  }
+  // Native file links can revisit the current fragment without a hashchange.
+  document.addEventListener('click', function(event){
+    const link = event.target.closest('a[href^="#"]');
+    if(link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey){
+      revealProductionNotes(fragmentTarget(link.hash));
+    }
+  });
+  window.addEventListener('hashchange', revealHash);
+  revealHash();
+
   function route(){
     var id = decodeURIComponent(location.hash.slice(1));
     var old = /^[\w-]+$/.test(id) ? document.querySelector('[data-alias~="' + id + '"]') : null;
@@ -1321,7 +1354,7 @@ button.todo-box:hover::before,button.todo-box:hover::after{opacity:.35}
     show(tabOf(id) || tabs[0]);
     if(tabs.indexOf(id) >= 0){ window.scrollTo(0, 0); return; }
     var el = id && document.getElementById(id);
-    if(el) el.scrollIntoView();
+    if(el){ revealProductionNotes(el); el.scrollIntoView(); }
   }
   window.addEventListener('hashchange', route);
   route();
