@@ -44,6 +44,7 @@ import pathlib
 import re
 import subprocess
 import sys
+from urllib.parse import unquote
 
 sys.dont_write_bytecode = True
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -111,6 +112,10 @@ main li{padding:10px 0}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .top a{display:flex;gap:9px;font-weight:600}
 .top a:hover{text-decoration:underline}
+.pub:any-link{color:var(--pub-light)}
+@media (prefers-color-scheme:dark){.pub:any-link{color:var(--pub-dark)}}
+.pub .label::after{content:"↗" / "";font-size:.72em;margin-left:.12em;vertical-align:.28em}
+.pub .label{min-width:0}
 time{flex:none;font:13px/1.4 var(--ui);color:var(--muted);white-space:nowrap}
 main p{margin:2px 0 0 27px;color:var(--muted)}
 /* A page's own icon before its title, the one its browser tab shows. The text beside it lines up with the
@@ -287,10 +292,12 @@ def write_icons():
     return sizes
 
 
+TAB_DOCUMENT = re.compile(r'<script type="application/json" id="kit-page-([^"]+)">(.*?)</script>', re.S)
+
+
 def parts(text):
     """The pages inside a published file: one per tab of a review, under its key, or the file itself under ""."""
-    found = {m.group(1): json.loads(m.group(2)) for m in
-             re.finditer(r'<script type="application/json" id="kit-page-([^"]+)">(.*?)</script>', text, flags=re.S)}
+    found = {m.group(1): json.loads(m.group(2)) for m in TAB_DOCUMENT.finditer(text)}
     return found or {"": text}
 
 
@@ -368,10 +375,8 @@ def write_list(record):
     readme.write_text(head + LIST[0] + "\n" + "\n".join(out) + LIST[1] + rest.split(LIST[1])[1], encoding="utf-8")
 
 
-def icon_of(name):
-    """The address of a published page's own tab icon: the SVG one when the page has several."""
-    page = DOCS / f"{name}.html"
-    head = page.read_text(encoding="utf-8").split("</head>")[0] if page.exists() else ""
+def icon_of(head):
+    """The address of the tab icon. Prefer the SVG when a page has several."""
     tags = re.findall(r'<link\b[^>]*\brel="icon"[^>]*>', head)
     for tag in sorted(tags, key=lambda t: "image/svg+xml" not in t):
         m = re.search(r'\bhref="([^"]*)"', tag)
@@ -381,26 +386,44 @@ def icon_of(name):
     return ""
 
 
+def page_identity(name):
+    """Use the opening tab's document colour in both themes, alongside its favicon."""
+    page = DOCS / f"{name}.html"
+    text = page.read_text(encoding="utf-8") if page.exists() else ""
+    tab = TAB_DOCUMENT.search(text)
+    head = (json.loads(tab[2]) if tab else text).partition("</head>")[0]
+    icon = icon_of(head)
+    variable = re.search(r"--doc:\s*var\((--doc-[\w-]+)\)", head)
+    prop = variable[1] if variable else "--doc"
+    colors = re.findall(re.escape(prop) + r":\s*(#[a-fA-F0-9]{6})\b", head)
+    if colors:
+        light = colors[0]
+        dark = next((color for color in colors if color != light), None)
+    else:
+        # Older standalone pages may specify their identity only in the favicon.
+        tile = re.search(r"""<rect\b[^>]*\bfill=["'](#[a-fA-F0-9]{6})["']""", unquote(icon))
+        light, dark = (tile[1] if tile else "var(--link)"), None
+    return icon, light, dark or f"color-mix(in srgb,{light},white 45%)"
+
+
 def write_home(record):
     write_list(record)
     groups, short = [], []
     icons = {}   # the address of an icon and its class; pages with the same icon share one
 
-    def icon(name):
-        """The page's own icon, drawn small before its title. Each icon is in the styles once."""
-        href = icon_of(name)
-        cls = " " + icons.setdefault(href, f"i{len(icons)}") if href else ""
-        return f'<span class="ico{cls}" aria-hidden="true"></span>'
-
     for kind, heading, rows in grouped(record):
         items, links = [], []
         for name, e in rows:
             data = f'data-title="{H.escape(e["title"].lower(), quote=True)}" data-modified="{e["modified"]}"'
+            href, light, dark = page_identity(name)
+            cls = " " + icons.setdefault(href, f"i{len(icons)}") if href else ""
+            link = (f'<a class="pub" href="{name}.html" style="--pub-light:{light};--pub-dark:{dark}">'
+                    f'<span class="ico{cls}" aria-hidden="true"></span><span class="label">{H.escape(e["title"])}</span></a>')
             items.append(
-                f'<li {data}><div class="top"><a href="{name}.html">{icon(name)}{H.escape(e["title"])}</a>'
+                f'<li {data}><div class="top">{link}'
                 f'<time datetime="{e["modified"][:10]}" title="Last modified">{day(e["modified"])}</time></div>'
                 f'<p>{H.escape(e["description"])}</p></li>')
-            links.append(f'<li {data}><a href="{name}.html">{icon(name)}{H.escape(e["title"])}</a></li>')
+            links.append(f'<li {data}>{link}</li>')
         mark = f'<svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--{kind})">{MARKS[kind]}</svg>'
         groups.append(f'<h2 id="{kind}">{mark}{heading}</h2>\n<ul data-sort>\n' + "\n".join(items) + "\n</ul>")
         short.append(f'<div class="part">{mark}{heading}</div>\n<ol data-sort>\n' + "\n".join(links) + "\n</ol>")
