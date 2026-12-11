@@ -464,6 +464,16 @@ details.production-notes > summary{display:list-item;cursor:pointer;color:var(--
 details.production-notes > summary:focus-visible{outline:2px solid var(--doc,var(--accent));outline-offset:3px}
 details.production-notes[open] > summary{color:var(--fg);margin-bottom:.7em}
 details.production-notes > :last-child{margin-bottom:0}
+
+/* In-text references to another page use the destination's palette and T-Gate's raised arrow. */
+a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-light,var(--c))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
+}
+:root[data-theme="dark"] a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
+a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-left:.12em;vertical-align:.28em}
+a[data-pub-panel="meeting"]{--c:var(--doc-meet)}
+a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 </style>
 </head>
 <body data-tab="meeting">
@@ -602,7 +612,7 @@ details.production-notes > :last-child{margin-bottom:0}
 <li><b>The benchmark will add tasks and step budgets.</b> It gets a few realistic robotics datasets, budgets from 1 to 100 times the goal distance, and harder tasks such as a partially observable Push-T. <a href="#p3">Problem 3</a></li>
 <li><b>The video planner's lead still needs controls.</b> The video planner has about 60 million parameters and LeWM has 15 million, and an attempt to improve the planner with self-forcing made it worse. <a href="#p4">Problem 4</a></li>
 <li><b>Timeline.</b> Hadi set aside about two weeks, perhaps seventeen days, for experiments, and the writing follows. Tejas asked for broad, quick experiments first, because the questions will only sharpen after a first round. Hadi hopes to have concrete numbers for GPT-6 Astra, and perhaps Fable, by the next meeting.</li>
-<li><b>Shared material.</b> Hadi showed his two literature reviews, one of about 130 JEPA papers and one of about 290 papers on generative world models and planners. He will give Tejas and Utkarsh access to the repositories so that their agents can query them.</li>
+<li><b>Shared material.</b> Hadi showed his two literature reviews, one of <a class="pub" style="--pub-light:#7a3db8;--pub-dark:#c7a2f2" href="https://hadivafaii.github.io/litrev-jepawm.html" target="_blank" rel="noopener">about 130 JEPA papers</a> and one of <a class="pub" style="--pub-light:#7a3db8;--pub-dark:#c7a2f2" href="https://hadivafaii.github.io/litrev-genwm.html" target="_blank" rel="noopener">about 290 papers on generative world models and planners</a>. He will give Tejas and Utkarsh access to the repositories so that their agents can query them.</li>
 </ul>
 </section>
 
@@ -626,7 +636,7 @@ details.production-notes > :last-child{margin-bottom:0}
 <tr><td class="lab" data-h="Method"><b>GPT-6.1-terra</b>, gives the actions itself</td><td data-h="Push-T">2 of 50</td><td data-h="TwoRoom">50 of 50</td><td data-h="Reacher">49 of 50</td><td data-h="Cube">5 of 35</td></tr>
 <tr><td class="lab" data-h="Method">Random actions</td><td data-h="Push-T">0 of 50</td><td data-h="TwoRoom">1 of 50</td><td data-h="Reacher">3 of 50</td><td data-h="Cube">4 of 35</td></tr>
 </tbody></table></div>
-<p class="legendline">Each count is the number of tasks solved at goals 100 steps ahead. The counts come from the report that Tejas showed on screen, which sets his runs beside the counts from Hadi's results page. Each cell is one run. <span class="mtag">measured</span></p>
+<p class="legendline">Each count is the number of tasks solved at goals 100 steps ahead. The counts come from the report that Tejas showed on screen, which sets his runs beside the counts from <a class="pub" style="--pub-light:#2a5fcb;--pub-dark:#8fb2ff" href="https://hadivafaii.github.io/results-diffusion-planning.html#first/distance" target="_blank" rel="noopener">Hadi's results page</a>. Each cell is one run. <span class="mtag">measured</span></p>
 
 <p>At the nearest goals the order on Push-T is different. LeWM solves 47 to 49 of 50 tasks at 25 steps, and GPT-6.1-terra solves 17. Hadi also tested the trained methods outside their training distribution.</p>
 <ul>
@@ -666,7 +676,7 @@ details.production-notes > :last-child{margin-bottom:0}
 
 <p>TwoRoom shows the problem in its simplest form. The data are two-dimensional, yet LeWM solves only 6 to 11 of 50 tasks at 100 steps. Hadi's leading hypothesis blames SIGReg, the regularizer that pushes LeWM's embeddings toward an isotropic Gaussian in 256 dimensions. A two-dimensional sheet that has to fill that space rolls up, and straight-line distance through the roll no longer matches distance along the sheet.</p>
 
-<p>The weakness is known. CEM entered this literature with <a href="https://arxiv.org/abs/1811.04551" target="_blank" rel="noopener">PlaNet</a>, and most later work kept it. Hadi counted about ten papers in his JEPA review that identify the cost as a problem, and the paper can cite them. Their remedies regularize the latents or change the cost. One of them, <a href="https://arxiv.org/abs/2610.25013" target="_blank" rel="noopener">Latent-Manifold</a>, builds a nearest-neighbour graph over the training latents and measures distance along the graph. Hadi said that the video planner still beats most of these remedies. Utkarsh asked whether planning on a graph scales to the tasks the group cares about, and Hadi called that open. Three alternatives to CEM came up. One is gradient descent on the action sequence. Another is MPPI, a second sampling planner. Tejas suggested the third, a generative policy.</p>
+<p>The weakness is known. CEM entered this literature with <a href="https://arxiv.org/abs/1811.04551" target="_blank" rel="noopener">PlaNet</a>, and most later work kept it. Hadi counted about ten papers in <a class="pub" style="--pub-light:#c2342c;--pub-dark:#ff8f86" href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c7" target="_blank" rel="noopener">his JEPA review</a> that identify the cost as a problem, and the paper can cite them. Their remedies regularize the latents or change the cost. One of them, <a href="https://arxiv.org/abs/2610.25013" target="_blank" rel="noopener">Latent-Manifold</a>, builds a nearest-neighbour graph over the training latents and measures distance along the graph. Hadi said that the video planner still beats most of these remedies. Utkarsh asked whether planning on a graph scales to the tasks the group cares about, and Hadi called that open. Three alternatives to CEM came up. One is gradient descent on the action sequence. Another is MPPI, a second sampling planner. Tejas suggested the third, a generative policy.</p>
 
 <p>The meeting settled on one experiment. If the latents are at fault, a representation with flatter geometry should plan better under the same CEM. Utkarsh proposed the contrastive representations of Benjamin Eysenbach's group (<a href="https://arxiv.org/abs/2403.04082" target="_blank" rel="noopener">Inference via Interpolation</a>). As Utkarsh described them, interpolating between the latents of two states is enough to solve some manipulation tasks. Hadi proposed <a href="https://arxiv.org/abs/2603.12231" target="_blank" rel="noopener">Temporal Straightening</a>, a regularizer that makes latent trajectories locally straight and improves the conditioning of the planning cost. Hadi will add both to the benchmark.</p>
 
@@ -675,15 +685,15 @@ details.production-notes > :last-child{margin-bottom:0}
 
 <section>
 <h2 id="p3" data-toc="Problem 3 · Tasks and step budgets"><span class="pn">Part III · Open problem 3 · raised by Utkarsh</span>7 Which tasks and step budgets make the comparison fair</h2>
-<p class="lede">Push-T, TwoRoom, Reacher and Cube appear in about 90 of the 130 papers in Hadi's JEPA review. Utkarsh raised the objection that an outside reader would make: the four tasks may be too artificial, and too far from the data that frontier models and video models are trained on.</p>
+<p class="lede">Push-T, TwoRoom, Reacher and Cube appear in about 90 of the 130 papers in <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de/c4" target="_blank" rel="noopener">Hadi's JEPA review</a>. Utkarsh raised the objection that an outside reader would make: the four tasks may be too artificial, and too far from the data that frontier models and video models are trained on.</p>
 
-<p>The answer is to add a few realistic robotics datasets. Utkarsh named <a href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">LIBERO</a>, a simulated suite of manipulation tasks for a robot arm with a gripper, because a frontier model should do reasonable things there. RoboDojo is a second candidate. Hadi's criterion is that others have already published frontier-model results on a dataset, so that the paper can borrow numbers or check its own. Utkarsh will rank the candidates on the datasets page of the JEPA review.</p>
+<p>The answer is to add a few realistic robotics datasets. Utkarsh named <a href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">LIBERO</a>, a simulated suite of manipulation tasks for a robot arm with a gripper, because a frontier model should do reasonable things there. RoboDojo is a second candidate. Hadi's criterion is that others have already published frontier-model results on a dataset, so that the paper can borrow numbers or check its own. Utkarsh will rank the candidates on the <a class="pub" data-todo-label="datasets page" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de" target="_blank" rel="noopener">datasets page of the JEPA review</a>.</p>
 
 <p>Published numbers are hard to compare, and the three ran into an example. Papers report <a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π0.5</a>, a VLA, on LIBERO only after fine-tuning it on LIBERO. Its released checkpoint for LIBERO is fine-tuned too, and the only figure they found without fine-tuning was a post that claims 0%. For Hadi this is where the paper adds value: every method gets the same training data and the same evaluation.</p>
 
 <p>The step budget is the second issue. Today every method gets twice the goal distance, so 200 steps for a goal 100 steps ahead. Utkarsh does not expect a frontier model to be as efficient as the human demonstrators, and he wants to see what happens with ten times the steps. Hadi proposed budgets of 1, 1.5, 2, 5, 10 and 100 times the goal distance for every method. If GPT-6 Astra catches up at a generous budget, the paper can say that it solves the task and is not yet efficient. The runs will record the time a frontier model spends per step, and the paper will not compare it. Utkarsh expects that a large model that works can later be distilled into a fast one.</p>
 
-<p>Utkarsh also asked how long the tasks are in real time. Push-T has about 18,000 episodes of 50 to 250 steps, with a mean of 125, and nobody knew how many seconds 100 steps take. Hadi will add these statistics to the datasets page.</p>
+<p>Utkarsh also asked how long the tasks are in real time. Push-T has about 18,000 episodes of 50 to 250 steps, with a mean of 125, and nobody knew how many seconds 100 steps take. Hadi will add these statistics to the <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de/c4" target="_blank" rel="noopener">datasets page</a>.</p>
 
 <p>The paper will also introduce harder tasks. Hadi already has goals from another episode, new colours, new shapes and sizes, and T-Gate. He will add a partially observable Push-T, in which the agent sees only a window around itself. He expects every method to drop to about 0% there, because the task needs a map of the arena that the agent builds from memory. Utkarsh (speaker inferred, the transcript splits the sentence between him and Tejas) proposed this as a framing for the paper: <q>giving world model people problems to solve</q>.</p>
 
@@ -1013,6 +1023,31 @@ details.production-notes > :last-child{margin-bottom:0}
     wrap.appendChild(inp);
     inp.focus();
   }
+  /* An author marks an existing companion link with the exact phrase used in the todo.
+     The hosted list reuses that link; the editable field and its saved value stay plain text. */
+  var companions = new Map();
+  document.querySelectorAll('a.pub[data-todo-label]').forEach(function(a){
+    var label = a.getAttribute('data-todo-label');
+    if(label) companions.set(label, a);
+  });
+  var phrases = Array.from(companions.keys()).sort(function(a, b){ return b.length - a.length; })
+    .map(function(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+  var todoPhrase = phrases.length && new RegExp('(^|[^\\p{L}\\p{N}_])(' + phrases.join('|') + ')(?![\\p{L}\\p{N}_])', 'gu');
+  function linkTodo(span, value){
+    var end = 0;
+    for(var match of value.matchAll(todoPhrase)){
+      var label = match[2], start = match.index + match[1].length;
+      if(end === 0) span.textContent = '';
+      span.appendChild(document.createTextNode(value.slice(end, start)));
+      var a = companions.get(label).cloneNode(false);
+      a.removeAttribute('id');
+      a.removeAttribute('data-todo-label');
+      a.textContent = label;
+      span.appendChild(a);
+      end = start + label.length;
+    }
+    if(end) span.appendChild(document.createTextNode(value.slice(end)));
+  }
   function row(t, inTab){
     var li = el('li', 'todo-row' + (t.done ? ' done' : ''));
     var box = el('button', 'todo-box');
@@ -1023,6 +1058,7 @@ details.production-notes > :last-child{margin-bottom:0}
     if(canEdit) box.addEventListener('click', function(){ act({op: 'done', id: t.id, done: !t.done}); });
     else box.disabled = true;
     var text = el('span', 'todo-text', t.text);
+    if(!canEdit && todoPhrase) linkTodo(text, t.text);
     if(canEdit && !t.done){
       editable(text);
       text.setAttribute('aria-label', 'Todo. Click to change the text.');
