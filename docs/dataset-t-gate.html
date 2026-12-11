@@ -5,6 +5,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T-Gate introduction</title>
+<style id="kit-theme-style">
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+#kit-theme-control{
+  --theme-surface:#fff;--theme-ink:#1d1d1f;--theme-muted:#6b6f76;--theme-edge:#e4e1da;--theme-soft:#f3f1ec;
+  position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));
+  z-index:2147483647;font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--theme-ink);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #kit-theme-control{--theme-surface:#26282d;--theme-ink:#e8e6e1;--theme-muted:#9a9fa8;--theme-edge:#42444b;--theme-soft:#36383e}
+}
+:root[data-theme="dark"] #kit-theme-control{--theme-surface:#26282d;--theme-ink:#e8e6e1;--theme-muted:#9a9fa8;--theme-edge:#42444b;--theme-soft:#36383e}
+#kit-theme-control button{box-sizing:border-box;appearance:none;font:inherit;cursor:pointer}
+#kit-theme-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;color:var(--theme-muted);background:var(--theme-surface);box-shadow:0 2px 12px rgba(0,0,0,.16)}
+#kit-theme-button svg{display:block;width:21px;height:21px}
+#kit-theme-button:hover{color:var(--theme-ink)}
+#kit-theme-control button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#kit-theme-options{position:absolute;top:calc(100% + 6px);left:0;min-width:132px;box-sizing:border-box;padding:4px;border:1px solid var(--theme-edge);border-radius:12px;background:var(--theme-surface);box-shadow:0 3px 18px rgba(0,0,0,.18)}
+#kit-theme-options[hidden]{display:none}
+#kit-theme-options button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:36px;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:var(--theme-ink);text-align:left}
+#kit-theme-options button:is(:hover,:focus-visible,[aria-pressed="true"]){background:var(--theme-soft)}
+#kit-theme-options button[aria-pressed="true"]::after{content:"✓";margin-left:16px}
+@media(pointer:coarse){#kit-theme-button::before{content:"";position:absolute;inset:-2px;border-radius:50%}#kit-theme-options button{min-height:44px}}
+@media print{#kit-theme-control{display:none}}
+</style>
+<script id="kit-theme-script">
+(function(){
+  'use strict';
+  var root = document.documentElement, key = 'html-maker.theme';
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  var modes = ['system', 'light', 'dark'];
+  var mode = 'system', button, options;
+  function normalize(value){ return modes.indexOf(value) < 0 ? 'system' : value; }
+  // A bundled page shares the outer file's one button, including when storage is unavailable.
+  if(window.parent !== window && window.name.indexOf('kit-page:') === 0){
+    try{
+      var inherited = window.parent.document.documentElement.getAttribute('data-theme');
+      if(inherited === 'light' || inherited === 'dark') root.setAttribute('data-theme', inherited);
+    }catch(error){}
+    return;
+  }
+  function stored(){
+    try{ return normalize(window.localStorage.getItem(key)); }catch(error){ return mode; }
+  }
+  function label(value){ return value.charAt(0).toUpperCase() + value.slice(1); }
+  function apply(value){
+    mode = normalize(value);
+    if(mode === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    if(button){
+      button.title = 'Theme: ' + label(mode);
+      button.setAttribute('aria-label', 'Choose theme. Current setting: ' + label(mode));
+      options.querySelectorAll('button').forEach(function(choice){
+        choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === mode));
+      });
+    }
+    var effective = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
+    window.dispatchEvent(new CustomEvent('kit-theme-change', {detail:{preference:mode, theme:effective}}));
+  }
+  apply(stored());
+  window.addEventListener('storage', function(event){
+    if((event.key === key || event.key === null) && event.storageArea === window.localStorage) apply(stored());
+  });
+  window.addEventListener('pageshow', function(event){ if(event.persisted) apply(stored()); });
+  system.addEventListener('change', function(){ if(mode === 'system') apply(mode); });
+  function mount(){
+    if(document.getElementById('kit-theme-control')) return;
+    var control = document.createElement('div');
+    control.id = 'kit-theme-control';
+    button = document.createElement('button');
+    button.id = 'kit-theme-button';
+    button.type = 'button';
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-controls','kit-theme-options');
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>';
+    options = document.createElement('div');
+    options.id = 'kit-theme-options';
+    options.hidden = true;
+    options.setAttribute('role','group');
+    options.setAttribute('aria-label','Theme');
+    function close(restoreFocus){
+      if(options.hidden) return;
+      options.hidden = true;
+      button.setAttribute('aria-expanded','false');
+      if(restoreFocus) button.focus({preventScroll:true});
+    }
+    modes.forEach(function(value){
+      var choice = document.createElement('button');
+      choice.type = 'button';
+      choice.textContent = label(value);
+      choice.dataset.themeChoice = value;
+      choice.addEventListener('click', function(){
+        try{ window.localStorage.setItem(key, value); }catch(error){}
+        apply(value);
+        close(true);
+      });
+      options.appendChild(choice);
+    });
+    button.addEventListener('click', function(){
+      if(!options.hidden){ close(true); return; }
+      options.hidden = false;
+      button.setAttribute('aria-expanded','true');
+      options.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    });
+    control.addEventListener('keydown', function(event){
+      if(event.key === 'Escape' && !options.hidden){
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
+      }
+    });
+    control.addEventListener('focusout', function(event){
+      // WebKit can report no focus target when a reader clicks a button in this menu.
+      if(event.relatedTarget && !control.contains(event.relatedTarget)) close(false);
+    });
+    document.addEventListener('pointerdown', function(event){ if(!control.contains(event.target)) close(false); }, true);
+    window.addEventListener('blur', function(){ close(false); });
+    control.append(button, options);
+    var sheet = document.querySelector('.gloss-sheet');
+    var dialog = sheet && sheet.querySelector('[role="dialog"][aria-modal="true"]');
+    function placeControl(){
+      // Screen readers expose only the active modal's descendants while its glossary is open.
+      var host = dialog && !sheet.hidden ? dialog : document.body;
+      if(control.parentElement !== host) host.insertBefore(control, host.firstChild);
+    }
+    placeControl();
+    if(dialog) new MutationObserver(placeControl).observe(sheet, {attributes:true, attributeFilter:['hidden']});
+    apply(mode);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+  else mount();
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232a5fcb%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2211%22%20width%3D%226%22%20height%3D%224%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2211%22%20width%3D%224%22%20height%3D%224%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2213%22%20r%3D%221.5%22/%3E%3Cpath%20d%3D%22M15.5%2019h13v3.4h-4.8V29h-3.4v-6.6h-4.8z%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{
@@ -340,6 +473,15 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .totop:focus-visible{outline:2px solid var(--totop-c,var(--doc,var(--accent,#2f5bd3)));outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
+
+/* Room for the fixed theme control where the centered layout meets the left edge. */
+@media (min-width:901px) and (max-width:1330px){
+  .layout > nav.toc{top:calc(64px + env(safe-area-inset-top,0px));padding-top:0;max-height:calc(100vh - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:900px){
+  html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+  .layout > main > header.top > .meta:first-child{margin-left:calc(48px + env(safe-area-inset-left,0px))}
+}
 
 
 :root{--doc:#2a5fcb;--doc-solid:#2a5fcb}
