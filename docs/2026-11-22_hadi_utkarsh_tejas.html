@@ -734,6 +734,99 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
   .savebar.on{flex-wrap:wrap;border-radius:16px;justify-content:center;width:max-content;padding:8px 12px;gap:4px}
   .savebar span{padding:0}
 }
+/* The two working notes compare alternative routes and independent tests. */
+.note-map{container-type:inline-size;margin:1.15em 0 .5em}
+.note-map .fn-b{
+  --line:var(--doc);--wash:var(--bridge-soft);
+  position:relative;gap:5px;padding:13px 15px 14px;min-width:0;
+  font:16.5px/1.25 var(--font-ui);text-wrap:balance;
+  border:1px solid color-mix(in srgb,var(--line) 45%,var(--border))
+}
+.note-map .tested{--line:var(--key);--wash:var(--key-soft);border-color:var(--line);background:var(--wash)}
+.note-map .fn-b:hover,.note-map .fn-b[aria-expanded="true"]{background:var(--wash);border-color:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
+.note-map .fn-b::after{
+  content:"";position:absolute;top:10px;right:10px;width:12px;height:12px;
+  background:linear-gradient(var(--line) 0 0) center/100% 2px no-repeat,linear-gradient(var(--line) 0 0) center/2px 100% no-repeat
+}
+.note-map .fn-b[aria-expanded="true"]::after{background-size:100% 2px,0 0}
+.note-map .nt{padding:0 10px}
+.note-map .ns{font-size:14px;line-height:1.35}
+.note-map svg{display:block;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.note-map .scene{width:110px;height:58px;color:var(--line)}
+.route-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.route-choices::after{
+  content:"";position:absolute;top:100%;height:17px;inset-inline:calc(100% / 6 - 6px);
+  border:solid var(--muted);border-width:0 1.5px 1.5px;border-radius:0 0 7px 7px
+}
+.route-merge{position:relative;height:37px}
+.route-merge::before,.route-merge::after{content:"";position:absolute;left:50%;transform:translateX(-50%)}
+.route-merge::before{height:calc(100% - 6px);width:1.5px;background:var(--muted)}
+.route-merge::after{bottom:1px;border:solid transparent;border-width:8px 5px 0;border-top-color:var(--muted)}
+.note-map .outcome{
+  --line:var(--accent);--wash:var(--accent-soft);background:var(--wash);border-color:var(--line);
+  width:min(100%,340px);height:auto;margin:auto;flex-direction:row;gap:12px;padding:7px 24px 7px 10px
+}
+.outcome .nt,.outcome .ns{display:block;padding:0}
+.outcome .ns{margin-top:3px}
+.claim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.route-choices .fn-b,.claim-grid .fn-b{justify-content:flex-start}
+.claim-grid .pair{display:grid;grid-template-columns:1fr 1fr;align-items:end;width:min(100%,266px);margin:3px 0 5px}
+.claim-grid .pair > span{font:600 12.5px/1.35 var(--font-ui);color:var(--muted)}
+.claim-grid .pair > span + span{border-left:1px solid var(--border)}
+.claim-grid svg{width:100%;height:57px;margin:0 auto 3px}
+.note-map :is(.pcard,.fn-b,.fails a),.map-table summary{scroll-margin-block:12px calc(76px + env(safe-area-inset-bottom,0px))}
+.note-map .pcard:not(.fwd,.move){border-left-color:var(--doc)}
+.note-map .pcard:focus-visible,.map-table summary:focus-visible{outline:2px solid var(--doc);outline-offset:3px}
+.note-map .pc-close{min-height:34px}
+.note-map .fails{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:0}
+.note-map .pcard h4{line-height:1.3;text-wrap:balance}
+.map-table{margin:.25em 0 1em}
+.map-table summary{font:600 14px/1.4 var(--font-ui);color:var(--doc);cursor:pointer;padding:10px 0;width:fit-content}
+.map-table summary:hover{text-decoration:underline}
+@container (max-width:649px){
+  .route-choices{grid-template-columns:1fr;gap:10px;padding-right:22px;grid-auto-rows:1fr}
+  .route-choices .fn-b{display:grid;grid-template-columns:clamp(60px,23cqi,110px) 1fr;grid-template-rows:auto auto;gap:4px 10px;padding:12px;text-align:left;align-content:center;text-wrap:pretty}
+  .route-choices .scene{grid-row:1/3;width:100%;height:auto;align-self:center}
+  .route-choices .nt{align-self:end;padding:0 13px 0 0}
+  .route-choices .ns{align-self:start}
+  .route-choices::after{top:calc(100% / 6 - 3.33px);right:6px;left:auto;height:auto;width:16px;bottom:-14px;border-width:1.5px 1.5px 0 0;border-radius:0 7px 0 0}
+  .route-choices .fn-b + .fn-b::before{content:"";position:absolute;left:100%;top:50%;width:17px;border-top:1.5px solid var(--muted)}
+  .route-merge{height:39px}
+  .route-merge::before{top:14px;left:50%;right:6px;width:auto;height:calc(100% - 20px);background:none;transform:none;border:solid var(--muted);border-width:1.5px 0 0 1.5px;border-top-left-radius:7px}
+  .outcome .scene{width:clamp(68px,24cqi,110px);height:auto}
+}
+@container (max-width:559px){
+  .claim-grid{grid-template-columns:1fr;gap:10px}
+  .claim-grid .fn-b{display:grid;grid-template-columns:min(44%,170px) 1fr;grid-template-rows:auto auto;align-content:center;gap:4px 12px;text-align:left;text-wrap:pretty;padding:11px}
+  .claim-grid .pair{grid-row:1/3;text-align:center;margin:0;align-self:center}
+  .claim-grid svg{height:50px}
+  .claim-grid .nt{align-self:end;padding:0 12px 0 0}
+  .claim-grid .ns{align-self:start}
+  .claim-grid .pair > span{font-size:12px}
+}
+@container (max-width:429px){
+  .claim-grid .fn-b:last-child{display:flex;align-items:center;text-align:center;text-wrap:balance}
+  .claim-grid .fn-b:last-child .pair{width:min(100%,255px)}
+  .claim-grid .fn-b:last-child .nt{align-self:center;padding:0}
+}
+@container (max-width:369px){
+  .note-map .fn-b{font-size:15px;padding-inline:9px}
+  .note-map .fn-b::after{top:7px;right:7px;width:10px;height:10px}
+  .claim-grid .fn-b{grid-template-columns:42% 1fr;gap:4px 9px}
+  .claim-grid .nt{padding-right:6px}
+}
+@media (max-height:440px){
+  .note-map .pcard{font-size:16px;line-height:1.35;padding:8px 14px}
+  .note-map .pcard p{margin:.25em 0}
+}
+@media print{
+  .note-map .fn-b::after,.note-map .pc-close,.note-map .hint{display:none}
+  .note-map .pcard[hidden]{display:block!important}
+  .route-choices,.claim-grid{break-inside:avoid}
+  .note-map .pcard,.note-map button{break-inside:avoid}
+  .map-table::details-content{content-visibility:visible}
+  .map-table summary{list-style:none;color:var(--fg)}
+}
 </style>
 <div class="layout">
 
@@ -1467,14 +1560,85 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p class="status"><b>November 24, 2026.</b> These notes interpret the papers cited below and the results from our own runs. Check the numbers from papers against the source before quoting them. Numbers from our own runs carry the tag <span class="mtag">measured</span>.</p>
 
 <h2 id="b2-routes"><span class="pn">Part I · The question</span>1 Three routes to the same task</h2>
-<p>"Can Claude solve Push-T" has three readings. The meeting's test was the first one, and Utkarsh also named the second. They answer different questions, and the published results differ sharply between them.</p>
+<p>Utkarsh proposed asking Claude to choose each push. He also suggested letting Claude write a controller. In a third version, Claude sets intermediate targets, or <a class="gl" href="#g-subgoal">subgoals</a>, for a trained policy.</p>
+<figure class="note-map" aria-label="Three ways to choose the next push in Push-T">
+<div class="route-choices">
+<button type="button" class="fn-b" aria-expanded="false" aria-controls="route-direct">
+<span class="nt">1 · Act directly</span>
+<svg class="scene" viewBox="0 0 110 58" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1.7"><rect x="5" y="8" width="100" height="42" rx="6" fill="var(--wash)"></rect>
+<circle cx="18" cy="35" r="5.5" fill="currentColor"></circle>
+<path d="M29 35h10l-4 -4m4 4-4 4M46 35l9 -6 -5 -1m5 1-1 6M63 25h9l-4 -4m4 4-4 4"></path></g>
+<path d="M78 16H99V23H92V41H85V23H78Z" fill="var(--fg)"></path>
+</svg>
+<span class="ns">The model uses the current frame and goal to choose the next few moves.</span>
+</button>
+<button type="button" class="fn-b tested" aria-expanded="false" aria-controls="route-code">
+<span class="nt">2 · Write code</span>
+<svg class="scene" viewBox="0 0 110 58" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1.7">
+<rect x="13" y="6" width="75" height="46" rx="5" fill="var(--card)"></rect>
+<path d="M13 17H88M20 11.5h1m5 0h1m5 0h1M35 27l-8 6 8 6m19 -12 8 6-8 6M48 23l-7 20"></path>
+<circle cx="86" cy="36" r="13" fill="currentColor"></circle></g>
+<path d="M83 30l9 6-9 6Z" fill="var(--card)"></path>
+</svg>
+<span class="ns">An agent writes a program that chooses the moves on its own.</span>
+</button>
+<button type="button" class="fn-b" aria-expanded="false" aria-controls="route-subgoal">
+<span class="nt">3 · Set subgoals</span>
+<svg class="scene" viewBox="0 0 110 58" aria-hidden="true">
+<path d="M16 39 Q34 21 55 18 T92 34" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 4"></path>
+<path d="M6 29H27V36H20V53H13V36H6Z" fill="var(--fg)"></path>
+<path d="M44 6H65V13H58V30H51V13H44Z" fill="currentColor"></path>
+<path d="M81 23H102V30H95V47H88V30H81Z" fill="var(--wash)" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3 3"></path>
+</svg>
+<span class="ns">The model picks a target pose. The trained policy chooses how to reach it.</span>
+</button>
+</div>
+<div class="route-merge" aria-hidden="true"></div>
+<button type="button" class="fn-b outcome" aria-expanded="false" aria-controls="route-action">
+<svg class="scene" viewBox="0 0 110 58" aria-hidden="true">
+<circle cx="14" cy="32" r="7" fill="currentColor"></circle>
+<path d="M27 32h13l-5 -5m5 5-5 5" stroke="currentColor" stroke-width="2"></path>
+<path d="M42 14H69V23H60V45H51V23H42Z" transform="rotate(-17 55 29)" fill="var(--fg)"></path>
+<path d="M77 14H104V23H95V45H86V23H77Z" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"></path>
+</svg>
+<span><span class="nt">Move the pusher</span><span class="ns">Line up the T with its target.</span></span>
+</button>
+<figcaption><b>The published Push-T score comes from route 2 (green).</b> <span class="hint">Open a box for an example and links to the evidence or proposed test.</span></figcaption>
+<div class="map-cards">
+<section class="pcard" id="route-direct" aria-labelledby="title-direct" tabindex="-1" hidden="">
+<header><h4 id="title-direct">1 · The model corrects its own moves</h4><button type="button" class="pc-close">Close</button></header>
+<p>In the proposed test, the model sees the current frame, the goal and its recent actions. It chooses five moves, sees where the T ended up and tries again. If the first push turns the block too far, the model itself has to correct the angle.</p>
+<p class="fails"><a href="#b2-tests">Chapter 5 · The proposed direct control test</a></p>
+</section>
+<section class="pcard fwd" id="route-code" aria-labelledby="title-code" tabindex="-1" hidden="">
+<header><h4 id="title-code">2 · The agent finishes before the trial</h4><button type="button" class="pc-close">Close</button></header>
+<p>The agent had unlimited simulator access while writing the controller. The controller solved 97.2% of standard Push-T tasks from pixels and 100% from simulator state. For our two-gate task, we propose giving the agent either a budget for simulator access or recorded episodes alone.</p>
+<p class="fails"><a href="#b2-evidence">Chapter 2 · Published results</a> <a href="#b2-tests">Chapter 5 · Simulator access</a></p>
+</section>
+<section class="pcard" id="route-subgoal" aria-labelledby="title-subgoal" tabindex="-1" hidden="">
+<header><h4 id="title-subgoal">3 · The model and policy share control</h4><button type="button" class="pc-close">Close</button></header>
+<p>The model might ask the policy to turn the T upright before sliding it into place. The policy chooses where to push. A missed target could mean the model set a poor subgoal or the policy failed to reach it.</p>
+<p class="fails"><a href="#b1-evidence" data-pub-panel="notes-1">Notes 1, chapter 3 · Planning with subgoals</a></p>
+</section>
+<section class="pcard move" id="route-action" aria-labelledby="title-action" tabindex="-1" hidden="">
+<header><h4 id="title-action">What the video leaves out</h4><button type="button" class="pc-close">Close</button></header>
+<p>Suppose the pusher nudges the left edge of the T. The video alone cannot tell us who chose that contact point. To interpret a score, we need to know who chose the moves and who could practice in the simulator.</p>
+<p class="fails"><a href="#b2-rules">Chapter 6 · Rules for comparing solvers</a></p>
+</section>
+</div>
+</figure>
+<details class="map-table">
+<summary>Compare the three routes and their results</summary>
 <div class="tblwrap"><table class="tbl stack" aria-label="Ways to solve a planning task">
 <thead><tr><th scope="col">Route</th><th scope="col">What the model does</th><th scope="col">What a success would show</th><th scope="col">Evidence so far</th></tr></thead>
 <tbody>
 <tr><td data-h="Route"><b>1 · Acts directly</b></td><td data-h="What the model does">It sees the current frame and the goal and outputs the next actions, call after call.</td><td data-h="What a success would show">The benchmark measures something the model already does.</td><td data-h="Evidence so far">Untested on Push-T. A third to two thirds of trials on tabletop robot tasks.</td></tr>
 <tr><td data-h="Route"><b>2 · Writes a controller</b></td><td data-h="What the model does">A coding agent writes a program that reads the frame and plans. The model is not in the control loop.</td><td data-h="What a success would show">The task yields to engineering by an agent that can test against the environment.</td><td data-h="Evidence so far">Done for standard Push-T: 97.2% from pixels.</td></tr>
-<tr><td data-h="Route"><b>3 · Plans above a controller</b></td><td data-h="What the model does">It sets <a class="gl" href="#g-subgoal">subgoals</a>, and a small trained model reaches each one.</td><td data-h="What a success would show">The hard part of the benchmark is the low-level skill.</td><td data-h="Evidence so far">Common in robotics. Untested on our tasks.</td></tr>
+<tr><td data-h="Route"><b>3 · Plans above a controller</b></td><td data-h="What the model does">It sets subgoals, and a small trained model reaches each one.</td><td data-h="What a success would show">The hard part of the benchmark is the low-level skill.</td><td data-h="Evidence so far">Common in robotics. Untested on our tasks.</td></tr>
 </tbody></table></div>
+</details>
 <p>A pretrained video model that imagines the frames to the goal is a fourth possibility. It is the <a class="gl" href="#g-video-planner">video planner</a> with pretrained weights, so it belongs with the trained planners and is already on the todo list.</p>
 
 <h2 id="b2-evidence"><span class="pn">Part II · Evidence</span>2 What the published evidence says</h2>
@@ -1596,15 +1760,89 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p class="status"><b>November 24, 2026.</b> These notes interpret the papers cited below and the results from our own runs. Numbers from our own runs carry the tag <span class="mtag">measured</span>.</p>
 
 <h2 id="b3-claims"><span class="pn">Part I · The question</span>1 Four claims inside one question</h2>
-<p>The meeting used "factorized" for several different things. They are separate claims, each stronger than the one before it, and each needs its own test.</p>
+<p>The meeting used “factorized” for four claims about <a class="gl" href="#g-form-motion">form and motion</a>. The first asks whether a <a class="gl" href="#g-probe">linear probe</a> can decode motion from the model’s activations. Each stronger claim needs its own test.</p>
+<figure class="note-map" aria-label="Four tests of what a model knows about a rotating block">
+<div class="claim-grid">
+<button type="button" class="fn-b" aria-expanded="false" aria-controls="claim-read">
+<span class="nt">1 · Readable</span>
+<span class="pair" aria-hidden="true">
+<span><svg viewBox="-32 -32 64 64">
+<defs>
+<path id="block-t" fill="var(--doc)" d="M-14 -13H14V-4H5V15H-5V-4H-14Z"></path>
+<path id="block-l" fill="var(--doc)" d="M-12 -15H-2V5H13V14H-12Z"></path>
+<g id="turn-cw" stroke="var(--key)" stroke-width="3"><path d="M-21 13A25 25 0 1 1 21 13M18.8 4.4L21 13l8-2.8"></path></g>
+<use id="turn-ccw" href="#turn-cw" transform="scale(-1 1)"></use>
+</defs>
+<use href="#block-t"></use><use href="#turn-cw"></use>
+</svg>Clip</span>
+<span><svg viewBox="-32 -32 64 64"><use href="#turn-cw"></use></svg>Output</span>
+</span>
+<span class="ns">Decode which way the block turns.</span>
+</button>
+<button type="button" class="fn-b" aria-expanded="false" aria-controls="claim-separate">
+<span class="nt">2 · Separate</span>
+<span class="pair" aria-hidden="true">
+<span><svg viewBox="-32 -32 64 64"><use href="#block-t"></use><use href="#turn-cw"></use></svg>Fit</span>
+<span><svg viewBox="-32 -32 64 64"><use href="#block-l"></use><use href="#turn-cw"></use></svg>Test</span>
+</span>
+<span class="ns">Decode the turn on a new shape with the same probe.</span>
+</button>
+<button type="button" class="fn-b" aria-expanded="false" aria-controls="claim-causal">
+<span class="nt">3 · Causal</span>
+<span class="pair" aria-hidden="true">
+<span><svg viewBox="-32 -32 64 64"><use href="#block-t"></use><use href="#turn-cw"></use></svg>Before</span>
+<span><svg viewBox="-32 -32 64 64"><use href="#block-t"></use><use href="#turn-ccw"></use></svg>After</span>
+</span>
+<span class="ns">Swap the motion code. Check that the T turns the other way and keeps its shape.</span>
+</button>
+<button type="button" class="fn-b" aria-expanded="false" aria-controls="claim-pair">
+<span class="nt">4 · Compositional</span>
+<span class="pair" aria-hidden="true">
+<span><svg viewBox="0 0 126 64">
+<g transform="translate(21 32) scale(.59)"><use href="#block-t"></use><use href="#turn-cw"></use></g>
+<g transform="translate(63 32) scale(.59)"><use href="#block-t"></use><use href="#turn-ccw"></use></g>
+<g transform="translate(105 32) scale(.59)"><use href="#block-l"></use><use href="#turn-cw"></use></g>
+</svg>Seen</span>
+<span><svg viewBox="-32 -32 64 64"><use href="#block-l"></use><use href="#turn-ccw"></use></svg>Held out</span>
+</span>
+<span class="ns">Predict a familiar shape turning in a direction it never took during training.</span>
+</button>
+</div>
+<figcaption><b>Four tests of the same model.</b> Green arrows show which way the purple blocks turn. The sketches leave out speed, which a velocity probe also has to predict. <span class="hint">Open a box for the evidence or the proposed experiment.</span></figcaption>
+<div class="map-cards">
+<section class="pcard" id="claim-read" aria-labelledby="title-read" tabindex="-1" hidden="">
+<header><h4 id="title-read">1 · Decode the turn</h4><button type="button" class="pc-close">Close</button></header>
+<p>Fit a probe on the model’s activations as it watches a T turn both ways. Check how often the probe gets the direction right on new clips. Published studies have decoded motion. Our probes have so far decoded position and angle.</p>
+<p class="fails"><a href="#b3-evidence">Chapter 2 · Published probes</a> <a href="#b3-ours">Chapter 3 · Our measurements</a></p>
+</section>
+<section class="pcard" id="claim-separate" aria-labelledby="title-separate" tabindex="-1" hidden="">
+<header><h4 id="title-separate">2 · Change the shape and keep the probe</h4><button type="button" class="pc-close">Close</button></header>
+<p>Fit a probe on the T and freeze its weights. If the same probe decodes rotations of an L just as well, the two shapes may share a motion code. Fitting a new probe for each shape would leave that question open.</p>
+<p class="fails"><a href="#b3-tests">Chapter 5 · The proposed test across shapes</a></p>
+</section>
+<section class="pcard" id="claim-causal" aria-labelledby="title-causal" tabindex="-1" hidden="">
+<header><h4 id="title-causal">3 · Change the turn and keep the T</h4><button type="button" class="pc-close">Close</button></header>
+<p>Give the T the motion code from a clip that turns the other way. A probe might report the new direction even if the T in the predicted video still turns clockwise. The proposed test scores both the turn and the shape in the video itself.</p>
+<p class="fails"><a href="#b3-tests">Chapter 5 · The proposed swap</a></p>
+</section>
+<section class="pcard" id="claim-pair" aria-labelledby="title-pair" tabindex="-1" hidden="">
+<header><h4 id="title-pair">4 · Leave one pairing out of training</h4><button type="button" class="pc-close">Close</button></header>
+<p>During training, the T turns both ways and the L turns only clockwise. Test whether it can predict the L turning counterclockwise over many frames. Our earlier runs left out the L altogether, so this test is still open.</p>
+<p class="fails"><a href="#b3-ours">Chapter 3 · Unseen shapes</a> <a href="#b3-tests">Chapter 5 · Unseen combinations</a></p>
+</section>
+</div>
+</figure>
+<details class="map-table">
+<summary>Compare the four claims and the evidence</summary>
 <div class="tblwrap"><table class="tbl stack" aria-label="Tests of the separation between form and motion">
 <thead><tr><th scope="col">Claim</th><th scope="col">What it says</th><th scope="col">Test</th><th scope="col">Evidence so far</th></tr></thead>
 <tbody>
-<tr><td data-h="Claim"><b>1 · Readable</b></td><td data-h="What it says">Velocity can be decoded from the model's activations.</td><td data-h="Test">A <a class="gl" href="#g-probe">linear probe</a>.</td><td data-h="Evidence so far">Yes, in every family of model tested.</td></tr>
-<tr><td data-h="Claim"><b>2 · Separate</b></td><td data-h="What it says">The motion code is the same whatever the object is.</td><td data-h="Test">Train a velocity probe on one shape and test it on another. Measure what share of the representation's variance <a class="gl" href="#g-form-motion">form and motion</a> explain.</td><td data-h="Evidence so far">Open. Nobody has run the test across shapes.</td></tr>
+<tr><td data-h="Claim"><b>1 · Readable</b></td><td data-h="What it says">Velocity can be decoded from the model's activations.</td><td data-h="Test">A linear probe.</td><td data-h="Evidence so far">Yes, in every family of model tested.</td></tr>
+<tr><td data-h="Claim"><b>2 · Separate</b></td><td data-h="What it says">The motion code is the same whatever the object is.</td><td data-h="Test">Train a velocity probe on one shape and test it on another. Measure what share of the representation's variance form and motion explain.</td><td data-h="Evidence so far">Open. Nobody has run the test across shapes.</td></tr>
 <tr><td data-h="Claim"><b>3 · Causal</b></td><td data-h="What it says">Changing the motion code changes the motion that the model predicts and leaves the object's form alone.</td><td data-h="Test">Move the activations along the motion directions, decode the prediction, and measure both the motion and the shape.</td><td data-h="Evidence so far">Open. Studies score steering with probes, never with the predicted video.</td></tr>
 <tr><td data-h="Claim"><b>4 · Compositional</b></td><td data-h="What it says">The model predicts correctly for a form and a motion that it never saw together.</td><td data-h="Test">Hold out a shape, or one combination of shape and motion, and score prediction over many steps.</td><td data-h="Evidence so far">Mostly no, in the cases tested.</td></tr>
 </tbody></table></div>
+</details>
 <p>Utkarsh's prediction is about claims 1 and 2. Hadi's reason for wanting the factorization is claim 4. A model can satisfy the first claim and fail the last, so a probe result cannot settle the disagreement alone.</p>
 
 <h2 id="b3-evidence"><span class="pn">Part II · Evidence</span>2 What the published evidence says</h2>
@@ -1700,6 +1938,41 @@ A flat model passes if its error on the held-out pair stays within 1.5 times its
 
 </main>
 </div>
+
+<script id="note-maps">
+document.querySelectorAll('.note-map').forEach(function(figure){
+  let current;
+  function close(restore){
+    if(!current) return;
+    document.getElementById(current.getAttribute('aria-controls')).hidden = true;
+    current.setAttribute('aria-expanded','false');
+    if(restore){
+      current.focus({preventScroll:true});
+      current.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+    current = null;
+  }
+  figure.addEventListener('click',function(event){
+    if(event.target.closest('.pc-close')) return close(true);
+    const box = event.target.closest('button[aria-controls]');
+    if(!box) return;
+    if(box === current) return close(true);
+    close(false);
+    current = box;
+    const card = document.getElementById(box.getAttribute('aria-controls'));
+    box.setAttribute('aria-expanded','true');
+    card.hidden = false;
+    card.focus({preventScroll:true});
+    card.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+  figure.addEventListener('keydown',function(event){
+    if(event.key === 'Escape' && current){
+      close(true);
+      event.preventDefault();
+    }
+  });
+});
+</script>
 
 <a class="glossbtn" href="#glossary" title="Glossary: the terms that recur, each defined once" aria-label="Glossary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H12v15H6.5A1.5 1.5 0 0 0 5 20.5z"></path><path d="M19 5.5A1.5 1.5 0 0 0 17.5 4H12v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"></path></svg><span>Glossary</span></a>
 <div class="gloss-sheet" id="glossary" hidden="">
