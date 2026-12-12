@@ -730,6 +730,33 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
   #page-root .scores th.lab {grid-column:1/-1}
   #page-root .scores td[data-h]::before {content:attr(data-h);display:block}
 }
+#action-map .fn {font-size:clamp(14px,calc(var(--k) * 16.5px),19px)}
+#action-map {container-type:inline-size;scroll-margin-top:12px}
+#action-map .fn-b {text-wrap:balance;scroll-margin-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#action-map .fn-b:hover {border-width:1.5px;box-shadow:inset 0 0 0 1px var(--muted)}
+#action-map .fn-b .ns {font-size:max(12px,.82em)}
+#action-map .fn-b.active {box-shadow:inset 0 0 0 2px var(--accent);border-color:var(--accent)}
+#action-map .fn.fwd .fn-b.active {box-shadow:inset 0 0 0 2px var(--fwd);border-color:var(--fwd)}
+#action-map .fn:not(.hl) .fn-b.active {background:var(--card)}
+#action-map .fn-b.active:focus-visible {outline-width:3px}
+#action-map .fails {display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+#action-map .pcard {scroll-margin-block:12px calc(76px + env(safe-area-inset-bottom,0px))}
+#action-map .pc-close {min-height:32px}
+#action-map .badge {font-size:max(13px,.78em)}
+#action-map .badge::before {content:"";position:absolute;inset:-6px;border-radius:50%}
+#action-map .badge:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@container (width < 570px){
+  #action-map .flow {max-width:405px;margin-inline:auto}
+}
+@media (scripting:none){
+  #action-map .flow, #action-map figcaption, #action-map .pc-close {display:none}
+  #action-map .pcard[hidden] {display:block!important}
+}
+@media print {
+  #action-map .flow {break-inside:avoid}
+  #action-map .pcard {display:block!important;break-inside:avoid}
+  #action-map .pc-close {display:none}
+}
 </style>
 <div class="layout">
 
@@ -876,12 +903,174 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
 
 <p>In <b>Push-T</b> the pusher and the block must both reach their targets. In <b>TwoRoom</b> a dot moves through a doorway to a goal position. In <b>Reacher</b> the arm must match both target joint angles. In <b>Cube</b> a robot arm moves a cube to a goal position.</p>
 <p>Hadi compared four trained methods on the same <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/data" target="_blank" rel="noopener">data for each environment</a>. Push-T and Cube use expert demonstrations, TwoRoom uses a scripted agent and Reacher uses random actions.</p>
-<ul>
-<li><b><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a></b> uses a JEPA to predict the features of future frames. It uses CEM to search over action sequences. It scores each sequence by the squared distance between the predicted final features and the features of the goal frame.</li>
-<li>The <b>diffusion world model</b> predicts future frames by <a class="gl" href="#g-diffusion">diffusion</a> in the latent space of an <a class="gl" href="#g-autoencoder">autoencoder</a>. It uses the same CEM search but <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/dwm" target="_blank" rel="noopener">scores the decoded prediction in pixels</a>.</li>
-<li>The <b>video planner</b> generates a sequence of frames that leads toward the goal. A second network, an inverse-dynamics model, infers the actions from those frames. The video planner does no search.</li>
-<li><b><a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a></b> learns to generate actions directly from the recorded examples.</li>
-</ul>
+<p>The diffusion world model and the video planner both generate frames by <a class="gl" href="#g-diffusion">diffusion</a> in the latent space of an <a class="gl" href="#g-autoencoder">autoencoder</a>. The world model predicts where each candidate sequence of actions leads. The video planner starts with the goal, generates frames showing progress toward it and then infers the actions.</p>
+
+<figure class="map" id="action-map">
+<div class="flow" role="group" aria-label="LeWM and the diffusion world model each use CEM to search over actions. The video planner infers actions from generated frames. Diffusion Policy generates actions directly. All four execute 25 actions before replanning.">
+  <script type="application/json" class="flow-spec">{"id":"actions","layouts":[{"min":570,"w":752,"h":292,"nodes":{"lewm":[5,15,151,76],"dwm":[172,15,199,76],"vp":[387,15,174,76],"dp":[577,15,170,76],"cem":[63,126,237,67],"idm":[371,126,206,67],"act":[230,225,246,62]},"labels":{},"edges":[["M100,91 V124","line"],["M264,91 V124","line"],["M474,91 V124","line"],["M270,193 V223","line"],["M436,193 V223","line"],["M662,91 V256 H478","line"]]},{"min":0,"w":346,"h":463,"nodes":{"lewm":[4,5,151,78],"dwm":[167,5,175,78],"vp":[4,380,164,78],"dp":[180,380,162,78],"cem":[68,110,210,61],"idm":[4,281,164,76],"act":[62,195,222,61]},"labels":{},"edges":[["M93,83 V108","line"],["M241,83 V108","line"],["M86,380 V359","line"],["M173,171 V193","line"],["M86,281 V258","line"],["M261,380 V258","line"]]}]}</script>
+  <svg class="wires" aria-hidden="true"></svg>
+  <div class="fn fwd" data-id="lewm"><button type="button" class="fn-b" data-card="lewm" aria-controls="pc-lewm" aria-expanded="false"><span class="nt">LeWM</span><span class="ns">Compare features</span></button></div>
+  <div class="fn fwd" data-id="dwm"><button type="button" class="fn-b" data-card="dwm" aria-controls="pc-dwm" aria-expanded="false"><span class="nt">Diffusion world model</span><span class="ns">Compare pixels</span></button></div>
+  <div class="fn" data-id="vp"><button type="button" class="fn-b" data-card="vp" aria-controls="pc-vp" aria-expanded="false"><span class="nt">Video planner</span><span class="ns">Generate future frames</span></button><span class="badges"><a class="badge" href="#p4" title="Chapter 8: Model size and errors in generated video" aria-label="Chapter 8: Model size and errors in generated video">8</a></span></div>
+  <div class="fn" data-id="dp"><button type="button" class="fn-b" data-card="dp" aria-controls="pc-dp" aria-expanded="false"><span class="nt">Diffusion Policy</span><span class="ns">Generate actions directly</span></button></div>
+  <div class="fn" data-id="cem"><button type="button" class="fn-b" data-card="cem" aria-controls="pc-cem" aria-expanded="false"><span class="nt">CEM search</span><span class="ns">Refine candidate actions</span></button><span class="badges"><a class="badge" href="#p2" title="Chapter 6: Whether the search or the representation limits latent world models" aria-label="Chapter 6: Whether the search or the representation limits latent world models">6</a></span></div>
+  <div class="fn" data-id="idm"><button type="button" class="fn-b" data-card="idm" aria-controls="pc-idm" aria-expanded="false"><span class="nt">Inverse dynamics</span><span class="ns">Infer actions from frames</span></button></div>
+  <div class="fn hl" data-id="act"><button type="button" class="fn-b" data-card="act" aria-controls="pc-act" aria-expanded="false"><span class="nt">Next 25 actions</span><span class="ns">Execute and replan</span></button></div>
+</div>
+<figcaption>From images to actions. The two planners in green run separate CEM searches. Each method executes 25 actions (blue) before replanning. Select a box for details or a chapter number to jump to the discussion.</figcaption>
+<div class="map-cards">
+<section class="pcard fwd" id="pc-lewm" role="region" aria-label="LeWM" tabindex="-1" hidden="">
+<header><h4>LeWM</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>LeWM uses a JEPA to predict the features of the final frame for each candidate action sequence. It scores the sequence by the squared distance between the predicted features and those of the goal image.</p>
+<p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/lewm" target="_blank" rel="noopener">How LeWM predicts features</a><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM paper</a></p>
+</section>
+<section class="pcard fwd" id="pc-dwm" role="region" aria-label="Diffusion world model" tabindex="-1" hidden="">
+<header><h4>Diffusion world model</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>The model predicts how each candidate sequence changes the scene, five steps at a time. It decodes the final prediction and measures the mean squared difference between that image and the goal, pixel by pixel.</p>
+<p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/dwm" target="_blank" rel="noopener">How the model scores a plan</a></p>
+</section>
+<section class="pcard" id="pc-vp" role="region" aria-label="Video planner" tabindex="-1" hidden="">
+<header><h4>Video planner</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>Given recent frames and the goal image, the planner generates five frames spaced five steps apart. Even with a goal 100 steps away, the video covers only the next 25 steps. The planner skips the search over actions.</p>
+<p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/vp" target="_blank" rel="noopener">How the planner learns from video</a></p>
+</section>
+<section class="pcard" id="pc-dp" role="region" aria-label="Diffusion Policy" tabindex="-1" hidden="">
+<header><h4>Diffusion Policy</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>The policy learns to imitate the recorded actions. Given recent frames and the goal image, it turns noise into a sequence of 28 actions. The agent executes the first 25.</p>
+<p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/dp" target="_blank" rel="noopener">How the policy uses the goal image</a><a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy paper</a></p>
+</section>
+<section class="pcard" id="pc-cem" role="region" aria-label="CEM search" tabindex="-1" hidden="">
+<header><h4>CEM search</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>LeWM and the diffusion world model use the same search algorithm. In each round, CEM scores 300 action sequences and fits a new distribution to the 30 with the lowest cost. The mean of the final distribution gives the plan.</p>
+<p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/lewm" target="_blank" rel="noopener">How CEM updates the plan</a></p>
+</section>
+<section class="pcard" id="pc-idm" role="region" aria-label="Inverse dynamics" tabindex="-1" hidden="">
+<header><h4>Inverse dynamics</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>A second network estimates which five actions would take the agent from the current frame to the first generated frame. It repeats this for each successive pair of frames in the video.</p>
+<p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/idm" target="_blank" rel="noopener">How the network learns to infer actions</a></p>
+</section>
+<section class="pcard" id="pc-act" role="region" aria-label="Next 25 actions" tabindex="-1" hidden="">
+<header><h4>Next 25 actions</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>The simulator applies one action per step. The agent follows the plan for 25 steps before it can use a new observation to change course. That interval stays the same even when the goal is 100 steps away.</p>
+<p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/planners" target="_blank" rel="noopener">When the four methods replan</a></p>
+</section>
+</div>
+</figure>
+<script id="action-map-script">
+/* Flow figures (the map of a page). Each .flow holds plain HTML boxes and
+   labels, an SVG layer for the arrows, and a JSON spec with one or more layouts in
+   abstract units. The widest layout that the container can hold is used, and every
+   coordinate and font size scales with the container, so the boxes, the text and
+   the arrows stay aligned at any width. Boxes are HTML rather than SVG foreignObject
+   because WebKit misplaces positioned HTML (and so KaTeX) inside foreignObject.
+   Select the box again, press Close or use Escape to close the card. */
+// The meeting editor must capture the original markup before the map lays out its boxes.
+document.addEventListener('DOMContentLoaded', function(){
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+
+  document.querySelectorAll('#action-map .flow').forEach(flow => {
+    const spec = JSON.parse(flow.querySelector('script.flow-spec').textContent);
+    const svg = flow.querySelector('svg.wires');
+    const boxes = {};
+    flow.querySelectorAll('.fn').forEach(n => { boxes[n.dataset.id] = n; });
+    let current = null;
+
+    function marker(id, cls){
+      const m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', id);
+      m.setAttribute('viewBox', '0 0 10 10');
+      m.setAttribute('refX', '9');
+      m.setAttribute('refY', '5');
+      m.setAttribute('markerUnits', 'userSpaceOnUse');
+      m.setAttribute('markerWidth', '10');
+      m.setAttribute('markerHeight', '10');
+      m.setAttribute('orient', 'auto-start-reverse');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M0,0 L10,5 L0,10 z');
+      p.setAttribute('class', cls);
+      m.appendChild(p);
+      return m;
+    }
+    function drawWires(L, uid){
+      svg.textContent = '';
+      svg.setAttribute('viewBox', '0 0 ' + L.w + ' ' + L.h);
+      const defs = document.createElementNS(NS, 'defs');
+      const plain = uid + '-m', accent = uid + '-a';
+      defs.append(marker(plain, 'f-arrowhead'), marker(accent, 'f-arrowacc'));
+      svg.appendChild(defs);
+      L.edges.forEach(e => {
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', e[0]);
+        p.setAttribute('class', 'f-' + e[1]);
+        p.setAttribute('marker-end', 'url(#' + (e[1] === 'acc' ? accent : plain) + ')');
+        svg.appendChild(p);
+      });
+    }
+    function place(el, x, y, w, h, k){
+      el.style.left = (x * k) + 'px';
+      el.style.top = (y * k) + 'px';
+      if(w !== undefined) el.style.width = (w * k) + 'px';
+      if(h !== undefined) el.style.height = (h * k) + 'px';
+    }
+    function layout(){
+      const W = flow.clientWidth;
+      if(!W) return;
+      const L = spec.layouts.find(l => W >= l.min) || spec.layouts[spec.layouts.length - 1];
+      const k = W / L.w;
+      flow.style.height = (L.h * k) + 'px';
+      flow.style.setProperty('--k', k.toFixed(4));
+      if(current !== L){
+        current = L;
+        drawWires(L, 'flow-' + spec.id);
+      }
+      Object.keys(L.nodes).forEach(id => {
+        const b = L.nodes[id];
+        place(boxes[id], b[0], b[1], b[2], b[3], k);
+      });
+    }
+    flow.classList.add('ready');
+    layout();
+    if(window.ResizeObserver) new ResizeObserver(layout).observe(flow);
+    else window.addEventListener('resize', layout);
+  });
+
+  const fig = document.getElementById('action-map');
+  const buttons = Array.from(fig.querySelectorAll('button[data-card]'));
+  const panel = button => document.getElementById(button.getAttribute('aria-controls'));
+  function select(selected){
+    buttons.forEach(button => {
+      const active = button === selected;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-expanded', String(active));
+      panel(button).hidden = !active;
+    });
+  }
+  function close(button){
+    select(null);
+    button.focus({preventScroll:true});
+    button.scrollIntoView({block:'nearest'});
+  }
+  buttons.forEach(button => {
+    const card = panel(button);
+    button.addEventListener('click', event => {
+      if(!card.hidden){ close(button); return; }
+      select(button);
+      if(event.detail === 0) card.focus({preventScroll:true});
+      card.scrollIntoView({block:'nearest'});
+    });
+    card.querySelector('.pc-close').addEventListener('click', () => close(button));
+  });
+  document.addEventListener('keydown', event => {
+    if(event.key !== 'Escape' || event.defaultPrevented || document.documentElement.classList.contains('gloss-open')) return;
+    const active = buttons.find(button => !panel(button).hidden);
+    if(!active) return;
+    const rect = panel(active).getBoundingClientRect();
+    if(fig.contains(document.activeElement) && rect.top < innerHeight && rect.bottom > 0) close(active);
+    else select(null);
+  });
+});
+</script>
 
 <p id="scores">The table shows how many tasks each method solved with the goal 100 steps ahead and a budget of 200 steps. The <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/test" target="_blank" rel="noopener">scoring rule</a> excludes tasks that already meet the goal at the start. That leaves 35 tasks in Cube and 50 in each other environment.</p>
 <div class="tblwrap"><table class="tbl stack scores" aria-labelledby="scores"><thead><tr><th scope="col">Method</th><th scope="col">Push-T</th><th scope="col">TwoRoom</th><th scope="col">Reacher</th><th scope="col">Cube</th></tr></thead><tbody>
@@ -1016,7 +1205,7 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
 <details class="production-notes" id="made">
 <summary><span id="method">How this page was made</span></summary>
 <p>An AI agent made this page on December 1, 2026, from the transcript of the meeting of November 29. Quotes are verbatim, with punctuation tidied. Square brackets mark a word that corrects a transcription error. The rest of the meeting account paraphrases the discussion. The comparison table in <a href="#results">chapter 4</a> and the LIBERO-Agent scores come from screenshots shared during the meeting. The agent checked every paper link against the title of the paper, and the paper table summarises the abstracts.</p>
-<p>On December 12, a second check compared the quotes with the transcript, the trained methods’ scores with the run records and the benchmark counts with the JEPA review. The dated notes distinguish the experiment records from the discussion.</p>
+<p>On December 12, a second check compared the quotes with the transcript, the trained methods’ scores with the run records and the benchmark counts with the JEPA review. The diagram in <a href="#action-map">chapter 4</a> draws on the <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/planners" target="_blank" rel="noopener">experimental methods</a>. The dated notes distinguish the experiment records from the discussion.</p>
 <p>The summary omits the opening discussion of cryptography and unrelated conversation. The original agent could not access the meeting chat to confirm the two papers on contrastive representations or the post about fine-tuning π0.5.</p>
 <p>The list records the tasks for the week after the meeting. Anyone who opens the page as a file can tick, change, add or remove a todo. Edits stay in the browser until Save writes the whole page out again, to the file on disk. On the published page the list is read-only.</p>
 </details>
