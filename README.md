@@ -106,7 +106,7 @@ one at its next publish.
 Both lists sort by that day or by name. On a narrow screen the column moves to the top and
 keeps the picture and the sentence only.
 
-The round button at the top left shares the reader's System, Light or Dark setting with
+The round button at the bottom left shares the reader's System, Light or Dark setting with
 the published pages. The homepage build inlines `theme-control.html`, the site's copy of
 html-maker's `assets/kit/theme-control.html`.
 
@@ -124,8 +124,9 @@ workspaces.
 
 ## What the tool adds to a copy
 
-Two things, and nothing else: a tag that keeps search engines from listing the page, and
-a round button at the bottom left that leads to the homepage.
+The tool adds a tag that keeps search engines from listing the page and a round Home button
+at the top left. The button's styles also put the theme control at the bottom left, with
+Glossary just to its right. The theme menu opens upward.
 
 ## Files
 

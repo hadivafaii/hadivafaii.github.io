@@ -17,8 +17,9 @@ The address is https://hadivafaii.github.io/NAME.html. NAME is the file's name; 
 site.html it is the folder's name without "html-"; for a results summary it is "results-" and the
 name of the repo. --name overrides the rule once, and pages.json remembers it.
 
-publish adds two things to the copy and nothing else: a tag that keeps search engines from listing
-the page, and a round button at the bottom left that leads to the homepage, artifacts.html. The
+publish adds a tag that keeps search engines from listing the page and a round button at the top
+left that leads to the homepage, artifacts.html. The button's styles keep the theme control at
+the bottom left, alongside the glossary button, even on pages built with an older kit. The
 homepage lists every page under its kind, with its sentence and the day its content last changed,
 and has the picture and a short list of the same links in a column at its left, as the pages have
 their mark and their contents there. Each link has the page's own tab icon before it, read from the copy
@@ -55,7 +56,7 @@ SITE = "https://hadivafaii.github.io"
 HOME = "artifacts"
 KINDS = {"results": "Results summaries", "meeting": "Meeting summaries", "review": "Literature reviews"}
 RESERVED = {HOME, "index"}
-STAMP = 1   # raise it when NOINDEX or BUTTON changes; status then lists every page as behind
+STAMP = 2   # raise it when NOINDEX or BUTTON changes; status then lists every page as behind
 LIST = ("<!-- pages: site.py writes this list, do not edit it -->", "<!-- /pages -->")   # in README.md
 ABOUT = "Research notes from Hadi Vafaii and collaborators: results, meetings and literature reviews."
 ICONS = {"icon.png": 192, "icon_full.png": 720}   # a file of icon/ and the width in pixels of its copy in docs/
@@ -68,12 +69,26 @@ MARKS = {   # the drawing beside each heading of the homepage
 NOINDEX = '<meta name="robots" content="noindex">'
 BUTTON = """<a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
 <style>
-#site-home{position:fixed;z-index:2147483000;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
+#site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
 #site-home:hover,#site-home:focus-visible{color:#1d1d1f}
 #site-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #site-home{background:#26282d;color:#9a9fa8}:root:not([data-theme="light"]) #site-home:hover{color:#e8e6e1}}
 :root[data-theme="dark"] #site-home{background:#26282d;color:#9a9fa8}
 :root[data-theme="dark"] #site-home:hover{color:#e8e6e1}
+/* Older kits place the theme button at the top and open its menu downward. */
+#kit-theme-control{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#kit-theme-options{top:auto;bottom:calc(100% + 6px)}
+/* Keep both corners clear of the glossary. On phones save the width for reading. */
+@media (min-width:641px),(orientation:landscape){
+  iframe.kit-overlay,.gloss-sheet .gloss{max-width:calc(100vw - 130px - 2 * env(safe-area-inset-left,0px))}
+}
+@media (max-width:640px) and (orientation:portrait){
+  iframe.kit-overlay,.gloss-sheet .gloss{
+    --edge:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+    max-height:calc(100vh - 130px - 2 * var(--edge));
+    max-height:calc(100dvh - 130px - 2 * var(--edge))
+  }
+}
 @media print{#site-home{display:none}}
 </style>
 """
@@ -124,19 +139,18 @@ main p{margin:2px 0 0 27px;color:var(--muted)}
    heading of its group, and a long title wraps beside the icon. */
 .ico{flex:none;width:18px;height:18px;margin-top:4px;border-radius:22%;background:center/contain no-repeat}
 nav .ico{width:15px;height:15px;margin-top:2px}
-/* When the left margin is narrow, keep the sticky picture below the theme button. */
+/* Keep the final link in the sticky list above the theme button. */
 @media (min-width:901px) and (max-width:1200px){
-  nav{top:calc(64px + env(safe-area-inset-top,0px));max-height:calc(100vh - 64px - env(safe-area-inset-top,0px));padding-top:0}
+  nav{max-height:calc(100vh - 64px - env(safe-area-inset-bottom,0px))}
 }
 /* On a narrow screen the column goes on top and keeps the picture and the sentence; the full list follows at once. */
 @media (max-width:900px){
-  html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+  html{scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   .layout{display:block;padding:0 16px}
   nav{position:static;max-height:none;overflow:visible;padding:24px 0 0}
   nav .part,nav ol{display:none}
-  .mark{margin-left:calc(48px + env(safe-area-inset-left,0px))}
   .mark img{width:220px;max-width:100%}
-  main{padding-top:22px}
+  main{padding-top:22px;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 }
 """
 
