@@ -30,7 +30,7 @@ Hadi's workspaces.
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
-| [Sunday research meeting, Nov 29, 2026](https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html) | Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said. | Dec 1, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-29_hadi_utkarsh_tejas.html` |
+| [Sunday research meeting, Nov 29, 2026](https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html) | Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said. | Dec 12, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-29_hadi_utkarsh_tejas.html` |
 | [Sunday research meeting, Nov 22, 2026](https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas.html) | Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said. | Dec 1, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-22_hadi_utkarsh_tejas.html` |
 
 **Literature reviews**

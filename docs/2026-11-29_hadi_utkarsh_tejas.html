@@ -144,7 +144,7 @@
 :root{
   --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f5f66; --faint:#9a9aa0;
   --card:#ffffff; --border:#e4e1da; --code:#f3f1ec;
-  --accent:#2f5bd3; --accent-soft:#e9eefb;
+  --paper-link:#2f5bd3; --accent:#2f5bd3; --accent-soft:#e9eefb;
   --bridge:#6f42c1; --bridge-soft:#f3edfc;
   --project:#b0501a; --project-soft:#fcf0e7;
   --warn:#b42318; --warn-soft:#fdeeed;
@@ -155,11 +155,12 @@
   --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
+:root[data-theme="light"]{color-scheme:light}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#141518; --fg:#e8e6e1; --muted:#a6a6ad; --faint:#74747c;
     --card:#1c1d21; --border:#2f3137; --code:#24262b;
-    --accent:#86a8ff; --accent-soft:#1f2842;
+    --paper-link:#86a8ff; --accent:#86a8ff; --accent-soft:#1f2842;
     --bridge:#bb98f2; --bridge-soft:#2a2340;
     --project:#f2a46e; --project-soft:#3a2617;
     --warn:#ff8f86; --warn-soft:#3b1e1c;
@@ -172,7 +173,7 @@
 :root[data-theme="dark"]{
   --bg:#141518; --fg:#e8e6e1; --muted:#a6a6ad; --faint:#74747c;
   --card:#1c1d21; --border:#2f3137; --code:#24262b;
-  --accent:#86a8ff; --accent-soft:#1f2842;
+  --paper-link:#86a8ff; --accent:#86a8ff; --accent-soft:#1f2842;
   --bridge:#bb98f2; --bridge-soft:#2a2340;
   --project:#f2a46e; --project-soft:#3a2617;
   --warn:#ff8f86; --warn-soft:#3b1e1c;
@@ -187,7 +188,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1250px;margin:0 auto;padding:0 24px}
-nav.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto;padding:28px 0 40px;font-family:var(--font-ui);font-size:13.5px;line-height:1.45}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:calc(100vh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;padding:28px 0 16px;font-family:var(--font-ui);font-size:13.5px;line-height:1.45}
 nav.toc .ttl{font-weight:650;font-size:14px;margin-bottom:10px}
 nav.toc ol{list-style:none;margin:0;padding:0}
 nav.toc li{margin:2px 0}
@@ -230,9 +231,20 @@ details.more[open] > summary{margin-bottom:6px;color:var(--accent)}
 details.more .sumnote{font-weight:400;color:var(--faint);font-size:12.5px;margin-left:.4em}
 .tbl{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:14px;line-height:1.45;margin:1.1em 0}
 .tbl th,.tbl td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}
-.tbl th{font-weight:650;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.tbl th,.tbl.stack td[data-h]::before{font-family:var(--font-body);font-weight:700;font-size:14px;color:var(--fg)}
+.tbl thead th{background:var(--code)}
 .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tblwrap{overflow-x:auto;position:relative}
+/* Dense comparison tables get their width from their contents. Short row labels
+   stay on one line, while longer phrases wrap within a readable measure. */
+.tbl.compact{width:auto;max-width:100%}
+.tbl.compact :is(th,td){padding:4px 6px}
+.tbl.compact thead th{vertical-align:bottom;line-height:1.25}
+.tbl.compact .row-label{display:inline-block;inline-size:max-content;max-inline-size:26ch;white-space:normal;overflow-wrap:anywhere}
+.tbl.compact .column-label{display:inline-block;max-inline-size:18ch;white-space:normal;text-wrap:balance}
+.tbl.compact th[scope="colgroup"]{text-align:center}
+.tbl.compact colgroup + colgroup{border-left:1px solid var(--border)}
+.tbl.compact caption{text-align:left;color:var(--muted);font-size:.95em;padding-bottom:.35em}
 .tbl.ev{font-size:13.5px}
 .tbl.ev td.lab{width:9.5em;font-weight:600}
 .tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
@@ -240,7 +252,7 @@ details.more .sumnote{font-weight:400;color:var(--faint);font-size:12.5px;margin
 .tbl.idx .ttl{display:block}
 .tbl.idx .au{display:block;color:var(--faint);font-size:12.5px}
 .tbl.idx td.lk{white-space:nowrap;font-size:12.5px}
-a.pl{font-family:var(--font-ui);font-weight:600;font-size:.92em}
+a.pl{color:var(--paper-link);font-family:var(--font-ui);font-weight:600;font-size:.92em}
 figure{margin:1.6em 0}
 figure > svg{display:block;width:100%;height:auto}
 figcaption{font-family:var(--font-ui);font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
@@ -396,8 +408,7 @@ details.deriv[open] > summary{margin-bottom:6px;color:var(--bridge)}
 .katex .k-fg,.katex .k-fg *{color:var(--fg)!important}
 /* The sentence that states the verification pass */
 .verified{font-family:var(--font-ui);font-size:14.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--key);padding-left:12px;margin:1em 0 1.4em}
-/* The reading guide: one column, a card per page, small tables of numbers */
-main.guide{max-width:860px;margin:0 auto;padding:36px 24px 100px}
+/* Reading guide cards and tables */
 main.guide h2{font-size:1.45em;margin:2em 0 .4em;padding-top:.5em}
 main.guide section{display:block}
 ul.verified{list-style:none;padding-left:12px}
@@ -406,7 +417,6 @@ main.guide h3{font-size:1.12em;margin:1.5em 0 .3em}
 main.guide .sub{font-size:1.1em;color:var(--muted)}
 main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--faint);margin-top:10px}
 main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
-main.guide .hdrmark{display:block}
 .pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
 .pagecard > .docicon{width:54px;height:54px;margin-top:3px}
 .pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
@@ -419,7 +429,6 @@ table.nums td{font-variant-numeric:tabular-nums}
 table.nums .pct{color:var(--muted);margin-left:.25em}
 .tbl.paths td:first-child{min-width:7.5em;font-weight:650}
 @media (max-width:700px){
-  main.guide{padding:22px 16px 80px}
   main.guide h1{font-size:1.8em}
   .pagecard{grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:14px 14px 14px 12px}
   .pagecard > .docicon{width:40px;height:40px}
@@ -428,10 +437,16 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
   .tbl.stack thead{display:none}
   .tbl.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--border)}
   .tbl.stack td{display:block;border:0;padding:2px 0;min-width:0}
-  .tbl.stack td[data-h]::before{content:attr(data-h) ". ";font-weight:650;color:var(--muted)}
+  .tbl.stack td[data-h]::before{content:attr(data-h) ". "}
 }
 .fn-b.plain{cursor:default}
 .fn-b.plain:hover{border-width:1.5px}
+/* Publication notes at the end of a tab. The native summary is also its keyboard control. */
+details.production-notes{margin:2em 0 0;border:1px solid var(--border);border-radius:8px;padding:.55em .85em;background:var(--card)}
+details.production-notes > summary{display:list-item;cursor:pointer;color:var(--muted);font:600 14px/1.5 var(--font-ui)}
+details.production-notes > summary:focus-visible{outline:2px solid var(--doc,var(--accent));outline-offset:3px}
+details.production-notes[open] > summary{color:var(--fg);margin-bottom:.7em}
+details.production-notes > :last-child{margin-bottom:0}
 /* Back to top: a round button that appears once the reader scrolls down; its ring fills with reading progress */
 .totop{position:fixed;z-index:70;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--card,#fff);color:var(--fg,#1d1d1f);box-shadow:0 2px 12px rgba(0,0,0,.16);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility 0s .2s;-webkit-tap-highlight-color:transparent}
 .totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
@@ -449,6 +464,8 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 :root{--doc-meet:#2a5fcb;--doc-brain:#7a3db8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-meet:#8fb2ff;--doc-brain:#c7a2f2}}
 :root[data-theme="dark"]{--doc-meet:#8fb2ff;--doc-brain:#c7a2f2}
+a[data-pub-panel="meeting"]{--c:var(--doc-meet)}
+a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 body{--doc:var(--doc-meet);--doc-solid:#2a5fcb}
 body[data-tab^="notes"]{--doc:var(--doc-brain);--doc-solid:#7a3db8}
 .sitenav a{color:var(--fg);padding:3px 12px 3px 4px}
@@ -571,6 +588,15 @@ button.todo-box:hover::before,button.todo-box:hover::after{opacity:.35}
   .todo-row.done .todo-who{padding:0}
 }
 @media print{.savebar,.todo-new,.todo-hint,.todo-del{display:none!important}.todo{box-shadow:none}}
+/* The glossary: a sheet over the tab that is open (tabs.js). The button, the term links and the entries take
+   their rules from the kit's page.css; the page under the sheet does not scroll while it is open. */
+html.gloss-open{overflow:hidden}
+.gloss-sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:rgba(15,16,20,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:pointer}
+.gloss-sheet[hidden]{display:none}
+.gloss-sheet .gloss{box-sizing:border-box;width:min(880px,calc(100vw - 32px));max-height:min(920px,calc(100vh - 48px));max-height:min(920px,calc(100dvh - 48px));overflow-y:auto;overscroll-behavior:contain;padding:0 28px 40px;border:1px solid var(--border);border-radius:14px;background:var(--bg);box-shadow:0 18px 60px rgba(0,0,0,.38);cursor:auto;outline:0}
+.gloss-sheet .gloss-close{display:inline-flex}
+@media (max-width:640px){.gloss-sheet .gloss{width:calc(100vw - 14px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0 16px 30px;border-radius:12px}}
+@media print{.gloss-sheet{display:none!important}}
 .spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -592,11 +618,56 @@ button.todo-box:hover::before,button.todo-box:hover::after{opacity:.35}
   .eq{font-size:.95em}
   .tbl.ev td.lab,.tbl.ev td.where{width:auto}
 }
-details.production-notes{margin:2em 0 0;border:1px solid var(--border);border-radius:8px;padding:.55em .85em;background:var(--card)}
-details.production-notes > summary{display:list-item;cursor:pointer;color:var(--muted);font:600 14px/1.5 var(--font-ui)}
-details.production-notes > summary:focus-visible{outline:2px solid var(--doc,var(--accent));outline-offset:3px}
-details.production-notes[open] > summary{color:var(--fg);margin-bottom:.7em}
-details.production-notes > :last-child{margin-bottom:0}
+
+/* The glossary. A button at the bottom left of every page opens it over the page, beside the home button that
+   the site adds: kit/bundle.py shows the glossary page in a sheet, and a meeting page holds its own sheet
+   (assets/meeting). A term that the glossary defines is a link with a dotted underline. */
+.glossbtn{position:fixed;z-index:70;left:calc(66px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:20px;background:var(--card,#fff);color:var(--fg,#1d1d1f);border:1px solid var(--border,#e4e1da);box-shadow:0 2px 12px rgba(0,0,0,.16);font-family:var(--font-ui);font-size:13.5px;font-weight:600;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.glossbtn:hover{text-decoration:none;border-color:var(--doc)}
+.glossbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media (max-width:640px){.glossbtn{width:40px;padding:0;justify-content:center}.glossbtn span{display:none}}
+@media print{.glossbtn{display:none}}
+a.gl{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--faint);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+a.gl:hover{text-decoration-style:solid;text-decoration-color:var(--doc)}
+h1 a.gl,h2 a.gl,h3 a.gl,figcaption b.fn a.gl{text-decoration:none;cursor:inherit}
+/* The glossary page itself: one column, a header that stays in view, groups of terms */
+main.gloss{max-width:none;margin:0;padding:0 28px 70px}
+.gloss-head{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:20px 0 12px;background:var(--bg);border-bottom:1px solid var(--border)}
+.gloss-head h1{flex:1 1 auto;margin:0;font-size:1.5em;line-height:1.2;letter-spacing:-.01em}
+.gloss-head input{flex:1 1 180px;max-width:300px;min-width:0;font:inherit;font-family:var(--font-ui);font-size:14px;padding:7px 11px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg)}
+.gloss-close{display:none;align-items:center;gap:6px;font:inherit;font-family:var(--font-ui);font-size:13.5px;font-weight:600;padding:7px 13px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.in-site .gloss-close{display:inline-flex}
+.gloss-close:hover{border-color:var(--doc)}
+.gloss-intro{color:var(--muted);font-size:.95em;margin:1em 0 0}
+.gloss-jump{font-family:var(--font-ui);font-size:13px;line-height:1.9;margin:.8em 0 0}
+.gloss-jump a{display:inline-block;margin-right:6px;padding:1px 10px;border:1px solid var(--border);border-radius:14px;color:var(--fg);white-space:nowrap}
+.gloss-jump a:hover{border-color:var(--doc);text-decoration:none}
+.gloss section.grp{scroll-margin-top:84px}
+.gloss h2{font-size:1.2em;margin:2em 0 .5em;padding-top:.5em;scroll-margin-top:84px}
+.gloss h2 small{display:block;font-family:var(--font-ui);font-size:12.5px;font-weight:400;color:var(--muted);margin-top:3px;letter-spacing:0}
+dl.terms{margin:0}
+dl.terms .term{margin:0;padding:11px 12px;border-radius:8px;scroll-margin-top:92px;border-top:1px solid var(--border)}
+dl.terms .term:first-child{border-top:0}
+dl.terms .term[hidden]{display:none}
+dl.terms dt{font-family:var(--font-ui);font-weight:700;font-size:15px}
+dl.terms dt small{font-weight:400;color:var(--muted);margin-left:6px}
+dl.terms dd{margin:3px 0 0;font-size:.95em;line-height:1.55}
+dl.terms dd p{margin:.45em 0 0}
+dl.terms dd .more{font-family:var(--font-ui);font-size:12.5px;color:var(--muted)}
+dl.terms .term.hit{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--doc)}
+#gloss-none{color:var(--muted);margin:2em 0}
+/* On a phone the header keeps to one row where it can; where it wraps, an entry opened by its address still clears it. */
+@media (max-width:640px){main.gloss{padding:0 16px 60px}.gloss-head{padding-top:16px;gap:10px 12px}.gloss-head h1{font-size:1.25em}.gloss-head input{flex-basis:96px}dl.terms .term{scroll-margin-top:122px}.gloss section.grp,.gloss h2{scroll-margin-top:114px}}
+
+/* A comparison table across papers (references/style.md): results aligned under grouped column heads, one row
+   per paper and setting. <colgroup span="2"> marks each group, and its head is <th colspan="2" scope="colgroup">.
+   The location under a paper's label is <small class="where">, and the note under the table <p class="tblnote">.
+   On a phone the table scrolls sideways in its .tblwrap, or stacks with class "stack". */
+.tbl.cmp:not(.stack){min-width:40rem}
+.tbl.cmp colgroup + colgroup{border-left:1px solid var(--border)}
+.tbl.cmp th[scope="colgroup"]{text-align:center;color:var(--fg)}
+.tbl.cmp small.where{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.tblnote{font-family:var(--font-ui);font-size:13px;line-height:1.5;color:var(--muted);margin:.5em 0 1.2em}
 
 /* In-text references to another page use the destination's palette and T-Gate's raised arrow. */
 a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-light,var(--c))}
@@ -605,23 +676,61 @@ a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-light,var(--c))}
 }
 :root[data-theme="dark"] a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
 a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-left:.12em;vertical-align:.28em}
-a[data-pub-panel="meeting"]{--c:var(--doc-meet)}
-a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 
 /* Room for the fixed theme control where the centered layout meets the left edge. */
 @media (min-width:901px) and (max-width:1330px){
   .layout > nav.toc{top:calc(64px + env(safe-area-inset-top,0px));padding-top:0;max-height:calc(100vh - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:900px){
+  html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
   .layout > main > .sitenav,.layout > main > header > .sitenav{margin-left:calc(48px + env(safe-area-inset-left,0px))}
 }
 @media (max-width:1008px){
-  .gloss-head{padding-left:calc(40px + env(safe-area-inset-left,0px))}
+  .gloss .gloss-head{padding-left:calc(40px + env(safe-area-inset-left,0px))}
 }
 </style>
 </head>
 <body data-tab="meeting">
 <div id="page-root">
+<style id="meeting-layout">
+#page-root .meta, #page-root .todo-head, #page-root .au {color:var(--muted)}
+#page-root .ga-card {text-decoration:none}
+#page-root .ga-f {text-wrap:pretty}
+#page-root .ga-k, #page-root p {text-wrap:pretty}
+#page-root .paper.voice h4 {font-weight:650}
+#page-root .todo-box:disabled {pointer-events:none}
+#page-root .todo-row.done .todo-text {color:var(--muted)}
+#page-root .todo-ref, #page-root .todo-row.done .todo-who {color:var(--muted)}
+@media (prefers-reduced-motion:reduce) {html:has(#meeting-layout) {scroll-behavior:auto}}
+#page-root .ga-card:hover .ga-h {color:var(--accent)}
+#page-root .ga-k b {font-weight:600}
+#page-root .ga-h, #page-root h1, #page-root h2 {text-wrap:balance}
+#page-root .tbl .lab {font:600 14px/1.45 var(--font-ui)}
+#page-root .tbl .lab small, #page-root .tbl .au {display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+#page-root .tbl.idx .lab {width:12em}
+#page-root .scores td {white-space:nowrap;font-variant-numeric:tabular-nums}
+#page-root .scores .lab {width:30%}
+#page-root .todo:not(:has(.todo-new)) + .todo-hint .local-help {display:none}
+#page-root .todo:has(.todo-new) + .todo-hint .host-help {display:none}
+#page-root .todo-box:disabled::before, #page-root .todo-box:disabled::after {opacity:0}
+#page-root .done .todo-box:disabled::before, #page-root .done .todo-box:disabled::after {opacity:1}
+@media(max-width:480px){
+  #page-root .gloss-head {display:grid;grid-template-columns:1fr auto;padding:12px 0 10px;gap:8px}
+  #page-root .gloss-head h1 {margin-left:42px}
+  #page-root .gloss-head input {grid-column:1/-1;grid-row:2;max-width:none;font-size:16px}
+  #page-root .gloss-close {grid-column:2;grid-row:1}
+  #page-root .gloss .term {scroll-margin-top:118px}
+}
+@media(max-width:700px){
+  #page-root .tbl.stack, #page-root .tbl.stack tbody {display:block}
+  #page-root .tbl.stack th.lab {display:block;width:auto;border:0;padding:0 0 4px}
+  #page-root .tbl.stack th.lab small {display:inline;margin-left:.5em}
+  #page-root .tbl.idx .lab a {font-size:1em}
+  #page-root .scores tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px}
+  #page-root .scores th.lab {grid-column:1/-1}
+  #page-root .scores td[data-h]::before {content:attr(data-h);display:block}
+}
+</style>
 <div class="layout">
 
 <nav class="toc" aria-label="Contents">
@@ -642,7 +751,7 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 <li><a href="#p4">8 Problem 4 · Controls for the video planner</a></li>
 <li class="part">Record</li>
 <li><a href="#papers">9 Papers mentioned</a></li>
-<li><a href="#method">How this page was made</a></li>
+<li><a href="#made">How this page was made</a></li>
 </ol>
 </div>
 </nav>
@@ -658,7 +767,7 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 </header>
 
 <div data-panel="meeting">
-<p class="gist">This week the frontier-model runs come first: Tejas finalizes the prompts, and Hadi runs them on GPT-6 Astra and Fable for the four planning tasks. Hadi also reviews which robotics benchmarks frontier models have been tested on, adds a contrastive and a temporally straightened representation to the benchmark, and builds a partially observable Push-T. Utkarsh ranks the candidate datasets and reviews the self-forcing write-up.</p>
+<p class="gist">Tejas will finish the prompts for the four planning tasks so Hadi can test GPT-6 Astra and Fable. Hadi will review robotics benchmarks, test <a class="gl" href="#g-contrastive">contrastive learning</a> and <a class="gl" href="#g-straightening">temporal straightening</a>, and limit the agent’s view in <a class="gl" href="#g-pusht">Push-T</a>. Utkarsh will rank the datasets and review the <a class="gl" href="#g-rollout">rollout</a> experiment in <a href="#p4">problem 4</a>.</p>
 
 <details class="mobile-toc"><summary>Contents</summary>
 <ol>
@@ -675,18 +784,18 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 <li><a href="#p4">8 Problem 4 · Controls for the video planner</a></li>
 <li class="part">Record</li>
 <li><a href="#papers">9 Papers mentioned</a></li>
-<li><a href="#method">How this page was made</a></li>
+<li><a href="#made">How this page was made</a></li>
 </ol></details>
 
 <section>
 <h2 id="todos"><span class="pn">Part I · What to do</span>1 Todos for this week</h2>
 <div class="todo" data-todos=""><p class="todo-head">1 of 16 done</p><ul><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Try GPT-6 Astra on Push-T in the setting where it gives the actions itself</span><span class="todo-meta"><a class="todo-ref" href="#p1" title="Open problem 1">1</a><span class="todo-who">Tejas</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Finalize the prompts and the set of tasks, and send them to Hadi</span><span class="todo-meta"><a class="todo-ref" href="#p1" title="Open problem 1">1</a><span class="todo-who">Tejas</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Run the finalized prompts on GPT-6 Astra and Fable through the API</span><span class="todo-meta"><a class="todo-ref" href="#p1" title="Open problem 1">1</a><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Review which robotics benchmarks frontier models have been tested on, and which numbers we can borrow</span><span class="todo-meta"><a class="todo-ref" href="#p3" title="Open problem 3">3</a><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Rank the candidate datasets on the datasets page, and name the realistic ones to add</span><span class="todo-meta"><a class="todo-ref" href="#p3" title="Open problem 3">3</a><span class="todo-who">Utkarsh</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Find a paper on the expert-data problem in video world models</span><span class="todo-meta"><a class="todo-ref" href="#p3" title="Open problem 3">3</a><span class="todo-who">Utkarsh</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Add the temporal-straightening model and a contrastive representation to the benchmark</span><span class="todo-meta"><a class="todo-ref" href="#p2" title="Open problem 2">2</a><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Build a Push-T in which the agent sees only a window around itself</span><span class="todo-meta"><a class="todo-ref" href="#p3" title="Open problem 3">3</a><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Evaluate at step budgets from 1 to 100 times the goal distance</span><span class="todo-meta"><a class="todo-ref" href="#p3" title="Open problem 3">3</a><span class="todo-who ask">Hadi?</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Add the episode lengths, in steps and in seconds, to the datasets page</span><span class="todo-meta"><a class="todo-ref" href="#p3" title="Open problem 3">3</a><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Train LeWM at the video planner's parameter count</span><span class="todo-meta"><a class="todo-ref" href="#p4" title="Open problem 4">4</a><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Send Utkarsh the write-up of the self-forcing experiment</span><span class="todo-meta"><a class="todo-ref" href="#p4" title="Open problem 4">4</a><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Review the self-forcing write-up and find why one rollout step makes prediction worse</span><span class="todo-meta"><a class="todo-ref" href="#p4" title="Open problem 4">4</a><span class="todo-who">Utkarsh</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Add Tejas and Utkarsh to the GitHub repos of the literature reviews</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Post a Slack note on what the review pages hold, and send the Granola transcript</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li><li class="todo-row done"><span class="todo-box"></span><span class="todo-text">Make the HTML summary of this meeting</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li></ul></div>
-<p class="todo-hint">Click a box when a todo is done. Click any text to change it, and add a todo in the last line. Click a name to pick another one or to type one. Point at a line to see the bin that removes it. A question mark after a name means that person has not confirmed yet. Press Save when you are finished.</p>
+<p class="todo-hint"><span class="host-help">The published list is read-only. </span>Each number links to the corresponding problem. A question mark means the person has yet to confirm. <span class="local-help">Tick a box to mark a todo done. Click the text or the person to edit it. Add a todo on the last line or use the bin to remove one. Press Save to keep your changes.</span></p>
 </section>
 
 <section>
 <h2 id="glance"><span class="pn">Part I · What to do</span>2 The open problems at a glance</h2>
-<p class="lede">Each panel opens its chapter. A cheap experiment gives problem 1 its first answer this week: the same prompts on GPT-6 Astra.</p>
+<p class="lede">Each panel opens its chapter. Tejas can start with the same prompts on a different <a class="gl" href="#g-frontier">frontier model</a>, GPT-6 Astra.</p>
 
 <figure class="ga">
 <div class="ga-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
@@ -695,49 +804,49 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 <svg class="ga-pic" viewBox="0 0 220 92" aria-hidden="true"><path class="g-ax" d="M14 70H206"></path><rect class="g-fw" x="16" y="67" width="24" height="3" rx="1"></rect><rect class="g-fa" x="69" y="14" width="24" height="56" rx="2"></rect><rect class="g-fa" x="128" y="15" width="24" height="55" rx="2"></rect><rect class="g-fw" x="180" y="62" width="24" height="8" rx="1"></rect><text x="28" y="84" text-anchor="middle">Push-T</text><text x="81" y="84" text-anchor="middle">TwoRoom</text><text x="140" y="84" text-anchor="middle">Reacher</text><text x="192" y="84" text-anchor="middle">Cube</text></svg>
 <span class="ga-tag">Cheap experiment</span>
 <span class="ga-h"><span class="ga-n">1</span>A frontier model on Push-T and Cube</span>
-<span class="ga-q">GPT-6.1-terra solves TwoRoom and Reacher with no training. Why does it fail on Push-T and Cube?</span>
+<span class="ga-q">Why does GPT-6.1-terra solve nearly every TwoRoom and Reacher task but so few Push-T and Cube tasks at 100 steps?</span>
 <ul class="ga-k">
-<li>Tejas: the result depends on the prompt, yet adding the axis directions for Cube changed nothing.</li>
-<li>Utkarsh: he expected Push-T to work and wants to know why it does not.</li>
-<li>Hadi: try a few reasonable prompts and keep a record of each.</li>
+<li><b>Tejas</b> · Specifying the Cube axes changed the score by at most one task.</li>
+<li><b>Utkarsh</b> · He expected Push-T to work and wants to know why it does not.</li>
+<li><b>Hadi</b> · Try a few reasonable prompts and keep a record of each.</li>
 </ul>
-<span class="ga-f">Raised by Tejas's first runs · next: the same prompts on GPT-6 Astra</span>
+<span class="ga-f">Raised by Tejas · repeat the prompts on GPT-6 Astra</span>
 </a>
 
 <a class="ga-card" href="#p2">
-<svg class="ga-pic" viewBox="0 0 220 92" aria-hidden="true"><path class="g-m" d="M40 66C40 2 180 2 180 66"></path><path class="g-a g-d" d="M40 66H180"></path><circle class="g-fm" cx="40" cy="66" r="4.5"></circle><circle class="g-fa" cx="180" cy="66" r="4.5"></circle><text x="110" y="40" text-anchor="middle">along the latents</text><text class="g-ta" x="110" y="59" text-anchor="middle">straight-line cost</text><text x="40" y="84" text-anchor="middle">start</text><text x="180" y="84" text-anchor="middle">goal</text></svg>
+<svg class="ga-pic" viewBox="0 0 220 92" aria-hidden="true"><path class="g-m" d="M40 66C40 2 180 2 180 66"></path><path class="g-a g-d" d="M40 66H180"></path><circle class="g-fm" cx="40" cy="66" r="4.5"></circle><circle class="g-fa" cx="180" cy="66" r="4.5"></circle><text x="110" y="40" text-anchor="middle">state path</text><text class="g-ta" x="110" y="59" text-anchor="middle">straight-line cost</text><text x="40" y="84" text-anchor="middle">start</text><text x="180" y="84" text-anchor="middle">goal</text></svg>
 <span class="ga-h"><span class="ga-n">2</span>Search or representation</span>
-<span class="ga-q">Do latent world models fail at far goals because of their latents, or because of the search over them?</span>
+<span class="ga-q">When the goal is far away, does the problem lie in the search, the score or the representation?</span>
 <ul class="ga-k">
-<li>Hadi: the two planners that search with CEM fail, and the two methods without search succeed.</li>
-<li>Utkarsh: then the latents are at fault too, and contrastive ones may be flat enough to plan in.</li>
-<li>Tejas: a generative policy can take the place of the search.</li>
+<li><b>Hadi</b> · Both search planners struggle with distant goals in Push-T and TwoRoom.</li>
+<li><b>Utkarsh</b> · Contrastive learning might give the planner a better measure of distance.</li>
+<li><b>Tejas</b> · Could a generative model replace the search?</li>
 </ul>
-<span class="ga-f">Raised by Hadi's results · two more representations enter the benchmark</span>
+<span class="ga-f">Raised by Hadi · test two new representations</span>
 </a>
 
 <a class="ga-card" href="#p3">
-<svg class="ga-pic" viewBox="0 0 220 92" aria-hidden="true"><rect class="g-fm" x="14" y="12" width="18" height="12" rx="2"></rect><text x="40" y="22">goal distance</text><rect class="g-fa" x="14" y="38" width="36" height="12" rx="2"></rect><text class="g-ta" x="58" y="48">budget today, 2 times</text><rect class="g-box g-d" x="14" y="64" width="180" height="13" rx="2"></rect><text x="104" y="74.5" text-anchor="middle">10 times?</text></svg>
+<svg class="ga-pic" viewBox="0 0 220 92" aria-hidden="true"><rect class="g-fm" x="14" y="12" width="18" height="12" rx="2"></rect><text x="40" y="22">goal distance</text><rect class="g-fa" x="14" y="38" width="36" height="12" rx="2"></rect><text class="g-ta" x="58" y="48">current budget, 2×</text><rect class="g-box g-d" x="14" y="61" width="180" height="19" rx="2"></rect><text x="104" y="74.5" text-anchor="middle">10× the distance?</text></svg>
 <span class="ga-h"><span class="ga-n">3</span>Tasks and step budgets</span>
-<span class="ga-q">Which tasks, and how many steps per task, make the comparison fair to every family of method?</span>
+<span class="ga-q">Which tasks should each model attempt, and how many steps should it get?</span>
 <ul class="ga-k">
-<li>Utkarsh: add tasks where frontier models should work, such as LIBERO, and allow ten times the steps.</li>
-<li>Hadi: pick datasets with published frontier-model results, and sweep the budget.</li>
-<li>Tejas: run broad, quick experiments first.</li>
+<li><b>Utkarsh</b> · Add tasks where frontier models should work, such as LIBERO, and allow ten times the steps.</li>
+<li><b>Hadi</b> · Pick datasets with published frontier-model results, and sweep the budget.</li>
+<li><b>Tejas</b> · Run broad, quick experiments first.</li>
 </ul>
-<span class="ga-f">Raised by Utkarsh · new tasks: T-Gate, new colours, partial observability</span>
+<span class="ga-f">Raised by Utkarsh · T-Gate, new colours and a limited field of view</span>
 </a>
 
 <a class="ga-card" href="#p4">
-<svg class="ga-pic" viewBox="0 0 220 92" aria-hidden="true"><path class="g-ax" d="M22 8V74H206"></path><path class="g-a" d="M50 58L110 40L170 34"></path><g class="g-fa"><circle cx="50" cy="58" r="3.2"></circle><circle cx="110" cy="40" r="3.2"></circle><circle cx="170" cy="34" r="3.2"></circle></g><circle class="g-fm" cx="50" cy="66" r="3.2"></circle><text x="58" y="70">LeWM</text><text class="g-q" x="132" y="70" text-anchor="middle">?</text><text class="g-ta" x="176" y="25" text-anchor="end">video planner</text><text x="206" y="88" text-anchor="end">parameters</text></svg>
+<svg class="ga-pic" viewBox="0 0 220 92" aria-hidden="true"><path class="g-ax" d="M22 8V74H206"></path><text x="30" y="18">success</text><path class="g-a" d="M50 58L110 40L170 34"></path><g class="g-fa"><circle cx="50" cy="58" r="3.2"></circle><circle cx="110" cy="40" r="3.2"></circle><circle cx="170" cy="34" r="3.2"></circle></g><circle class="g-fm" cx="50" cy="66" r="3.2"></circle><text x="58" y="70">LeWM</text><text class="g-q" x="132" y="70" text-anchor="middle">?</text><text class="g-ta" x="176" y="25" text-anchor="end">video planner</text><text x="206" y="88" text-anchor="end">parameters</text></svg>
 <span class="ga-h"><span class="ga-n">4</span>Controls for the video planner</span>
-<span class="ga-q">Does the video planner's lead hold once LeWM has as many parameters and the planner's own failures are understood?</span>
+<span class="ga-q">Will the video planner still lead if LeWM has as many parameters?</span>
 <ul class="ga-k">
-<li>Tejas: the parameter counts are not matched.</li>
-<li>Hadi: he will train a larger LeWM and try a pretrained autoencoder.</li>
-<li>Utkarsh: he will check why self-forcing made the planner's predictions worse.</li>
+<li><b>Tejas</b> · The parameter counts are not matched.</li>
+<li><b>Hadi</b> · He will train a larger LeWM and try a pretrained autoencoder.</li>
+<li><b>Utkarsh</b> · He will check why training on generated frames hurt prediction.</li>
 </ul>
-<span class="ga-f">Raised by Tejas and Hadi · 60 million parameters against 15 million</span>
+<span class="ga-f">Raised by Tejas and Hadi · 60 million vs 15 million parameters</span>
 </a>
 
 </div>
@@ -746,17 +855,18 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 
 <section>
 <h2 id="brief"><span class="pn">Part II · The meeting</span>3 In brief</h2>
-<p>The meeting planned the submission to the <a href="https://icwm.cc/call-for-papers/" target="_blank" rel="noopener">International Conference on World Models</a> (ICWM), which is due on December 22. The plan is now an evaluation paper. A <b>world model</b> predicts how a scene changes when an agent acts, and <b>planning</b> means using that model to find actions that reach a goal. The paper puts several families of method on the same planning tasks, with the same training data and the same scoring. The families are world models that predict in a latent space, generative models, policies trained by imitation, and frontier language models used with no task training. The three also want to include a vision-language-action model (VLA), which maps images and an instruction to robot actions. Hadi set the standard for the paper: <q>It has to be comprehensive and fair.</q></p>
+<p>The group planned an evaluation paper for the <a href="https://icwm.cc/call-for-papers/" target="_blank" rel="noopener">International Conference on World Models</a> (ICWM). At the meeting, the group set December 22 as the target for submission. An agent can use a <a class="gl" href="#g-world-model">world model</a> to compare possible actions and choose a sequence that leads toward a goal.</p>
+<p>The group wanted to compare methods on the same tasks with the same scoring rules. The comparison would include models that predict in a <a class="gl" href="#g-latent">latent space</a>, generative models, policies that imitate recorded actions and frontier language models without task training. The three also wanted to include a vision-language-action model (VLA), which maps images and an instruction to robot actions. Hadi said, <q>It has to be comprehensive and fair.</q></p>
 
-<p>Utkarsh and Hadi agreed on the best outcome. It would be a simple task that one family solves and another does not, because such a task shows what the failing family lacks. Tejas showed the first runs of a frontier model, and Hadi showed how four trained methods generalize. <a href="#results">Chapter 4</a> has the numbers.</p>
+<p>Utkarsh and Hadi wanted to find a simple task that separates two families of methods and helps explain why one fails. Tejas showed the first runs of a frontier model, and Hadi showed how four trained methods generalize. <a href="#results">Chapter 4</a> has the numbers.</p>
 
 <ul>
-<li><b>A frontier model solves two of the four tasks.</b> GPT-6.1-terra solves TwoRoom and Reacher and fails on Push-T and Cube in every setting Tejas tried. Nobody could explain the failures. The next run uses GPT-6 Astra. <a href="#p1">Problem 1</a></li>
-<li><b>The two world models that search with CEM fail where the two methods without search succeed.</b> Hadi and Utkarsh took this as evidence that the search and its cost are the weak part. Two representations with flatter geometry will test that. <a href="#p2">Problem 2</a></li>
-<li><b>The benchmark will add tasks and step budgets.</b> It gets a few realistic robotics datasets, budgets from 1 to 100 times the goal distance, and harder tasks such as a partially observable Push-T. <a href="#p3">Problem 3</a></li>
-<li><b>The video planner's lead still needs controls.</b> The video planner has about 60 million parameters and LeWM has 15 million, and an attempt to improve the planner with self-forcing made it worse. <a href="#p4">Problem 4</a></li>
+<li><b>Frontier models.</b> GPT-6.1-terra did well on TwoRoom and Reacher. Tejas saw much lower scores on Push-T and Cube across the settings he tried. The group could not explain the difference. The next run uses GPT-6 Astra. <a href="#p1">Problem 1</a></li>
+<li><b>Planning at distant goals.</b> Both planners that use the <a class="gl" href="#g-cem">cross-entropy method</a> (CEM) trail the video planner at 100 steps. Hadi and Utkarsh discussed whether a better representation would help the same search. <a href="#p2">Problem 2</a></li>
+<li><b>Tasks and <a class="gl" href="#g-budget">step budgets</a>.</b> The group proposed adding robotics datasets and varying the budget from 1 to 100 times the <a class="gl" href="#g-distance">goal distance</a>. Hadi also proposed limiting what the agent sees in Push-T. <a href="#p3">Problem 3</a></li>
+<li><b>Model size and training.</b> The group compared the roughly 60 million parameters in the video planner’s denoising network with the 15 million that the <a class="gl" href="#g-lewm">LeWM</a> paper reports. Utkarsh also offered to review the rollout experiment. <a href="#p4">Problem 4</a></li>
 <li><b>Timeline.</b> Hadi set aside about two weeks, perhaps seventeen days, for experiments, and the writing follows. Tejas asked for broad, quick experiments first, because the questions will only sharpen after a first round. Hadi hopes to have concrete numbers for GPT-6 Astra, and perhaps Fable, by the next meeting.</li>
-<li><b>Shared material.</b> Hadi showed his two literature reviews, one of <a class="pub" style="--pub-light:#7a3db8;--pub-dark:#c7a2f2" href="https://hadivafaii.github.io/litrev-jepawm.html" target="_blank" rel="noopener">about 130 JEPA papers</a> and one of <a class="pub" style="--pub-light:#00668f;--pub-dark:#52d3ff" href="https://hadivafaii.github.io/litrev-genwm.html" target="_blank" rel="noopener">about 290 papers on generative world models and planners</a>. He will give Tejas and Utkarsh access to the repositories so that their agents can query them.</li>
+<li><b>Shared material.</b> Hadi showed his two literature reviews, one on <a class="gl" href="#g-jepa">JEPA</a> models covering <a class="pub" style="--pub-light:#7a3db8;--pub-dark:#c7a2f2" href="https://hadivafaii.github.io/litrev-jepawm.html" target="_blank" rel="noopener">about 130 papers</a> and one of <a class="pub" style="--pub-light:#00668f;--pub-dark:#52d3ff" href="https://hadivafaii.github.io/litrev-genwm.html" target="_blank" rel="noopener">about 290 papers on generative world models and planners</a>. He will give Tejas and Utkarsh access to the repositories so that their agents can query them.</li>
 </ul>
 </section>
 
@@ -764,125 +874,198 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 <h2 id="results" data-toc="The results shown"><span class="pn">Part II · The meeting</span>4 The results shown in the meeting</h2>
 <p class="lede">Both sets of results use the four tasks of the LeWM paper. A task gives the current frame and a goal frame taken 25, 50 or 100 steps later in the same recorded episode. A method may use twice that many steps.</p>
 
-<p>In <b>Push-T</b> an agent pushes a T-shaped block to a target pose. In <b>TwoRoom</b> an agent crosses from one room into another. In <b>Reacher</b> a two-link arm reaches a target, and in <b>Cube</b> a robot arm moves a cube to a goal position. Hadi trained four methods on the same expert demonstrations.</p>
+<p>In <b>Push-T</b> the pusher and the block must both reach their targets. In <b>TwoRoom</b> a dot moves through a doorway to a goal position. In <b>Reacher</b> the arm must match both target joint angles. In <b>Cube</b> a robot arm moves a cube to a goal position.</p>
+<p>Hadi compared four trained methods on the same <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/data" target="_blank" rel="noopener">data for each environment</a>. Push-T and Cube use expert demonstrations, TwoRoom uses a scripted agent and Reacher uses random actions.</p>
 <ul>
-<li><b><a href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a></b> is a JEPA world model: it predicts the next frame only as a latent vector and never reconstructs pixels. It plans with the <b>cross-entropy method</b> (CEM), a sampling search. CEM draws many action sequences, scores each one, refits its sampling distribution to the best few, and repeats. The score is the squared distance between the latent that the model predicts at the end of a sequence and the latent of the goal frame.</li>
-<li>The <b>diffusion world model</b> predicts the next frames in the latent space of an autoencoder that was trained to reconstruct pixels. The same CEM searches it.</li>
-<li>The <b>video planner</b> is a video diffusion model that generates the frames between the current state and the goal. A second network, an inverse-dynamics model, infers the actions from those frames. The video planner does no search.</li>
-<li><b><a href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a></b> outputs actions directly and learns by imitating the demonstrations.</li>
+<li><b><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a></b> uses a JEPA to predict the features of future frames. It uses CEM to search over action sequences. It scores each sequence by the squared distance between the predicted final features and the features of the goal frame.</li>
+<li>The <b>diffusion world model</b> predicts future frames by <a class="gl" href="#g-diffusion">diffusion</a> in the latent space of an <a class="gl" href="#g-autoencoder">autoencoder</a>. It uses the same CEM search but <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/dwm" target="_blank" rel="noopener">scores the decoded prediction in pixels</a>.</li>
+<li>The <b>video planner</b> generates a sequence of frames that leads toward the goal. A second network, an inverse-dynamics model, infers the actions from those frames. The video planner does no search.</li>
+<li><b><a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a></b> learns to generate actions directly from the recorded examples.</li>
 </ul>
 
-<div class="tblwrap"><table class="tbl stack"><thead><tr><th>Tasks solved at goals 100 steps ahead</th><th>Push-T</th><th>TwoRoom</th><th>Reacher</th><th>Cube</th></tr></thead><tbody>
-<tr><td class="lab" data-h="Method"><b>LeWM</b>, range over four checkpoints</td><td data-h="Push-T">7 to 8 of 50</td><td data-h="TwoRoom">6 to 11 of 50</td><td data-h="Reacher">38 to 40 of 50</td><td data-h="Cube">15 to 19 of 35</td></tr>
-<tr><td class="lab" data-h="Method"><b>Diffusion world model</b></td><td data-h="Push-T">2 of 50</td><td data-h="TwoRoom">8 of 50</td><td data-h="Reacher">36 of 50</td><td data-h="Cube">15 of 35</td></tr>
-<tr><td class="lab" data-h="Method"><b>Video planner</b></td><td data-h="Push-T">28 of 50</td><td data-h="TwoRoom">50 of 50</td><td data-h="Reacher">49 of 50</td><td data-h="Cube">35 of 35</td></tr>
-<tr><td class="lab" data-h="Method"><b>Diffusion Policy</b></td><td data-h="Push-T">28 of 50</td><td data-h="TwoRoom">50 of 50</td><td data-h="Reacher">2 of 50</td><td data-h="Cube">35 of 35</td></tr>
-<tr><td class="lab" data-h="Method"><b>GPT-6.1-terra</b>, gives the actions itself</td><td data-h="Push-T">2 of 50</td><td data-h="TwoRoom">50 of 50</td><td data-h="Reacher">49 of 50</td><td data-h="Cube">5 of 35</td></tr>
-<tr><td class="lab" data-h="Method">Random actions</td><td data-h="Push-T">0 of 50</td><td data-h="TwoRoom">1 of 50</td><td data-h="Reacher">3 of 50</td><td data-h="Cube">4 of 35</td></tr>
+<p id="scores">The table shows how many tasks each method solved with the goal 100 steps ahead and a budget of 200 steps. The <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/test" target="_blank" rel="noopener">scoring rule</a> excludes tasks that already meet the goal at the start. That leaves 35 tasks in Cube and 50 in each other environment.</p>
+<div class="tblwrap"><table class="tbl stack scores" aria-labelledby="scores"><thead><tr><th scope="col">Method</th><th scope="col">Push-T</th><th scope="col">TwoRoom</th><th scope="col">Reacher</th><th scope="col">Cube</th></tr></thead><tbody>
+<tr><th scope="row" class="lab">LeWM<small>Four checkpoints</small></th><td data-h="Push-T">7 to 8 of 50</td><td data-h="TwoRoom">6 to 11 of 50</td><td data-h="Reacher">38 to 40 of 50</td><td data-h="Cube">15 to 19 of 35</td></tr>
+<tr><th scope="row" class="lab">Diffusion world model</th><td data-h="Push-T">2 of 50</td><td data-h="TwoRoom">8 of 50</td><td data-h="Reacher">36 of 50</td><td data-h="Cube">15 of 35</td></tr>
+<tr><th scope="row" class="lab">Video planner</th><td data-h="Push-T">28 of 50</td><td data-h="TwoRoom">50 of 50</td><td data-h="Reacher">49 of 50</td><td data-h="Cube">35 of 35</td></tr>
+<tr><th scope="row" class="lab">Diffusion Policy</th><td data-h="Push-T">28 of 50</td><td data-h="TwoRoom">50 of 50</td><td data-h="Reacher">2 of 50</td><td data-h="Cube">35 of 35</td></tr>
+<tr><th scope="row" class="lab">GPT-6.1-terra<small>Direct actions</small></th><td data-h="Push-T">2 of 50</td><td data-h="TwoRoom">50 of 50</td><td data-h="Reacher">49 of 50</td><td data-h="Cube">5 of 35</td></tr>
+<tr><th scope="row" class="lab">Random actions</th><td data-h="Push-T">0 of 50</td><td data-h="TwoRoom">1 of 50</td><td data-h="Reacher">3 of 50</td><td data-h="Cube">4 of 35</td></tr>
 </tbody></table></div>
-<p class="legendline">Each count is the number of tasks solved at goals 100 steps ahead. The counts come from the report that Tejas showed on screen, which sets his runs beside the counts from <a class="pub" style="--pub-light:#2a5fcb;--pub-dark:#8fb2ff" href="https://hadivafaii.github.io/results-diffusion-planning.html#first/distance" target="_blank" rel="noopener">Hadi's results page</a>. Each cell is one run. <span class="mtag">measured</span></p>
+<p class="legendline">Tejas’s report compared his runs with the counts from <a class="pub" style="--pub-light:#2a5fcb;--pub-dark:#8fb2ff" href="https://hadivafaii.github.io/results-diffusion-planning.html#first/distance" target="_blank" rel="noopener">Hadi's results page</a>. LeWM’s row gives the range across four checkpoints. Each other cell reports one run. <span class="mtag">measured</span></p>
 
-<p>At the nearest goals the order on Push-T is different. LeWM solves 47 to 49 of 50 tasks at 25 steps, and GPT-6.1-terra solves 17. Hadi also tested the trained methods outside their training distribution.</p>
+<p>At the nearest goals the order on Push-T is different. LeWM solves 47 to 49 of 50 tasks at 25 steps, and GPT-6.1-terra solves 17 of 50. Hadi also changed the goals, colours and objects at test time.</p>
 <ul>
-<li><b>A goal frame from another episode.</b> Every method fails on Push-T. On Cube the two CEM planners fail, and the video planner still solves the tasks.</li>
-<li><b>New colours.</b> On TwoRoom, LeWM falls to chance when the colour of the agent or of the background changes. The video planner stays near 100%. Diffusion Policy tolerates a new background and fails with a new agent colour. Utkarsh pointed out that a latent world model is supposed to ignore what does not matter for the task, and colour is such a thing.</li>
-<li><b>New shapes and sizes.</b> When an L or a Z replaces the T, or the T changes size, every method fails at 50 steps.</li>
-<li><b>T-Gate.</b> In this variant of Push-T a small disc blocks one of two gates in a wall, and the blocked gate lies on the shorter route. LeWM solves no task at any disc size. The video planner solves 128 of 200, and 57 when the disc is hidden from its input, so it uses the disc when it plans. A linear probe decodes which gate is blocked from LeWM's latent almost perfectly for two of three training seeds, and at chance for the third. LeWM often has the information and does not use it.</li>
+<li><b><a class="pub" style="--pub-light:#c2342c;--pub-dark:#ff8f86" href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/other-episode" target="_blank" rel="noopener">A goal frame from another episode</a>.</b> All four methods struggle on Push-T. On Cube the video planner still solves most tasks, while the two CEM planners solve few.</li>
+<li><b><a class="pub" style="--pub-light:#c2342c;--pub-dark:#ff8f86" href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/colours" target="_blank" rel="noopener">New colours</a>.</b> On TwoRoom, LeWM solves far fewer tasks when the colour of the agent or of the background changes. The video planner stays near 100%. Diffusion Policy tolerates a new background but struggles with a new agent colour. Utkarsh pointed out that a latent world model is supposed to ignore what does not matter for the task, and colour is such a thing.</li>
+<li><b><a class="pub" style="--pub-light:#c2342c;--pub-dark:#ff8f86" href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/objects" target="_blank" rel="noopener">New shapes and sizes</a>.</b> At 50 steps the planners struggle when an L or a Z replaces the T. Changing the size of the T also hurts performance.</li>
+<li><b><a class="pub" style="--pub-light:#2a5fcb;--pub-dark:#8fb2ff" href="https://hadivafaii.github.io/dataset-t-gate.html" target="_blank" rel="noopener">T-Gate</a>.</b> In this variant of Push-T the agent moves the T directly. A disc or a solid wall blocks the gate on the shorter route. LeWM solves no task at any disc size. The video planner solves 128 of 200 tasks when it can see the blocker and 57 of 200 when it cannot. The difference suggests that it uses the blocker when it plans. A simple linear classifier predicted which gate was blocked from LeWM’s features. It was almost perfect for two of three training seeds and at chance for the third. Even when the classifier could recover that information, the planner failed to act on it.</li>
 </ul>
 
-<p>Both presenters called their numbers preliminary. Tejas: <q>I got these just today</q>, and he does not fully trust them yet. Hadi has not examined the hyperparameters behind his results: <q>take any of this with grain of salt</q>.</p>
+<p>Both presenters called their numbers preliminary. Tejas said, <q>I got these just today</q>, and he did not fully trust them yet. Hadi cautioned that he had yet to examine the tuning behind his results. He asked the group to <q>take any of this with grain of salt</q>.</p>
 </section>
 
 <section>
 <h2 id="p1" data-toc="Problem 1 · A frontier model on Push-T and Cube"><span class="pn">Part III · Open problem 1 · raised by Tejas</span>5 Why a frontier model fails on Push-T and Cube</h2>
-<p class="lede">Tejas ran two frontier language models, GPT-6.1-terra and GPT-6-luna, on the four tasks with no training on them. They solve TwoRoom and Reacher and fail on Push-T and Cube.</p>
+<p class="lede">Tejas ran two frontier language models, GPT-6.1-terra and GPT-6-luna, on the four tasks with no training on them. They did well on TwoRoom and Reacher and struggled on Push-T and Cube.</p>
 
-<p>He tried four settings. In the first, the model sees the current frame, the goal frame and the frame from its previous call, and it returns the next ten actions. The second adds four short demonstrations. In the third the model writes a controller as code, and in the fourth it writes a small network and trains it. Tejas's summary was that the settings succeed and fail together, task by task. He takes the first setting as the one to study for now.</p>
+<p>Tejas tried four settings. In the first, the model sees the current frame, the goal frame and the frame from its previous call, and it returns the next ten actions. The second adds four short demonstrations. In the third the model writes a controller as code, and in the fourth it writes a small network and trains it. Tejas's summary was that the settings succeed and fail together, task by task. He takes the first setting as the one to study for now.</p>
 
-<p>His main caveat is the prompt. He said that <q>the capabilities of these models are heavily dependent on what information you prompt them with</q>. The Cube prompt did not say which way each axis points. He added that during the meeting, and the counts changed by at most one. For Push-T he suspects that the model mishandles contact with the block, and he does not know whether describing contact in the prompt would be cheating.</p>
+<div class="cards">
+<div class="paper voice"><h4>Tejas</h4>
+<p>Tejas cautioned that <q>the capabilities of these models are heavily dependent on what information you prompt them with</q>. The Cube prompt did not say which way each axis points. He added that during the meeting, and the counts changed by at most one. For Push-T he suspects that the model mishandles contact with the block, and he does not know whether describing contact in the prompt would be cheating.</p></div>
+<div class="paper voice"><h4>Utkarsh</h4>
+<p>Utkarsh expected the result on Reacher because two lines of code can solve it. A goal 25 steps away on Push-T needs only a short, simple motion, and he expected a frontier model to manage it. He said, <q>I would expect it to have just worked.</q></p></div>
+<div class="paper voice"><h4>Hadi</h4>
+<p>Hadi asked how papers on frontier models keep such tests from depending on the prompt. Utkarsh answered that most are not careful about it. They state what they did, and people who know the models suggest better prompts. The three agreed to try a few reasonable prompts and keep a record of each.</p></div>
+</div>
 
-<p>Utkarsh was surprised by Push-T. Reacher, he said, needs no reasoning, because two lines of code solve it. A goal 25 steps away on Push-T needs only a short, simple motion, and he expected a frontier model to manage it: <q>I would expect it to have just worked.</q></p>
+<p>Tejas found a benchmark that tests frontier models in a similar way. <a class="pl" href="https://arxiv.org/abs/2609.39507" target="_blank" rel="noopener">LIBERO-Agent</a> lets an agent inspect observations and send low-level actions to a simulated robot arm. On short tasks, GPT-6 Astra succeeds on every easy task and on 40% of the hard ones. Its overall score is 45 out of 100. Each of the six other agents scores below 20 (<a class="pl" href="https://arxiv.org/html/2609.39507v1#S4.T1" target="_blank" rel="noopener">Table 1</a>). The benchmark uses a prompt similar to the one Tejas tried. He said, <q>It's very surprising to me that it can do this well at Libero but struggle with the [cube].</q> His runs used GPT-6.1-terra, a different model. He will try GPT-6 Astra himself, then send the final prompts to Hadi, who runs the full set through the API.</p>
 
-<p>Hadi asked how papers on frontier models keep such tests from depending on the prompt. Utkarsh answered that most are not careful about it. They state what they did, and people who know the models suggest better prompts. The three agreed to do the same: try a few reasonable prompts and keep a record of each.</p>
-
-<p>During the meeting Tejas found a benchmark that tests frontier models in a similar way. <a href="https://arxiv.org/abs/2609.39507" target="_blank" rel="noopener">LIBERO-Agent</a> lets an agent inspect observations and send low-level actions to a simulated robot arm. GPT-6 Astra succeeds on every easy short-horizon task and on 40% of the hard ones, and its overall score is 45 of 100. Each of the other six agents scores below 20. The benchmark's prompt is of the same kind as his, which makes the Cube result harder to explain: <q>It's very surprising to me that it can do this well at Libero but struggle with the [cube].</q> His runs used GPT-6.1-terra, a different model. He will try GPT-6 Astra himself, then send the final prompts to Hadi, who runs the full set through the API.</p>
-
-<p>Utkarsh added a control. If a model fails with no training, readers will ask what happens after fine-tuning, so the paper should report both: <q>you should absolutely try to do before and after fine tuning</q>. Hadi proposed an open model and a light fine-tuning method such as LoRA. If the open model still fails after fine-tuning, the failure points to the architecture more than to missing training data. His example was <a href="https://arxiv.org/abs/2505.24867" target="_blank" rel="noopener">Time Blindness</a>, in which video-language models could not see shapes that exist only in the motion of noise. Utkarsh doubted that the result holds for current models. Nobody took on the fine-tuning runs.</p>
+<p>Utkarsh added a control. If a model fails with no training, readers will ask what happens after fine-tuning, so Utkarsh suggested that <q>you should absolutely try to do before and after fine tuning</q>. Hadi proposed adapting an open model with low-rank adaptation (LoRA), which trains a small set of extra weights. In his view, a failure after fine-tuning would give more reason to suspect the architecture. Hadi’s example was <a class="pl" href="https://arxiv.org/abs/2505.24867" target="_blank" rel="noopener">Time Blindness</a>, in which video-language models could not see shapes that exist only in the motion of noise. Utkarsh doubted that the result holds for current models. The group left the fine-tuning runs unassigned.</p>
 </section>
 
 <section>
 <h2 id="p2" data-toc="Problem 2 · Search or representation"><span class="pn">Part III · Open problem 2 · raised by Hadi</span>6 Whether the search or the representation limits latent world models</h2>
-<p class="lede">LeWM and the diffusion world model run the same search, CEM, over different latents. Both fail at far goals and at goals from another episode, where the video planner and Diffusion Policy mostly succeed. The meeting discussed which part is at fault: the search, its cost, or the latents.</p>
+<p class="lede">LeWM and the diffusion world model both use CEM. At 100 steps the video planner and Diffusion Policy beat both search planners on Push-T, TwoRoom and Cube. Reacher is an exception for Diffusion Policy, which solves just 2 of 50 tasks.</p>
+<p>The search might miss good plans, the cost might rank them poorly, or the representation might lose information the planner needs.</p>
 
-<p>Hadi's explanation starts from the cost. CEM scores an action sequence by the squared distance between the predicted final latent and the latent of the goal. That distance follows progress toward the goal only if the latent space is flat. LeWM's is curved, so the score misleads the search when the goal is far. Utkarsh drew a different conclusion from the same fact: <q>But then your representation is bad.</q> Hadi agreed that the cost and the latents do not fit each other, and that one can blame any of the three parts. When Utkarsh asked whether LeWM's forward prediction fails or its search, Hadi answered: <q>The search is bad. I'm pretty sure of that at this point.</q></p>
+<div class="cards">
+<div class="paper voice"><h4>Hadi</h4>
+<p>Hadi suggested that LeWM’s representation might bring two states close together even when the agent needs many steps to travel between them. In that case, a low cost can mislead the search. When Utkarsh asked whether LeWM's forward prediction fails or its search, Hadi answered, <q>The search is bad. I'm pretty sure of that at this point.</q></p>
+<p>Hadi suspected that features learned by prediction would suit CEM better than features learned by reconstruction. LeWM trains its predictor to minimise the same kind of squared distance it uses to score a plan.</p></div>
+<div class="paper voice"><h4>Utkarsh</h4>
+<p><q>But then your representation is bad.</q> Utkarsh suggested testing whether contrastive learning would give the search a better measure of progress along a route.</p></div>
+<div class="paper voice"><h4>Tejas</h4>
+<p>Tejas asked whether a generative model could replace CEM. Hadi suggested a policy that generates actions directly.</p></div>
+</div>
 
-<p>The diffusion world model does worse than LeWM under the same search. Hadi takes this to mean that latents trained by prediction suit CEM better than latents trained by reconstruction. LeWM's predictor is trained with a squared-distance loss, which imposes some of the geometry that the cost assumes.</p>
+<p>The two planners also score plans differently. LeWM uses feature distance and the diffusion world model uses pixel error, so this comparison cannot isolate the effect of the representation.</p>
+<p>In TwoRoom the agent moves in two dimensions, yet LeWM solves only 6 to 11 of 50 tasks at 100 steps. Hadi suspected that SIGReg, a training penalty that encourages the features to follow a standard Gaussian distribution, might distort the geometry. He pictured a two-dimensional sheet folding over itself in a space of 256 dimensions. In that example, a straight line can cut across several folds.</p>
+<p class="status"><b>Model details, Dec 12.</b> Hadi used 256 dimensions in his example. The <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/lewm" target="_blank" rel="noopener">LeWM checkpoint</a> uses 192 features.</p>
 
-<p>TwoRoom shows the problem in its simplest form. The data are two-dimensional, yet LeWM solves only 6 to 11 of 50 tasks at 100 steps. Hadi's leading hypothesis blames SIGReg, the regularizer that pushes LeWM's embeddings toward an isotropic Gaussian in 256 dimensions. A two-dimensional sheet that has to fill that space rolls up, and straight-line distance through the roll no longer matches distance along the sheet.</p>
+<p>Hadi traced the use of CEM in this line of work to <a class="pl" href="https://arxiv.org/abs/1811.04551" target="_blank" rel="noopener">PlaNet</a>. He counted about ten papers in <a class="pub" style="--pub-light:#c2342c;--pub-dark:#ff8f86" href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c7" target="_blank" rel="noopener">his JEPA review</a> that identify the cost as a problem, and the paper can cite them. Their remedies regularize the latents or change the cost. One of them, <a class="pl" href="https://arxiv.org/abs/2610.25013" target="_blank" rel="noopener">Latent-Manifold</a>, builds a nearest-neighbour graph over the training latents and measures distance along the graph. Hadi said that the video planner still beats most of these remedies. Utkarsh asked whether planning on a graph scales to the tasks the group cares about, and Hadi called that open. Three alternatives to CEM came up. One is gradient descent on the action sequence. Another is model predictive path integral control (MPPI), which weights sampled action sequences by their cost. The third is the generative policy that Tejas and Hadi discussed.</p>
 
-<p>The weakness is known. CEM entered this literature with <a href="https://arxiv.org/abs/1811.04551" target="_blank" rel="noopener">PlaNet</a>, and most later work kept it. Hadi counted about ten papers in <a class="pub" style="--pub-light:#c2342c;--pub-dark:#ff8f86" href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c7" target="_blank" rel="noopener">his JEPA review</a> that identify the cost as a problem, and the paper can cite them. Their remedies regularize the latents or change the cost. One of them, <a href="https://arxiv.org/abs/2610.25013" target="_blank" rel="noopener">Latent-Manifold</a>, builds a nearest-neighbour graph over the training latents and measures distance along the graph. Hadi said that the video planner still beats most of these remedies. Utkarsh asked whether planning on a graph scales to the tasks the group cares about, and Hadi called that open. Three alternatives to CEM came up. One is gradient descent on the action sequence. Another is MPPI, a second sampling planner. Tejas suggested the third, a generative policy.</p>
+<p>The meeting settled on one experiment. If the latents are at fault, a representation with flatter geometry should plan better under the same CEM. Utkarsh proposed contrastive representations from Benjamin Eysenbach’s group. One likely reference is <a class="pl" href="https://arxiv.org/abs/2403.04082" target="_blank" rel="noopener">Inference via Interpolation</a>. As Utkarsh described them, interpolating between the latents of two states is enough to solve some manipulation tasks. Hadi proposed <a class="pl" href="https://arxiv.org/abs/2603.12231" target="_blank" rel="noopener">Temporal Straightening</a>, a regularizer that makes latent trajectories locally straight and improves the conditioning of the planning cost. Hadi will add both to the benchmark.</p>
 
-<p>The meeting settled on one experiment. If the latents are at fault, a representation with flatter geometry should plan better under the same CEM. Utkarsh proposed the contrastive representations of Benjamin Eysenbach's group (<a href="https://arxiv.org/abs/2403.04082" target="_blank" rel="noopener">Inference via Interpolation</a>). As Utkarsh described them, interpolating between the latents of two states is enough to solve some manipulation tasks. Hadi proposed <a href="https://arxiv.org/abs/2603.12231" target="_blank" rel="noopener">Temporal Straightening</a>, a regularizer that makes latent trajectories locally straight and improves the conditioning of the planning cost. Hadi will add both to the benchmark.</p>
-
-<p>Utkarsh saw a larger point for the paper. He thinks it <q>possible that the entire subfield is stuck because they're married to cross entropy method</q>. He also asked what the alternative is for groups that follow Yann LeCun's design, in which a predictor rolls the latent forward and an optimizer plans over the predicted states: <q>which objective and what constraints?</q> Hadi added the kind of search to that list. The question stayed open.</p>
+<p>Utkarsh saw a larger point for the paper. He thinks it <q>possible that the entire subfield is stuck because they're married to cross entropy method</q>. He also asked what the alternative is for groups that follow Yann LeCun's design, in which a predictor rolls the latent forward and an optimizer plans over the predicted states. He asked, <q>which objective and what constraints?</q> Hadi added the kind of search to that list. The question stayed open.</p>
 </section>
 
 <section>
 <h2 id="p3" data-toc="Problem 3 · Tasks and step budgets"><span class="pn">Part III · Open problem 3 · raised by Utkarsh</span>7 Which tasks and step budgets make the comparison fair</h2>
-<p class="lede">Push-T, TwoRoom, Reacher and Cube appear in about 90 of the 130 papers in <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de/c4" target="_blank" rel="noopener">Hadi's JEPA review</a>. Utkarsh raised the objection that an outside reader would make: the four tasks may be too artificial, and too far from the data that frontier models and video models are trained on.</p>
+<p class="lede">Of the 134 papers in <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de/c3" target="_blank" rel="noopener">Hadi’s JEPA review</a>, 90 use Push-T and 55 use all four tasks. Utkarsh worried that these tasks might differ too much from the training data of frontier models and video models.</p>
 
-<p>The answer is to add a few realistic robotics datasets. Utkarsh named <a href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">LIBERO</a>, a simulated suite of manipulation tasks for a robot arm with a gripper, because a frontier model should do reasonable things there. RoboDojo is a second candidate. Hadi's criterion is that others have already published frontier-model results on a dataset, so that the paper can borrow numbers or check its own. Utkarsh will rank the candidates on the <a class="pub" data-todo-label="datasets page" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de" target="_blank" rel="noopener">datasets page of the JEPA review</a>.</p>
+<p>Utkarsh proposed adding <a class="pl" href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">LIBERO</a>, a suite of simulated tasks for a robot arm with a gripper. He expected a frontier model to do well there. Hadi suggested <a class="pl" href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener">RoboDojo</a> as a second candidate. Hadi's criterion is that others have already published frontier-model results on a dataset, so that the paper can borrow numbers or check its own. Utkarsh will rank the candidates on the <a class="pub" data-todo-label="datasets page" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de" target="_blank" rel="noopener">datasets page of the JEPA review</a>.</p>
 
-<p>Published numbers are hard to compare, and the three ran into an example. Papers report <a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π0.5</a>, a VLA, on LIBERO only after fine-tuning it on LIBERO. Its released checkpoint for LIBERO is fine-tuned too, and the only figure they found without fine-tuning was a post that claims 0%. For Hadi this is where the paper adds value: every method gets the same training data and the same evaluation.</p>
+<p>Published numbers are hard to compare, and the three ran into an example. The group found LIBERO scores for <a class="pl" href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π0.5</a>, a VLA, after fine-tuning on LIBERO. The released LIBERO checkpoint also includes that training. The only figure the group found for the model before fine-tuning was an unverified claim of 0% in a post. Hadi wanted the paper to make the training conditions explicit and evaluate every method the same way.</p>
 
-<p>The step budget is the second issue. Today every method gets twice the goal distance, so 200 steps for a goal 100 steps ahead. Utkarsh does not expect a frontier model to be as efficient as the human demonstrators, and he wants to see what happens with ten times the steps. Hadi proposed budgets of 1, 1.5, 2, 5, 10 and 100 times the goal distance for every method. If GPT-6 Astra catches up at a generous budget, the paper can say that it solves the task and is not yet efficient. The runs will record the time a frontier model spends per step, and the paper will not compare it. Utkarsh expects that a large model that works can later be distilled into a fast one.</p>
+<div class="cards">
+<div class="paper voice"><h4>Utkarsh</h4>
+<p>The initial comparison allowed 200 steps for a goal 100 steps ahead. Utkarsh does not expect a frontier model to be as efficient as the human demonstrators, and he wants to see what happens with ten times the steps.</p></div>
+<div class="paper voice"><h4>Hadi</h4>
+<p>Hadi proposed budgets of 1, 1.5, 2, 5, 10 and 100 times the goal distance for every method. If GPT-6 Astra catches up at a generous budget, the paper can say that it solves the task and is not yet efficient. The group will record time per step but leave it out of the comparison. Utkarsh expects that a smaller, faster model could learn to imitate a successful large model.</p></div>
+<div class="paper voice"><h4>Tejas</h4>
+<p>Tejas wanted a quick first round across several tasks before the group chose which comparisons to pursue.</p></div>
+</div>
 
-<p>Utkarsh also asked how long the tasks are in real time. Push-T has about 18,000 episodes of 50 to 250 steps, with a mean of 125, and nobody knew how many seconds 100 steps take. Hadi will add these statistics to the <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de/c4" target="_blank" rel="noopener">datasets page</a>.</p>
+<p>Utkarsh also asked how long the tasks are in real time. Push-T has about 18,000 episodes of 50 to 250 steps, with a mean of 125, and the group did not know how many seconds 100 steps take. Hadi will add these statistics to the <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de/c4" target="_blank" rel="noopener">datasets page</a>.</p>
 
-<p>The paper will also introduce harder tasks. Hadi already has goals from another episode, new colours, new shapes and sizes, and T-Gate. He will add a partially observable Push-T, in which the agent sees only a window around itself. He expects every method to drop to about 0% there, because the task needs a map of the arena that the agent builds from memory. Utkarsh (speaker inferred, the transcript splits the sentence between him and Tejas) proposed this as a framing for the paper: <q>giving world model people problems to solve</q>.</p>
+<p>The paper will also introduce harder tasks. Hadi already has goals from another episode, new colours, new shapes and sizes, and T-Gate. He will add a partially observable Push-T, in which the agent sees only a window around itself. He expects every method to drop to about 0% there, because the task needs a map of the arena that the agent builds from memory. Utkarsh appears to have suggested framing the paper as <q>giving world model people problems to solve</q>. The transcript splits that sentence between Tejas and Utkarsh, so the attribution is uncertain.</p>
 
-<p>A last point concerns the training data, which consists of expert demonstrations for every model here. Hadi cited <a href="https://arxiv.org/abs/2610.26844" target="_blank" rel="noopener">AnyGoal</a>. As he described it, expert trajectories let a model ignore the action much of the time, and such a model fails on goals that combine familiar states and actions in ways the experts never did. Utkarsh said that the same problem is well known for video world models trained on human data. People never try to punch through a table, so the model has never seen that action fail, and it cannot predict what happens when a robot's policy tries it. He will look for a paper that documents this. Hadi wants to take up the problem through exploration, after this paper.</p>
+<p>The group also discussed the limits of expert demonstrations in Push-T and Cube. Hadi cited <a class="pl" href="https://arxiv.org/abs/2610.26844" target="_blank" rel="noopener">AnyGoal</a>. Hadi argued that a model can often ignore the action when it learns from expert demonstrations. It may then struggle with goals that require unfamiliar combinations of known states and actions. Utkarsh said that the same problem is well known for video world models trained on human data. People never try to punch through a table, so the model has never seen that action fail, and it cannot predict what happens when a robot's policy tries it. He will look for a paper that documents this. Hadi wants to take up the problem through exploration, after this paper.</p>
 </section>
 
 <section>
-<h2 id="p4" data-toc="Problem 4 · Controls for the video planner"><span class="pn">Part III · Open problem 4 · raised by Tejas and Hadi</span>8 Which controls the video planner's lead still needs</h2>
-<p class="lede">The video planner did better than Hadi and Utkarsh expected. Utkarsh: <q>Video planner is doing way better than I thought.</q> Before the paper can claim that it beats LeWM, the comparison needs a matched parameter count, a look at the planner's own failures, and an explanation for a fine-tuning experiment that went wrong.</p>
+<h2 id="p4" data-toc="Problem 4 · Controls for the video planner"><span class="pn">Part III · Open problem 4 · raised by Tejas and Hadi</span>8 Model size and errors in generated video</h2>
+<p class="lede">The video planner did better than Hadi and Utkarsh expected. The group wanted to compare models of the same size and understand where the generated video went wrong.</p>
 
-<p>Tejas asked whether the parameter counts match, and they do not. The video planner's denoiser has about 60 million parameters, and it solves more tasks as it grows. LeWM runs from its published checkpoints of 15 million parameters, whose hyperparameters its authors tuned thoroughly. Hadi will first reproduce those checkpoints and then enlarge LeWM's transformer. He called this control very important.</p>
+<div class="cards">
+<div class="paper voice"><h4>Tejas</h4>
+<p>Tejas asked whether the models had the same number of parameters. The network that removes noise from the video has about 60 million parameters. The video planner solves more distant goals as this network grows.</p></div>
+<div class="paper voice"><h4>Hadi</h4>
+<p>Hadi used the published LeWM checkpoints. He cited the authors’ estimate of 15 million parameters and their extensive tuning. Hadi will first reproduce those checkpoints and then enlarge LeWM's transformer.</p>
+<p>The video planner sometimes turns the T-shaped block into an L in the frames it generates. The inverse-dynamics model then has to infer actions from those frames. Hadi trained his own autoencoder. He plans to try a pretrained one, such as the autoencoder of the Wan video model.</p></div>
+<div class="paper voice"><h4>Utkarsh</h4>
+<p><q>Video planner is doing way better than I thought.</q> Utkarsh recognized a known weakness of the autoencoder that compresses the frames. He suggested more data, a larger diffusion model and better features.</p></div>
+</div>
 
-<p>The video planner has failures of its own. Its generated frames sometimes deform the T-shaped block into an L, and the inverse-dynamics model has to recover actions from such frames. Utkarsh recognized a known weakness of the autoencoder that compresses the frames. He listed the usual remedies: more data, a larger diffusion model and better latents. Hadi trained his own autoencoder. He plans to try a pretrained one, such as the autoencoder of the Wan video model.</p>
-
-<p>Hadi also tried to make the planner's long rollouts more reliable with <b><a href="https://arxiv.org/abs/2506.08009" target="_blank" rel="noopener">self-forcing</a></b>, which fine-tunes a video model on frames that it generated itself, so that training matches the way the model is used. The result was negative. The planner solved fewer tasks as the number of self-generated steps grew, and its prediction error was already worse with one such step than with none. Utkarsh and Tejas went through the algorithm on screen and found the procedure reasonable. Utkarsh asked whether the loss includes the distribution-matching term of the original method, and Hadi's version appears to use a plain flow-matching regression. Hadi suspects a mistake in his implementation or in his understanding of the method. Utkarsh will go through the write-up.</p>
+<p>Hadi also showed a fine-tuning experiment that he described as self-forcing on the video planner. After even one block of generated frames in training, the model made larger prediction errors. Hadi suspected a mistake in his code or his understanding of the method. Utkarsh and Tejas checked the procedure on screen. Utkarsh asked whether the loss included the distribution-matching term in <a class="pl" href="https://arxiv.org/abs/2506.08009" target="_blank" rel="noopener">Self Forcing</a> and offered to review the write-up.</p>
+<p class="status"><b>Experiment records, Dec 12.</b> The <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/results-diffusion-planning.html#limits/no-fix" target="_blank" rel="noopener">rollout experiments</a> used the diffusion world model. In the test the group discussed, the model learned to predict the next real frame from its own generated frames. Planning success fell after two or more blocks of generated frames in training. A separate run used Self Forcing with a teacher model and achieved about the same planning success as the teacher.</p>
 </section>
 
 <section>
 <h2 id="papers"><span class="pn">Part IV · Record</span>9 Papers mentioned</h2>
-<p class="lede">Each row gives the paper, what it shows in one sentence, and where it came up.</p>
-<div class="tblwrap"><table class="tbl stack idx"><thead><tr><th>Paper</th><th>What it shows</th><th>Came up in</th></tr></thead><tbody>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a><span class="au">Maes et al., 2026</span></td><td data-h="What it shows">A JEPA world model trained end to end from pixels, with a loss that predicts the next embedding and a regularizer on the latents.</td><td class="lk" data-h="Came up in"><a href="#results">The results</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a><span class="au">Chi et al., 2023</span></td><td data-h="What it shows">A robot policy that generates actions with a diffusion model.</td><td class="lk" data-h="Came up in"><a href="#results">The results</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2609.39507" target="_blank" rel="noopener">LIBERO-Agent</a><span class="au">Diao et al., 2026</span></td><td data-h="What it shows">A benchmark in which general-purpose agents inspect observations and send low-level actions to a simulated robot. The agents do well on perception and easy short tasks and much worse on hard and long ones.</td><td class="lk" data-h="Came up in"><a href="#p1">Problem 1</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2505.24867" target="_blank" rel="noopener">Time Blindness</a><span class="au">Upadhyay et al., 2025</span></td><td data-h="What it shows">Humans recognize shapes and text encoded only in the timing of noise-like frames with over 98% accuracy, and the video-language models tested reach 0%.</td><td class="lk" data-h="Came up in"><a href="#p1">Problem 1</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/1811.04551" target="_blank" rel="noopener">PlaNet</a><span class="au">Hafner et al., 2018</span></td><td data-h="What it shows">A latent dynamics model learned from pixels that plans with the cross-entropy method.</td><td class="lk" data-h="Came up in"><a href="#p2">Problem 2</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2610.25013" target="_blank" rel="noopener">Latent-Manifold</a><span class="au">You et al., 2026</span></td><td data-h="What it shows">LeWM's Euclidean cost traps the planner far from the goal. Shortest-path distance on a nearest-neighbour graph over the training latents improves planning with no retraining.</td><td class="lk" data-h="Came up in"><a href="#p2">Problem 2</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2403.04082" target="_blank" rel="noopener">Inference via Interpolation</a><span class="au">Eysenbach et al., 2024</span></td><td data-h="What it shows">Representations from temporal contrastive learning follow a Gauss-Markov chain, and in one special case planning amounts to interpolating between them. Utkarsh posted two papers by this group in the chat. This is probably one of them.</td><td class="lk" data-h="Came up in"><a href="#p2">Problem 2</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2603.12231" target="_blank" rel="noopener">Temporal Straightening</a><span class="au">Wang et al., 2026</span></td><td data-h="What it shows">A curvature regularizer straightens the latent trajectories of a JEPA world model, which improves the conditioning of the planning objective and the success of gradient-based planning.</td><td class="lk" data-h="Came up in"><a href="#p2">Problem 2</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">LIBERO</a><span class="au">Liu et al., 2023</span></td><td data-h="What it shows">A simulated benchmark of manipulation tasks for a robot arm, built to study knowledge transfer in lifelong robot learning.</td><td class="lk" data-h="Came up in"><a href="#p3">Problem 3</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π0.5</a><span class="au">Physical Intelligence, 2025</span></td><td data-h="What it shows">A vision-language-action model co-trained on data from several robots and from the web, tested on household tasks in homes it has not seen.</td><td class="lk" data-h="Came up in"><a href="#p3">Problem 3</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2610.26844" target="_blank" rel="noopener">AnyGoal</a><span class="au">Nam et al., 2026</span></td><td data-h="What it shows">A benchmark of goal-shifted task variants. Each state factor and action stays within the training support, and their combinations are rare in expert trajectories.</td><td class="lk" data-h="Came up in"><a href="#p3">Problem 3</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a href="https://arxiv.org/abs/2506.08009" target="_blank" rel="noopener">Self Forcing</a><span class="au">Huang et al., 2025</span></td><td data-h="What it shows">Trains an autoregressive video diffusion model on its own rollouts, to close the gap between training and use.</td><td class="lk" data-h="Came up in"><a href="#p4">Problem 4</a></td></tr>
+<p class="lede">The last column links each paper to the discussion that prompted the reference.</p>
+<div class="tblwrap"><table class="tbl stack idx" aria-labelledby="papers"><thead><tr><th scope="col">Paper</th><th scope="col">What it shows</th><th scope="col">Discussion</th></tr></thead><tbody>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a><span class="au">Maes et al., 2026</span></th><td data-h="What it shows">A JEPA world model trained end to end from pixels, with a loss that predicts the next embedding and a regularizer on the latents.</td><td class="lk" data-h="Discussion"><a href="#results">The results</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a><span class="au">Chi et al., 2023</span></th><td data-h="What it shows">A robot policy that generates actions with a diffusion model.</td><td class="lk" data-h="Discussion"><a href="#results">The results</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2609.39507" target="_blank" rel="noopener">LIBERO-Agent</a><span class="au">Diao et al., 2026</span></th><td data-h="What it shows">A benchmark in which general-purpose agents inspect observations and send low-level actions to a simulated robot. The agents do well on perception and easy short tasks and much worse on hard and long ones.</td><td class="lk" data-h="Discussion"><a href="#p1">Problem 1</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2505.24867" target="_blank" rel="noopener">Time Blindness</a><span class="au">Upadhyay et al., 2025</span></th><td data-h="What it shows">Humans recognize shapes and text encoded only in the timing of noise-like frames with over 98% accuracy, and the video-language models tested reach 0%.</td><td class="lk" data-h="Discussion"><a href="#p1">Problem 1</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/1811.04551" target="_blank" rel="noopener">PlaNet</a><span class="au">Hafner et al., 2018</span></th><td data-h="What it shows">A latent dynamics model learned from pixels that plans with the cross-entropy method.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2610.25013" target="_blank" rel="noopener">Latent-Manifold</a><span class="au">You et al., 2026</span></th><td data-h="What it shows">LeWM's Euclidean cost traps the planner far from the goal. Shortest-path distance on a nearest-neighbour graph over the training latents improves planning with no retraining.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2403.04082" target="_blank" rel="noopener">Inference via Interpolation</a><span class="au">Eysenbach et al., 2024</span></th><td data-h="What it shows">Representations from temporal contrastive learning follow a Gauss-Markov chain, and in one special case planning amounts to interpolating between them. Utkarsh posted two papers by this group in the chat. This is probably one of them.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2603.12231" target="_blank" rel="noopener">Temporal Straightening</a><span class="au">Wang et al., 2026</span></th><td data-h="What it shows">A curvature regularizer straightens the latent trajectories of a JEPA world model, which improves the conditioning of the planning objective and the success of gradient-based planning.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">LIBERO</a><span class="au">Liu et al., 2023</span></th><td data-h="What it shows">A simulated benchmark of manipulation tasks for a robot arm, built to study knowledge transfer in lifelong robot learning.</td><td class="lk" data-h="Discussion"><a href="#p3">Problem 3</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener">RoboDojo</a><span class="au">Chen et al., 2026</span></th><td data-h="What it shows">A benchmark for testing robot manipulation policies in simulation and on physical robots.</td><td class="lk" data-h="Discussion"><a href="#p3">Problem 3</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π0.5</a><span class="au">Physical Intelligence, 2025</span></th><td data-h="What it shows">A vision-language-action model co-trained on data from several robots and from the web, tested on household tasks in homes it has not seen.</td><td class="lk" data-h="Discussion"><a href="#p3">Problem 3</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2610.26844" target="_blank" rel="noopener">AnyGoal</a><span class="au">Nam et al., 2026</span></th><td data-h="What it shows">A benchmark of goal-shifted task variants. Each state factor and action stays within the training support, and their combinations are rare in expert trajectories.</td><td class="lk" data-h="Discussion"><a href="#p3">Problem 3</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2506.08009" target="_blank" rel="noopener">Self Forcing</a><span class="au">Huang et al., 2025</span></th><td data-h="What it shows">Trains an autoregressive video diffusion model on its own rollouts, to close the gap between training and use.</td><td class="lk" data-h="Discussion"><a href="#p4">Problem 4</a></td></tr>
 </tbody></table></div>
 </section>
 
-<details class="production-notes" id="method">
-<summary>How this page was made</summary>
-<p>An AI agent made this page on December 1, 2026, from the transcript of the meeting of November 29. Quotes are verbatim, with punctuation tidied. Square brackets mark a word that corrects a transcription error. Statements outside quotation marks are paraphrases. Nobody read the counts in <a href="#results">chapter 4</a> or the LIBERO-Agent scores aloud, so the page takes them from screenshots of the screens shared in the meeting. The agent checked every paper link against the title of the paper, and the descriptions in the paper table follow the abstracts.</p>
-<p>The page leaves out the opening conversation on cryptography and the passages that are not about research. It could not open the meeting's chat. The links posted there are therefore missing: the two papers on contrastive representations and the post on fine-tuning π0.5.</p>
-<p>The todo list holds the action items of the meeting. Each one is narrow enough for the week before the next meeting. Anyone who opens the page as a file can tick, change, add or remove a todo. Edits stay in the browser until Save writes the whole page out again, to the file on disk. On the published page the list is read-only.</p>
+<details class="production-notes" id="made">
+<summary><span id="method">How this page was made</span></summary>
+<p>An AI agent made this page on December 1, 2026, from the transcript of the meeting of November 29. Quotes are verbatim, with punctuation tidied. Square brackets mark a word that corrects a transcription error. The rest of the meeting account paraphrases the discussion. The comparison table in <a href="#results">chapter 4</a> and the LIBERO-Agent scores come from screenshots shared during the meeting. The agent checked every paper link against the title of the paper, and the paper table summarises the abstracts.</p>
+<p>On December 12, a second check compared the quotes with the transcript, the trained methods’ scores with the run records and the benchmark counts with the JEPA review. The dated notes distinguish the experiment records from the discussion.</p>
+<p>The summary omits the opening discussion of cryptography and unrelated conversation. The original agent could not access the meeting chat to confirm the two papers on contrastive representations or the post about fine-tuning π0.5.</p>
+<p>The list records the tasks for the week after the meeting. Anyone who opens the page as a file can tick, change, add or remove a todo. Edits stay in the browser until Save writes the whole page out again, to the file on disk. On the published page the list is read-only.</p>
 </details>
 </div>
 
 </main>
+</div>
+
+<a class="glossbtn" href="#glossary" title="Glossary: the terms that recur, each defined once" aria-label="Glossary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H12v15H6.5A1.5 1.5 0 0 0 5 20.5z"></path><path d="M19 5.5A1.5 1.5 0 0 0 17.5 4H12v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"></path></svg><span>Glossary</span></a>
+<div class="gloss-sheet" id="glossary" hidden="">
+<div class="gloss" role="dialog" aria-modal="true" aria-label="Glossary" tabindex="-1">
+<div class="gloss-head">
+<h1>Glossary</h1>
+<input id="gloss-filter" type="search" placeholder="Filter" aria-label="Filter the terms" autocomplete="off">
+<button type="button" class="gloss-close" data-close-overlay="" aria-label="Close the glossary">Close <span aria-hidden="true">✕</span></button>
+</div>
+<p class="gloss-intro">Select a term with a dotted underline to open its definition here.</p>
+<dl class="terms">
+<div class="term" id="g-autoencoder"><dt>Autoencoder</dt>
+<dd>An encoder turns an image into a smaller set of numbers. A decoder uses those numbers to reconstruct the image. The two networks learn together by comparing the reconstruction with the original.</dd></div>
+<div class="term" id="g-cem"><dt>CEM <small>cross-entropy method</small></dt>
+<dd>A search algorithm that samples candidate solutions and scores them. It fits a new sampling distribution to the best candidates and repeats. In planning, each candidate is a sequence of actions.</dd></div>
+<div class="term" id="g-contrastive"><dt>Contrastive learning</dt>
+<dd>A model learns to give related examples more similar representations than unrelated examples. For video, the training rule might pair frames taken close together in time.</dd></div>
+<div class="term" id="g-diffusion"><dt>Diffusion model</dt>
+<dd>A generative model that learns to reverse a process that adds noise to data. Starting from noise, the model can generate an image or an action sequence in a series of steps.</dd></div>
+<div class="term" id="g-frontier"><dt>Frontier model</dt>
+<dd>A large general-purpose model among the most capable available at a given time. Its ability to carry out a particular task depends in part on its training and the information in the prompt.</dd></div>
+<div class="term" id="g-distance"><dt>Goal distance</dt>
+<dd>In a recorded episode, the goal distance counts the steps between the starting frame and the goal frame. It measures how far ahead the goal lies in the recording. The agent may find a shorter route.</dd></div>
+<div class="term" id="g-jepa"><dt>JEPA <small>joint embedding predictive architecture</small></dt>
+<dd>An encoder turns observations into feature vectors. A predictor uses the features of one observation to estimate the features of another, such as a future video frame.</dd></div>
+<div class="term" id="g-latent"><dt>Latent space</dt>
+<dd>A model represents each observation as a point in a space of learned features. Nearby points have similar features, even when moving between the corresponding states takes many actions.</dd></div>
+<div class="term" id="g-lewm"><dt>LeWM <small>LeWorldModel</small></dt>
+<dd>A model that learns to predict features of future images from past images and proposed actions. Its planner compares predicted features with those of a goal image to choose an action sequence.</dd></div>
+<div class="term" id="g-pusht"><dt>Push-T</dt>
+<dd>A control task in which a pusher moves a T-shaped block across a surface. The pusher must make contact with the block to change its position or orientation.</dd></div>
+<div class="term" id="g-rollout"><dt>Rollout</dt>
+<dd>A sequence of states that results from taking actions in an environment or simulating them with a model. A model can predict several steps ahead by using its own predictions as inputs.</dd></div>
+<div class="term" id="g-budget"><dt>Step budget</dt>
+<dd>The maximum number of actions an agent may take to reach a goal. The trial ends once the agent reaches the goal or runs out of steps.</dd></div>
+<div class="term" id="g-straightening"><dt>Temporal straightening</dt>
+<dd>A training objective that encourages consecutive changes in a video’s features to point in similar directions. The sequence of features then traces a straighter path through the learned space.</dd></div>
+<div class="term" id="g-world-model"><dt>World model</dt>
+<dd>A model that predicts how an environment changes over time. An action-conditioned world model uses the current observation and a proposed action to predict what happens next.</dd></div>
+</dl>
+<p id="gloss-none" hidden="">No term matches the filter.</p>
+</div>
 </div>
 </div>
 <script type="application/json" id="page-data">
@@ -1029,7 +1212,7 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
  "kit": {
   "skill": "html-maker",
   "mode": "meeting summary",
-  "version": 1,
+  "version": 4,
   "transcript": "2026-11-29_hadi_utkarsh_tejas.txt"
  }
 }
@@ -1406,16 +1589,47 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
 })();
 
 
-/* What every long page does: highlight the current chapter in the side contents, and filter a
+/* What every page does: highlight the current chapter in the side contents, and filter a
    table from the search box above it. A page with a second filterable table calls
    kitFilter(boxId, tableId, countId) from its own script. */
 (function(){
   'use strict';
-  const links = Array.from(document.querySelectorAll('nav.toc a[href^="#"]'));
+  // A fragment can name the disclosure itself or a heading inside it.
+  function revealProductionNotes(target){
+    if(!target || !target.closest('details.production-notes')) return false;
+    let opened = false;
+    for(let box = target.closest('details'); box; box = box.parentElement.closest('details')){
+      if(!box.open){ box.open = true; opened = true; }
+    }
+    return opened;
+  }
+  window.kitRevealProductionNotes = revealProductionNotes;
+  function fragmentTarget(hash){
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch { return null; }
+  }
+  function revealHash(){
+    const target = fragmentTarget(location.hash);
+    if(revealProductionNotes(target)) target.scrollIntoView();
+  }
+  // Native file links can revisit the current fragment without a hashchange.
+  document.addEventListener('click', function(event){
+    const link = event.target.closest('a[href^="#"]');
+    if(link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey){
+      revealProductionNotes(fragmentTarget(link.hash));
+    }
+  });
+  window.addEventListener('hashchange', revealHash);
+  revealHash();
+
+  const links = Array.from(document.querySelectorAll('nav.toc ol a[href^="#"]'));
   const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
   function onScroll(){
     let cur = null;
-    for(const t of targets){ if(t.getBoundingClientRect().top < 120) cur = t; }
+    const atBottom = window.scrollY > 0 && Math.ceil(window.scrollY + innerHeight) >= document.documentElement.scrollHeight;
+    for(const t of targets){
+      if(t.getClientRects().length && (atBottom || t.getBoundingClientRect().top < 120)) cur = t;
+    }
     links.forEach(a => a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur.id));
   }
   document.addEventListener('scroll', onScroll, {passive: true});
@@ -1477,11 +1691,45 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* The glossary: the box at its top narrows the entries, and the entry that a link asked for is marked.
+   It runs on the glossary page of a review or a results summary and in the sheet of a meeting page. */
+(function(){
+  'use strict';
+  var box = document.getElementById('gloss-filter');
+  if(!box) return;
+  var none = document.getElementById('gloss-none');
+  var terms = Array.prototype.slice.call(document.querySelectorAll('.terms .term'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.gloss section.grp'));
+  function apply(){
+    var q = box.value.trim().toLowerCase(), n = 0;
+    terms.forEach(function(t){ var on = !q || t.textContent.toLowerCase().indexOf(q) >= 0; t.hidden = !on; if(on) n++; });
+    groups.forEach(function(g){ g.hidden = !g.querySelector('.term:not([hidden])'); });
+    if(none) none.hidden = n > 0;
+  }
+  box.addEventListener('input', apply);
+  /* The filter is cleared if it hides the entry that the address names. */
+  function mark(){
+    var el = null;
+    try{ el = document.getElementById(decodeURIComponent(location.hash.slice(1))); }catch(e){}
+    terms.forEach(function(t){ t.classList.remove('hit'); });
+    if(!el || !el.classList.contains('term')) return;
+    if(el.hidden){ box.value = ''; apply(); el.scrollIntoView(); }
+    el.classList.add('hit');
+  }
+  window.addEventListener('hashchange', mark);
+  mark();
+  window.kitGlossary = {mark: mark, reset: function(){ box.value = ''; apply(); }};
+})();
 
 
 /* Several tabs in one file: the meeting, and one tab of working notes per open problem (notes-N).
    A tab's own name selects it; any other anchor opens the tab that holds it. An element can list
-   its older names in data-alias, so that a link from before a rename still arrives. */
+   its older names in data-alias, so that a link from before a rename still arrives.
+
+   A page can also hold a glossary (scripts/meeting.py add-glossary): a sheet that opens over the tab
+   on screen, from the button at the bottom left (#glossary) or from a link to one of its entries
+   (#g-NAME). A click outside the sheet, its Close button, Escape or Back closes it, and the tab
+   under it stays where the reader left it. */
 (function(){
   'use strict';
   var tabs = Array.prototype.map.call(document.querySelectorAll('[data-panel]'), function(p){ return p.getAttribute('data-panel'); });
@@ -1501,44 +1749,75 @@ a[data-pub-panel^="notes-"]{--c:var(--doc-brain)}
       if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
-  // A fragment can name the disclosure itself or a heading inside it.
-  function revealProductionNotes(target){
-    if(!target || !target.closest('details.production-notes')) return false;
-    let opened = false;
-    for(let box = target.closest('details'); box; box = box.parentElement.closest('details')){
-      if(!box.open){ box.open = true; opened = true; }
+  var sheet = document.querySelector('.gloss-sheet');
+  var pushed = false, quiet = false, before = null;
+  function inSheet(id){ var el = id && document.getElementById(id); return !!(sheet && el && sheet.contains(el)); }
+  function sheetOpen(){ return !!sheet && !sheet.hidden; }
+  function openSheet(id){
+    var box = sheet.querySelector('.gloss');
+    if(sheet.hidden){
+      before = document.activeElement;
+      sheet.hidden = false;
+      document.documentElement.classList.add('gloss-open');
+      if(window.kitGlossary) window.kitGlossary.reset();
+      try{ box.focus({preventScroll: true}); }catch(e){}
     }
-    return opened;
+    if(window.kitGlossary) window.kitGlossary.mark();
+    // Opened from the button, the sheet starts at its top; opened from a term, at that term.
+    var el = id !== sheet.id ? document.getElementById(id) : null;
+    if(el) el.scrollIntoView(); else box.scrollTop = 0;
   }
-  window.kitRevealProductionNotes = revealProductionNotes;
-  function fragmentTarget(hash){
-    try { return document.getElementById(decodeURIComponent(hash.slice(1))); }
-    catch { return null; }
+  // byReader: a click outside the sheet, its Close button or Escape. Otherwise the address has changed already.
+  function closeSheet(byReader){
+    if(!sheetOpen()) return;
+    sheet.hidden = true;
+    document.documentElement.classList.remove('gloss-open');
+    if(before && before.focus){ try{ before.focus({preventScroll: true}); }catch(e){} }
+    before = null;
+    if(!byReader) return;
+    if(pushed){ pushed = false; quiet = true; history.back(); }
+    else{ try{ history.replaceState(null, '', '#' + document.body.getAttribute('data-tab')); }catch(e){} }
   }
-  function revealHash(){
-    const target = fragmentTarget(location.hash);
-    if(revealProductionNotes(target)) target.scrollIntoView();
-  }
-  // Native file links can revisit the current fragment without a hashchange.
-  document.addEventListener('click', function(event){
-    const link = event.target.closest('a[href^="#"]');
-    if(link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey){
-      revealProductionNotes(fragmentTarget(link.hash));
-    }
-  });
-  window.addEventListener('hashchange', revealHash);
-  revealHash();
-
   function route(){
     var id = decodeURIComponent(location.hash.slice(1));
     var old = /^[\w-]+$/.test(id) ? document.querySelector('[data-alias~="' + id + '"]') : null;
     if(old) id = old.getAttribute('data-panel') || old.id;
+    if(inSheet(id)){ openSheet(id); return; }       // the address of the glossary or of one of its entries
+    if(sheetOpen()){
+      // Back from the sheet: it closes, and the tab under it stays where the reader left it.
+      closeSheet(false);
+      pushed = false;
+      if(quiet || (tabOf(id) || tabs[0]) === document.body.getAttribute('data-tab')){ quiet = false; return; }
+    }
+    if(quiet){ quiet = false; return; }
     show(tabOf(id) || tabs[0]);
     if(tabs.indexOf(id) >= 0){ window.scrollTo(0, 0); return; }
     var el = id && document.getElementById(id);
-    if(el){ revealProductionNotes(el); el.scrollIntoView(); }
+    if(el){ window.kitRevealProductionNotes(el); el.scrollIntoView(); }
   }
   window.addEventListener('hashchange', route);
+  if(sheet){
+    document.addEventListener('click', function(e){
+      if(e.defaultPrevented || e.button) return;
+      var t = e.target;
+      if(t === sheet || (t.closest && t.closest('[data-close-overlay]'))){ e.preventDefault(); closeSheet(true); return; }
+      var a = t.closest ? t.closest('a[href^="#"]') : null;
+      if(!a) return;
+      var id = decodeURIComponent(a.getAttribute('href').slice(1));
+      if(!inSheet(id)){ if(sheetOpen()){ closeSheet(false); pushed = false; } return; }   // a link out of the sheet is followed
+      // A link to the glossary or to an entry: the address takes it, so that Back closes the sheet. An entry
+      // opened from another entry takes the place of the first in the history.
+      e.preventDefault();
+      try{
+        if(sheetOpen()) history.replaceState(null, '', '#' + id);
+        else if(location.hash !== '#' + id){ history.pushState(null, '', '#' + id); pushed = true; }
+      }catch(err){}
+      openSheet(id);
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && sheetOpen()){ e.preventDefault(); closeSheet(true); } });
+  }
+  // A page opened at the address of the glossary shows its first tab under the sheet.
+  if(inSheet(decodeURIComponent(location.hash.slice(1)))) show(tabs[0]);
   route();
   // The mark at the top of the side list leads to the top of the tab that is open, and leaves the address alone.
   var mark = document.querySelector('a.docmark');
