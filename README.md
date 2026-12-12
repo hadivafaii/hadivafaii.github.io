@@ -37,6 +37,7 @@ Hadi's workspaces.
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
+| [Clone-structured causal graph (CSCG): a tutorial](https://hadivafaii.github.io/tutorial-cscg.html) | How a clone-structured causal graph uses memory to tell identical observations apart, learn a map and plan a route. | Dec 12, 2026 | `proj-hsc/html/html-tutorial-cscg/site.html` |
 | [Generative world models and planners](https://hadivafaii.github.io/litrev-genwm.html) | 289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space. | Dec 12, 2026 | `proj-hsc/html/html-litrev-genwm/site.html` |
 | [JEPA world models that plan](https://hadivafaii.github.io/litrev-jepawm.html) | 134 papers from July to October 2026 on how joint-embedding world models are used for planning, where they fail, and how they are tested. | Dec 12, 2026 | `proj-hsc/html/html-jepa-marathon/site.html` |
 | [Planning with world models](https://hadivafaii.github.io/tutorial-planning.html) | Learn how planners use world models, try three interactive simulations and compare Push-T results across evaluation protocols. | Dec 12, 2026 | `proj-hsc/html/html-litrev-planning/site.html` |
