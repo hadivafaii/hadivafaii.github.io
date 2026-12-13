@@ -26,13 +26,6 @@ Hadi's workspaces.
 | [Diffusion against JEPA](https://hadivafaii.github.io/results-diffusion-planning.html) | Planning with video diffusion against planning with a JEPA world model, trained on the same data and scored by the same test: the final results. | Dec 12, 2026 | `proj-hsc/code/diffusion-planning/results/html-summary/site.html` |
 | [T-Gate introduction](https://hadivafaii.github.io/dataset-t-gate.html) | An introduction to the T-Gate dataset, a planning task in which one small visual detail decides which of two routes works: why it exists, how it was made, and what the first results say. | Dec 12, 2026 | `proj-hsc/code/diffusion-planning/results/html-tgate-intro/index.html` |
 
-**Meeting summaries**
-
-| Page | What it is | Last changed | Source |
-|---|---|---|---|
-| [Sunday research meeting, Nov 22, 2026](https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas.html) | Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said. | Dec 12, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-22_hadi_utkarsh_tejas.html` |
-| [Sunday research meeting, Nov 29, 2026](https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html) | Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said. | Dec 12, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-29_hadi_utkarsh_tejas.html` |
-
 **Literature reviews**
 
 | Page | What it is | Last changed | Source |
@@ -41,6 +34,13 @@ Hadi's workspaces.
 | [Generative world models and planners](https://hadivafaii.github.io/litrev-genwm.html) | 289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space. | Dec 12, 2026 | `proj-hsc/html/html-litrev-genwm/site.html` |
 | [JEPA world models that plan](https://hadivafaii.github.io/litrev-jepawm.html) | 134 papers from July to October 2026 on how joint-embedding world models are used for planning, where they fail, and how they are tested. | Dec 12, 2026 | `proj-hsc/html/html-jepa-marathon/site.html` |
 | [Planning with world models](https://hadivafaii.github.io/tutorial-planning.html) | Learn how planners use world models, try three interactive simulations and compare Push-T results across evaluation protocols. | Dec 12, 2026 | `proj-hsc/html/html-litrev-planning/site.html` |
+
+**Meeting summaries**
+
+| Page | What it is | Last changed | Source |
+|---|---|---|---|
+| [Sunday research meeting, Nov 22, 2026](https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas.html) | Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said. | Dec 12, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-22_hadi_utkarsh_tejas.html` |
+| [Sunday research meeting, Nov 29, 2026](https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html) | Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said. | Dec 12, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-29_hadi_utkarsh_tejas.html` |
 <!-- /pages -->
 
 ## Commands
