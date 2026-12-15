@@ -655,7 +655,7 @@ html.gloss-open{overflow:hidden}
   .gloss-sheet .gloss{--edge:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));width:calc(100vw - 14px);height:calc(100vh - 130px - 2 * var(--edge));height:calc(100dvh - 130px - 2 * var(--edge));border-radius:12px}
 }
 @media print{.gloss-sheet{display:none!important}}
-.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
+dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
 .mtag{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fwd);border:1px solid var(--fwd);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
@@ -687,11 +687,11 @@ html.gloss-open{overflow:hidden}
 @media print{.glossbtn{display:none}}
 a.gl{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--faint);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
 a.gl:hover{text-decoration-style:solid;text-decoration-color:var(--doc)}
-h1 a.gl,h2 a.gl,h3 a.gl,figcaption b.fn a.gl{text-decoration:none;cursor:inherit}
+a.gl[data-repeat]:not(:hover,:focus-visible){text-decoration-color:color-mix(in srgb,var(--faint) 42%,transparent);text-decoration-thickness:1px}
 /* Each order has an independent Contents column beside the definitions. */
 main.gloss{max-width:none;margin:0;padding:0 24px 70px}
 body:has(>main.gloss)::before{display:none}
-.gloss-ready{--term-accent:var(--doc,var(--accent));--rule:color-mix(in srgb,var(--fg) 13%,var(--bg));--quiet:color-mix(in srgb,var(--fg) 78%,var(--bg));--wash:color-mix(in srgb,var(--fg) 5%,var(--bg));display:flex;flex-direction:column;container-type:inline-size}
+.gloss-ready{position:relative;--term-accent:var(--doc,var(--accent));--rule:color-mix(in srgb,var(--fg) 13%,var(--bg));--quiet:color-mix(in srgb,var(--fg) 78%,var(--bg));--wash:color-mix(in srgb,var(--fg) 5%,var(--bg));display:flex;flex-direction:column;container-type:inline-size}
 main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dvh}
 .gloss-head{display:flex;align-items:center;gap:14px;padding:16px 22px 16px 28px;border-bottom:1px solid var(--rule);font:500 13px/1.35 var(--font-ui)}
 .gloss-head :is(h1,h2){border:0;color:var(--fg);font:700 28px/1.18 var(--font-body);margin:0;padding:0;letter-spacing:-.6px}
@@ -757,7 +757,17 @@ main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dv
 .gloss .term.hit::before,.gloss .term.hit + .term::before{display:none}
 .gloss .term dt{font:700 20px/1.35 var(--font-body);width:fit-content;max-width:100%}
 .gloss .term dt small{font:400 13px/1.4 var(--font-ui);color:var(--muted);margin-left:6px}
-.gloss .term dd{margin:5px 0 0;font:400 17.5px/1.53 var(--font-body)}
+.gloss .term dd{margin:5px 0 0;font:400 17.5px/1.53 var(--font-body);grid-column:1/-1;min-width:0}
+/* The number shares the title row. A long name wraps without narrowing the definition. */
+.gloss .term:has(> .gloss-mentions):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
+.gloss-mentions{position:relative;min-width:36px;appearance:none;border:0;background:none;padding:0;cursor:pointer;text-align:right;color:var(--muted);font:italic 400 17px/27px var(--font-body);font-variant-numeric:tabular-nums}
+.gloss-mentions::before{content:"";position:absolute;inset:-8px -5px}
+.gloss-mentions:is(:hover,[aria-expanded=true]){color:var(--term-accent)}
+.gloss-breakdown{position:absolute;z-index:20;width:min(263px,calc(100% - 16px));overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:13px 15px;border-radius:11px;border:1px solid var(--rule);box-shadow:0 6px 22px light-dark(#141b3230,#0006);background:var(--card);color:var(--fg);font:425 12.5px/1.36 var(--font-ui);font-variant-numeric:tabular-nums}
+.gloss-breakdown strong{display:block;font-size:13px;font-weight:600;padding-bottom:8px;margin-bottom:7px;border-bottom:1px solid var(--rule)}
+.gloss-breakdown-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:9px;padding:3px 0}
+.gloss-breakdown-dot{width:7px;height:7px;border-radius:50%}
+.gloss-breakdown-value{font-weight:550}
 .gloss .term dd p{margin:.45em 0 0}
 .gloss .term dd .more{font:450 12.5px/1.5 var(--font-ui);margin:10px 0 0;color:var(--muted)}
 .gloss .term .more a{text-underline-offset:3px}
@@ -806,7 +816,7 @@ main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dv
 @media print{
   main.gloss-ready,:root:not(.in-site) main.gloss-ready{height:auto}
   .gloss-list{overflow:visible}
-  .gloss-head,.gloss-index{display:none}
+  .gloss-head,.gloss-index,.gloss-breakdown{display:none}
 }
 
 /* A comparison table across papers (references/style.md): results aligned under grouped column heads, one row
@@ -835,6 +845,48 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
   html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
   .layout > main > .sitenav,.layout > main > header > .sitenav{margin-left:calc(48px + env(safe-area-inset-left,0px))}
 }
+
+/* Copy a link in the margin. Keep a continuous hit area from the label to
+   the icon, without putting controls inside a link, caption or summary. */
+button.kit-copy-link{
+  position:absolute;z-index:5;transform:translate(-100%,-50%);box-sizing:border-box;
+  width:38px;height:36px;display:grid;place-items:center;padding:0;margin:0;
+  color:var(--doc,var(--accent));border:0;border-radius:8px;background:none;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .13s
+}
+.kit-copy-link svg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button.kit-copy-link:is(.near,.arrived,.copied,:hover,:focus-visible){opacity:1}
+button.kit-copy-link:is(:hover,:focus-visible,.copied){background:color-mix(in srgb,currentColor 10%,transparent)}
+button.kit-copy-link:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.kit-link-status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:9px;font:550 13px/1.4 var(--font-ui)}
+.kit-link-status:empty{display:none}
+.kit-number{color:var(--fg);font-weight:650}
+figure:is(.map,.ga) .kit-number,figure.map figcaption b.fn{color:var(--doc,var(--accent))}
+/* Keep the full caption beside its button as a wide table scrolls underneath. */
+.tblwrap:has(> table > caption.kit-link-label){container-type:inline-size}
+.tblwrap > table > caption.kit-link-label{position:sticky;left:0;max-width:100cqi}
+table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);padding-bottom:.55em;color:var(--muted);text-wrap:pretty}
+.tbl caption .fn{color:var(--fg)}
+.kit-wash{position:absolute;pointer-events:none;z-index:4;opacity:.16;border-radius:4px;animation:kit-fade 2.35s ease-out forwards}
+@keyframes kit-fade{0%,33%{opacity:.16}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .kit-wash{animation:none}
+  button.kit-copy-link{transition:none}
+  html{scroll-behavior:auto}
+}
+@media(hover:none),(pointer:coarse){
+  button.kit-copy-link{opacity:.7;height:44px;width:42px}
+  .kit-link-status{bottom:74px}
+}
+/* Reserve a tap target beside the caption, never squeeze the diagram itself. */
+@media(max-width:900px){
+  .kit-link-label{padding-inline-start:28px}
+  .layout main :is(.box,.pcard,.paper,details,.question) .kit-link-label{padding-inline-start:16px}
+  .layout main :is(summary,caption,.alg-title,.eq).kit-link-label{padding-inline-start:30px}
+}
+:is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
+.gloss .kit-copy-link{color:var(--term-accent)}
+@media print{button.kit-copy-link,.kit-wash,.kit-link-status{display:none}}
 </style>
 </head>
 <body data-tab="meeting">
@@ -862,7 +914,7 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
 #page-root .todo-box:disabled::before, #page-root .todo-box:disabled::after {opacity:0}
 #page-root .done .todo-box:disabled::before, #page-root .done .todo-box:disabled::after {opacity:1}
 @media(max-width:700px){
-  #page-root .tbl.stack, #page-root .tbl.stack tbody {display:block}
+  #page-root .tbl.stack, #page-root .tbl.stack caption, #page-root .tbl.stack tbody {display:block}
   #page-root .tbl.stack th.lab {display:block;width:auto;border:0;padding:0 0 4px}
   #page-root .tbl.stack th.lab small {display:inline;margin-left:.5em}
   #page-root .tbl.idx .lab a {font-size:1em}
@@ -965,7 +1017,7 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
 <h2 id="glance"><span class="pn">Part I · What to do</span>2 The open problems at a glance</h2>
 <p class="lede">Each panel opens its chapter. Tejas can start with the same prompts on a different <a class="gl" href="#g-frontier">frontier model</a>, GPT-6 Astra.</p>
 
-<figure class="ga">
+<figure class="ga" id="ga-problems">
 <div class="ga-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
 
 <a class="ga-card exp" href="#p1">
@@ -1018,6 +1070,7 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
 </a>
 
 </div>
+<figcaption>Four open problems and the participants’ views on each one.</figcaption>
 </figure>
 </section>
 
@@ -1032,7 +1085,7 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
 <li><b>Frontier models.</b> GPT-6.1-terra did well on TwoRoom and Reacher. Tejas saw much lower scores on Push-T and Cube across the settings he tried. The group could not explain the difference. The next run uses GPT-6 Astra. <a href="#p1">Problem 1</a></li>
 <li><b>Planning at distant goals.</b> Both planners that use the <a class="gl" href="#g-cem">cross-entropy method</a> (CEM) trail the video planner at 100 steps. Hadi and Utkarsh discussed whether a better representation would help the same search. <a href="#p2">Problem 2</a></li>
 <li><b>Tasks and <a class="gl" href="#g-budget">step budgets</a>.</b> The group proposed adding robotics datasets and varying the budget from 1 to 100 times the <a class="gl" href="#g-distance">goal distance</a>. Hadi also proposed limiting what the agent sees in Push-T. <a href="#p3">Problem 3</a></li>
-<li><b>Model size and training.</b> The group compared the roughly 60 million parameters in the video planner’s denoising network with the 15 million that the <a class="gl" href="#g-lewm">LeWM</a> paper reports. Utkarsh also offered to review the rollout experiment. <a href="#p4">Problem 4</a></li>
+<li><b>Model size and training.</b> The group compared the roughly 60 million parameters in the video planner’s denoising network with the 15 million that the <a class="gl" href="#g-lewm">LeWM</a> paper reports. Utkarsh also offered to review the <a class="gl" href="#g-rollout" data-gloss-auto="" data-repeat="">rollout</a> experiment. <a href="#p4">Problem 4</a></li>
 <li><b>Timeline.</b> Hadi set aside about two weeks, perhaps seventeen days, for experiments, and the writing follows. Tejas asked for broad, quick experiments first, because the questions will only sharpen after a first round. Hadi hopes to have concrete numbers for GPT-6 Astra, and perhaps Fable, by the next meeting.</li>
 <li><b>Shared material.</b> Hadi showed his two literature reviews, one on <a class="gl" href="#g-jepa">JEPA</a> models covering <a class="pub" style="--pub-light:#7a3db8;--pub-dark:#c7a2f2" href="https://hadivafaii.github.io/litrev-jepawm.html" target="_blank" rel="noopener">about 130 papers</a> and one of <a class="pub" style="--pub-light:#00668f;--pub-dark:#52d3ff" href="https://hadivafaii.github.io/litrev-genwm.html" target="_blank" rel="noopener">about 290 papers on generative world models and planners</a>. He will give Tejas and Utkarsh access to the repositories so that their agents can query them.</li>
 </ul>
@@ -1062,7 +1115,7 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
 <div class="map-cards">
 <section class="pcard fwd" id="pc-lewm" role="region" aria-label="LeWM" tabindex="-1" hidden="">
 <header><h4>LeWM</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>LeWM uses a JEPA to predict the features of the final frame for each candidate action sequence. It scores the sequence by the squared distance between the predicted features and those of the goal image.</p>
+<p>LeWM uses a <a class="gl" href="#g-jepa" data-gloss-auto="" data-repeat="">JEPA</a> to predict the features of the final frame for each candidate action sequence. It scores the sequence by the squared distance between the predicted features and those of the goal image.</p>
 <p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/lewm" target="_blank" rel="noopener">How LeWM predicts features</a><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM paper</a></p>
 </section>
 <section class="pcard fwd" id="pc-dwm" role="region" aria-label="Diffusion world model" tabindex="-1" hidden="">
@@ -1175,7 +1228,11 @@ document.addEventListener('DOMContentLoaded', function(){
     if(window.ResizeObserver) new ResizeObserver(layout).observe(flow);
     else window.addEventListener('resize', layout);
   });
+});
 
+// The router can open a shared card before DOMContentLoaded. Wire the controls
+// now, but leave diagram layout above until the editor has saved its source.
+(function(){
   const fig = document.getElementById('action-map');
   const buttons = Array.from(fig.querySelectorAll('button[data-card]'));
   const panel = button => document.getElementById(button.getAttribute('aria-controls'));
@@ -1210,11 +1267,13 @@ document.addEventListener('DOMContentLoaded', function(){
     if(fig.contains(document.activeElement) && rect.top < innerHeight && rect.bottom > 0) close(active);
     else select(null);
   });
-});
+})();
 </script>
 
 <p id="scores">The table shows how many tasks each method solved with the goal 100 steps ahead and a budget of 200 steps. The <a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/test" target="_blank" rel="noopener">scoring rule</a> excludes tasks that already meet the goal at the start. That leaves 35 tasks in Cube and 50 in each other environment.</p>
-<div class="tblwrap"><table class="tbl stack scores" aria-labelledby="scores"><thead><tr><th scope="col">Method</th><th scope="col">Push-T</th><th scope="col">TwoRoom</th><th scope="col">Reacher</th><th scope="col">Cube</th></tr></thead><tbody>
+<div class="tblwrap"><table class="tbl stack scores" id="tab-scores" aria-labelledby="scores">
+<caption>Tasks solved within 200 steps, with the goal 100 steps ahead.</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Push-T</th><th scope="col">TwoRoom</th><th scope="col">Reacher</th><th scope="col">Cube</th></tr></thead><tbody>
 <tr><th scope="row" class="lab">LeWM<small>Four checkpoints</small></th><td data-h="Push-T">7 to 8 of 50</td><td data-h="TwoRoom">6 to 11 of 50</td><td data-h="Reacher">38 to 40 of 50</td><td data-h="Cube">15 to 19 of 35</td></tr>
 <tr><th scope="row" class="lab">Diffusion world model</th><td data-h="Push-T">2 of 50</td><td data-h="TwoRoom">8 of 50</td><td data-h="Reacher">36 of 50</td><td data-h="Cube">15 of 35</td></tr>
 <tr><th scope="row" class="lab">Video planner</th><td data-h="Push-T">28 of 50</td><td data-h="TwoRoom">50 of 50</td><td data-h="Reacher">49 of 50</td><td data-h="Cube">35 of 35</td></tr>
@@ -1242,11 +1301,11 @@ document.addEventListener('DOMContentLoaded', function(){
 <p>Tejas tried four settings. In the first, the model sees the current frame, the goal frame and the frame from its previous call, and it returns the next ten actions. The second adds four short demonstrations. In the third the model writes a controller as code, and in the fourth it writes a small network and trains it. Tejas's summary was that the settings succeed and fail together, task by task. He takes the first setting as the one to study for now.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Tejas</h4>
+<div class="paper voice" id="p1-tejas"><h4>Tejas</h4>
 <p>Tejas cautioned that <q>the capabilities of these models are heavily dependent on what information you prompt them with</q>. The Cube prompt did not say which way each axis points. He added that during the meeting, and the counts changed by at most one. For Push-T he suspects that the model mishandles contact with the block, and he does not know whether describing contact in the prompt would be cheating.</p></div>
-<div class="paper voice"><h4>Utkarsh</h4>
+<div class="paper voice" id="p1-utkarsh"><h4>Utkarsh</h4>
 <p>Utkarsh expected the result on Reacher because two lines of code can solve it. A goal 25 steps away on Push-T needs only a short, simple motion, and he expected a frontier model to manage it. He said, <q>I would expect it to have just worked.</q></p></div>
-<div class="paper voice"><h4>Hadi</h4>
+<div class="paper voice" id="p1-hadi"><h4>Hadi</h4>
 <p>Hadi asked how papers on frontier models keep such tests from depending on the prompt. Utkarsh answered that most are not careful about it. They state what they did, and people who know the models suggest better prompts. The three agreed to try a few reasonable prompts and keep a record of each.</p></div>
 </div>
 
@@ -1261,12 +1320,12 @@ document.addEventListener('DOMContentLoaded', function(){
 <p>The search might miss good plans, the cost might rank them poorly, or the representation might lose information the planner needs.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Hadi</h4>
+<div class="paper voice" id="p2-hadi"><h4>Hadi</h4>
 <p>Hadi suggested that LeWM’s representation might bring two states close together even when the agent needs many steps to travel between them. In that case, a low cost can mislead the search. When Utkarsh asked whether LeWM's forward prediction fails or its search, Hadi answered, <q>The search is bad. I'm pretty sure of that at this point.</q></p>
 <p>Hadi suspected that features learned by prediction would suit CEM better than features learned by reconstruction. LeWM trains its predictor to minimise the same kind of squared distance it uses to score a plan.</p></div>
-<div class="paper voice"><h4>Utkarsh</h4>
-<p><q>But then your representation is bad.</q> Utkarsh suggested testing whether contrastive learning would give the search a better measure of progress along a route.</p></div>
-<div class="paper voice"><h4>Tejas</h4>
+<div class="paper voice" id="p2-utkarsh"><h4>Utkarsh</h4>
+<p><q>But then your representation is bad.</q> Utkarsh suggested testing whether <a class="gl" href="#g-contrastive" data-gloss-auto="" data-repeat="">contrastive learning</a> would give the search a better measure of progress along a route.</p></div>
+<div class="paper voice" id="p2-tejas"><h4>Tejas</h4>
 <p>Tejas asked whether a generative model could replace CEM. Hadi suggested a policy that generates actions directly.</p></div>
 </div>
 
@@ -1282,7 +1341,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </section>
 
 <section>
-<h2 id="p3" data-toc="Problem 3 · Tasks and step budgets"><span class="pn">Part III · Open problem 3 · raised by Utkarsh</span>7 Which tasks and step budgets make the comparison fair</h2>
+<h2 id="p3" data-toc="Problem 3 · Tasks and step budgets"><span class="pn">Part III · Open problem 3 · raised by Utkarsh</span>7 Which tasks and <a class="gl" href="#g-budget" data-gloss-auto="" data-repeat="">step budgets</a> make the comparison fair</h2>
 <p class="lede">Of the 134 papers in <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de/c3" target="_blank" rel="noopener">Hadi’s JEPA review</a>, 90 use Push-T and 55 use all four tasks. Utkarsh worried that these tasks might differ too much from the training data of frontier models and video models.</p>
 
 <p>Utkarsh proposed adding <a class="pl" href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">LIBERO</a>, a suite of simulated tasks for a robot arm with a gripper. He expected a frontier model to do well there. Hadi suggested <a class="pl" href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener">RoboDojo</a> as a second candidate. Hadi's criterion is that others have already published frontier-model results on a dataset, so that the paper can borrow numbers or check its own. Utkarsh will rank the candidates on the <a class="pub" data-todo-label="datasets page" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de" target="_blank" rel="noopener">datasets page of the JEPA review</a>.</p>
@@ -1290,11 +1349,11 @@ document.addEventListener('DOMContentLoaded', function(){
 <p>Published numbers are hard to compare, and the three ran into an example. The group found LIBERO scores for <a class="pl" href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π0.5</a>, a VLA, after fine-tuning on LIBERO. The released LIBERO checkpoint also includes that training. The only figure the group found for the model before fine-tuning was an unverified claim of 0% in a post. Hadi wanted the paper to make the training conditions explicit and evaluate every method the same way.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Utkarsh</h4>
+<div class="paper voice" id="p3-utkarsh"><h4>Utkarsh</h4>
 <p>The initial comparison allowed 200 steps for a goal 100 steps ahead. Utkarsh does not expect a frontier model to be as efficient as the human demonstrators, and he wants to see what happens with ten times the steps.</p></div>
-<div class="paper voice"><h4>Hadi</h4>
-<p>Hadi proposed budgets of 1, 1.5, 2, 5, 10 and 100 times the goal distance for every method. If GPT-6 Astra catches up at a generous budget, the paper can say that it solves the task and is not yet efficient. The group will record time per step but leave it out of the comparison. Utkarsh expects that a smaller, faster model could learn to imitate a successful large model.</p></div>
-<div class="paper voice"><h4>Tejas</h4>
+<div class="paper voice" id="p3-hadi"><h4>Hadi</h4>
+<p>Hadi proposed budgets of 1, 1.5, 2, 5, 10 and 100 times the <a class="gl" href="#g-distance" data-gloss-auto="" data-repeat="">goal distance</a> for every method. If GPT-6 Astra catches up at a generous budget, the paper can say that it solves the task and is not yet efficient. The group will record time per step but leave it out of the comparison. Utkarsh expects that a smaller, faster model could learn to imitate a successful large model.</p></div>
+<div class="paper voice" id="p3-tejas"><h4>Tejas</h4>
 <p>Tejas wanted a quick first round across several tasks before the group chose which comparisons to pursue.</p></div>
 </div>
 
@@ -1310,13 +1369,13 @@ document.addEventListener('DOMContentLoaded', function(){
 <p class="lede">The video planner did better than Hadi and Utkarsh expected. The group wanted to compare models of the same size and understand where the generated video went wrong.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Tejas</h4>
+<div class="paper voice" id="p4-tejas"><h4>Tejas</h4>
 <p>Tejas asked whether the models had the same number of parameters. The network that removes noise from the video has about 60 million parameters. The video planner solves more distant goals as this network grows.</p></div>
-<div class="paper voice"><h4>Hadi</h4>
+<div class="paper voice" id="p4-hadi"><h4>Hadi</h4>
 <p>Hadi used the published LeWM checkpoints. He cited the authors’ estimate of 15 million parameters and their extensive tuning. Hadi will first reproduce those checkpoints and then enlarge LeWM's transformer.</p>
-<p>The video planner sometimes turns the T-shaped block into an L in the frames it generates. The inverse-dynamics model then has to infer actions from those frames. Hadi trained his own autoencoder. He plans to try a pretrained one, such as the autoencoder of the Wan video model.</p></div>
-<div class="paper voice"><h4>Utkarsh</h4>
-<p><q>Video planner is doing way better than I thought.</q> Utkarsh recognized a known weakness of the autoencoder that compresses the frames. He suggested more data, a larger diffusion model and better features.</p></div>
+<p>The video planner sometimes turns the T-shaped block into an L in the frames it generates. The inverse-dynamics model then has to infer actions from those frames. Hadi trained his own <a class="gl" href="#g-autoencoder" data-gloss-auto="" data-repeat="">autoencoder</a>. He plans to try a pretrained one, such as the <a class="gl" href="#g-autoencoder" data-gloss-auto="" data-repeat="">autoencoder</a> of the Wan video model.</p></div>
+<div class="paper voice" id="p4-utkarsh"><h4>Utkarsh</h4>
+<p><q>Video planner is doing way better than I thought.</q> Utkarsh recognized a known weakness of the <a class="gl" href="#g-autoencoder" data-gloss-auto="" data-repeat="">autoencoder</a> that compresses the frames. He suggested more data, a larger <a class="gl" href="#g-diffusion" data-gloss-auto="" data-repeat="">diffusion model</a> and better features.</p></div>
 </div>
 
 <p>Hadi also showed a fine-tuning experiment that he described as self-forcing on the video planner. After even one block of generated frames in training, the model made larger prediction errors. Hadi suspected a mistake in his code or his understanding of the method. Utkarsh and Tejas checked the procedure on screen. Utkarsh asked whether the loss included the distribution-matching term in <a class="pl" href="https://arxiv.org/abs/2506.08009" target="_blank" rel="noopener">Self Forcing</a> and offered to review the write-up.</p>
@@ -1326,20 +1385,22 @@ document.addEventListener('DOMContentLoaded', function(){
 <section>
 <h2 id="papers"><span class="pn">Part IV · Record</span>9 Papers mentioned</h2>
 <p class="lede">The last column links each paper to the discussion that prompted the reference.</p>
-<div class="tblwrap"><table class="tbl stack idx" aria-labelledby="papers"><thead><tr><th scope="col">Paper</th><th scope="col">What it shows</th><th scope="col">Discussion</th></tr></thead><tbody>
-<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a><span class="au">Maes et al., 2026</span></th><td data-h="What it shows">A JEPA world model trained end to end from pixels, with a loss that predicts the next embedding and a regularizer on the latents.</td><td class="lk" data-h="Discussion"><a href="#results">The results</a></td></tr>
-<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a><span class="au">Chi et al., 2023</span></th><td data-h="What it shows">A robot policy that generates actions with a diffusion model.</td><td class="lk" data-h="Discussion"><a href="#results">The results</a></td></tr>
+<div class="tblwrap"><table class="tbl stack idx" id="tab-papers" aria-labelledby="papers">
+<caption>Papers and the questions they address.</caption>
+<thead><tr><th scope="col">Paper</th><th scope="col">What it shows</th><th scope="col">Discussion</th></tr></thead><tbody>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a><span class="au">Maes et al., 2026</span></th><td data-h="What it shows">A <a class="gl" href="#g-jepa" data-gloss-auto="" data-repeat="">JEPA</a> world model trained end to end from pixels, with a loss that predicts the next embedding and a regularizer on the latents.</td><td class="lk" data-h="Discussion"><a href="#results">The results</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a><span class="au">Chi et al., 2023</span></th><td data-h="What it shows">A robot policy that generates actions with a <a class="gl" href="#g-diffusion" data-gloss-auto="" data-repeat="">diffusion model</a>.</td><td class="lk" data-h="Discussion"><a href="#results">The results</a></td></tr>
 <tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2609.39507" target="_blank" rel="noopener">LIBERO-Agent</a><span class="au">Diao et al., 2026</span></th><td data-h="What it shows">A benchmark in which general-purpose agents inspect observations and send low-level actions to a simulated robot. The agents do well on perception and easy short tasks and much worse on hard and long ones.</td><td class="lk" data-h="Discussion"><a href="#p1">Problem 1</a></td></tr>
 <tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2505.24867" target="_blank" rel="noopener">Time Blindness</a><span class="au">Upadhyay et al., 2025</span></th><td data-h="What it shows">Humans recognize shapes and text encoded only in the timing of noise-like frames with over 98% accuracy, and the video-language models tested reach 0%.</td><td class="lk" data-h="Discussion"><a href="#p1">Problem 1</a></td></tr>
 <tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/1811.04551" target="_blank" rel="noopener">PlaNet</a><span class="au">Hafner et al., 2018</span></th><td data-h="What it shows">A latent dynamics model learned from pixels that plans with the cross-entropy method.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
 <tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2610.25013" target="_blank" rel="noopener">Latent-Manifold</a><span class="au">You et al., 2026</span></th><td data-h="What it shows">LeWM's Euclidean cost traps the planner far from the goal. Shortest-path distance on a nearest-neighbour graph over the training latents improves planning with no retraining.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
-<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2403.04082" target="_blank" rel="noopener">Inference via Interpolation</a><span class="au">Eysenbach et al., 2024</span></th><td data-h="What it shows">Representations from temporal contrastive learning follow a Gauss-Markov chain, and in one special case planning amounts to interpolating between them. Utkarsh posted two papers by this group in the chat. This is probably one of them.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
-<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2603.12231" target="_blank" rel="noopener">Temporal Straightening</a><span class="au">Wang et al., 2026</span></th><td data-h="What it shows">A curvature regularizer straightens the latent trajectories of a JEPA world model, which improves the conditioning of the planning objective and the success of gradient-based planning.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2403.04082" target="_blank" rel="noopener">Inference via Interpolation</a><span class="au">Eysenbach et al., 2024</span></th><td data-h="What it shows">Representations from temporal <a class="gl" href="#g-contrastive" data-gloss-auto="" data-repeat="">contrastive learning</a> follow a Gauss-Markov chain, and in one special case planning amounts to interpolating between them. Utkarsh posted two papers by this group in the chat. This is probably one of them.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2603.12231" target="_blank" rel="noopener">Temporal Straightening</a><span class="au">Wang et al., 2026</span></th><td data-h="What it shows">A curvature regularizer straightens the latent trajectories of a <a class="gl" href="#g-jepa" data-gloss-auto="" data-repeat="">JEPA</a> world model, which improves the conditioning of the planning objective and the success of gradient-based planning.</td><td class="lk" data-h="Discussion"><a href="#p2">Problem 2</a></td></tr>
 <tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">LIBERO</a><span class="au">Liu et al., 2023</span></th><td data-h="What it shows">A simulated benchmark of manipulation tasks for a robot arm, built to study knowledge transfer in lifelong robot learning.</td><td class="lk" data-h="Discussion"><a href="#p3">Problem 3</a></td></tr>
 <tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener">RoboDojo</a><span class="au">Chen et al., 2026</span></th><td data-h="What it shows">A benchmark for testing robot manipulation policies in simulation and on physical robots.</td><td class="lk" data-h="Discussion"><a href="#p3">Problem 3</a></td></tr>
 <tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π0.5</a><span class="au">Physical Intelligence, 2025</span></th><td data-h="What it shows">A vision-language-action model co-trained on data from several robots and from the web, tested on household tasks in homes it has not seen.</td><td class="lk" data-h="Discussion"><a href="#p3">Problem 3</a></td></tr>
 <tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2610.26844" target="_blank" rel="noopener">AnyGoal</a><span class="au">Nam et al., 2026</span></th><td data-h="What it shows">A benchmark of goal-shifted task variants. Each state factor and action stays within the training support, and their combinations are rare in expert trajectories.</td><td class="lk" data-h="Discussion"><a href="#p3">Problem 3</a></td></tr>
-<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2506.08009" target="_blank" rel="noopener">Self Forcing</a><span class="au">Huang et al., 2025</span></th><td data-h="What it shows">Trains an autoregressive video diffusion model on its own rollouts, to close the gap between training and use.</td><td class="lk" data-h="Discussion"><a href="#p4">Problem 4</a></td></tr>
+<tr><th scope="row" class="lab"><a class="pl" href="https://arxiv.org/abs/2506.08009" target="_blank" rel="noopener">Self Forcing</a><span class="au">Huang et al., 2025</span></th><td data-h="What it shows">Trains an autoregressive video <a class="gl" href="#g-diffusion" data-gloss-auto="" data-repeat="">diffusion model</a> on its own <a class="gl" href="#g-rollout" data-gloss-auto="" data-repeat="">rollouts</a>, to close the gap between training and use.</td><td class="lk" data-h="Discussion"><a href="#p4">Problem 4</a></td></tr>
 </tbody></table></div>
 </section>
 
@@ -1367,48 +1428,48 @@ document.addEventListener('DOMContentLoaded', function(){
 <section class="grp" id="grp-models">
 <h2>Models under test</h2>
 <dl class="terms">
-<div class="term" id="g-frontier"><dt>Frontier model</dt>
+<div class="term" id="g-frontier" data-mentions="11" data-mentions-by-tab="meeting:11"><dt>Frontier model</dt>
 <dd>A large general-purpose model among the most capable available at a given time. Its ability to carry out a particular task depends in part on its training and the information in the prompt.</dd></div>
-<div class="term" id="g-world-model"><dt>World model</dt>
+<div class="term" id="g-world-model" data-mentions="14" data-mentions-by-tab="meeting:14"><dt>World model</dt>
 <dd>A model that predicts how an environment changes over time. An action-conditioned world model uses the current observation and a proposed action to predict what happens next.</dd></div>
-<div class="term" id="g-jepa"><dt>JEPA <small>joint embedding predictive architecture</small></dt>
+<div class="term" id="g-jepa" data-mentions="4" data-mentions-by-tab="meeting:4"><dt>JEPA <small>joint embedding predictive architecture</small></dt>
 <dd>An encoder turns observations into feature vectors. A predictor uses the features of one observation to estimate the features of another, such as a future video frame.</dd></div>
-<div class="term" id="g-lewm"><dt>LeWM <small>LeWorldModel</small></dt>
+<div class="term" id="g-lewm" data-gloss-aliases="LeWorldModel" data-mentions="19" data-mentions-by-tab="meeting:19"><dt>LeWM <small>LeWorldModel</small></dt>
 <dd>A model that learns to predict features of future images from past images and proposed actions. Its planner compares predicted features with those of a goal image to choose an action sequence.</dd></div>
-<div class="term" id="g-diffusion"><dt>Diffusion model</dt>
+<div class="term" id="g-diffusion" data-mentions="4" data-mentions-by-tab="meeting:4"><dt>Diffusion model</dt>
 <dd>A generative model that learns to reverse a process that adds noise to data. Starting from noise, the model can generate an image or an action sequence in a series of steps.</dd></div>
 </dl>
 </section>
 <section class="grp" id="grp-benchmark">
 <h2>Benchmark design</h2>
 <dl class="terms">
-<div class="term" id="g-pusht"><dt>Push-T</dt>
+<div class="term" id="g-pusht" data-mentions="18" data-mentions-by-tab="meeting:18"><dt>Push-T</dt>
 <dd>A control task in which a pusher moves a T-shaped block across a surface. The pusher must make contact with the block to change its position or orientation.</dd></div>
-<div class="term" id="g-distance"><dt>Goal distance</dt>
+<div class="term" id="g-distance" data-mentions="2" data-mentions-by-tab="meeting:2"><dt>Goal distance</dt>
 <dd>In a recorded episode, the goal distance counts the steps between the starting frame and the goal frame. It measures how far ahead the goal lies in the recording. The agent may find a shorter route.</dd></div>
-<div class="term" id="g-budget"><dt>Step budget</dt>
+<div class="term" id="g-budget" data-mentions="2" data-mentions-by-tab="meeting:2"><dt>Step budget</dt>
 <dd>The maximum number of actions an agent may take to reach a goal. The trial ends once the agent reaches the goal or runs out of steps.</dd></div>
 </dl>
 </section>
 <section class="grp" id="grp-search">
 <h2>Searching for actions</h2>
 <dl class="terms">
-<div class="term" id="g-rollout"><dt>Rollout</dt>
+<div class="term" id="g-rollout" data-mentions="3" data-mentions-by-tab="meeting:3"><dt>Rollout</dt>
 <dd>A sequence of states that results from taking actions in an environment or simulating them with a model. A model can predict several steps ahead by using its own predictions as inputs.</dd></div>
-<div class="term" id="g-cem"><dt>CEM <small>cross-entropy method</small></dt>
+<div class="term" id="g-cem" data-gloss-aliases="cross-entropy method" data-mentions="13" data-mentions-by-tab="meeting:13"><dt>CEM <small>cross-entropy method</small></dt>
 <dd>A search algorithm that samples candidate solutions and scores them. It fits a new sampling distribution to the best candidates and repeats. In planning, each candidate is a sequence of actions.</dd></div>
 </dl>
 </section>
 <section class="grp" id="grp-features">
 <h2>Learning visual features</h2>
 <dl class="terms">
-<div class="term" id="g-latent"><dt>Latent space</dt>
+<div class="term" id="g-latent" data-gloss-aliases="latent vector|latents" data-mentions="8" data-mentions-by-tab="meeting:8"><dt>Latent space</dt>
 <dd>A model represents each observation as a point in a space of learned features. Nearby points have similar features, even when moving between the corresponding states takes many actions.</dd></div>
-<div class="term" id="g-autoencoder"><dt>Autoencoder</dt>
+<div class="term" id="g-autoencoder" data-mentions="4" data-mentions-by-tab="meeting:4"><dt>Autoencoder</dt>
 <dd>An encoder turns an image into a smaller set of numbers. A decoder uses those numbers to reconstruct the image. The two networks learn together by comparing the reconstruction with the original.</dd></div>
-<div class="term" id="g-contrastive"><dt>Contrastive learning</dt>
+<div class="term" id="g-contrastive" data-mentions="3" data-mentions-by-tab="meeting:3"><dt>Contrastive learning</dt>
 <dd>A model learns to give related examples more similar representations than unrelated examples. For video, the training rule might pair frames taken close together in time.</dd></div>
-<div class="term" id="g-straightening"><dt>Temporal straightening</dt>
+<div class="term" id="g-straightening" data-mentions="1" data-mentions-by-tab="meeting:1"><dt>Temporal straightening</dt>
 <dd>A training objective that encourages consecutive changes in a video’s features to point in similar directions. The sequence of features then traces a straighter path through the learned space.</dd></div>
 </dl>
 </section>
@@ -1560,7 +1621,7 @@ document.addEventListener('DOMContentLoaded', function(){
  "kit": {
   "skill": "html-maker",
   "mode": "meeting summary",
-  "version": 5,
+  "version": 7,
   "transcript": "2026-11-29_hadi_utkarsh_tejas.txt"
  }
 }
@@ -2124,6 +2185,126 @@ document.addEventListener('DOMContentLoaded', function(){
   root.append(body);
   root.classList.add('gloss-ready');
 
+  // Keep the count out of the name, definition, search results and share target.
+  // One popup sits outside the scrolling list and follows the current number.
+  function mentionCounts(){
+    const counted = terms.filter(t => t.hasAttribute('data-mentions-by-tab'));
+    if(!counted.length || document.documentElement.hasAttribute('data-editable')) return () => {};
+    const breakdown = make('div', 'gloss-breakdown');
+    breakdown.id = 'gloss-breakdown';
+    breakdown.setAttribute('role', 'tooltip');
+    breakdown.hidden = true;
+    const info = document.querySelector('meta[name="gloss-tabs"]');
+    const context = info ? info.dataset.context : 'meeting';
+    const tabs = new Map();
+    if(info){
+      for(const [key, name] of Object.entries(JSON.parse(info.content))){
+        tabs.set(key, {name, color:'var(--doc-' + key + ')'});
+      }
+    }else{
+      document.querySelectorAll('.sitenav a[href^="#"]').forEach(link => {
+        tabs.set(link.hash.slice(1), {name:link.textContent.trim(), color:link.style.getPropertyValue('--c')});
+      });
+    }
+    let active = null, pinned = false, timer, scrollAtOpen;
+    function dismiss(){
+      clearTimeout(timer);
+      if(!active) return;
+      active.setAttribute('aria-expanded', 'false');
+      active.removeAttribute('aria-describedby');
+      active = null;
+      pinned = false;
+      breakdown.hidden = true;
+    }
+    function leave(){
+      clearTimeout(timer);
+      // Give the pointer time to cross the gap between the number and the popup.
+      if(!pinned && active !== document.activeElement) timer = setTimeout(dismiss, 160);
+    }
+    function place(button){
+      const sheet = root.getBoundingClientRect(), rect = button.getBoundingClientRect();
+      const top = rect.top - sheet.top - root.clientTop, below = top + rect.height + 7;
+      const above = top - 7, room = root.clientHeight - below;
+      const right = rect.right - sheet.left - root.clientLeft;
+      breakdown.style.maxHeight = Math.max(0, Math.max(above, room) - 8) + 'px';
+      const h = breakdown.offsetHeight, w = breakdown.offsetWidth;
+      breakdown.style.top = (room >= above || h + 8 <= room ? below : above - h) + 'px';
+      breakdown.style.left = Math.max(8, Math.min(root.clientWidth - 8, right) - w) + 'px';
+      scrollAtOpen = list.scrollTop;
+    }
+    function addCount(term){
+      const total = term.dataset.mentions;
+      const title = total + (total === '1' ? ' mention' : ' mentions') + ' in the ' + context;
+      const button = make('button', 'gloss-mentions', total);
+      button.setAttribute('aria-label', names.get(term) + ', ' + title + ', show counts by tab');
+      button.setAttribute('aria-controls', breakdown.id);
+      button.setAttribute('aria-expanded', 'false');
+      term.querySelector('dt').after(button);
+      function show(){
+        clearTimeout(timer);
+        if(active === button) return;
+        dismiss();
+        active = button;
+        breakdown.replaceChildren(make('strong', '', title));
+        for(const part of term.dataset.mentionsByTab.split(' ')){
+          const [key, value] = part.split(':');
+          const tab = tabs.get(key);
+          const row = make('div', 'gloss-breakdown-row');
+          const dot = make('i', 'gloss-breakdown-dot');
+          dot.style.backgroundColor = tab?.color || 'var(--accent)';
+          row.append(dot, make('span', '', tab?.name || key), make('span', 'gloss-breakdown-value', value));
+          breakdown.append(row);
+        }
+        breakdown.hidden = false;
+        breakdown.scrollTop = 0;
+        place(button);
+        button.setAttribute('aria-describedby', breakdown.id);
+        button.setAttribute('aria-expanded', 'true');
+      }
+      button.addEventListener('pointerenter', e => {
+        if(e.pointerType !== 'touch' && !pinned) show();
+      });
+      button.addEventListener('pointerleave', () => { if(active === button) leave(); });
+      button.addEventListener('focus', show);
+      button.addEventListener('blur', () => { if(active === button) dismiss(); });
+      button.addEventListener('click', e => {
+        e.stopPropagation();
+        if(active === button && pinned) dismiss();
+        else { show(); pinned = true; }
+      });
+    }
+    root.append(breakdown);
+    counted.forEach(addCount);
+    // Keep focus on the number when reading or scrolling a long list of tabs.
+    breakdown.addEventListener('mousedown', e => e.preventDefault());
+    breakdown.addEventListener('pointerenter', () => clearTimeout(timer));
+    breakdown.addEventListener('pointerleave', leave);
+    document.addEventListener('pointerdown', e => {
+      if(active && !active.contains(e.target) && !breakdown.contains(e.target)) dismiss();
+    }, true);
+    document.addEventListener('keydown', e => {
+      if(!active) return;
+      if(e.key === 'Escape'){
+        e.preventDefault();
+        e.stopPropagation();
+        dismiss();
+      }else if(e.target === active && breakdown.scrollHeight > breakdown.clientHeight){
+        const page = breakdown.clientHeight, end = breakdown.scrollHeight;
+        const steps = {ArrowUp:-32, ArrowDown:32, PageUp:-page, PageDown:page, Home:-end, End:end};
+        if(Object.hasOwn(steps, e.key)){
+          e.preventDefault();
+          breakdown.scrollTop += steps[e.key];
+        }
+      }
+    }, true);
+    list.addEventListener('scroll', () => {
+      if(active && list.scrollTop !== scrollAtOpen) dismiss();
+    });
+    window.addEventListener('resize', dismiss);
+    return dismiss;
+  }
+  const dismissCounts = mentionCounts();
+
   const links = new Map();
   function addLink(parent, target, text, cls){
     const link = make('a', cls, text);
@@ -2178,10 +2359,12 @@ document.addEventListener('DOMContentLoaded', function(){
     body.classList.toggle('browsing', open);
   }
   function filter(){
+    dismissCounts();
     const q = box.value.toLowerCase().trim();
     let n = 0;
     terms.forEach(term => {
-      term.hidden = !!q && !term.textContent.toLowerCase().includes(q);
+      term.hidden = !!q && !Array.from(term.querySelectorAll(':scope > dt, :scope > dd'),
+        part => part.textContent.toLowerCase()).join(' ').includes(q);
       if(links.has(term)) links.get(term).hidden = term.hidden;
       if(!term.hidden) n++;
     });
@@ -2277,6 +2460,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if(el) reveal(index, links.get(el));
   }
   function go(id, inPlace = false){
+    dismissCounts();
     if(id === 'top'){
       box.value = '';
       mark(null);
@@ -2291,7 +2475,10 @@ document.addEventListener('DOMContentLoaded', function(){
     mark(el);
     // A click inside the entry selects it in place, even if only its last line is visible.
     if(inPlace) return true;
-    if(names.has(el)) reveal(list, el, el.querySelector('dt'));
+    if(names.has(el)){
+      reveal(list, el, el.querySelector('dt'));
+      if(window.kitShare) window.kitShare.go(el);
+    }
     else reveal(list, el.querySelector('h2') || el.querySelector('dt') || el);
     return true;
   }
@@ -2516,6 +2703,396 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 
 
+/* Links into a page. In site.html the outer page owns the address. A meeting and
+   an individual artifact use plain fragments. Neither needs a separate service. */
+(function(){
+  'use strict';
+  const root = document.documentElement;
+  if(root.hasAttribute('data-editable')) return;
+  const bundled = parent !== window && window.name.startsWith('kit-page:');
+  const meeting = document.body.hasAttribute('data-tab');
+  const targets = new Map();
+  const items = [];
+  const clean = el => el ? el.textContent.trim().replace(/\s+/g, ' ') : '';
+  const heading = 'h1,h2,h3,h4,h5,h6';
+  const map = 'figure.map,figure.ga';
+  const hit = 'h1,h2,h3,h4,h5,h6,figure,table,.box,.question,.paper,.pcard,.alg,.eq,details,[data-share]';
+  const icon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.7 14.3a5 5 0 0 0 7.1 0l3.6-3.6a5 5 0 1 0-7.1-7.1l-2.1 2.1M14.3 9.7a5 5 0 0 0-7.1 0l-3.6 3.6a5 5 0 1 0 7.1 7.1l2.1-2.1"/></svg>';
+  const tick = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>';
+
+  function address(id){
+    const url = new URL((bundled ? parent : window).location.href);
+    url.hash = (bundled ? window.name.slice('kit-page:'.length) + '/' : '') + encodeURIComponent(id);
+    return url.href;
+  }
+  let message, clearMessage, lastButton;
+  async function copy(button){
+    const url = address(button.dataset.target);
+    let done = false;
+    try{
+      await navigator.clipboard.writeText(url);
+      done = true;
+    }catch(error){
+      // File viewers and restricted frames may have no Clipboard API.
+      const field = document.createElement('textarea');
+      field.style.cssText = 'position:fixed;top:0;opacity:0';
+      field.readOnly = true;
+      field.value = url;
+      document.body.append(field);
+      field.select();
+      try{ done = document.execCommand('copy'); }catch(error){}
+      field.remove();
+      button.focus({preventScroll:true});
+    }
+    if(!done){
+      window.prompt('Copy this link', url);
+      return;
+    }
+    if(!message){
+      message = document.createElement('div');
+      message.className = 'kit-link-status';
+      message.setAttribute('role', 'status');
+      document.body.append(message);
+    }
+    clearTimeout(clearMessage);
+    if(lastButton){
+      lastButton.innerHTML = icon;
+      lastButton.classList.remove('copied');
+    }
+    lastButton = button;
+    button.innerHTML = tick;
+    button.classList.add('copied');
+    message.textContent = 'Link copied';
+    clearMessage = setTimeout(() => {
+      message.textContent = '';
+      button.innerHTML = icon;
+      button.classList.remove('copied');
+    }, 1600);
+  }
+
+  // A source id always wins. For older pages derive a readable fallback from
+  // the content, never from a figure's display number or the current open tab.
+  const taken = new Set(Array.from(document.querySelectorAll('[data-alias],[data-panel]'),
+    el => (el.dataset.alias || '') + ' ' + (el.dataset.panel || '')).join(' ').split(/\s+/));
+  function ensureId(node, stem){
+    if(node.id) return node.id;
+    const base = stem.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-')
+      .slice(0,70).replace(/^-|-$/g,'') || 'item';
+    let id = base, n = 2;
+    while(id === 'top' || taken.has(id) || document.getElementById(id)) id = base + '-' + n++;
+    return node.id = id;
+  }
+  function register(node, label, stem, where = label, description = clean(label)){
+    const id = ensureId(node, stem);
+    const button = document.createElement('button');
+    button.className = 'kit-copy-link';
+    button.dataset.target = id;
+    button.type = 'button';
+    button.title = 'Copy link';
+    button.setAttribute('aria-label', 'Copy link to ' + (description || id).slice(0,120));
+    button.innerHTML = icon;
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      copy(button);
+    });
+    // A sibling keeps the button out of heading names, disclosure toggles,
+    // horizontal scrollers, and the interactive controls inside a diagram.
+    where.before(button);
+    label.classList.add('kit-link-label');
+    const item = {node, label, button};
+    targets.set(node, item);
+    targets.set(label, item);
+    items.push(item);
+    label.addEventListener('pointerenter', () => button.classList.add('near'));
+    label.addEventListener('pointerleave', () => button.classList.remove('near'));
+    // Keep the icon visible across the inset between a box's edge and its label.
+    if(node.matches('figure,table,.box,.paper,.pcard,.question')){
+      node.addEventListener('pointermove', event => {
+        if(label.contains(event.target)) return;
+        const closest = event.target.closest(hit);
+        button.classList.toggle('near', closest === node && event.clientX < node.getBoundingClientRect().left + 116);
+      });
+      node.addEventListener('pointerleave', () => button.classList.remove('near'));
+    }
+  }
+  function number(label, kind, n){
+    const existing = /^(Graphical abstract|Figure|Table|Algorithm)\s+\d+\b/i;
+    if(existing.test(clean(label))){
+      // An older map can have a Figure prefix. Keep the rest of its caption, including links.
+      if(kind === 'Graphical abstract'){
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        while(walker.nextNode()){
+          const text = walker.currentNode;
+          if(!text.data.trim()) continue;
+          text.data = text.data.replace(/^\s*(?:Graphical abstract|Figure)\s+\d+\b/i, kind + ' ' + n);
+          break;
+        }
+      }
+      return;
+    }
+    const b = document.createElement('b');
+    b.className = 'kit-number';
+    b.textContent = kind + ' ' + n + '.';
+    label.prepend(b, ' ');
+  }
+  function scan(scope){
+    let section = 'start', chapter = '', maps = 0, figures = 0, tables = 0, algorithms = 0;
+    for(const node of scope.querySelectorAll(hit)){
+      if(targets.has(node) || node.closest('nav,.mobile-toc,.flow,.todo,.gloss,[data-no-share],[role="presentation"]')) continue;
+      if(node.matches(heading)){
+        const parent = node.parentElement;
+        const owner = parent.matches('section[id]') && !targets.has(parent) &&
+          parent.querySelector(heading) === node ? parent : node;
+        const name = clean(node).replace(clean(node.querySelector('.pn')), '').trim();
+        register(node.id ? node : owner, node, name, node, name);
+        if(owner !== node) targets.set(owner, targets.get(node));
+        if(node.matches('h1,h2,h3')) section = node.id || owner.id;
+        if(node.matches('h2')) chapter = name.replace(/^\d+\s+/, '');
+      }else if(node.matches('figure')){
+        const diagram = node.matches(map);
+        const n = diagram ? ++maps : ++figures;
+        let cap = node.querySelector(':scope > figcaption');
+        if(!cap){
+          cap = document.createElement('figcaption');
+          cap.textContent = node.getAttribute('aria-label') || '';
+          node.append(cap);
+        }
+        const kind = diagram ? 'Graphical abstract' : 'Figure';
+        const spec = node.querySelector('script.flow-spec');
+        let key;
+        if(spec){
+          try{ key = JSON.parse(spec.textContent).id; }catch(error){ /* use the caption */ }
+        }
+        const title = clean(cap).replace(/^(Graphical abstract|Figure)\s+\d+\.?\s*/i, '');
+        number(cap, kind, n);
+        register(node, cap, (diagram ? 'ga-' : 'fig-') + (key || title || section), cap);
+      }else if(node.matches('table')){
+        const cap = node.caption || node.createCaption();
+        const desc = node.getAttribute('aria-label') || (node.matches('.ev') && chapter ? 'Evidence for ' + chapter : '');
+        if(!clean(cap)) cap.textContent = desc || (node.matches('.idx') ? 'Paper index' : chapter);
+        const stem = 'tab-' + section + '-' + (clean(cap) || clean(node.tHead));
+        number(cap, 'Table', ++tables);
+        register(node, cap, stem, node.closest('.tblwrap') || node);
+      }else if(node.matches('details')){
+        const label = node.querySelector(':scope > summary');
+        if(label) register(!node.id && label.id ? label : node, label, 'details-' + section + '-' + clean(label), node);
+      }else if(node.matches('.alg')){
+        const title = node.querySelector('.alg-title');
+        ++algorithms;
+        if(title){
+          const stem = 'alg-' + clean(title);
+          number(title, 'Algorithm', algorithms);
+          register(node, title, stem, node);
+        }
+      }else if(node.matches('.eq')){
+        const formula = clean(node.querySelector('annotation') || node);
+        let code = 0;
+        for(const c of formula) code = (Math.imul(31,code) + c.codePointAt(0)) >>> 0;
+        register(node, node, 'eq-' + section + '-' + code.toString(36), node, 'equation in ' + section.replace(/-/g,' '));
+      }else if(!node.matches('img,svg,button,a,input')){
+        const label = node.querySelector(':scope > .tag,:scope > .qlabel,:scope > header > h4,:scope > h3,:scope > h4,:scope > strong') || node;
+        const title = clean(label);
+        const stem = node.matches('.bridge') ? 'synthesis-' + section : section + '-' + title;
+        register(node, label, stem, label);
+      }
+    }
+  }
+  for(const main of document.querySelectorAll('main:not(.gloss)')){
+    const panels = main.querySelectorAll(':scope > [data-panel]');
+    if(panels.length) panels.forEach(scan);
+    else scan(main);
+  }
+
+  // The glossary scrolls in its own pane and can reorder entries. Keep each
+  // button on its term and let the glossary reveal and select that entry.
+  for(const term of document.querySelectorAll('.gloss .term[id]')){
+    const dt = term.querySelector('dt');
+    if(dt) register(term, dt, term.id);
+  }
+
+  // Compute offsets after layout, never on scroll. Batch all reads before
+  // writing. The margins of diagrams and horizontal scroll areas stay intact.
+  function layout(){
+    const positions = [];
+    const origins = new Map();
+    const narrow = innerWidth <= 900;
+    for(const {node, label, button} of items){
+      const parent = button.offsetParent;
+      if(!parent) continue;
+      if(!label.getClientRects().length){
+        positions.push({button});
+        continue;
+      }
+      if(!origins.has(parent)){
+        const r = parent.getBoundingClientRect();
+        origins.set(parent, parent === document.body && getComputedStyle(parent).position === 'static'
+          ? {x:-scrollX, y:-scrollY} : {x:r.left+parent.clientLeft, y:r.top+parent.clientTop});
+      }
+      const origin = origins.get(parent);
+      const rect = label.getBoundingClientRect();
+      const part = label.querySelector(':scope > .pn');
+      const css = getComputedStyle(label);
+      const top = part ? part.getBoundingClientRect().bottom + parseFloat(getComputedStyle(part).marginBottom)
+        : rect.top + parseFloat(css.paddingTop);
+      const line = parseFloat(css.lineHeight) || parseFloat(css.fontSize) * 1.35;
+      const middle = node.matches('.eq') ? rect.top + rect.height/2 : top + line/2;
+      const outer = node.closest('details,.box,.pcard,.paper,.question') || node;
+      const left = Math.min(outer.getBoundingClientRect().left, rect.left);
+      const inline = narrow || node.matches('.term') || !!node.closest('.panels,.clip2,.imgrid,.pagecard');
+      const x = inline ? rect.left + parseFloat(css.paddingLeft) : left;
+      positions.push({button, x:x-origin.x, y:middle-origin.y});
+    }
+    // Closing a disclosure or moving a card must not leave ink on unrelated text.
+    if(active){
+      const pos = positions.find(p => p.button === active);
+      if(!pos || pos.x === undefined || Math.abs(pos.y - parseFloat(active.style.top)) > 1) clear();
+    }
+    for(const {button, x, y} of positions){
+      button.style.visibility = x === undefined ? 'hidden' : '';
+      if(x === undefined) continue;
+      button.style.left = x + 'px';
+      button.style.top = y + 'px';
+    }
+  }
+  let queued = false, active;
+  function schedule(){
+    if(!queued) requestAnimationFrame(() => { queued = false; layout(); });
+    queued = true;
+  }
+  if(window.ResizeObserver){
+    const observer = new ResizeObserver(schedule);
+    for(const el of document.querySelectorAll('main,.gloss-list')) observer.observe(el);
+    for(const {label} of items) observer.observe(label);
+  }
+  window.addEventListener('resize', schedule);
+  document.addEventListener('toggle', schedule, true);
+  document.addEventListener('tabshown', schedule);
+  layout();
+
+  // Measure only the words. No wrapper may split a link, a formula or a
+  // formatted caption. Coalesce text runs on the same visual line.
+  function rectangles(label){
+    const lines = [];
+    const clip = label.closest('.tblwrap,.eq,.alg')?.getBoundingClientRect();
+    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while(walker.nextNode()){
+      const text = walker.currentNode;
+      if(!text.data.trim() || text.parentElement.closest('.pn,.katex-mathml,button,script,style')) continue;
+      range.selectNodeContents(text);
+      for(const r of range.getClientRects()){
+        const left = clip ? Math.max(clip.left,r.left) : r.left;
+        const right = clip ? Math.min(clip.right,r.right) : r.right;
+        if(!r.height || right <= left) continue;
+        const mid = r.top + r.height/2;
+        const line = lines.find(l => mid >= l.top-2 && mid <= l.bottom+2);
+        if(line){
+          line.left = Math.min(line.left,left);
+          line.right = Math.max(line.right,right);
+          line.top = Math.min(line.top,r.top);
+          line.bottom = Math.max(line.bottom,r.bottom);
+        }else lines.push({left, right, top:r.top, bottom:r.bottom});
+      }
+    }
+    return lines;
+  }
+  let visit = 0, timer;
+  function clear(){
+    clearTimeout(timer);
+    if(active) active.classList.remove('arrived');
+    active = null;
+    document.querySelectorAll('.kit-wash').forEach(mark => mark.remove());
+  }
+  function wash({node,label,button}){
+    clear();
+    active = button;
+    active.classList.add('arrived');
+    const color = getComputedStyle(button).color;
+    const host = node.matches('.term') ? node : document.body;
+    const origin = host === node ? node.getBoundingClientRect() : {left:-scrollX,top:-scrollY};
+    const lines = rectangles(label);
+    const edge = document.documentElement.clientWidth;
+    for(const r of lines){
+      const mark = document.createElement('span');
+      mark.className = 'kit-wash';
+      mark.setAttribute('aria-hidden','true');
+      const x = Math.max(0, r.left-4);
+      Object.assign(mark.style, {background:color, left:(x-origin.left)+'px', top:(r.top-origin.top-1)+'px',
+        width:(Math.min(edge,r.right+4)-x)+'px', height:(r.bottom-r.top+2)+'px'});
+      host.append(mark);
+    }
+    timer = setTimeout(clear, 2350);
+  }
+
+  function go(el){
+    const item = targets.get(el);
+    const token = ++visit;
+    clear();
+    if(!item) return false;
+    const {node, label} = item;
+    if(node.matches('.term')){
+      wash(item);
+      return true;
+    }
+    for(let p = label; p; p = p.parentElement){
+      if(p.matches('details')) p.open = true;
+      if(p.matches('.pcard[hidden]')){
+        const buttons = p.closest('figure')?.querySelectorAll('.fn-b[aria-controls]') || [];
+        for(const b of buttons) if(b.getAttribute('aria-controls') === p.id) b.click();
+      }
+    }
+    function arrive(){
+      if(token !== visit || !label.getClientRects().length) return;
+      const r = label.getBoundingClientRect(), block = node.getBoundingClientRect();
+      let y = r.top - 34;
+      // Keep the caption visible even when its figure is taller than the screen.
+      if(node.matches('figure')) y = Math.min(y, Math.max(block.top-24, r.bottom-innerHeight+84));
+      else if(node.matches('.box,.pcard,.paper,.question,details')) y = block.top - 24;
+      else if(node.matches('table') && node.closest('details')){
+        y = Math.max(node.closest('details').getBoundingClientRect().top - 24, r.top - 118);
+      }
+      // Absolute scrolling bypasses the space reserved above the text for the Home button.
+      const inset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      y = Math.min(y, r.top - inset - 10);
+      scrollTo({top:scrollY+y, behavior:'instant'});
+      wash(item);
+    }
+    // Let native hash navigation, the diagram layout and the fonts settle first.
+    // Do not scroll back to a stale target after another click.
+    schedule();
+    const ready = () => requestAnimationFrame(() => document.fonts.ready.then(arrive));
+    // On reload the browser can restore the last scroll position after the first frame.
+    if(!bundled && document.readyState !== 'complete') window.addEventListener('pageshow', ready, {once:true});
+    else ready();
+    return true;
+  }
+  window.kitShare = {go};
+
+  // The bundle and meeting routers call go directly, including repeated clicks.
+  if(bundled || meeting) return;
+  if(document.querySelector('main.gloss')){
+    const selected = document.querySelector('.term.hit');
+    if(selected) go(selected);
+    return;
+  }
+  function follow(){
+    let id;
+    try{ id = decodeURIComponent(location.hash.slice(1)); }catch(error){ return; }
+    return go(document.getElementById(id));
+  }
+  window.addEventListener('hashchange', follow);
+  document.addEventListener('click', event => {
+    if(event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if(location.hash && link && !link.target && link.hash === location.hash){
+      if(follow()) event.preventDefault();
+    }
+  });
+  if(location.hash) follow();
+})();
+
+
 /* Several tabs in one file: the meeting, and one tab of working notes per open problem (notes-N).
    A tab's own name selects it; any other anchor opens the tab that holds it. An element can list
    its older names in data-alias, so that a link from before a rename still arrives.
@@ -2542,6 +3119,7 @@ document.addEventListener('DOMContentLoaded', function(){
       a.classList.toggle('cur', on);
       if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    document.dispatchEvent(new Event('tabshown'));
   }
   var sheet = document.querySelector('.gloss-sheet');
   var quiet = false, before = null;
@@ -2589,11 +3167,22 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     if(quiet){ quiet = false; if((tabOf(id) || tabs[0]) === document.body.getAttribute('data-tab')) return; }
     show(tabOf(id) || tabs[0]);
-    if(tabs.indexOf(id) >= 0){ window.scrollTo(0, 0); return; }
+    // Let the destination tab set its accent before measuring the label.
+    // A tab-only address also cancels any wash still on the previous tab.
     var el = id && document.getElementById(id);
+    if(window.kitShare.go(el)) return;
+    if(tabs.indexOf(id) >= 0){ window.scrollTo(0, 0); return; }
     if(el){ window.kitRevealProductionNotes(el); el.scrollIntoView(); }
   }
   window.addEventListener('hashchange', route);
+  // Browsers skip hashchange when the reader picks the same chapter a second time.
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest('a[href^="#"]');
+    if(!link || link.target || !link.hash || link.hash !== location.hash || sheetOpen()) return;
+    e.preventDefault();
+    route();
+  });
   if(sheet){
     // A choice inside the sheet replaces its address so one Back still returns to the tab.
     document.addEventListener('kit-glossary-pick', function(e){

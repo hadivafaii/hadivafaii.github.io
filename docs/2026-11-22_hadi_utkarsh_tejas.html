@@ -655,7 +655,7 @@ html.gloss-open{overflow:hidden}
   .gloss-sheet .gloss{--edge:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));width:calc(100vw - 14px);height:calc(100vh - 130px - 2 * var(--edge));height:calc(100dvh - 130px - 2 * var(--edge));border-radius:12px}
 }
 @media print{.gloss-sheet{display:none!important}}
-.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
+dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
 .mtag{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fwd);border:1px solid var(--fwd);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
@@ -687,11 +687,11 @@ html.gloss-open{overflow:hidden}
 @media print{.glossbtn{display:none}}
 a.gl{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--faint);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
 a.gl:hover{text-decoration-style:solid;text-decoration-color:var(--doc)}
-h1 a.gl,h2 a.gl,h3 a.gl,figcaption b.fn a.gl{text-decoration:none;cursor:inherit}
+a.gl[data-repeat]:not(:hover,:focus-visible){text-decoration-color:color-mix(in srgb,var(--faint) 42%,transparent);text-decoration-thickness:1px}
 /* Each order has an independent Contents column beside the definitions. */
 main.gloss{max-width:none;margin:0;padding:0 24px 70px}
 body:has(>main.gloss)::before{display:none}
-.gloss-ready{--term-accent:var(--doc,var(--accent));--rule:color-mix(in srgb,var(--fg) 13%,var(--bg));--quiet:color-mix(in srgb,var(--fg) 78%,var(--bg));--wash:color-mix(in srgb,var(--fg) 5%,var(--bg));display:flex;flex-direction:column;container-type:inline-size}
+.gloss-ready{position:relative;--term-accent:var(--doc,var(--accent));--rule:color-mix(in srgb,var(--fg) 13%,var(--bg));--quiet:color-mix(in srgb,var(--fg) 78%,var(--bg));--wash:color-mix(in srgb,var(--fg) 5%,var(--bg));display:flex;flex-direction:column;container-type:inline-size}
 main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dvh}
 .gloss-head{display:flex;align-items:center;gap:14px;padding:16px 22px 16px 28px;border-bottom:1px solid var(--rule);font:500 13px/1.35 var(--font-ui)}
 .gloss-head :is(h1,h2){border:0;color:var(--fg);font:700 28px/1.18 var(--font-body);margin:0;padding:0;letter-spacing:-.6px}
@@ -757,7 +757,17 @@ main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dv
 .gloss .term.hit::before,.gloss .term.hit + .term::before{display:none}
 .gloss .term dt{font:700 20px/1.35 var(--font-body);width:fit-content;max-width:100%}
 .gloss .term dt small{font:400 13px/1.4 var(--font-ui);color:var(--muted);margin-left:6px}
-.gloss .term dd{margin:5px 0 0;font:400 17.5px/1.53 var(--font-body)}
+.gloss .term dd{margin:5px 0 0;font:400 17.5px/1.53 var(--font-body);grid-column:1/-1;min-width:0}
+/* The number shares the title row. A long name wraps without narrowing the definition. */
+.gloss .term:has(> .gloss-mentions):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
+.gloss-mentions{position:relative;min-width:36px;appearance:none;border:0;background:none;padding:0;cursor:pointer;text-align:right;color:var(--muted);font:italic 400 17px/27px var(--font-body);font-variant-numeric:tabular-nums}
+.gloss-mentions::before{content:"";position:absolute;inset:-8px -5px}
+.gloss-mentions:is(:hover,[aria-expanded=true]){color:var(--term-accent)}
+.gloss-breakdown{position:absolute;z-index:20;width:min(263px,calc(100% - 16px));overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:13px 15px;border-radius:11px;border:1px solid var(--rule);box-shadow:0 6px 22px light-dark(#141b3230,#0006);background:var(--card);color:var(--fg);font:425 12.5px/1.36 var(--font-ui);font-variant-numeric:tabular-nums}
+.gloss-breakdown strong{display:block;font-size:13px;font-weight:600;padding-bottom:8px;margin-bottom:7px;border-bottom:1px solid var(--rule)}
+.gloss-breakdown-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:9px;padding:3px 0}
+.gloss-breakdown-dot{width:7px;height:7px;border-radius:50%}
+.gloss-breakdown-value{font-weight:550}
 .gloss .term dd p{margin:.45em 0 0}
 .gloss .term dd .more{font:450 12.5px/1.5 var(--font-ui);margin:10px 0 0;color:var(--muted)}
 .gloss .term .more a{text-underline-offset:3px}
@@ -806,7 +816,7 @@ main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dv
 @media print{
   main.gloss-ready,:root:not(.in-site) main.gloss-ready{height:auto}
   .gloss-list{overflow:visible}
-  .gloss-head,.gloss-index{display:none}
+  .gloss-head,.gloss-index,.gloss-breakdown{display:none}
 }
 
 /* A comparison table across papers (references/style.md): results aligned under grouped column heads, one row
@@ -835,6 +845,48 @@ a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-lef
   html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
   .layout > main > .sitenav,.layout > main > header > .sitenav{margin-left:calc(48px + env(safe-area-inset-left,0px))}
 }
+
+/* Copy a link in the margin. Keep a continuous hit area from the label to
+   the icon, without putting controls inside a link, caption or summary. */
+button.kit-copy-link{
+  position:absolute;z-index:5;transform:translate(-100%,-50%);box-sizing:border-box;
+  width:38px;height:36px;display:grid;place-items:center;padding:0;margin:0;
+  color:var(--doc,var(--accent));border:0;border-radius:8px;background:none;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .13s
+}
+.kit-copy-link svg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button.kit-copy-link:is(.near,.arrived,.copied,:hover,:focus-visible){opacity:1}
+button.kit-copy-link:is(:hover,:focus-visible,.copied){background:color-mix(in srgb,currentColor 10%,transparent)}
+button.kit-copy-link:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.kit-link-status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:9px;font:550 13px/1.4 var(--font-ui)}
+.kit-link-status:empty{display:none}
+.kit-number{color:var(--fg);font-weight:650}
+figure:is(.map,.ga) .kit-number,figure.map figcaption b.fn{color:var(--doc,var(--accent))}
+/* Keep the full caption beside its button as a wide table scrolls underneath. */
+.tblwrap:has(> table > caption.kit-link-label){container-type:inline-size}
+.tblwrap > table > caption.kit-link-label{position:sticky;left:0;max-width:100cqi}
+table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);padding-bottom:.55em;color:var(--muted);text-wrap:pretty}
+.tbl caption .fn{color:var(--fg)}
+.kit-wash{position:absolute;pointer-events:none;z-index:4;opacity:.16;border-radius:4px;animation:kit-fade 2.35s ease-out forwards}
+@keyframes kit-fade{0%,33%{opacity:.16}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .kit-wash{animation:none}
+  button.kit-copy-link{transition:none}
+  html{scroll-behavior:auto}
+}
+@media(hover:none),(pointer:coarse){
+  button.kit-copy-link{opacity:.7;height:44px;width:42px}
+  .kit-link-status{bottom:74px}
+}
+/* Reserve a tap target beside the caption, never squeeze the diagram itself. */
+@media(max-width:900px){
+  .kit-link-label{padding-inline-start:28px}
+  .layout main :is(.box,.pcard,.paper,details,.question) .kit-link-label{padding-inline-start:16px}
+  .layout main :is(summary,caption,.alg-title,.eq).kit-link-label{padding-inline-start:30px}
+}
+:is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
+.gloss .kit-copy-link{color:var(--term-accent)}
+@media print{button.kit-copy-link,.kit-wash,.kit-link-status{display:none}}
 </style>
 </head>
 <body data-tab="meeting">
@@ -1114,7 +1166,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <h2 id="glance"><span class="pn">Part I · What to do</span>2 The open problems at a glance</h2>
 <p class="lede">Each panel opens its chapter. The group proposed a cheap first test for problems 2 and 3. The results would help set priorities among the other four.</p>
 
-<figure class="ga">
+<figure class="ga" id="ga-problems">
 <div class="ga-grid">
 
 <a class="ga-card" href="#p1">
@@ -1205,7 +1257,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <ul>
 <li><b>The submission has two angles and a deadline of December 22.</b> The first tests whether a model trained with reconstruction plans as well as the current JEPA world model. The second separates what is in a scene from how it moves. A third piece is an evaluation that also includes large pretrained models. <a href="#plan">The plan</a></li>
 <li><b>Utkarsh doubts that Push-T and similar tasks are the right planning benchmarks.</b> He proposed giving the same tasks to a frontier language model with no training. If it solves them, he said, perhaps JEPA world models are not needed. <a href="#p2">Problem 2</a></li>
-<li><b>Utkarsh predicts that video diffusion models already contain separate form and motion units.</b> Hadi doubts that they separate cleanly and will probe his own models and a pretrained one. <a href="#p3">Problem 3</a></li>
+<li><b>Utkarsh predicts that <a class="gl" href="#g-video-diffusion" data-gloss-auto="" data-repeat="">video diffusion models</a> already contain separate <a class="gl" href="#g-form-motion" data-gloss-auto="" data-repeat="">form and motion</a> units.</b> Hadi doubts that they separate cleanly and will probe his own models and a pretrained one. <a href="#p3">Problem 3</a></li>
 <li><b>Tejas asked why a model that wins small planning benchmarks would still win at scale, and nobody had an answer.</b> Hadi's position is that the claim has to be shown with a <a class="gl" href="#g-scaling">scaling law</a> over planning success, which is months away. <a href="#p1">Problem 1</a> and <a href="#p4">problem 4</a></li>
 <li><b>All three agreed on the starting point.</b> JEPA is right to want good self-supervised representations, and its way of getting them is wrong. For Hadi the error is the rejection of reconstruction. The planning literature leaves easy results open, and the <a class="pub" style="--pub-light:#00668f;--pub-dark:#52d3ff" href="https://hadivafaii.github.io/litrev-genwm.html" target="_blank" rel="noopener">literature review</a> comes first.</li>
 </ul>
@@ -1217,8 +1269,8 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <p>The submission has two angles. Both start from <a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a>, the JEPA world model that the current literature builds on. <a class="gl" href="#g-lewm">LeWM</a> avoids reconstructing pixels. In place of a reconstruction loss it uses a regularizer on its embeddings, called SIGReg, to keep them from all becoming the same.</p>
 <ol>
-<li><b>Reconstruction.</b> Build a model that reconstructs pixels and plans as well as LeWM. If it does, then avoiding reconstruction is not what makes LeWM work. Hadi wants to keep JEPA's prediction in latent space and drop its opposition to reconstruction: <q>We should retain the prediction idea and latent space. But we should not be so against reconstruction.</q></li>
-<li><b>Form and motion.</b> An encoder extracts two things from a scene without reference to actions: what is there (<b>form</b>) and how it moves (<b>motion</b>). A separate part of the model learns how the agent's actions relate to them. Hadi's criticism of JEPA world models is that one flat latent has to do both jobs, perceiving the scene and predicting the effect of actions.</li>
+<li><b>Reconstruction.</b> Build a model that reconstructs pixels and plans as well as LeWM. If it does, then avoiding reconstruction is not what makes LeWM work. Hadi wants to keep JEPA's prediction in <a class="gl" href="#g-latent" data-gloss-auto="" data-repeat="">latent space</a> and drop its opposition to reconstruction: <q>We should retain the prediction idea and <a class="gl" href="#g-latent" data-gloss-auto="" data-repeat="">latent space</a>. But we should not be so against reconstruction.</q></li>
+<li><b><a class="gl" href="#g-form-motion" data-gloss-auto="" data-repeat="">Form and motion</a>.</b> An encoder extracts two things from a scene without reference to actions: what is there (<b>form</b>) and how it moves (<b>motion</b>). A separate part of the model learns how the agent's actions relate to them. Hadi's criticism of JEPA world models is that one flat latent has to do both jobs, perceiving the scene and predicting the effect of actions.</li>
 </ol>
 
 <p>A third piece is an evaluation that puts three families on the same planning tasks. The families are JEPA world models, generative models, and large pretrained models used with no task training. Hadi thinks it could be a paper by itself: <q>Here's JEPA. Here's [generative models]. Here's foundation models. That's it. That's the whole paper.</q> The tasks have to be hard enough to separate the families, so new environments will be needed.</p>
@@ -1233,16 +1285,16 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p class="lede">The planning benchmarks are small. Their models have tens of millions of parameters, and each one trains from scratch on one environment. Tejas asked what a win there says about the same comparison with far more data and compute.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Tejas</h4>
+<div class="paper voice" id="p1-tejas"><h4>Tejas</h4>
 <p>He sees easy results in the planning benchmarks. The stronger paper would explain why the models that win there help on a real task at scale: <q>How can we make an argument that even if it works for these small tasks, that it will be something necessary or helpful when we start scaling it up with much more data?</q></p>
 <p>He also proposed a different bar for success. A new model should do the task better than current models do. Matching humans matters less.</p></div>
-<div class="paper voice"><h4>Hadi</h4>
+<div class="paper voice" id="p1-hadi"><h4>Hadi</h4>
 <p><q>[I] don't think you can just argue your way around that. You have to show it.</q> He expects structure to help at the scale of today's JEPA papers. To be convinced beyond that scale he wants a scaling law (<a href="#p4">problem 4</a>). He said he would drop the structure if an unstructured model matched it at scale without losing interpretability. He does not expect to show the scaling law within the next few months.</p></div>
-<div class="paper voice"><h4>Utkarsh</h4>
-<p>If a large model can do the task, a small model for use on a device comes from <a class="gl" href="#g-distillation">distilling</a> the large one. The small model then has to be small, and it does not have to be structured. Hadi offered a weaker form of his bet in reply: the distilled model may generalize better if it is structured. Utkarsh thinks that is possible.</p></div>
+<div class="paper voice" id="p1-utkarsh"><h4>Utkarsh</h4>
+<p>If a large model can do the task, a small model for use on a device comes from <a class="gl" href="#g-distillation" data-gloss-auto="">distilling</a> the large one. The small model then has to be small, and it does not have to be structured. Hadi offered a weaker form of his bet in reply: the <a class="gl" href="#g-distillation" data-gloss-auto="" data-repeat="">distilled</a> model may generalize better if it is structured. Utkarsh thinks that is possible.</p></div>
 </div>
 
-<div class="box bridge"><b class="tag">Proposed test</b>
+<div class="box bridge" id="p1-test"><b class="tag">Proposed test</b>
 <p>Plot planning success at far goals against model size, for a structured and an unstructured model trained on the same data. The advantage survives the test if the gap between the two curves does not shrink over the range of sizes. The plot needs a structured model at several sizes, and none exists yet. The sizes that do exist are in the status note of <a href="#p4">problem 4</a>.</p>
 </div>
 <p class="legendline"><a href="#b1" data-pub-panel="notes-1">Working notes on this problem</a> have a tab of their own.</p>
@@ -1253,19 +1305,19 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p class="lede">In Push-T, the pusher has to get both the position and the angle of the block right. Utkarsh asked which planning task is hard for a frontier language model and still feasible for the kind of model Hadi wants to build.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Utkarsh</h4>
+<div class="paper voice" id="p2-utkarsh"><h4>Utkarsh</h4>
 <p><q>It's unclear to me whether [Push-T] and all these tasks are even useful benchmarks for planning.</q> The planning that matters is the planning that Claude cannot do. He proposed a direct test: show a frontier model the task and let it output the actions itself, with no training. <q>If we try [Claude] on all of these physical [planning tasks] and it's able to just one shot them, then perhaps we don't need [JEPAs].</q></p>
 <p>If language models lack some kind of planning, then a hard enough instance of the task, far from their training data, should make them fail.</p></div>
-<div class="paper voice"><h4>Tejas</h4>
+<div class="paper voice" id="p2-tejas"><h4>Tejas</h4>
 <p>He looked for a regime where the pretrained model has no data. Pretraining now covers almost everything, so he asked for <q>any model organism of a task where Claude doesn't have enough pretraining data yet</q>. His one example is a controller for real-time diffusion of body poses and faces. Claude and Astra both failed to write one with no examples, and a diffusion model with 100 million parameters does the task. Tejas suspected a gap in the training data.</p>
 <p>He also warned against claiming that a new method is necessary for something that large models already do in part.</p></div>
-<div class="paper voice"><h4>Hadi</h4>
+<div class="paper voice" id="p2-hadi"><h4>Hadi</h4>
 <p>He called the missing-data argument an unsafe bet, because the labs add any missing data to the next training run. His alternative is to design tasks that cannot be in anyone's training data. <a class="gl" href="#g-t-gate">T-Gate</a> is the first one.</p></div>
 </div>
 
 <p>In the T-Gate test, a small disc blocks one of the two gates in a wall. The disc has a radius of 1 to 8 pixels in an image 224 pixels wide. Every test task is a trap: the blocked gate lies on the shorter route, so a planner succeeds only if it notices the disc and takes the longer route. The <a class="pub" style="--pub-light:#2a5fcb;--pub-dark:#8fb2ff" href="https://hadivafaii.github.io/dataset-t-gate.html" target="_blank" rel="noopener">T-Gate introduction</a> has figures and clips.</p>
 
-<div class="box bridge"><b class="tag">Proposed test</b>
+<div class="box bridge" id="p2-test"><b class="tag">Proposed test</b>
 <p>Give Opus each task as images of the current state and the goal, and let it output actions step by step under the same action budget as the other methods. Run it on Push-T and on the 200 T-Gate tasks. The proposed test compares Opus with the best trained planner, which solved 128 of 200 T-Gate tasks. The benchmark remains useful for this paper if Opus solves clearly fewer tasks. If Opus matches the trained planners, the paper needs a harder task.</p>
 </div>
 
@@ -1274,22 +1326,22 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 </section>
 
 <section>
-<h2 id="p3" data-toc="Problem 3 · Form and motion without building them in"><span class="pn">Part III · Open problem 3 · raised by Utkarsh and Tejas</span>7 Whether form and motion separate without being built in</h2>
+<h2 id="p3" data-toc="Problem 3 · Form and motion without building them in"><span class="pn">Part III · Open problem 3 · raised by Utkarsh and Tejas</span>7 Whether <a class="gl" href="#g-form-motion" data-gloss-auto="" data-repeat="">form and motion</a> separate without being built in</h2>
 <p class="lede">Hadi's second angle builds a factorization into the model: one set of units for what is in the scene and another for how it moves. His reason is generalization. Motion does not change what an object is, so a model that represents the two separately can apply what it knows about motion to objects it has never seen. Utkarsh and Tejas asked whether a large model learns the same separation without help.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Utkarsh</h4>
+<div class="paper voice" id="p3-utkarsh"><h4>Utkarsh</h4>
 <p>A transformer trained on sequences from a world made of independent factors learns those factors with no factorization built in (<a class="pl" href="https://arxiv.org/abs/2602.02385" target="_blank" rel="noopener">Factored representations</a>). Utkarsh's response to that result: <q>If this paper exists, then why should your model [have a factorized] architecture?</q></p>
-<p>Later he made a prediction: <q>You take a video diffusion model, it will have [form and] motion neurons.</q> His reason is the order of training. Images far outnumber videos, so these models first learn to generate images and only then learn video. The video stage adds motion on top of features that already describe form.</p></div>
-<div class="paper voice"><h4>Hadi</h4>
+<p>Later he made a prediction: <q>You take a <a class="gl" href="#g-video-diffusion" data-gloss-auto="" data-repeat="">video diffusion model</a>, it will have [form and] motion neurons.</q> His reason is the order of training. Images far outnumber videos, so these models first learn to generate images and only then learn video. The video stage adds motion on top of features that already describe form.</p></div>
+<div class="paper voice" id="p3-hadi"><h4>Hadi</h4>
 <p>He has not seen this separation in vision models, and he doubts that a video model has it in a clean form: <q>I doubt that they will be as easily separable […] Maybe they are factorized already.</q> He will run the test. If a pretrained model has the separation, he will use that model.</p></div>
-<div class="paper voice"><h4>Tejas</h4>
-<p>He is of two minds. The field has moved away from structured representations. The separate pathways for form and motion in visual cortex still convince him that the separation is real for perception, although he would not describe it in terms of single neurons. His question has two parts: <q>Do these systems […] learn this intrinsically? Or does it help to impose this inductive bias?</q> The second part leads to <a href="#p1">problem 1</a>.</p></div>
+<div class="paper voice" id="p3-tejas"><h4>Tejas</h4>
+<p>He is of two minds. The field has moved away from structured representations. The separate pathways for <a class="gl" href="#g-form-motion" data-gloss-auto="" data-repeat="">form and motion</a> in visual cortex still convince him that the separation is real for perception, although he would not describe it in terms of single neurons. His question has two parts: <q>Do these systems […] learn this intrinsically? Or does it help to impose this inductive bias?</q> The second part leads to <a href="#p1">problem 1</a>.</p></div>
 </div>
 
-<div class="box bridge"><b class="tag">Proposed test</b>
+<div class="box bridge" id="p3-test"><b class="tag">Proposed test</b>
 <p>Take a video model and a set of clips in which shape and velocity vary independently. Fit one <a class="gl" href="#g-probe">linear probe</a> for shape and one for velocity on the model's activations. The separation is present if three things hold. Both probes decode well. The directions that the two probes use are close to orthogonal. Moving an activation along the velocity directions changes the motion that the model predicts and leaves the shape unchanged.</p>
-<p>Run the test on a pretrained video model such as <a class="pl" href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener">Cosmos</a> and on a video planner trained from scratch. Utkarsh's argument from the order of training predicts the separation in the pretrained model. It makes no prediction for a model that never had an image-only stage, so the two models can disagree.</p>
+<p>Run the test on a pretrained video model such as <a class="pl" href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener">Cosmos</a> and on a <a class="gl" href="#g-video-planner" data-gloss-auto="" data-repeat="">video planner</a> trained from scratch. Utkarsh's argument from the order of training predicts the separation in the pretrained model. It makes no prediction for a model that never had an image-only stage, so the two models can disagree.</p>
 </div>
 <p class="legendline"><a href="#b3" data-pub-panel="notes-3">Working notes on this problem</a> have a tab of their own.</p>
 </section>
@@ -1299,21 +1351,21 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p class="lede">Utkarsh asked Hadi to choose between two programs. One keeps next-token prediction and looks for a better exponent. The other says that the regime is wrong and that something different is needed.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Hadi</h4>
+<div class="paper voice" id="p4-hadi"><h4>Hadi</h4>
 <p>Both matter, and the better exponent is the more reachable of the two. He holds that a new architecture is not credible without a scaling law: <q>without scaling laws, nothing matters at this point</q>. He also expects a structured model to improve up to some size and then flatten, while an unstructured model keeps improving.</p>
 <p>His answer is to change the vertical axis. Prediction loss and planning success can come apart (<q>prediction does not equal plannable</q>), so the law should track success across many different environments.</p></div>
-<div class="paper voice"><h4>Utkarsh</h4>
+<div class="paper voice" id="p4-utkarsh"><h4>Utkarsh</h4>
 <p>On the flattening curve: <q>If that's the case, then structured [models] are the wrong bet.</q> On the new axis: <q>So this is the anti scaling law.</q> He agreed that next-token loss is not the only quantity that matters, and he added that it has predicted capabilities very reliably.</p>
 <p>He sees a lot of room inside the current regime. Data is now harder to scale than compute, so the gains come from synthetic data, from simulation and from the format of the data. Coding agents can also build training environments and better scorers for reinforcement learning at scale. As an example of synthetic data he cited work that pretrains vision models on random textures.</p></div>
 </div>
 
 <p>Hadi added an argument from cost. Training cost has grown exponentially along with capability. At some point data, energy or interpretability becomes the constraint, and an alternative architecture has its opening there. He also shared a paper in which a model pretrained on procedurally generated data transfers to real data (<a class="pl" href="https://arxiv.org/abs/2609.30063" target="_blank" rel="noopener">Self-play pretraining</a>), as a sign that pretraining still has room to improve.</p>
 
-<div class="box bridge"><b class="tag">Proposed test</b>
+<div class="box bridge" id="p4-test"><b class="tag">Proposed test</b>
 <p>Fix the vertical axis before running anything: the fraction of tasks solved at far goals, averaged over Push-T, TwoRoom, Reacher, Cube and T-Gate. Plot it against model size for each family. This is also the plot that <a href="#p1">problem 1</a> needs.</p>
 </div>
 
-<p class="status"><b>Status, Nov 24.</b> With the goal 100 steps away in Push-T, the video planner solves 13, 28 and 33 of 50 tasks. The <a href="#b1-ours" data-pub-panel="notes-1">size sweep</a> compares denoisers with roughly 15, 60 and 250 million parameters, respectively. LeWM solves 7 or 8 at its published size and has not been swept. At 25 steps the diffusion world model solves between 19 and 26 of 50 tasks, with no consistent gain as size increases. <span class="mtag">measured</span></p>
+<p class="status"><b>Status, Nov 24.</b> With the goal 100 steps away in Push-T, the <a class="gl" href="#g-video-planner" data-gloss-auto="" data-repeat="">video planner</a> solves 13, 28 and 33 of 50 tasks. The <a href="#b1-ours" data-pub-panel="notes-1">size sweep</a> compares denoisers with roughly 15, 60 and 250 million parameters, respectively. LeWM solves 7 or 8 at its published size and has not been swept. At 25 steps the diffusion world model solves between 19 and 26 of 50 tasks, with no consistent gain as size increases. <span class="mtag">measured</span></p>
 </section>
 
 <section>
@@ -1321,18 +1373,18 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p class="lede">Hadi argued that the JEPA literature does not plan in the sense that matters. Its planners search over the next few low-level actions and stay tied to the sensory input at every step. <q>They should call it latent control. It's not really planning.</q></p>
 
 <div class="cards">
-<div class="paper voice"><h4>Hadi</h4>
+<div class="paper voice" id="p5-hadi"><h4>Hadi</h4>
 <p><q>Planning should teleport in time.</q> A person who plans a trip to the airport does not imagine every frame of the ride. The plan jumps from event to event, and the boundaries between events are sharp. He doubts that less structured models learn such event representations, and he said that this is an intuition he cannot prove.</p>
 <p>His hard cases are irreversible changes: an egg that breaks, a door that leads into a new room, a box whose new position changes which moves are possible. He also expects reward to shape these representations. A model detects an event such as a ball passing through a funnel because a task makes that event matter. The rest of the representation can come from self-supervised prediction.</p></div>
-<div class="paper voice"><h4>Tejas</h4>
+<div class="paper voice" id="p5-tejas"><h4>Tejas</h4>
 <p>The frontier labs would say that their models already plan this way when they reason in language. Those models solve new planning tasks with no examples, and they write code that produces action sequences and grades them. He separated two settings that the discussion had mixed: training a model from scratch on sparse data, which is what the benchmarks do, and starting from a pretrained model.</p></div>
-<div class="paper voice"><h4>Utkarsh</h4>
+<div class="paper voice" id="p5-utkarsh"><h4>Utkarsh</h4>
 <p>Coding agents already plan at the level of events. They lay out abstract steps first and do not think about each line of code. On the broken egg, he suggested asking a frontier model what the robot should do next. Hadi agreed that it would give the right answer. On event boundaries, he pointed to early interpretability results in which single units of a language model track context such as sentiment.</p></div>
 </div>
 
 <p>Two results show that a model trained only to predict can represent more than its next output. Othello-GPT learns the state of the board from sequences of moves (<a class="pl" href="https://arxiv.org/abs/2210.13382" target="_blank" rel="noopener">Othello-GPT</a>). Claude 3.5 Haiku picks candidate rhyme words for the end of a line before it writes the line (<a class="pl" href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html#dives-poems" target="_blank" rel="noopener">Planning in poems</a>). Hadi asked for a systematic study of whether large models detect event boundaries in a way that supports planning. Nobody could name one.</p>
 
-<div class="box bridge"><b class="tag">Proposed test</b>
+<div class="box bridge" id="p5-test"><b class="tag">Proposed test</b>
 <p>State which kind of planning the paper tests before choosing its tasks. A task tests planning at the level of events if solving it requires an early commitment to one of several routes, and if a wrong commitment cannot be undone within the action budget. T-Gate's trap tasks have the first property. A task with an irreversible step would add the second.</p>
 </div>
 </section>
@@ -1342,13 +1394,13 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p class="lede">Hadi brought a paper as an example of a claimed better scaling law (<a class="pl" href="https://arxiv.org/abs/2602.22617" target="_blank" rel="noopener">Semantic Tube Prediction</a>). The paper hypothesizes that the hidden states of a language model follow a locally straight path while the model processes an error-free sequence. It adds a loss that keeps the states inside a tube around that path, and it reports better data efficiency.</p>
 
 <div class="cards">
-<div class="paper voice"><h4>Hadi</h4>
+<div class="paper voice" id="p6-hadi"><h4>Hadi</h4>
 <p>The idea is close to <b>temporal straightening</b> from vision science: if past states lie on a straight line in representation space, prediction is extrapolation along the line. He cited two studies of straightening in language models by one author. The first found that curvature falls from the early to the middle layers and that better models straighten more (<a class="pl" href="https://arxiv.org/abs/2311.04930" target="_blank" rel="noopener">Straightening in language models</a>). The second, from 2026, found that the effect depends on the task and is inconsistent in few-shot settings (<a class="pl" href="https://arxiv.org/abs/2601.22364" target="_blank" rel="noopener">Context structure and straightening</a>).</p>
 <p>He finds the paper's appeal to the principle of least action shallow.</p></div>
-<div class="paper voice"><h4>Utkarsh</h4>
+<div class="paper voice" id="p6-utkarsh"><h4>Utkarsh</h4>
 <p>Straightening is plausible within a short video clip and much less so in language. A document changes topic or speaker the way a film cuts from scene to scene. A smoothness loss applied everywhere makes the model worse at those jumps. The jumps are rare and carry much of the meaning, so an average metric does not show the damage. Hadi agreed that the paper appears to apply the loss everywhere.</p>
 <p>Utkarsh also questioned the comparison. <q>Regardless of the scale, their model is always better in all their conditions. The problem is their conditions are too easy.</q></p></div>
-<div class="paper voice"><h4>Tejas</h4>
+<div class="paper voice" id="p6-tejas"><h4>Tejas</h4>
 <p><q>Can we do the same thing just without JEPA?</q> A loss that straightens the states of three successive tokens could be added to an ordinary language model. If the paper changed the architecture and the loss together, it <q>changed two things at once</q>.</p></div>
 </div>
 
@@ -1359,17 +1411,17 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <h2 id="context" data-toc="Context from the first half"><span class="pn">Part IV · Record</span>11 Context from the first half of the meeting</h2>
 <p class="lede">Two threads from the first hour explain why problem 2 carries so much weight.</p>
 
-<h3>Pretrained models as more than fixed algorithms</h3>
+<h3 id="pretrained-algorithms">Pretrained models as more than fixed algorithms</h3>
 <p>Tejas opened with a claim from complexity theory. Suppose that factoring is hard for every polynomial-time algorithm. He argued that a pretrained model could still factor efficiently some day, because it is not a fixed algorithm that sees only its input. <q>I don't think you should treat a pretrained model as an algorithm.</q> Training stores the results of a great deal of computation in the weights, and an agent can also query the world at test time. In the terms of complexity theory, such a system is closer to a polynomial-time machine with an advice string (the class P/poly) or with an oracle than to plain polynomial time. He claimed only that no known theorem rules this out. He recommended <a href="https://www.math.ias.edu/files/Book-online-Aug0619.pdf" target="_blank" rel="noopener">Wigderson's book</a> as a readable way into complexity theory.</p>
 <p>Utkarsh accepted that narrow claim and said that everything depends on the quality of the oracle. The intuition holds when the compute spent on pretraining is comparable to the cost of brute force, and it fails for longer keys. Hadi pointed out that the object in the argument is <q>a pre trained model plus a harness</q>, which is more than a pretrained model.</p>
 <p>The three connected the argument to reward hacking. A system that explores, exploits and receives feedback finds shortcuts that its designers did not intend. Utkarsh's example was a circuit evolved on an FPGA chip (<a class="pl" href="https://doi.org/10.1007/3-540-63173-9_61" target="_blank" rel="noopener">Thompson's evolved circuit</a>). The evolved circuit came to depend on logic cells with no wired connection to its output, so it was using a physical effect outside the digital design.</p>
 <p>Hadi then asked whether more data, compute and scale leave anything in robotics that the frontier labs cannot solve. Utkarsh answered that in principle they do not. The open part is which data, how much compute and what kind of scale.</p>
 
-<h3>Robotics, the painting demo and distillation</h3>
+<h3 id="robotics-distillation">Robotics, the painting demo and <a class="gl" href="#g-distillation" data-gloss-auto="" data-repeat="">distillation</a></h3>
 <p>Utkarsh described how robotics groups divide the problem. System 2 is slow, general reasoning. System 0 is low-level control such as balance. System 1 is the fast, reactive model in between, the role that vision-language-action models (VLAs) were built for. He reported a view held at frontier labs that he does not fully share: a large language model that writes code for the robot and perceives well enough makes most of System 1 unnecessary. He thinks a local System 1 stays necessary where a robot cannot reach a server or has to react faster than about once a second.</p>
 <p>He then showed a demo. A user connected Astra, a frontier pretrained model, to a robot arm that costs about 500 dollars and asked it to paint on a canvas. The model watched its own strokes and improved over several attempts within one session, with no training on robot data. Its motor skill was poor, <q>like a three year old</q> in his words. His point was the comparison: a VLA would need from twenty to two thousand hours of human painting demonstrations to attempt the same task.</p>
 <p>Utkarsh showed two papers from Google DeepMind that make the same point for vision. A general image generator, lightly fine-tuned, matches or beats specialist models on depth estimation and segmentation (<a class="pl" href="https://arxiv.org/abs/2604.20329" target="_blank" rel="noopener">Vision Banana</a>). A video model solves visual reasoning and navigation tasks with no task training (<a class="pl" href="https://arxiv.org/abs/2509.20328" target="_blank" rel="noopener">Video models as zero-shot reasoners</a>).</p>
-<p>From this Utkarsh drew a route to robots that run without a server. Run the large model slowly in simulation, collect its trajectories, and distill them into a small model. The research problem then becomes getting the large model to do the task at all, and he thinks the open part is the kind and the format of the data.</p>
+<p>From this Utkarsh drew a route to robots that run without a server. Run the large model slowly in simulation, collect its trajectories, and <a class="gl" href="#g-distillation" data-gloss-auto="" data-repeat="">distill</a> them into a small model. The research problem then becomes getting the large model to do the task at all, and he thinks the open part is the kind and the format of the data.</p>
 <p>Hadi's larger bet came up here too. He compared text to the exhaust of an engine: a language model learns the patterns in what human thinking emits, and that does not make it work the way the engine works. He holds that physical intelligence needs structured representations of the kind the brain's constraints point to. Tejas called this <q>a very dangerous bet to make today</q> and offered a safer version, a small structured model for use on a device. Utkarsh's view of language was that <q>text is not necessary. But in many ways […] it's close to being sufficient.</q></p>
 </section>
 
@@ -1385,8 +1437,9 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <section>
 <h2 id="papers"><span class="pn">Part IV · Record</span>13 Papers mentioned</h2>
 <p class="lede">Each row links a source to the part of the discussion that drew on it.</p>
-<div class="tblwrap"><table class="tbl stack idx" aria-label="Papers and other sources"><thead><tr><th scope="col">Paper</th><th scope="col">What it shows</th><th scope="col">Came up in</th></tr></thead><tbody>
-<tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a><span class="au">Maes et al., 2026</span></td><td data-h="What it shows">A JEPA world model trained end to end from pixels, with a loss that predicts the next embedding and a regularizer on the latents.</td><td class="lk" data-h="Came up in"><a href="#plan">The plan</a></td></tr>
+<div class="tblwrap"><table class="tbl stack idx" id="tab-papers">
+<caption>Papers and other sources.</caption><thead><tr><th scope="col">Paper</th><th scope="col">What it shows</th><th scope="col">Came up in</th></tr></thead><tbody>
+<tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a><span class="au">Maes et al., 2026</span></td><td data-h="What it shows">A JEPA world model trained end to end from pixels, with a loss that predicts the next embedding and a regularizer on the <a class="gl" href="#g-latent" data-gloss-auto="" data-repeat="">latents</a>.</td><td class="lk" data-h="Came up in"><a href="#plan">The plan</a></td></tr>
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener">Cosmos</a><span class="au">Agarwal et al., 2025</span></td><td data-h="What it shows">NVIDIA's pretrained video world models.</td><td class="lk" data-h="Came up in"><a href="#p2">Problems 2</a> and <a href="#p3">3</a></td></tr>
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a><span class="au">Chi et al., 2023</span></td><td data-h="What it shows">A robot policy that generates actions with a diffusion model.</td><td class="lk" data-h="Came up in"><a href="#p2">Problem 2</a></td></tr>
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2602.02385" target="_blank" rel="noopener">Factored representations</a><span class="au">Shai et al., 2026</span></td><td data-h="What it shows">Transformers trained on sequences with independent latent factors represent the factors in orthogonal subspaces.</td><td class="lk" data-h="Came up in"><a href="#p3">Problem 3</a></td></tr>
@@ -1407,7 +1460,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <section>
 <h2 id="astera" data-toc="Testing predictions over time"><span class="pn">Part IV · Record</span>14 Testing predictions over time</h2>
-<div class="box project"><b class="tag">Form and motion</b>
+<div class="box project" id="icwm-form-motion"><b class="tag">Form and motion</b>
 <p>The ICWM proposal asks whether reconstructing pixels helps a model plan on harder tasks such as T-Gate. The second part tests whether a model can predict how an object moves while keeping track of its shape.</p>
 <p>The first test would use a small environment with a deformable object. The model must predict several steps ahead using its own predictions. It gets no new frames during that time. The next test would add the agent’s actions as inputs.</p>
 <p>The probe in <a href="#p3">problem 3</a> tests whether a model learns to separate form from motion on its own. A separate experiment would test whether building that separation into the model improves prediction.</p>
@@ -1454,7 +1507,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p>Tejas asked how the comparison would change if the solver had far more data, parameters and compute. The problem can grow too. A goal can take more steps to reach, or an agent can face more objects or more choices of route.</p>
 <p>A <a class="gl" href="#g-scaling">scaling law</a> in the usual sense holds the problem fixed and grows the solver. The study of algorithms uses the opposite convention, in which an algorithm scales if its cost grows slowly with the size of its input. A claim about planning needs both conventions at once. <b>A method scales if the resources that hold its success rate fixed grow slowly with the size of the problem.</b></p>
 
-<figure class="scfig">
+<figure class="scfig" id="fig-scaling-cost">
 <svg viewBox="0 0 560 338" role="img" aria-label="Sketch: the resources a solver needs, against the size of the problem, for two methods">
 <style>
 .scfig .ax{stroke:var(--faint);stroke-width:1.4;fill:none}
@@ -1535,7 +1588,8 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <h2 id="b1-axes"><span class="pn">Part I · The question</span>2 The ways a planning problem gets larger</h2>
 <p>Two searches found no paper that defines one measure of difficulty across these axes. Each row gives a published ladder where one exists, and the knob in our harness.</p>
-<div class="tblwrap"><table class="tbl stack" aria-label="Dimensions of planning difficulty">
+<div class="tblwrap"><table class="tbl stack" id="tab-difficulty">
+<caption>Dimensions of planning difficulty.</caption>
 <thead><tr><th scope="col">What grows</th><th scope="col">Why planning gets harder</th><th scope="col">A published ladder</th><th scope="col">In our harness</th></tr></thead>
 <tbody>
 <tr><td data-h="What grows"><b>Steps to the goal</b></td><td data-h="Why planning gets harder">The search deepens, and prediction errors compound.</td><td data-h="A published ladder"><a class="gl" href="#g-lewm">LeWM</a> solves 94.0, 52.7 and 18.0% of <a class="gl" href="#g-push-t">Push-T</a> tasks with the goal 25, 50 and 75 steps away (<a class="pl" href="https://arxiv.org/abs/2607.12547" target="_blank" rel="noopener">Mind the Gap</a>).</td><td data-h="In our harness">Goals 25, 50 and 100 steps ahead, run on four environments.</td></tr>
@@ -1554,9 +1608,9 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <p><b>Flat planners lose far goals, and a larger search budget does not bring them back.</b> A hierarchical planner solves 89, 78 and 61% of Push-T tasks with the goal 25, 50 and 75 steps away, against 84, 55 and 17% for flat DINO-WM (<a class="pl" href="https://arxiv.org/abs/2604.03208" target="_blank" rel="noopener">HWM</a>, Table 2). Two controls separate the search from the model. With the true dynamics and the true distance as cost, success still falls from 92.2% to 40.6% as the target moves from 5 to 20 steps ahead, and a budget ten times larger solves none of 60 failing tasks (<a class="pl" href="https://arxiv.org/abs/2609.39235" target="_blank" rel="noopener">Planning-Limits</a>). Running every candidate in the real simulator adds at most 6.5 points at long distances (<a class="pl" href="https://openreview.net/forum?id=WdM4R4mdWy" target="_blank" rel="noopener">Perfect-Model</a>). Within the standard task the budget matters up to a point. LeWM's planner solves 35% of tasks with 2 samples and 83% with 32, and it gains little beyond that (<a class="pl" href="https://arxiv.org/abs/2609.35603" target="_blank" rel="noopener">CGS</a>, Table 3).</p>
 
-<p><b>Hierarchy is the one fix that has survived a thousand times the data.</b> Offline reinforcement learning on a billion transitions, a thousand times the usual amount, plateaus on the hardest OGBench tasks, and a model of 591 million parameters does not change that (<a class="pl" href="https://arxiv.org/abs/2506.04168" target="_blank" rel="noopener">Horizon Reduction</a>). Shortening the horizon with subgoals lifts a puzzle of 20 buttons from 20% to 93%. With eight cubes it reaches 20%, where every flat method scores 0. A diffusion planner with tree search solves the giant maze in 100% of trials where the plain diffusion planner solves none, and both solve 0% with four cubes (<a class="pl" href="https://arxiv.org/abs/2502.07202" target="_blank" rel="noopener">MCTD</a>).</p>
+<p><b>Hierarchy is the one fix that has survived a thousand times the data.</b> Offline reinforcement learning on a billion transitions, a thousand times the usual amount, plateaus on the hardest OGBench tasks, and a model of 591 million parameters does not change that (<a class="pl" href="https://arxiv.org/abs/2506.04168" target="_blank" rel="noopener">Horizon Reduction</a>). Shortening the horizon with <a class="gl" href="#g-subgoal" data-gloss-auto="" data-repeat="">subgoals</a> lifts a puzzle of 20 buttons from 20% to 93%. With eight cubes it reaches 20%, where every flat method scores 0. A diffusion planner with tree search solves the giant maze in 100% of trials where the plain diffusion planner solves none, and both solve 0% with four cubes (<a class="pl" href="https://arxiv.org/abs/2502.07202" target="_blank" rel="noopener">MCTD</a>).</p>
 
-<p><b>Against model size, planning success is flat or uneven in simulation.</b> Larger encoders and predictors do not help <a class="gl" href="#g-jepa">JEPA</a> world models on simulated tasks, Push-T among them, and they help on real robot data (<a class="pl" href="https://arxiv.org/abs/2512.24497" target="_blank" rel="noopener">Terver et al.</a>). LeWM's predictor at three sizes solves 80.7, 96.0 and 86.7% of Push-T tasks (<a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a>, Table 6). More data does help: DINO-WM rises from 8% with 200 trajectories to 92% with 18,500 (<a class="pl" href="https://arxiv.org/abs/2411.04983" target="_blank" rel="noopener">DINO-WM</a>, Table 5). Scaling laws for world models exist for the prediction loss, with an exponent that depends on the tokenizer (<a class="pl" href="https://arxiv.org/abs/2411.04434" target="_blank" rel="noopener">Pearce et al.</a>). The loss is a poor guide to planning. One study reports a correlation of −0.010 between one-step error and planning success (<a class="pl" href="https://arxiv.org/abs/2610.19375" target="_blank" rel="noopener">Cheung and He</a>). This is the gap that <a href="#p4" data-pub-panel="meeting">problem 4</a> is about.</p>
+<p><b>Against model size, planning success is flat or uneven in simulation.</b> Larger encoders and predictors do not help <a class="gl" href="#g-jepa">JEPA</a> world models on simulated tasks, Push-T among them, and they help on real robot data (<a class="pl" href="https://arxiv.org/abs/2512.24497" target="_blank" rel="noopener">Terver et al.</a>). LeWM's predictor at three sizes solves 80.7, 96.0 and 86.7% of Push-T tasks (<a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a>, Table 6). More data does help: DINO-WM rises from 8% with 200 trajectories to 92% with 18,500 (<a class="pl" href="https://arxiv.org/abs/2411.04983" target="_blank" rel="noopener">DINO-WM</a>, Table 5). <a class="gl" href="#g-scaling" data-gloss-auto="" data-repeat="">Scaling laws</a> for world models exist for the prediction loss, with an exponent that depends on the tokenizer (<a class="pl" href="https://arxiv.org/abs/2411.04434" target="_blank" rel="noopener">Pearce et al.</a>). The loss is a poor guide to planning. One study reports a correlation of −0.010 between one-step error and planning success (<a class="pl" href="https://arxiv.org/abs/2610.19375" target="_blank" rel="noopener">Cheung and He</a>). This is the gap that <a href="#p4" data-pub-panel="meeting">problem 4</a> is about.</p>
 
 <p><b>Push-T predicted the winner and not the order behind it.</b> The paper that introduced Push-T also ran harder simulated tasks and real robots (<a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy</a>). Its winner carried over. The runner-up on Push-T from state, with a score of 0.90, scored 0.00 on three harder tasks and on the real Push-T. A model's Push-T score also moves with the protocol: DINO-WM scores between 66 and 94 across five papers. Rankings do transfer where someone has measured the transfer. Across six robot policies, success in a matched simulation correlates with success on the real robot at r = 0.924 (<a class="pl" href="https://arxiv.org/abs/2405.05941" target="_blank" rel="noopener">SIMPLER</a>, Table I). Five Atari games estimate the median score over all 57 within 10% (<a class="pl" href="https://arxiv.org/abs/2210.02019" target="_blank" rel="noopener">Atari-5</a>). Both results needed the large evaluation first.</p>
 
@@ -1568,7 +1622,8 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <h2 id="b1-ours"><span class="pn">Part II · Evidence</span>4 What our own runs already show</h2>
 <p><b>Model size and goal distance.</b> The size sweep of the video planner on Push-T crosses three goal distances with three sizes of its denoiser. Each cell counts the tasks solved out of 50, with one training seed per size. <span class="mtag">measured</span></p>
-<div class="tblwrap" role="region" tabindex="0" aria-label="Push-T tasks solved by denoiser size and goal distance"><table class="tbl compact" aria-label="Push-T tasks solved by denoiser size and goal distance">
+<div class="tblwrap" role="region" tabindex="0" aria-label="Push-T tasks solved by denoiser size and goal distance"><table class="tbl compact" id="tab-denoiser-size">
+<caption>Push-T tasks solved by denoiser size and goal distance.</caption>
 <colgroup></colgroup><colgroup span="3"></colgroup>
 <thead><tr><th rowspan="2" scope="col">Goal distance</th><th colspan="3" scope="colgroup">Denoiser parameters</th></tr>
 <tr><th scope="col" class="num">14.5M</th><th scope="col" class="num">57.8M</th><th scope="col" class="num">261M</th></tr></thead>
@@ -1580,33 +1635,35 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p>Each row is Tejas's question for one method: more parameters help, and they help most at the far goal. The diagonal is the other question. The smallest model solves 33 tasks at 25 steps, and it takes the largest to solve 33 at 100 steps. Holding the success fixed while the goal moves four times as far took 18 times the parameters. The training data stayed the same throughout, and with one seed per size the numbers are indicative.</p>
 
 <p><b>Success by method and goal distance.</b> Each cell shows how many of the 50 Push-T tasks the method solved. Ranges show variation across training seeds. Size gives the parameter count in millions. For the diffusion world model, it covers the denoiser alone. <span class="mtag">measured</span></p>
-<div class="tblwrap" role="region" tabindex="0" aria-label="Push-T tasks solved by method and goal distance"><table class="tbl compact" aria-label="Push-T tasks solved by method and goal distance">
+<div class="tblwrap" role="region" tabindex="0" aria-label="Push-T tasks solved by method and goal distance"><table class="tbl compact" id="tab-goal-distance">
+<caption>Push-T tasks solved by method and goal distance.</caption>
 <colgroup span="2"></colgroup><colgroup span="3"></colgroup>
 <thead><tr><th rowspan="2" scope="col">Method</th><th rowspan="2" scope="col" class="num">Size</th><th colspan="3" scope="colgroup">Steps to goal</th></tr>
 <tr><th scope="col" class="num">25</th><th scope="col" class="num">50</th><th scope="col" class="num">100</th></tr></thead>
 <tbody>
 <tr><th scope="row"><span class="row-label">LeWM</span></th><td class="num">18M</td><td class="num">47–49</td><td class="num">29–30</td><td class="num">7–8</td></tr>
 <tr><th scope="row"><span class="row-label">Video planner</span></th><td class="num">89M</td><td class="num">42–43</td><td class="num">37–38</td><td class="num">28–30</td></tr>
-<tr><th scope="row"><span class="row-label">Diffusion Policy</span></th><td class="num">276M</td><td class="num">42–43</td><td class="num">28–33</td><td class="num">28–29</td></tr>
+<tr><th scope="row"><span class="row-label"><a class="gl" href="#g-diffusion-policy" data-gloss-auto="" data-repeat="">Diffusion Policy</a></span></th><td class="num">276M</td><td class="num">42–43</td><td class="num">28–33</td><td class="num">28–29</td></tr>
 <tr><th scope="row"><span class="row-label">Diffusion world model in LeWM’s planner</span></th><td class="num">58M</td><td class="num">19–23</td><td class="num">15</td><td class="num">2–3</td></tr>
 </tbody></table></div>
-<p>On TwoRoom the video planner and Diffusion Policy solve 48 to 50 tasks at every distance, and LeWM falls from 45–47 to 6–11. The families differ in size, and LeWM has no size sweep. The table leaves open how much a larger LeWM would improve at far goals.</p>
+<p>On TwoRoom the video planner and <a class="gl" href="#g-diffusion-policy" data-gloss-auto="" data-repeat="">Diffusion Policy</a> solve 48 to 50 tasks at every distance, and LeWM falls from 45–47 to 6–11. The families differ in size, and LeWM has no size sweep. The table leaves open how much a larger LeWM would improve at far goals.</p>
 
 <p><b>The diffusion world model does not gain with size.</b> Inside LeWM's planner it solves 26, 19 and 22 tasks at 25 steps and 2, 3 and 2 at 100 steps, at the same three sizes as the video planner. <span class="mtag">measured</span></p>
 
-<p><b>The search has a limit of its own, below the two generative methods at the far goal.</b> A control run put exact physics into LeWM's planner and used the distance between true states as the cost. It solves 74, 58 and 28 of 80 Push-T tasks at the three distances, which is 93, 73 and 35%. <span class="mtag">measured</span> At 100 steps the video planner and Diffusion Policy solve 56 to 60% of their tasks. The task sets differ, so the comparison is loose.</p>
+<p><b>The search has a limit of its own, below the two generative methods at the far goal.</b> A control run put exact physics into LeWM's planner and used the distance between true states as the cost. It solves 74, 58 and 28 of 80 Push-T tasks at the three distances, which is 93, 73 and 35%. <span class="mtag">measured</span> At 100 steps the video planner and <a class="gl" href="#g-diffusion-policy" data-gloss-auto="" data-repeat="">Diffusion Policy</a> solve 56 to 60% of their tasks. The task sets differ, so the comparison is loose.</p>
 
-<p><b>The size of the deciding detail costs the generative methods nothing.</b> On T-Gate, Diffusion Policy solves 13, 16, 21 and 15 of 40 tasks with a blocker of radius 1, 2, 4 and 8 pixels, and 15 with a solid wall. The video planner solves 26, 25, 29 and 22, and 26 with the wall. LeWM solves none at any size, the wall included, so its failure there is one of distance. <span class="mtag">measured</span></p>
+<p><b>The size of the deciding detail costs the generative methods nothing.</b> On T-Gate, <a class="gl" href="#g-diffusion-policy" data-gloss-auto="" data-repeat="">Diffusion Policy</a> solves 13, 16, 21 and 15 of 40 tasks with a blocker of radius 1, 2, 4 and 8 pixels, and 15 with a solid wall. The video planner solves 26, 25, 29 and 22, and 26 with the wall. LeWM solves none at any size, the wall included, so its failure there is one of distance. <span class="mtag">measured</span></p>
 
 <p><b>Planning time grows with the distance for every method.</b> Per episode at 25, 50 and 100 steps, LeWM takes 0.9, 1.6 and 4.7 seconds, the video planner 0.6, 1.1 and 2.6, and the diffusion world model 61, 124 and 290. <span class="mtag">measured</span></p>
 
 <h2 id="b1-failures"><span class="pn">Part II · Evidence</span>5 Three kinds of failure, and what a larger solver does to each</h2>
 <p>The evidence sorts into three kinds of failure. They differ in what cures them.</p>
-<div class="tblwrap"><table class="tbl stack" aria-label="Types of planning failure">
+<div class="tblwrap"><table class="tbl stack" id="tab-failures">
+<caption>Types of planning failure.</caption>
 <thead><tr><th scope="col">Kind</th><th scope="col">Its sign</th><th scope="col">An example</th><th scope="col">What a larger solver does</th></tr></thead>
 <tbody>
 <tr><td data-h="Kind"><b>Capacity</b></td><td data-h="Its sign">Success rises with model size while the problem stays fixed.</td><td data-h="An example">The video planner at 100 steps solves 13, 28 and 33 tasks as it grows.</td><td data-h="What a larger solver does">It cures the failure.</td></tr>
-<tr><td data-h="Kind"><b>Search</b></td><td data-h="Its sign">An exact model does not help, and a different planner does.</td><td data-h="An example">Exact physics in LeWM's planner solves 35% of tasks at 100 steps. The diffusion world model is flat across sizes.</td><td data-h="What a larger solver does">Little. A learned cost, subgoals or a generated path helps.</td></tr>
+<tr><td data-h="Kind"><b>Search</b></td><td data-h="Its sign">An exact model does not help, and a different planner does.</td><td data-h="An example">Exact physics in LeWM's planner solves 35% of tasks at 100 steps. The diffusion world model is flat across sizes.</td><td data-h="What a larger solver does">Little. A learned cost, <a class="gl" href="#g-subgoal" data-gloss-auto="" data-repeat="">subgoals</a> or a generated path helps.</td></tr>
 <tr><td data-h="Kind"><b>Objective</b></td><td data-h="Its sign">More data and size under the same loss do not help, and a change of loss does.</td><td data-h="An example">LeWM solves 3 of 1,200 trials when under 1% of the frame moves per step, and 35% with one added loss (<a class="pl" href="https://arxiv.org/abs/2610.03137" target="_blank" rel="noopener">SLIM</a>).</td><td data-h="What a larger solver does">Little.</td></tr>
 </tbody></table></div>
 <p>This gives Tejas's question a form that an experiment can answer. An advantage survives a larger solver only if the rival's failure is of the second or third kind. The check is a rival that stays flat across model sizes while the problem stays fixed.</p>
@@ -1614,12 +1671,12 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <h2 id="b1-positions"><span class="pn">Part III · Positions and tests</span>6 Where the three positions stand</h2>
 <div class="cards">
-<div class="paper voice"><h4>Tejas's argument</h4>
+<div class="paper voice" id="b1-positions-tejas"><h4>Tejas's argument</h4>
 <p>He asked for an argument that a win on small tasks matters at scale. The argument has a form: show that the rival's failure is one that a larger solver does not cure. The far-goal failure of flat <a class="gl" href="#g-latent">latent</a> planners fits the form in the published record, where exact models and larger budgets do not repair it. Nobody has shown it for LeWM at larger sizes on our tasks.</p></div>
-<div class="paper voice"><h4>Hadi's scaling law</h4>
+<div class="paper voice" id="b1-positions-hadi"><h4>Hadi's <a class="gl" href="#g-scaling" data-gloss-auto="" data-repeat="">scaling law</a></h4>
 <p>He wants a curve before he believes the claim. The object to measure has two variables, the size of the problem and the size of the solver, and a first piece of it exists for the video planner. The searches found no paper that reports such a grid for a world model that plans from pixels.</p></div>
-<div class="paper voice"><h4>Utkarsh's distillation</h4>
-<p>A small model <a class="gl" href="#g-distillation">distilled</a> from a large one inherits what the large one can do. That covers capacity failures. For far goals the record says that a larger flat model and a thousand times the data do not reach the hardest tasks, so the large model has to change its planner before there is anything to distill. Hadi's weaker form, a structured student that generalizes better, is a claim about composition, and an experiment can test it as one.</p></div>
+<div class="paper voice" id="b1-positions-utkarsh"><h4>Utkarsh's <a class="gl" href="#g-distillation" data-gloss-auto="">distillation</a></h4>
+<p>A small model <a class="gl" href="#g-distillation" data-gloss-auto="" data-repeat="">distilled</a> from a large one inherits what the large one can do. That covers capacity failures. For far goals the record says that a larger flat model and a thousand times the data do not reach the hardest tasks, so the large model has to change its planner before there is anything to <a class="gl" href="#g-distillation" data-gloss-auto="" data-repeat="">distill</a>. Hadi's weaker form, a structured student that generalizes better, is a claim about composition, and an experiment can test it as one.</p></div>
 </div>
 
 <h2 id="b1-tests"><span class="pn">Part III · Positions and tests</span>7 Experiments, smallest first</h2>
@@ -1638,13 +1695,13 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <li><b>Ladders for every method.</b> Goal distance and T-Gate's blocker size come from runs that exist. A chain of gates and PushWorld are the next two ladders.</li>
 <li><b>One prediction, written before its run.</b> Each method gets an expected count at the next rung of the distance ladder.</li>
 <li><b>One size sweep.</b> LeWM at three sizes shows which kind of failure its collapse at far goals is.</li>
-<li><b>Composition as the test of structure.</b> For the form and motion model, the evidence that counts is a model trained with one or two objects that solves scenes with three or four, against an unstructured model of matched size.</li>
+<li><b>Composition as the test of structure.</b> For the <a class="gl" href="#g-form-motion" data-gloss-auto="" data-repeat="">form and motion</a> model, the evidence that counts is a model trained with one or two objects that solves scenes with three or four, against an unstructured model of matched size.</li>
 </ol>
 
 <h2 id="b1-open"><span class="pn">Part IV · Where it stands</span>9 Open questions</h2>
 <ul>
 <li><b>Which kind of failure is LeWM's collapse at far goals?</b> The size sweep separates capacity from the other two kinds. It does not separate search from objective. A second control would: the same LeWM with a learned cost in place of latent distance. Published learned costs lift TwoRoom from 36.3 to 99.2% and Push-T only from 22.0 to 28.1% (<a class="pl" href="https://arxiv.org/abs/2610.04988" target="_blank" rel="noopener">TEMPO</a>).</li>
-<li><b>Are the simulated tasks too small for size to matter?</b> Larger JEPA models help on real robot data and do not help in simulation (<a class="pl" href="https://arxiv.org/abs/2512.24497" target="_blank" rel="noopener">Terver et al.</a>). A flat curve for LeWM on Push-T could reflect the task as much as the method.</li>
+<li><b>Are the simulated tasks too small for size to matter?</b> Larger <a class="gl" href="#g-jepa" data-gloss-auto="" data-repeat="">JEPA</a> models help on real robot data and do not help in simulation (<a class="pl" href="https://arxiv.org/abs/2512.24497" target="_blank" rel="noopener">Terver et al.</a>). A flat curve for LeWM on Push-T could reflect the task as much as the method.</li>
 <li><b>How does a chain of gates keep route choices apart from distance?</b> More walls also mean a longer path. A control chain with every gate open has the same length and no choices, and the difference between the two is the cost of the choices.</li>
 <li><b>Can PushWorld carry planners that learn from recorded frames?</b> It has four discrete actions and reference solutions. Our planners need recorded episodes and images, and three of them output continuous actions.</li>
 <li><b>What form does the prediction take?</b> Three rungs fit many curves. A count with a range for each method, stated together with the rule that produced it, is enough for a reader to judge.</li>
@@ -1659,14 +1716,14 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <ul>
 <li>Design the chain of gates: one, two and three walls, and a control chain with every gate open. Train on one and two walls, and test on three.</li>
 <li>Scope PushWorld as a ladder: recorded data, images, and whether the actions stay discrete.</li>
-<li>Fix the composition test for the form and motion model: the world, the object counts for training and for test, and the matched unstructured model. It waits for a structured model that runs.</li>
+<li>Fix the composition test for the <a class="gl" href="#g-form-motion" data-gloss-auto="" data-repeat="">form and motion</a> model: the world, the object counts for training and for test, and the matched unstructured model. It waits for a structured model that runs.</li>
 </ul>
 
 <h2 id="b1-next"><span class="pn">Part IV · Where it stands</span>11 Future directions</h2>
 <ul>
 <li><b>The grid as a result of its own.</b> The searches found no paper that reports planning success against both the size of the problem and the size of the solver, for a world model that plans from pixels. A grid for three families of planner would be an evaluation result that others can extend, and it is the plot that <a href="#p4" data-pub-panel="meeting">problem 4</a> asks for.</li>
-<li><b>A measure of difficulty that separates long from hard.</b> The effective horizon does this for reinforcement learning with rewards. A version for reaching a goal image would explain why far goals are easy on Reacher and hard on Push-T, and it would give a scaling law for planning its horizontal axis.</li>
-<li><b>Subgoals on top of a generated path.</b> Subgoals are the fix that survived more data, and the video planner already generates whole paths. A planner that generates only the frames at which something changes would plan from event to event, which is the planning that <a href="#p5" data-pub-panel="meeting">problem 5</a> describes.</li>
+<li><b>A measure of difficulty that separates long from hard.</b> The effective horizon does this for reinforcement learning with rewards. A version for reaching a goal image would explain why far goals are easy on Reacher and hard on Push-T, and it would give a <a class="gl" href="#g-scaling" data-gloss-auto="" data-repeat="">scaling law</a> for planning its horizontal axis.</li>
+<li><b><a class="gl" href="#g-subgoal" data-gloss-auto="" data-repeat="">Subgoals</a> on top of a generated path.</b> <a class="gl" href="#g-subgoal" data-gloss-auto="" data-repeat="">Subgoals</a> are the fix that survived more data, and the video planner already generates whole paths. A planner that generates only the frames at which something changes would plan from event to event, which is the planning that <a href="#p5" data-pub-panel="meeting">problem 5</a> describes.</li>
 <li><b>Extrapolation as the standard test.</b> Train on small problems and test on larger ones: more walls, more objects, and goals farther than any in the data. One line of work in reinforcement learning already studies the last of these (<a class="pl" href="https://arxiv.org/abs/2501.02709" target="_blank" rel="noopener">Horizon Generalization</a>).</li>
 </ul>
 </section>
@@ -1702,8 +1759,8 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p class="status"><b>November 24, 2026.</b> These notes interpret the papers cited below and the results from our own runs. Check the numbers from papers against the source before quoting them. Numbers from our own runs carry the tag <span class="mtag">measured</span>.</p>
 
 <h2 id="b2-routes"><span class="pn">Part I · The question</span>1 Three routes to the same task</h2>
-<p>Utkarsh proposed asking Claude to choose each push. He also suggested letting Claude write a controller. In a third version, Claude sets intermediate targets, or <a class="gl" href="#g-subgoal">subgoals</a>, for a trained policy.</p>
-<figure class="note-map" aria-label="Three ways to choose the next push in Push-T">
+<p>Utkarsh proposed asking Claude to choose each push. He also suggested letting Claude write a controller. In a third version, Claude sets <a class="gl" href="#g-subgoal" data-gloss-auto="">intermediate targets</a>, or <a class="gl" href="#g-subgoal" data-gloss-auto="" data-repeat="">subgoals</a>, for a trained policy.</p>
+<figure class="note-map map" id="ga-planning-routes" aria-label="Three ways to choose the next push in Push-T">
 <div class="route-choices">
 <button type="button" class="fn-b" aria-expanded="false" aria-controls="route-direct">
 <span class="nt">1 · Act directly</span>
@@ -1761,7 +1818,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 </section>
 <section class="pcard" id="route-subgoal" aria-labelledby="title-subgoal" tabindex="-1" hidden="">
 <header><h4 id="title-subgoal">3 · The model and policy share control</h4><button type="button" class="pc-close">Close</button></header>
-<p>The model might ask the policy to turn the T upright before sliding it into place. The policy chooses where to push. A missed target could mean the model set a poor subgoal or the policy failed to reach it.</p>
+<p>The model might ask the policy to turn the T upright before sliding it into place. The policy chooses where to push. A missed target could mean the model set a poor <a class="gl" href="#g-subgoal" data-gloss-auto="" data-repeat="">subgoal</a> or the policy failed to reach it.</p>
 <p class="fails"><a href="#b1-evidence" data-pub-panel="notes-1">Notes 1, chapter 3 · Planning with subgoals</a></p>
 </section>
 <section class="pcard move" id="route-action" aria-labelledby="title-action" tabindex="-1" hidden="">
@@ -1771,14 +1828,15 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 </section>
 </div>
 </figure>
-<details class="map-table">
+<details class="map-table" id="compare-planning-routes">
 <summary>Compare the three routes and their results</summary>
-<div class="tblwrap"><table class="tbl stack" aria-label="Ways to solve a planning task">
+<div class="tblwrap"><table class="tbl stack" id="tab-planning-routes">
+<caption>Ways to solve a planning task.</caption>
 <thead><tr><th scope="col">Route</th><th scope="col">What the model does</th><th scope="col">What a success would show</th><th scope="col">Evidence so far</th></tr></thead>
 <tbody>
 <tr><td data-h="Route"><b>1 · Acts directly</b></td><td data-h="What the model does">It sees the current frame and the goal and outputs the next actions, call after call.</td><td data-h="What a success would show">The benchmark measures something the model already does.</td><td data-h="Evidence so far">Untested on Push-T. A third to two thirds of trials on tabletop robot tasks.</td></tr>
 <tr><td data-h="Route"><b>2 · Writes a controller</b></td><td data-h="What the model does">A coding agent writes a program that reads the frame and plans. The model is not in the control loop.</td><td data-h="What a success would show">The task yields to engineering by an agent that can test against the environment.</td><td data-h="Evidence so far">Done for standard Push-T: 97.2% from pixels.</td></tr>
-<tr><td data-h="Route"><b>3 · Plans above a controller</b></td><td data-h="What the model does">It sets subgoals, and a small trained model reaches each one.</td><td data-h="What a success would show">The hard part of the benchmark is the low-level skill.</td><td data-h="Evidence so far">Common in robotics. Untested on our tasks.</td></tr>
+<tr><td data-h="Route"><b>3 · Plans above a controller</b></td><td data-h="What the model does">It sets <a class="gl" href="#g-subgoal" data-gloss-auto="" data-repeat="">subgoals</a>, and a small trained model reaches each one.</td><td data-h="What a success would show">The hard part of the benchmark is the low-level skill.</td><td data-h="Evidence so far">Common in robotics. Untested on our tasks.</td></tr>
 </tbody></table></div>
 </details>
 <p>A pretrained video model that imagines the frames to the goal is a fourth possibility. It is the <a class="gl" href="#g-video-planner">video planner</a> with pretrained weights, so it belongs with the trained planners and is already on the todo list.</p>
@@ -1788,7 +1846,8 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p><b>Route 2 has solved standard Push-T.</b> A coding agent built on a frontier model wrote a Push-T controller with no demonstrations (<a class="pl" href="https://arxiv.org/abs/2608.18227" target="_blank" rel="noopener">Xie, Chen and Goldberg</a>). Over 200 seeds the controller that reads the simulator state succeeds on 100% of tasks, and the one that reads RGB frames on 97.2%. A released <a class="gl" href="#g-diffusion-policy">Diffusion Policy</a> checkpoint reaches 62.5% in the same test. The same approach reaches 99.4% on blocks shaped like the letters A to Z. The work took about 221 hours and between 1,500 and 2,000 dollars of model usage. The authors caution that the agent may exploit regularities of this simulator. The agent could run the environment as often as it wanted while it wrote the controller.</p>
 
 <p><b>Agents that write code now lead on simple robot tasks.</b> One public benchmark runs six real tabletop tasks, twenty times each (<a href="https://robocurve.org/" target="_blank" rel="noopener">Robocurve</a>).</p>
-<div class="tblwrap"><table class="tbl stack robots" aria-label="Success, cost and time on Robocurve">
+<div class="tblwrap"><table class="tbl stack robots" id="tab-robocurve">
+<caption>Success, cost and time on Robocurve.</caption>
 <thead><tr><th scope="col">System</th><th scope="col" class="num">Success</th><th scope="col" class="num">Cost per attempt</th><th scope="col" class="num">Minutes</th></tr></thead>
 <tbody>
 <tr><td data-h="System">GPT-6.2 Astra as a coding agent that writes its own tools</td><td class="num" data-h="Success">97.3%</td><td class="num" data-h="Cost per attempt">$9.46</td><td class="num" data-h="Minutes">5.6</td></tr>
@@ -1811,18 +1870,18 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p><b>The painting demo had a person in the loop.</b> The model was GPT-6 Astra in a coding session with a camera and a small hobby arm (<a href="https://thijs.net/projects/robot-painter" target="_blank" rel="noopener">Simonian</a>). Its author gave feedback after each attempt and supplied calibration points at the start.</p>
 
 <h2 id="b2-ours"><span class="pn">Part II · Evidence</span>3 What our own tasks add</h2>
-<p><b>A controller with access to the state already solves <a class="gl" href="#g-t-gate">T-Gate</a>.</b> The expert that generated the T-Gate data is a short scripted program. It reads the poses from the simulator and moves through five waypoints. So route 2 means something on T-Gate only if the controller works from pixels, where it has to find a blocker of 2 by 2 pixels.</p>
+<p><b>A controller with access to the state already solves <a class="gl" href="#g-t-gate">T-Gate</a>.</b> The expert that generated the T-Gate data is a short scripted program. It reads the poses from the simulator and moves through five <a class="gl" href="#g-subgoal" data-gloss-auto="" data-repeat="">waypoints</a>. So route 2 means something on T-Gate only if the controller works from pixels, where it has to find a blocker of 2 by 2 pixels.</p>
 <p><b>The frame is small for a language model.</b> A frame of 224 pixels becomes 64 image tokens for Claude, each covering a patch of 28 pixels. The smallest blocker is far below that. A test of route 1 has to fix in advance how much it enlarges the frame.</p>
 <p><b>A correct model is not enough.</b> The true simulator, placed inside <a class="gl" href="#g-lewm">LeWM</a>'s planner with a pixel cost, solves 27 of 50 standard Push-T tasks. <span class="mtag">measured</span> The agent-written controller avoids this limit because it plans on poses that it extracts from the frame.</p>
-<p><b>The trained planners set the mark.</b> On the 200 T-Gate tasks the video planner solves 128, Diffusion Policy 80, the diffusion <a class="gl" href="#g-world-model">world model</a> 2 and LeWM 0. <span class="mtag">measured</span></p>
+<p><b>The trained planners set the mark.</b> On the 200 T-Gate tasks the <a class="gl" href="#g-video-planner" data-gloss-auto="" data-repeat="">video planner</a> solves 128, <a class="gl" href="#g-diffusion-policy" data-gloss-auto="" data-repeat="">Diffusion Policy</a> 80, the diffusion <a class="gl" href="#g-world-model">world model</a> 2 and <a class="gl" href="#g-lewm" data-gloss-auto="" data-repeat="">LeWM</a> 0. <span class="mtag">measured</span></p>
 
 <h2 id="b2-positions"><span class="pn">Part III · Positions and tests</span>4 Where the three positions stand</h2>
 <div class="cards">
-<div class="paper voice"><h4>Utkarsh's doubt</h4>
+<div class="paper voice" id="b2-positions-utkarsh"><h4>Utkarsh's doubt</h4>
 <p>The evidence confirms it for route 2 on standard Push-T. A coding agent with the simulator at hand solves the task, and 26 other block shapes with it. For route 1 nobody knows. The robot studies suggest that a model acting directly would find the fine contact of pushing hard.</p></div>
-<div class="paper voice"><h4>Tejas's missing-data regime</h4>
+<div class="paper voice" id="b2-positions-tejas"><h4>Tejas's missing-data regime</h4>
 <p>T-Gate is new, so no model has seen it. That does not protect it from route 2, which needs no data about the task. It needs an environment to test against. The scarce resource is access to the environment, and a benchmark that hands the solver a fixed dataset withholds it.</p></div>
-<div class="paper voice"><h4>Hadi's new tasks</h4>
+<div class="paper voice" id="b2-positions-hadi"><h4>Hadi's new tasks</h4>
 <p>A task outside everyone's training data stops a model that recalls. It does not stop an agent that engineers. What limits such an agent is what the benchmark lets a solver use: a fixed dataset with no environment, pixels with no state, or a world that does not wait while the solver thinks.</p></div>
 </div>
 
@@ -1846,7 +1905,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <h2 id="b2-open"><span class="pn">Part IV · Where it stands</span>7 Open questions</h2>
 <ul>
 <li><b>Which task moves in real time?</b> It should keep what T-Gate tests, an early commitment to a route, and add a clock. Three candidates: a blocker that moves from one gate to the other, a second object that crosses the arena and has to be avoided, and a goal that moves.</li>
-<li><b>What does real time mean for a solver?</b> One proposal gives the solver a fixed time for each block of five actions on a specified machine. At ten actions per second, the deadline would be half a second per block. The video planner takes about one second to replan 25 actions. The diffusion world model takes 126 to 152 seconds per episode inside LeWM’s planner. <span class="mtag">measured</span> The video planner is fast enough on average. To test the deadline, we need timings for individual blocks of five actions.</li>
+<li><b>What does real time mean for a solver?</b> One proposal gives the solver a fixed time for each block of five actions on a specified machine. At ten actions per second, the deadline would be half a second per block. The <a class="gl" href="#g-video-planner" data-gloss-auto="" data-repeat="">video planner</a> takes about one second to replan 25 actions. The diffusion <a class="gl" href="#g-world-model" data-gloss-auto="" data-repeat="">world model</a> takes 126 to 152 seconds per episode inside <a class="gl" href="#g-lewm" data-gloss-auto="" data-repeat="">LeWM</a>’s planner. <span class="mtag">measured</span> The <a class="gl" href="#g-video-planner" data-gloss-auto="" data-repeat="">video planner</a> is fast enough on average. To test the deadline, we need timings for individual blocks of five actions.</li>
 <li><b>Does the fixed-dataset rule admit a coding agent?</b> An agent could fit a simulator to the recorded episodes as a program and plan in it, without ever running the environment. Nobody has tried this on a contact task, and simulators written as code score 0.40 on continuous environments. It would be a legitimate row in the comparison, and possibly a strong one.</li>
 <li><b>Would the agent-written Push-T controller survive our harder tasks?</b> Its authors tested letters as block shapes. They tested no obstacle and no rescaled T, and they say that the agent may have exploited regularities of the simulator.</li>
 <li><b>Can a language model see T-Gate's blocker at all?</b> At 64 tokens for a frame, probably not. The answer decides how much the frame has to be enlarged when the direct run happens.</li>
@@ -1866,7 +1925,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <h2 id="b2-next"><span class="pn">Part IV · Where it stands</span>9 Future directions</h2>
 <ul>
 <li><b>The direct run as a result of its own.</b> No study has a frontier model act step by step on simulated Push-T, a maze or a reacher. The run is new whichever way it comes out, and it costs little.</li>
-<li><b>A coding agent against a learned world model, on the same recorded data.</b> This is the fair version of the comparison that the agent-written controller invites. It could be a paper of its own.</li>
+<li><b>A coding agent against a learned <a class="gl" href="#g-world-model" data-gloss-auto="" data-repeat="">world model</a>, on the same recorded data.</b> This is the fair version of the comparison that the agent-written controller invites. It could be a paper of its own.</li>
 <li><b>Small models as the fast half.</b> On the real tabletop benchmark a learned world-action model reaches 59.5% at 15 cents per attempt, and the best coding agent reaches 97.3% at 9.46 dollars. The open direction is a small model that gets its competence from a large one and keeps the speed, and whether structure makes it a better student. This connects to <a href="#p1" data-pub-panel="meeting">problem 1</a>.</li>
 <li><b>Real time as the axis of a benchmark.</b> If the task with a clock separates the solvers, a suite built around decision time could follow.</li>
 </ul>
@@ -1897,13 +1956,13 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 </ol></details>
 
 <section>
-<h2 id="b3"><span class="pn">Working notes · problem 3</span>Form and motion without building them in</h2>
+<h2 id="b3"><span class="pn">Working notes · problem 3</span><a class="gl" href="#g-form-motion" data-gloss-auto="">Form and motion</a> without building them in</h2>
 <p class="lede">Models learn motion information without help. Nobody has yet shown that they keep it separate from form. The stronger claim behind <a href="#p3" data-pub-panel="meeting">problem 3</a> is that a model can apply known motion to a new shape, and most tests of that claim have failed.</p>
 <p class="status"><b>November 24, 2026.</b> These notes interpret the papers cited below and the results from our own runs. Numbers from our own runs carry the tag <span class="mtag">measured</span>.</p>
 
 <h2 id="b3-claims"><span class="pn">Part I · The question</span>1 Four claims inside one question</h2>
-<p>The meeting used “factorized” for four claims about <a class="gl" href="#g-form-motion">form and motion</a>. The first asks whether a <a class="gl" href="#g-probe">linear probe</a> can decode motion from the model’s activations. Each stronger claim needs its own test.</p>
-<figure class="note-map" aria-label="Four tests of what a model knows about a rotating block">
+<p>The meeting used “factorized” for four claims about form and motion. The first asks whether a <a class="gl" href="#g-probe">linear probe</a> can decode motion from the model’s activations. Each stronger claim needs its own test.</p>
+<figure class="note-map map" id="ga-form-motion" aria-label="Four tests of what a model knows about a rotating block">
 <div class="claim-grid">
 <button type="button" class="fn-b" aria-expanded="false" aria-controls="claim-read">
 <span class="nt">1 · Readable</span>
@@ -1974,12 +2033,13 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 </section>
 </div>
 </figure>
-<details class="map-table">
+<details class="map-table" id="compare-form-motion">
 <summary>Compare the four claims and the evidence</summary>
-<div class="tblwrap"><table class="tbl stack" aria-label="Tests of the separation between form and motion">
+<div class="tblwrap"><table class="tbl stack" id="tab-form-motion">
+<caption>Tests of the separation between form and motion.</caption>
 <thead><tr><th scope="col">Claim</th><th scope="col">What it says</th><th scope="col">Test</th><th scope="col">Evidence so far</th></tr></thead>
 <tbody>
-<tr><td data-h="Claim"><b>1 · Readable</b></td><td data-h="What it says">Velocity can be decoded from the model's activations.</td><td data-h="Test">A linear probe.</td><td data-h="Evidence so far">Yes, in every family of model tested.</td></tr>
+<tr><td data-h="Claim"><b>1 · Readable</b></td><td data-h="What it says">Velocity can be decoded from the model's activations.</td><td data-h="Test">A <a class="gl" href="#g-probe" data-gloss-auto="" data-repeat="">linear probe</a>.</td><td data-h="Evidence so far">Yes, in every family of model tested.</td></tr>
 <tr><td data-h="Claim"><b>2 · Separate</b></td><td data-h="What it says">The motion code is the same whatever the object is.</td><td data-h="Test">Train a velocity probe on one shape and test it on another. Measure what share of the representation's variance form and motion explain.</td><td data-h="Evidence so far">Open. Nobody has run the test across shapes.</td></tr>
 <tr><td data-h="Claim"><b>3 · Causal</b></td><td data-h="What it says">Changing the motion code changes the motion that the model predicts and leaves the object's form alone.</td><td data-h="Test">Move the activations along the motion directions, decode the prediction, and measure both the motion and the shape.</td><td data-h="Evidence so far">Open. Studies score steering with probes, never with the predicted video.</td></tr>
 <tr><td data-h="Claim"><b>4 · Compositional</b></td><td data-h="What it says">The model predicts correctly for a form and a motion that it never saw together.</td><td data-h="Test">Hold out a shape, or one combination of shape and motion, and score prediction over many steps.</td><td data-h="Evidence so far">Mostly no, in the cases tested.</td></tr>
@@ -1989,51 +2049,52 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <h2 id="b3-evidence"><span class="pn">Part II · Evidence</span>2 What the published evidence says</h2>
 
-<p><b>Motion is readable.</b> A masked video predictor yields optical flow when it is prompted with small counterfactual changes to its input (<a class="pl" href="https://arxiv.org/abs/2306.01828" target="_blank" rel="noopener">Counterfactual world models</a>). Video diffusion transformers with full attention over space and time carry point correspondences in a few of their layers, with no separate temporal layers (<a class="pl" href="https://arxiv.org/abs/2506.17220" target="_blank" rel="noopener">DiffTrack</a>). In V-JEPA 2, a linear probe decodes the direction of a moving ball with an R² of 0.97 (<a class="pl" href="https://arxiv.org/abs/2602.07050" target="_blank" rel="noopener">Joseph et al.</a>, Table 2). A probe that succeeds shows little by itself. A wide enough random network also allows a linear readout of any smooth variable, so probe accuracy cannot show that a model is organized around a factor (<a class="pl" href="https://arxiv.org/abs/2610.22655" target="_blank" rel="noopener">Kutluozen et al.</a>, Prop. 1).</p>
+<p><b>Motion is readable.</b> A masked video predictor yields optical flow when it is prompted with small counterfactual changes to its input (<a class="pl" href="https://arxiv.org/abs/2306.01828" target="_blank" rel="noopener">Counterfactual world models</a>). <a class="gl" href="#g-video-diffusion" data-gloss-auto="">Video diffusion transformers</a> with full attention over space and time carry point correspondences in a few of their layers, with no separate temporal layers (<a class="pl" href="https://arxiv.org/abs/2506.17220" target="_blank" rel="noopener">DiffTrack</a>). In V-JEPA 2, a <a class="gl" href="#g-probe" data-gloss-auto="" data-repeat="">linear probe</a> decodes the direction of a moving ball with an R² of 0.97 (<a class="pl" href="https://arxiv.org/abs/2602.07050" target="_blank" rel="noopener">Joseph et al.</a>, Table 2). A probe that succeeds shows little by itself. A wide enough random network also allows a linear readout of any smooth variable, so probe accuracy cannot show that a model is organized around a factor (<a class="pl" href="https://arxiv.org/abs/2610.22655" target="_blank" rel="noopener">Kutluozen et al.</a>, Prop. 1).</p>
 
-<p><b>No study shows separation.</b> The same V-JEPA 2 study finds that direction takes 40 to 50 dimensions and that one probe direction fails to steer it, and it reports no evidence for shared, low-dimensional <a class="gl" href="#g-latent">latent</a> variables (Sec. 7.2, 8.1). The same group later reports that steering one of direction, speed and acceleration still moves the other two (<a href="https://worldmechanics.ai/blog/physical-intelligence-through-interpretability/" target="_blank" rel="noopener">World Mechanics note</a>). In a <a class="gl" href="#g-video-diffusion">video diffusion model</a>, motion direction shows up in the features only after the average over each video's frames is subtracted, which removes the content (<a class="pl" href="https://arxiv.org/abs/2405.14864" target="_blank" rel="noopener">MOFT</a>, Sec. 3.1). One result points the other way: a sparse transcoder on V-JEPA 2 finds features that follow one kind of motion across different objects (<a class="pl" href="https://openreview.net/forum?id=YmayrBkQL7" target="_blank" rel="noopener">Ghassemlou and Joseph</a>, a workshop poster). No study tests whether a motion probe transfers from one object shape to another.</p>
+<p><b>No study shows separation.</b> The same V-JEPA 2 study finds that direction takes 40 to 50 dimensions and that one probe direction fails to steer it, and it reports no evidence for shared, low-dimensional <a class="gl" href="#g-latent">latent</a> variables (Sec. 7.2, 8.1). The same group later reports that steering one of direction, speed and acceleration still moves the other two (<a href="https://worldmechanics.ai/blog/physical-intelligence-through-interpretability/" target="_blank" rel="noopener">World Mechanics note</a>). In a <a class="gl" href="#g-video-diffusion" data-gloss-auto="" data-repeat="">video diffusion model</a>, motion direction shows up in the features only after the average over each video's frames is subtracted, which removes the content (<a class="pl" href="https://arxiv.org/abs/2405.14864" target="_blank" rel="noopener">MOFT</a>, Sec. 3.1). One result points the other way: a sparse transcoder on V-JEPA 2 finds features that follow one kind of motion across different objects (<a class="pl" href="https://openreview.net/forum?id=YmayrBkQL7" target="_blank" rel="noopener">Ghassemlou and Joseph</a>, a workshop poster). No study tests whether a motion probe transfers from one object shape to another.</p>
 
 <p><b>A <a class="gl" href="#g-jepa">JEPA</a> objective can lose motion altogether.</b> <a class="gl" href="#g-lewm">LeWM</a> keeps slow and static features and suppresses fast ones. In Pong it loses the ball. An untrained encoder still carries the information, so training removes it, and the training loss does not reveal the loss (<a class="pl" href="https://arxiv.org/abs/2609.23881" target="_blank" rel="noopener">MotionJEPA</a>, Sec. 4.1). The remedy in that paper is a second encoder for the difference between two frames, which is a motion bias built into the model.</p>
 
-<p><b>Composition mostly fails.</b> A diffusion transformer trained from scratch on videos of simple 2D physics makes errors about ten times larger outside its training range, and scaling it up does not fix this (<a class="pl" href="https://arxiv.org/abs/2411.02385" target="_blank" rel="noopener">Kang et al.</a>). When two attributes conflict, the model keeps colour first, then size, then velocity, and shape last. A ball changes its shape in order to keep its colour (Sec. 5.3). On a benchmark of real physical scenes the best video model scores 29.5 out of 100, and visual realism does not predict the score (<a class="pl" href="https://arxiv.org/abs/2501.09038" target="_blank" rel="noopener">Physics-IQ</a>, Table 1). Five <a class="gl" href="#g-world-model">world models</a>, among them LeWM, DINO-WM and two generative models, fail on variants of <a class="gl" href="#g-push-t">Push-T</a> and three other tasks in which every factor stays inside its training range and only the combination is new (<a class="pl" href="https://arxiv.org/abs/2610.26844" target="_blank" rel="noopener">AnyGoal</a>).</p>
+<p><b>Composition mostly fails.</b> A diffusion transformer trained from scratch on videos of simple 2D physics makes errors about ten times larger outside its training range, and scaling it up does not fix this (<a class="pl" href="https://arxiv.org/abs/2411.02385" target="_blank" rel="noopener">Kang et al.</a>). When two attributes conflict, the model keeps colour first, then size, then velocity, and shape last. A ball changes its shape in order to keep its colour (Sec. 5.3). On a benchmark of real physical scenes the best video model scores 29.5 out of 100, and visual realism does not predict the score (<a class="pl" href="https://arxiv.org/abs/2501.09038" target="_blank" rel="noopener">Physics-IQ</a>, Table 1). Five <a class="gl" href="#g-world-model">world models</a>, among them <a class="gl" href="#g-lewm" data-gloss-auto="" data-repeat="">LeWM</a>, DINO-WM and two generative models, fail on variants of <a class="gl" href="#g-push-t">Push-T</a> and three other tasks in which every factor stays inside its training range and only the combination is new (<a class="pl" href="https://arxiv.org/abs/2610.26844" target="_blank" rel="noopener">AnyGoal</a>).</p>
 
-<p><b>Making motion explicit has helped in every study that tried it.</b> The training loss of one video diffusion model barely changes when the frames of its training videos are shuffled (<a class="pl" href="https://arxiv.org/abs/2502.02492" target="_blank" rel="noopener">VideoJAM</a>, Sec. 3). Predicting optical flow next to the pixels raises its motion score from 78.3 to 93.7 at 4 billion parameters and from 88.1 to 92.4 at 30 billion. A point-tracking loss raises the tracking accuracy of Stable Video Diffusion features from 42.4 to 69.7 (<a class="pl" href="https://arxiv.org/abs/2412.06016" target="_blank" rel="noopener">Track4Gen</a>). An autoregressive video model with 7 billion parameters predicts video better when it receives optical flow as extra input tokens (<a class="pl" href="https://arxiv.org/abs/2509.09737" target="_blank" rel="noopener">PSI</a>, Table 4). In the first two studies the motion signal comes from a separate estimator. In the third, the model's own predictions supply the flow, which then becomes an explicit input. None of the three infers motion as a latent variable of the model.</p>
+<p><b>Making motion explicit has helped in every study that tried it.</b> The training loss of one <a class="gl" href="#g-video-diffusion" data-gloss-auto="" data-repeat="">video diffusion model</a> barely changes when the frames of its training videos are shuffled (<a class="pl" href="https://arxiv.org/abs/2502.02492" target="_blank" rel="noopener">VideoJAM</a>, Sec. 3). Predicting optical flow next to the pixels raises its motion score from 78.3 to 93.7 at 4 billion parameters and from 88.1 to 92.4 at 30 billion. A point-tracking loss raises the tracking accuracy of Stable Video Diffusion features from 42.4 to 69.7 (<a class="pl" href="https://arxiv.org/abs/2412.06016" target="_blank" rel="noopener">Track4Gen</a>). An autoregressive video model with 7 billion parameters predicts video better when it receives optical flow as extra input tokens (<a class="pl" href="https://arxiv.org/abs/2509.09737" target="_blank" rel="noopener">PSI</a>, Table 4). In the first two studies the motion signal comes from a separate estimator. In the third, the model's own predictions supply the flow, which then becomes an explicit input. None of the three infers motion as a latent variable of the model.</p>
 
 <p><b>The order of training explains part of it.</b> Utkarsh's argument describes the video models of 2022 to early 2024 exactly. <a class="pl" href="https://arxiv.org/abs/2307.04725" target="_blank" rel="noopener">AnimateDiff</a> and <a class="pl" href="https://arxiv.org/abs/2401.12945" target="_blank" rel="noopener">Lumiere</a> freeze the layers of an image model and add new temporal layers, so form and motion sit in different layers by construction. Later models such as CogVideoX, HunyuanVideo, Wan and Cosmos use one set of weights with full attention, trained on images and video together or in stages. Motion structure still appears in them, in particular layers (<a class="pl" href="https://arxiv.org/abs/2506.17220" target="_blank" rel="noopener">DiffTrack</a>) and at particular noise levels (<a class="pl" href="https://arxiv.org/abs/2512.22175" target="_blank" rel="noopener">Baherwani et al.</a>). All of them saw images, so the order of training is not ruled out. No study trains one video generator in three ways (images first, jointly, video only) and compares the representations. The nearest is a comparison of an image-only with an image-and-video diffusion model. Video training adds tracking ability there and leaves image classification unchanged (<a class="pl" href="https://arxiv.org/abs/2502.07001" target="_blank" rel="noopener">Vélez et al.</a>, Tables 3 and 4).</p>
 
 <p><b>Two pathways specialize, and one does not.</b> A network with two parallel pathways, trained on video with a predictive loss, develops one pathway that resembles the dorsal stream of visual cortex and one that resembles the ventral stream. The same network with a single pathway becomes ventral-like only, at about the same prediction accuracy (<a class="pl" href="https://papers.neurips.cc/paper_files/paper/2021/file/d384dec9f5f7a64a36b5c8f03b8a6d92-Paper.pdf" target="_blank" rel="noopener">Bakhtiari et al.</a>, Sec. 4.1). The authors' explanation is that the invariances needed for shape and for motion compete, and shape wins when the two share a pathway.</p>
 
-<p><b>What theory guarantees.</b> Without an inductive bias on the model and the data, unsupervised learning cannot identify the true factors of variation (<a class="pl" href="https://arxiv.org/abs/1811.12359" target="_blank" rel="noopener">Locatello et al.</a>). A JEPA objective provably recovers the factors of a simple world, but only up to an arbitrary rotation, so a separate unit for each factor does not follow (<a class="pl" href="https://arxiv.org/abs/2605.26379" target="_blank" rel="noopener">Klindt et al.</a>, Thm 5.1). By our reading, the proof's assumption that each factor evolves independently of the others excludes a position and its velocity. Recovering the individual factors takes an added asymmetry. A sparse prior on how the factors change between frames supplies one, and a Gaussian prior on the same changes does not (<a class="pl" href="https://arxiv.org/abs/2007.10930" target="_blank" rel="noopener">SlowVAE</a>, Thm 1, App. F.3). A sparsity criterion on how the pixels depend on the latents supplies another, and it can be applied to a trained encoder after the fact (<a class="pl" href="https://arxiv.org/abs/2610.09457" target="_blank" rel="noopener">DSReg</a>, Thm 2).</p>
+<p><b>What theory guarantees.</b> Without an inductive bias on the model and the data, unsupervised learning cannot identify the true factors of variation (<a class="pl" href="https://arxiv.org/abs/1811.12359" target="_blank" rel="noopener">Locatello et al.</a>). A <a class="gl" href="#g-jepa" data-gloss-auto="" data-repeat="">JEPA</a> objective provably recovers the factors of a simple world, but only up to an arbitrary rotation, so a separate unit for each factor does not follow (<a class="pl" href="https://arxiv.org/abs/2605.26379" target="_blank" rel="noopener">Klindt et al.</a>, Thm 5.1). By our reading, the proof's assumption that each factor evolves independently of the others excludes a position and its velocity. Recovering the individual factors takes an added asymmetry. A sparse prior on how the factors change between frames supplies one, and a Gaussian prior on the same changes does not (<a class="pl" href="https://arxiv.org/abs/2007.10930" target="_blank" rel="noopener">SlowVAE</a>, Thm 1, App. F.3). A sparsity criterion on how the pixels depend on the <a class="gl" href="#g-latent" data-gloss-auto="" data-repeat="">latents</a> supplies another, and it can be applied to a trained encoder after the fact (<a class="pl" href="https://arxiv.org/abs/2610.09457" target="_blank" rel="noopener">DSReg</a>, Thm 2).</p>
 
 <h2 id="b3-ours"><span class="pn">Part II · Evidence</span>3 What our own runs already show</h2>
 <p><b>Unseen shapes (claim 4).</b> We trained the models on the T block. We then tested them, with no further training, on an L block and a Z block of the same area, on tasks with the goal 50 steps ahead.</p>
-<div class="tblwrap" role="region" tabindex="0" aria-label="Push-T tasks solved by block shape"><table class="tbl compact" aria-label="Push-T tasks solved by block shape">
+<div class="tblwrap" role="region" tabindex="0" aria-label="Push-T tasks solved by block shape"><table class="tbl compact" id="tab-block-shape">
+<caption>Push-T tasks solved by block shape.</caption>
 <colgroup></colgroup><colgroup span="3"></colgroup>
 <thead><tr><th rowspan="2" scope="col">Model</th><th colspan="3" scope="colgroup">Tasks solved by block shape</th></tr>
 <tr><th scope="col" class="num">T (of 50)</th><th scope="col" class="num">L (of 33)</th><th scope="col" class="num">Z (of 33)</th></tr></thead>
 <tbody>
 <tr><th scope="row"><span class="row-label"><a class="gl" href="#g-video-planner">Video planner</a></span></th><td class="num">39</td><td class="num">9</td><td class="num">5</td></tr>
 <tr><th scope="row"><span class="row-label"><a class="gl" href="#g-diffusion-policy">Diffusion Policy</a></span></th><td class="num">35</td><td class="num">9</td><td class="num">2</td></tr>
-<tr><th scope="row"><span class="row-label">Diffusion world model</span></th><td class="num">12</td><td class="num">1</td><td class="num">2</td></tr>
-<tr><th scope="row"><span class="row-label">LeWM, four checkpoints</span></th><td class="num">27 to 29</td><td class="num">10 to 15</td><td class="num">10 to 11</td></tr>
+<tr><th scope="row"><span class="row-label">Diffusion <a class="gl" href="#g-world-model" data-gloss-auto="" data-repeat="">world model</a></span></th><td class="num">12</td><td class="num">1</td><td class="num">2</td></tr>
+<tr><th scope="row"><span class="row-label"><a class="gl" href="#g-lewm" data-gloss-auto="" data-repeat="">LeWM</a>, four checkpoints</span></th><td class="num">27 to 29</td><td class="num">10 to 15</td><td class="num">10 to 11</td></tr>
 </tbody></table></div>
-<p>Every model solves a smaller fraction of tasks on the new shapes. <span class="mtag">measured</span> LeWM, which does not reconstruct pixels, retains the largest fraction of its original success rate. The 33 scored tasks are a subset of the 50, so the columns compare only roughly. These models saw a single shape, so nothing in their training asked them to separate shape from anything else. The table shows that the failure exists. It does not show what a model trained on several shapes would do.</p>
-<p><b>Probes (claim 1).</b> Linear probes on the features of the diffusion world model decode the agent's position with an R² of 0.97, the block's position with 0.94, and the block's angle with 0.62. A small nonlinear probe decodes the angle with 0.98. <span class="mtag">measured</span> No probe for velocity exists yet. The probe code, with its split by trajectory, can be reused.</p>
-<p><b>Shape drift.</b> In the video planner's imagined frames the T sometimes loses its shape. Nobody has measured how often. This is the failure that <a class="pl" href="https://arxiv.org/abs/2411.02385" target="_blank" rel="noopener">Kang et al.</a> report, in our own model.</p>
+<p>Every model solves a smaller fraction of tasks on the new shapes. <span class="mtag">measured</span> <a class="gl" href="#g-lewm" data-gloss-auto="" data-repeat="">LeWM</a>, which does not reconstruct pixels, retains the largest fraction of its original success rate. The 33 scored tasks are a subset of the 50, so the columns compare only roughly. These models saw a single shape, so nothing in their training asked them to separate shape from anything else. The table shows that the failure exists. It does not show what a model trained on several shapes would do.</p>
+<p><b>Probes (claim 1).</b> <a class="gl" href="#g-probe" data-gloss-auto="" data-repeat="">Linear probes</a> on the features of the diffusion <a class="gl" href="#g-world-model" data-gloss-auto="" data-repeat="">world model</a> decode the agent's position with an R² of 0.97, the block's position with 0.94, and the block's angle with 0.62. A small nonlinear probe decodes the angle with 0.98. <span class="mtag">measured</span> No probe for velocity exists yet. The probe code, with its split by trajectory, can be reused.</p>
+<p><b>Shape drift.</b> In the <a class="gl" href="#g-video-planner" data-gloss-auto="" data-repeat="">video planner</a>'s imagined frames the T sometimes loses its shape. Nobody has measured how often. This is the failure that <a class="pl" href="https://arxiv.org/abs/2411.02385" target="_blank" rel="noopener">Kang et al.</a> report, in our own model.</p>
 
 <h2 id="b3-positions"><span class="pn">Part III · Positions and tests</span>4 Where the three positions stand</h2>
 <div class="cards">
-<div class="paper voice"><h4>Utkarsh's prediction</h4>
+<div class="paper voice" id="b3-positions-utkarsh"><h4>Utkarsh's prediction</h4>
 <p>It holds for claim 1, and it holds by construction for the older family of video models. For claim 2 it is untested. His explanation is itself an argument from inductive bias: the split comes from the architecture and the curriculum, which scale alone would not supply. That narrows the disagreement to which bias, and how explicit. Theory adds that separate units are not expected even when all the information is present, because the factors come out rotated.</p></div>
-<div class="paper voice"><h4>Hadi's bet</h4>
-<p>It has support in one form: explicit motion helps, including at 7 and 30 billion parameters. The support is for motion supplied to the model from outside its latent. The stronger version, in which motion is a latent that the model infers together with form and that acts on form, has no test at any scale. The nearest design in the JEPA literature is the difference-image encoder of MotionJEPA.</p></div>
-<div class="paper voice"><h4>Tejas's two questions</h4>
+<div class="paper voice" id="b3-positions-hadi"><h4>Hadi's bet</h4>
+<p>It has support in one form: explicit motion helps, including at 7 and 30 billion parameters. The support is for motion supplied to the model from outside its latent. The stronger version, in which motion is a latent that the model infers together with form and that acts on form, has no test at any scale. The nearest design in the <a class="gl" href="#g-jepa" data-gloss-auto="" data-repeat="">JEPA</a> literature is the difference-image encoder of MotionJEPA.</p></div>
+<div class="paper voice" id="b3-positions-tejas"><h4>Tejas's two questions</h4>
 <p>On whether these systems learn the separation by themselves, the answer so far is in part: motion is readable, and no study shows separation. On whether imposing the bias helps, the answer is yes in each case tested. In the one study with two model sizes the gain shrinks with size, from 15.4 points at 4 billion parameters to 4.3 at 30 billion, and stays positive. That is a first data point for <a href="#p1" data-pub-panel="meeting">problem 1</a>.</p></div>
 </div>
 
 <h2 id="b3-tests"><span class="pn">Part III · Positions and tests</span>5 Experiments, smallest first</h2>
 <ol>
-<li><b>Shape constancy in the <a class="gl" href="#g-rollout">rollouts</a> we have.</b> No training, a few hours. Take the open-loop rollouts of the diffusion world model and the imagined videos of the video planner on Push-T. For each decoded frame, fit the best rigid pose of the T and compute the overlap between the frame's block and a T drawn at that pose. Report the overlap against the rollout step. A model in which motion acts on form keeps the overlap near 1 at every step. The curve is the baseline for everything below.</li>
+<li><b>Shape constancy in the <a class="gl" href="#g-rollout">rollouts</a> we have.</b> No training, a few hours. Take the open-loop <a class="gl" href="#g-rollout" data-gloss-auto="" data-repeat="">rollouts</a> of the diffusion <a class="gl" href="#g-world-model" data-gloss-auto="" data-repeat="">world model</a> and the imagined videos of the <a class="gl" href="#g-video-planner" data-gloss-auto="" data-repeat="">video planner</a> on Push-T. For each decoded frame, fit the best rigid pose of the T and compute the overlap between the frame's block and a T drawn at that pose. Report the overlap against the <a class="gl" href="#g-rollout" data-gloss-auto="" data-repeat="">rollout</a> step. A model in which motion acts on form keeps the overlap near 1 at every step. The curve is the baseline for everything below.</li>
 <li><b>A world with several shapes and a held-out pair.</b> About a day of training. Build a Push-T variant with six block shapes of equal area and train each model on all of them, under two splits. In the first split one shape is never seen. In the second split every shape and every motion is seen, and one shape is never seen rotating in one direction. Then score three things on the held-out cases against the seen ones.
 <ul>
 <li>Claim 4: prediction error over many steps, with no access to later frames.</li>
@@ -2041,7 +2102,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <li>Claim 3: a swap. Replace the motion directions of one clip with those of another, decode the prediction, and check that it shows the new motion and the old shape.</li>
 </ul>
 A flat model passes if its error on the held-out pair stays within 1.5 times its error on seen pairs and the shape overlap stays above 0.9. A form and motion model has to pass the same split, and so does the difference-image design of <a class="pl" href="https://arxiv.org/abs/2609.23881" target="_blank" rel="noopener">MotionJEPA</a>. Where a public task already changes only the combination of factors, use it. The goal-shifted Push-T of <a class="pl" href="https://arxiv.org/abs/2610.26844" target="_blank" rel="noopener">AnyGoal</a> is one.</li>
-<li><b>The same clips through pretrained models.</b> A few days, with open weights. Run the clips of experiment 2 through V-JEPA 2 and through a public video diffusion transformer, and repeat the probe across shapes. This tests Utkarsh's prediction where he made it. It extends the stimuli of <a class="pl" href="https://arxiv.org/abs/2602.07050" target="_blank" rel="noopener">Joseph et al.</a>, which show a single sphere, to several shapes. One caution: reading flow out of Cosmos by perturbing its input has failed (<a class="pl" href="https://arxiv.org/abs/2507.09082" target="_blank" rel="noopener">Kim et al.</a>), so the probe should read activations.</li>
+<li><b>The same clips through pretrained models.</b> A few days, with open weights. Run the clips of experiment 2 through V-JEPA 2 and through a public <a class="gl" href="#g-video-diffusion" data-gloss-auto="" data-repeat="">video diffusion transformer</a>, and repeat the probe across shapes. This tests Utkarsh's prediction where he made it. It extends the stimuli of <a class="pl" href="https://arxiv.org/abs/2602.07050" target="_blank" rel="noopener">Joseph et al.</a>, which show a single sphere, to several shapes. One caution: reading flow out of Cosmos by perturbing its input has failed (<a class="pl" href="https://arxiv.org/abs/2507.09082" target="_blank" rel="noopener">Kim et al.</a>), so the probe should read activations.</li>
 <li><b>The order of training, at small scale.</b> A few days. Train one small architecture three ways: on video only, on images first and then video in the same weights, and with frozen image layers plus new temporal layers. Compare claims 2 to 4 on the world of experiment 2. This is the control that the literature lacks.</li>
 </ol>
 
@@ -2058,7 +2119,7 @@ A flat model passes if its error on the held-out pair stays within 1.5 times its
 <div class="todo" data-todos="p3"><p class="todo-head">0 of 1 done</p><ul><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Probe one trained video diffusion model for separate form and motion units</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li></ul></div>
 <p>The session also proposed steps that nobody has taken on yet:</p>
 <ul>
-<li>Measure shape constancy in the rollouts we have (experiment 1).</li>
+<li>Measure shape constancy in the <a class="gl" href="#g-rollout" data-gloss-auto="" data-repeat="">rollouts</a> we have (experiment 1).</li>
 <li>Add velocity probes to the existing probe code.</li>
 <li>Build the world with several shapes and its two held-out splits, and run the flat models on it (experiment 2).</li>
 <li>Run the AnyGoal tasks, which are already a planned tier of our harness, and decide whether MotionJEPA's difference-image design enters the comparison.</li>
@@ -2068,8 +2129,8 @@ A flat model passes if its error on the held-out pair stays within 1.5 times its
 <ul>
 <li><b>Pretrained models.</b> Experiment 3 tests Utkarsh's prediction where he made it, in large pretrained video models.</li>
 <li><b>The order of training.</b> Experiment 4 is the control that the literature lacks.</li>
-<li><b>Identifiability.</b> A model with a Gaussian prior on changes of motion leaves a rotation between its latents undetermined, by the argument of <a class="pl" href="https://arxiv.org/abs/2007.10930" target="_blank" rel="noopener">SlowVAE</a>. A sparse prior on those changes may remove the freedom, and with it the worry that form can absorb motion.</li>
-<li><b>A sparse dictionary as the probe.</b> When a representation holds more factors than it has dimensions, linear probes fail and sparse coding with inference for each sample recovers the factors (<a class="pl" href="https://arxiv.org/abs/2603.28744" target="_blank" rel="noopener">Barin-Pacela et al.</a>). The natural-gradient sparse autoencoder runs such inference and could serve as the dictionary learner (<a class="pl" href="https://arxiv.org/abs/2610.07389" target="_blank" rel="noopener">Vafaii et al.</a>).</li>
+<li><b>Identifiability.</b> A model with a Gaussian prior on changes of motion leaves a rotation between its <a class="gl" href="#g-latent" data-gloss-auto="" data-repeat="">latents</a> undetermined, by the argument of <a class="pl" href="https://arxiv.org/abs/2007.10930" target="_blank" rel="noopener">SlowVAE</a>. A sparse prior on those changes may remove the freedom, and with it the worry that form can absorb motion.</li>
+<li><b>A sparse dictionary as the probe.</b> When a representation holds more factors than it has dimensions, <a class="gl" href="#g-probe" data-gloss-auto="" data-repeat="">linear probes</a> fail and sparse coding with inference for each sample recovers the factors (<a class="pl" href="https://arxiv.org/abs/2603.28744" target="_blank" rel="noopener">Barin-Pacela et al.</a>). The natural-gradient sparse autoencoder runs such inference and could serve as the dictionary learner (<a class="pl" href="https://arxiv.org/abs/2610.07389" target="_blank" rel="noopener">Vafaii et al.</a>).</li>
 </ul>
 </section>
 <details class="production-notes" id="notes-3-made">
@@ -2128,55 +2189,55 @@ document.querySelectorAll('.note-map').forEach(function(figure){
 <section class="grp" id="grp-planning">
 <h2>Planning with world models</h2>
 <dl class="terms">
-<div class="term" id="g-world-model"><dt>World model</dt>
+<div class="term" id="g-world-model" data-mentions="28" data-mentions-by-tab="meeting:10 notes-1:11 notes-2:3 notes-3:4"><dt>World model</dt>
 <dd>A model that predicts how an environment changes over time. An agent can use it to compare the likely outcomes of different actions before acting.</dd></div>
-<div class="term" id="g-subgoal"><dt>Subgoal</dt>
+<div class="term" id="g-subgoal" data-gloss-aliases="waypoint|intermediate target" data-mentions="10" data-mentions-by-tab="meeting:0 notes-1:5 notes-2:5 notes-3:0"><dt>Subgoal</dt>
 <dd>An intermediate state that a planner aims to reach on the way to a final goal. A planner can break a long task into shorter tasks by choosing a sequence of subgoals.</dd></div>
-<div class="term" id="g-rollout"><dt>Rollout</dt>
+<div class="term" id="g-rollout" data-mentions="5" data-mentions-by-tab="meeting:0 notes-1:1 notes-2:0 notes-3:4"><dt>Rollout</dt>
 <dd>A sequence of states that results from applying actions in a model or an environment. In a model rollout, each predicted state can serve as the starting point for the next prediction.</dd></div>
 </dl>
 </section>
 <section class="grp" id="grp-benchmarks">
 <h2>Benchmarks and scale</h2>
 <dl class="terms">
-<div class="term" id="g-push-t"><dt>Push-T</dt>
+<div class="term" id="g-push-t" data-mentions="53" data-mentions-by-tab="meeting:8 notes-1:18 notes-2:21 notes-3:6"><dt>Push-T</dt>
 <dd>A task in which a round pusher moves a T-shaped block to a target position and orientation. Where the pusher makes contact determines how the block slides and turns.</dd></div>
-<div class="term" id="g-t-gate"><dt>T-Gate</dt>
+<div class="term" id="g-t-gate" data-mentions="27" data-mentions-by-tab="meeting:8 notes-1:6 notes-2:13 notes-3:0"><dt>T-Gate</dt>
 <dd>A variant of Push-T in which a wall has two openings and an obstacle blocks one of them. The planner has to identify the open gate and steer the block through it.</dd></div>
-<div class="term" id="g-scaling"><dt>Scaling law</dt>
+<div class="term" id="g-scaling" data-mentions="13" data-mentions-by-tab="meeting:9 notes-1:4 notes-2:0 notes-3:0"><dt>Scaling law</dt>
 <dd>An empirical relationship between performance and a quantity such as model size, training data or compute. For example, a curve can show how prediction error changes as the number of parameters grows.</dd></div>
 </dl>
 </section>
 <section class="grp" id="grp-video">
 <h2>Predicting video</h2>
 <dl class="terms">
-<div class="term" id="g-latent"><dt>Latent space</dt>
+<div class="term" id="g-latent" data-gloss-aliases="latent vector|latents" data-mentions="8" data-mentions-by-tab="meeting:4 notes-1:1 notes-2:0 notes-3:3"><dt>Latent space</dt>
 <dd>A set of coordinates that a model uses to represent its inputs. An encoder maps an image to a point in this space, often called a latent vector.</dd></div>
-<div class="term" id="g-jepa"><dt>JEPA <small>joint-embedding predictive architecture</small></dt>
+<div class="term" id="g-jepa" data-mentions="20" data-mentions-by-tab="meeting:15 notes-1:2 notes-2:0 notes-3:3"><dt>JEPA <small>joint-embedding predictive architecture</small></dt>
 <dd>A model that learns to predict a representation of one part of an input from another part. In video, it can use earlier frames to predict the features of a later frame.</dd></div>
-<div class="term" id="g-lewm"><dt>LeWM <small>LeWorldModel</small></dt>
+<div class="term" id="g-lewm" data-gloss-aliases="LeWorldModel" data-mentions="38" data-mentions-by-tab="meeting:6 notes-1:25 notes-2:3 notes-3:4"><dt>LeWM <small>LeWorldModel</small></dt>
 <dd>A model that learns from images and actions to predict how the features of a scene change. A planner can try different actions in the model and compare the predicted features with those of the goal image.</dd></div>
-<div class="term" id="g-video-diffusion"><dt>Video diffusion model</dt>
+<div class="term" id="g-video-diffusion" data-gloss-aliases="video diffusion transformer" data-mentions="7" data-mentions-by-tab="meeting:3 notes-1:0 notes-2:0 notes-3:4"><dt>Video diffusion model</dt>
 <dd>A model that generates video by gradually removing noise from a sequence of frames or their features. Inputs such as an initial image or a goal can guide the process.</dd></div>
 </dl>
 </section>
 <section class="grp" id="grp-actions">
 <h2>Choosing actions</h2>
 <dl class="terms">
-<div class="term" id="g-video-planner"><dt>Video planner</dt>
+<div class="term" id="g-video-planner" data-mentions="23" data-mentions-by-tab="meeting:3 notes-1:13 notes-2:4 notes-3:3"><dt>Video planner</dt>
 <dd>A planner that generates a possible sequence of frames between the current scene and a goal. A second model can infer the actions that would produce the changes between frames.</dd></div>
-<div class="term" id="g-diffusion-policy"><dt>Diffusion Policy</dt>
+<div class="term" id="g-diffusion-policy" data-mentions="8" data-mentions-by-tab="meeting:0 notes-1:5 notes-2:2 notes-3:1"><dt>Diffusion Policy</dt>
 <dd>A robot policy that generates a sequence of actions by removing noise from an initial random sequence. At each step of this process, it uses the robot’s observations to refine the actions.</dd></div>
-<div class="term" id="g-distillation"><dt>Distillation</dt>
+<div class="term" id="g-distillation" data-gloss-aliases="distill|distilling|distilled" data-mentions="7" data-mentions-by-tab="meeting:4 notes-1:3 notes-2:0 notes-3:0"><dt>Distillation</dt>
 <dd>A way to train a model to imitate another model. For example, a small robot controller can learn from actions that a larger model chooses in simulation.</dd></div>
 </dl>
 </section>
 <section class="grp" id="grp-features">
 <h2>Testing visual features</h2>
 <dl class="terms">
-<div class="term" id="g-form-motion"><dt>Form and motion</dt>
+<div class="term" id="g-form-motion" data-mentions="16" data-mentions-by-tab="meeting:5 notes-1:3 notes-2:0 notes-3:8"><dt>Form and motion</dt>
 <dd>Form describes what an object looks like, including its shape. Motion describes how the object moves, for example how fast it turns or in which direction it travels.</dd></div>
-<div class="term" id="g-probe"><dt>Linear probe</dt>
+<div class="term" id="g-probe" data-mentions="6" data-mentions-by-tab="meeting:1 notes-1:0 notes-2:0 notes-3:5"><dt>Linear probe</dt>
 <dd>A linear model that predicts a quantity such as velocity from the activations of a network. The network stays fixed as the probe learns. Accurate predictions alone do not show that the network uses this information.</dd></div>
 </dl>
 </section>
@@ -2296,7 +2357,7 @@ document.querySelectorAll('.note-map').forEach(function(figure){
  "kit": {
   "skill": "html-maker",
   "mode": "meeting summary",
-  "version": 5,
+  "version": 7,
   "transcript": "2026-11-22_hadi_utkarsh_tejas.txt"
  }
 }
@@ -2860,6 +2921,126 @@ document.querySelectorAll('.note-map').forEach(function(figure){
   root.append(body);
   root.classList.add('gloss-ready');
 
+  // Keep the count out of the name, definition, search results and share target.
+  // One popup sits outside the scrolling list and follows the current number.
+  function mentionCounts(){
+    const counted = terms.filter(t => t.hasAttribute('data-mentions-by-tab'));
+    if(!counted.length || document.documentElement.hasAttribute('data-editable')) return () => {};
+    const breakdown = make('div', 'gloss-breakdown');
+    breakdown.id = 'gloss-breakdown';
+    breakdown.setAttribute('role', 'tooltip');
+    breakdown.hidden = true;
+    const info = document.querySelector('meta[name="gloss-tabs"]');
+    const context = info ? info.dataset.context : 'meeting';
+    const tabs = new Map();
+    if(info){
+      for(const [key, name] of Object.entries(JSON.parse(info.content))){
+        tabs.set(key, {name, color:'var(--doc-' + key + ')'});
+      }
+    }else{
+      document.querySelectorAll('.sitenav a[href^="#"]').forEach(link => {
+        tabs.set(link.hash.slice(1), {name:link.textContent.trim(), color:link.style.getPropertyValue('--c')});
+      });
+    }
+    let active = null, pinned = false, timer, scrollAtOpen;
+    function dismiss(){
+      clearTimeout(timer);
+      if(!active) return;
+      active.setAttribute('aria-expanded', 'false');
+      active.removeAttribute('aria-describedby');
+      active = null;
+      pinned = false;
+      breakdown.hidden = true;
+    }
+    function leave(){
+      clearTimeout(timer);
+      // Give the pointer time to cross the gap between the number and the popup.
+      if(!pinned && active !== document.activeElement) timer = setTimeout(dismiss, 160);
+    }
+    function place(button){
+      const sheet = root.getBoundingClientRect(), rect = button.getBoundingClientRect();
+      const top = rect.top - sheet.top - root.clientTop, below = top + rect.height + 7;
+      const above = top - 7, room = root.clientHeight - below;
+      const right = rect.right - sheet.left - root.clientLeft;
+      breakdown.style.maxHeight = Math.max(0, Math.max(above, room) - 8) + 'px';
+      const h = breakdown.offsetHeight, w = breakdown.offsetWidth;
+      breakdown.style.top = (room >= above || h + 8 <= room ? below : above - h) + 'px';
+      breakdown.style.left = Math.max(8, Math.min(root.clientWidth - 8, right) - w) + 'px';
+      scrollAtOpen = list.scrollTop;
+    }
+    function addCount(term){
+      const total = term.dataset.mentions;
+      const title = total + (total === '1' ? ' mention' : ' mentions') + ' in the ' + context;
+      const button = make('button', 'gloss-mentions', total);
+      button.setAttribute('aria-label', names.get(term) + ', ' + title + ', show counts by tab');
+      button.setAttribute('aria-controls', breakdown.id);
+      button.setAttribute('aria-expanded', 'false');
+      term.querySelector('dt').after(button);
+      function show(){
+        clearTimeout(timer);
+        if(active === button) return;
+        dismiss();
+        active = button;
+        breakdown.replaceChildren(make('strong', '', title));
+        for(const part of term.dataset.mentionsByTab.split(' ')){
+          const [key, value] = part.split(':');
+          const tab = tabs.get(key);
+          const row = make('div', 'gloss-breakdown-row');
+          const dot = make('i', 'gloss-breakdown-dot');
+          dot.style.backgroundColor = tab?.color || 'var(--accent)';
+          row.append(dot, make('span', '', tab?.name || key), make('span', 'gloss-breakdown-value', value));
+          breakdown.append(row);
+        }
+        breakdown.hidden = false;
+        breakdown.scrollTop = 0;
+        place(button);
+        button.setAttribute('aria-describedby', breakdown.id);
+        button.setAttribute('aria-expanded', 'true');
+      }
+      button.addEventListener('pointerenter', e => {
+        if(e.pointerType !== 'touch' && !pinned) show();
+      });
+      button.addEventListener('pointerleave', () => { if(active === button) leave(); });
+      button.addEventListener('focus', show);
+      button.addEventListener('blur', () => { if(active === button) dismiss(); });
+      button.addEventListener('click', e => {
+        e.stopPropagation();
+        if(active === button && pinned) dismiss();
+        else { show(); pinned = true; }
+      });
+    }
+    root.append(breakdown);
+    counted.forEach(addCount);
+    // Keep focus on the number when reading or scrolling a long list of tabs.
+    breakdown.addEventListener('mousedown', e => e.preventDefault());
+    breakdown.addEventListener('pointerenter', () => clearTimeout(timer));
+    breakdown.addEventListener('pointerleave', leave);
+    document.addEventListener('pointerdown', e => {
+      if(active && !active.contains(e.target) && !breakdown.contains(e.target)) dismiss();
+    }, true);
+    document.addEventListener('keydown', e => {
+      if(!active) return;
+      if(e.key === 'Escape'){
+        e.preventDefault();
+        e.stopPropagation();
+        dismiss();
+      }else if(e.target === active && breakdown.scrollHeight > breakdown.clientHeight){
+        const page = breakdown.clientHeight, end = breakdown.scrollHeight;
+        const steps = {ArrowUp:-32, ArrowDown:32, PageUp:-page, PageDown:page, Home:-end, End:end};
+        if(Object.hasOwn(steps, e.key)){
+          e.preventDefault();
+          breakdown.scrollTop += steps[e.key];
+        }
+      }
+    }, true);
+    list.addEventListener('scroll', () => {
+      if(active && list.scrollTop !== scrollAtOpen) dismiss();
+    });
+    window.addEventListener('resize', dismiss);
+    return dismiss;
+  }
+  const dismissCounts = mentionCounts();
+
   const links = new Map();
   function addLink(parent, target, text, cls){
     const link = make('a', cls, text);
@@ -2914,10 +3095,12 @@ document.querySelectorAll('.note-map').forEach(function(figure){
     body.classList.toggle('browsing', open);
   }
   function filter(){
+    dismissCounts();
     const q = box.value.toLowerCase().trim();
     let n = 0;
     terms.forEach(term => {
-      term.hidden = !!q && !term.textContent.toLowerCase().includes(q);
+      term.hidden = !!q && !Array.from(term.querySelectorAll(':scope > dt, :scope > dd'),
+        part => part.textContent.toLowerCase()).join(' ').includes(q);
       if(links.has(term)) links.get(term).hidden = term.hidden;
       if(!term.hidden) n++;
     });
@@ -3013,6 +3196,7 @@ document.querySelectorAll('.note-map').forEach(function(figure){
     if(el) reveal(index, links.get(el));
   }
   function go(id, inPlace = false){
+    dismissCounts();
     if(id === 'top'){
       box.value = '';
       mark(null);
@@ -3027,7 +3211,10 @@ document.querySelectorAll('.note-map').forEach(function(figure){
     mark(el);
     // A click inside the entry selects it in place, even if only its last line is visible.
     if(inPlace) return true;
-    if(names.has(el)) reveal(list, el, el.querySelector('dt'));
+    if(names.has(el)){
+      reveal(list, el, el.querySelector('dt'));
+      if(window.kitShare) window.kitShare.go(el);
+    }
     else reveal(list, el.querySelector('h2') || el.querySelector('dt') || el);
     return true;
   }
@@ -3252,6 +3439,396 @@ document.querySelectorAll('.note-map').forEach(function(figure){
 })();
 
 
+/* Links into a page. In site.html the outer page owns the address. A meeting and
+   an individual artifact use plain fragments. Neither needs a separate service. */
+(function(){
+  'use strict';
+  const root = document.documentElement;
+  if(root.hasAttribute('data-editable')) return;
+  const bundled = parent !== window && window.name.startsWith('kit-page:');
+  const meeting = document.body.hasAttribute('data-tab');
+  const targets = new Map();
+  const items = [];
+  const clean = el => el ? el.textContent.trim().replace(/\s+/g, ' ') : '';
+  const heading = 'h1,h2,h3,h4,h5,h6';
+  const map = 'figure.map,figure.ga';
+  const hit = 'h1,h2,h3,h4,h5,h6,figure,table,.box,.question,.paper,.pcard,.alg,.eq,details,[data-share]';
+  const icon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.7 14.3a5 5 0 0 0 7.1 0l3.6-3.6a5 5 0 1 0-7.1-7.1l-2.1 2.1M14.3 9.7a5 5 0 0 0-7.1 0l-3.6 3.6a5 5 0 1 0 7.1 7.1l2.1-2.1"/></svg>';
+  const tick = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>';
+
+  function address(id){
+    const url = new URL((bundled ? parent : window).location.href);
+    url.hash = (bundled ? window.name.slice('kit-page:'.length) + '/' : '') + encodeURIComponent(id);
+    return url.href;
+  }
+  let message, clearMessage, lastButton;
+  async function copy(button){
+    const url = address(button.dataset.target);
+    let done = false;
+    try{
+      await navigator.clipboard.writeText(url);
+      done = true;
+    }catch(error){
+      // File viewers and restricted frames may have no Clipboard API.
+      const field = document.createElement('textarea');
+      field.style.cssText = 'position:fixed;top:0;opacity:0';
+      field.readOnly = true;
+      field.value = url;
+      document.body.append(field);
+      field.select();
+      try{ done = document.execCommand('copy'); }catch(error){}
+      field.remove();
+      button.focus({preventScroll:true});
+    }
+    if(!done){
+      window.prompt('Copy this link', url);
+      return;
+    }
+    if(!message){
+      message = document.createElement('div');
+      message.className = 'kit-link-status';
+      message.setAttribute('role', 'status');
+      document.body.append(message);
+    }
+    clearTimeout(clearMessage);
+    if(lastButton){
+      lastButton.innerHTML = icon;
+      lastButton.classList.remove('copied');
+    }
+    lastButton = button;
+    button.innerHTML = tick;
+    button.classList.add('copied');
+    message.textContent = 'Link copied';
+    clearMessage = setTimeout(() => {
+      message.textContent = '';
+      button.innerHTML = icon;
+      button.classList.remove('copied');
+    }, 1600);
+  }
+
+  // A source id always wins. For older pages derive a readable fallback from
+  // the content, never from a figure's display number or the current open tab.
+  const taken = new Set(Array.from(document.querySelectorAll('[data-alias],[data-panel]'),
+    el => (el.dataset.alias || '') + ' ' + (el.dataset.panel || '')).join(' ').split(/\s+/));
+  function ensureId(node, stem){
+    if(node.id) return node.id;
+    const base = stem.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-')
+      .slice(0,70).replace(/^-|-$/g,'') || 'item';
+    let id = base, n = 2;
+    while(id === 'top' || taken.has(id) || document.getElementById(id)) id = base + '-' + n++;
+    return node.id = id;
+  }
+  function register(node, label, stem, where = label, description = clean(label)){
+    const id = ensureId(node, stem);
+    const button = document.createElement('button');
+    button.className = 'kit-copy-link';
+    button.dataset.target = id;
+    button.type = 'button';
+    button.title = 'Copy link';
+    button.setAttribute('aria-label', 'Copy link to ' + (description || id).slice(0,120));
+    button.innerHTML = icon;
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      copy(button);
+    });
+    // A sibling keeps the button out of heading names, disclosure toggles,
+    // horizontal scrollers, and the interactive controls inside a diagram.
+    where.before(button);
+    label.classList.add('kit-link-label');
+    const item = {node, label, button};
+    targets.set(node, item);
+    targets.set(label, item);
+    items.push(item);
+    label.addEventListener('pointerenter', () => button.classList.add('near'));
+    label.addEventListener('pointerleave', () => button.classList.remove('near'));
+    // Keep the icon visible across the inset between a box's edge and its label.
+    if(node.matches('figure,table,.box,.paper,.pcard,.question')){
+      node.addEventListener('pointermove', event => {
+        if(label.contains(event.target)) return;
+        const closest = event.target.closest(hit);
+        button.classList.toggle('near', closest === node && event.clientX < node.getBoundingClientRect().left + 116);
+      });
+      node.addEventListener('pointerleave', () => button.classList.remove('near'));
+    }
+  }
+  function number(label, kind, n){
+    const existing = /^(Graphical abstract|Figure|Table|Algorithm)\s+\d+\b/i;
+    if(existing.test(clean(label))){
+      // An older map can have a Figure prefix. Keep the rest of its caption, including links.
+      if(kind === 'Graphical abstract'){
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        while(walker.nextNode()){
+          const text = walker.currentNode;
+          if(!text.data.trim()) continue;
+          text.data = text.data.replace(/^\s*(?:Graphical abstract|Figure)\s+\d+\b/i, kind + ' ' + n);
+          break;
+        }
+      }
+      return;
+    }
+    const b = document.createElement('b');
+    b.className = 'kit-number';
+    b.textContent = kind + ' ' + n + '.';
+    label.prepend(b, ' ');
+  }
+  function scan(scope){
+    let section = 'start', chapter = '', maps = 0, figures = 0, tables = 0, algorithms = 0;
+    for(const node of scope.querySelectorAll(hit)){
+      if(targets.has(node) || node.closest('nav,.mobile-toc,.flow,.todo,.gloss,[data-no-share],[role="presentation"]')) continue;
+      if(node.matches(heading)){
+        const parent = node.parentElement;
+        const owner = parent.matches('section[id]') && !targets.has(parent) &&
+          parent.querySelector(heading) === node ? parent : node;
+        const name = clean(node).replace(clean(node.querySelector('.pn')), '').trim();
+        register(node.id ? node : owner, node, name, node, name);
+        if(owner !== node) targets.set(owner, targets.get(node));
+        if(node.matches('h1,h2,h3')) section = node.id || owner.id;
+        if(node.matches('h2')) chapter = name.replace(/^\d+\s+/, '');
+      }else if(node.matches('figure')){
+        const diagram = node.matches(map);
+        const n = diagram ? ++maps : ++figures;
+        let cap = node.querySelector(':scope > figcaption');
+        if(!cap){
+          cap = document.createElement('figcaption');
+          cap.textContent = node.getAttribute('aria-label') || '';
+          node.append(cap);
+        }
+        const kind = diagram ? 'Graphical abstract' : 'Figure';
+        const spec = node.querySelector('script.flow-spec');
+        let key;
+        if(spec){
+          try{ key = JSON.parse(spec.textContent).id; }catch(error){ /* use the caption */ }
+        }
+        const title = clean(cap).replace(/^(Graphical abstract|Figure)\s+\d+\.?\s*/i, '');
+        number(cap, kind, n);
+        register(node, cap, (diagram ? 'ga-' : 'fig-') + (key || title || section), cap);
+      }else if(node.matches('table')){
+        const cap = node.caption || node.createCaption();
+        const desc = node.getAttribute('aria-label') || (node.matches('.ev') && chapter ? 'Evidence for ' + chapter : '');
+        if(!clean(cap)) cap.textContent = desc || (node.matches('.idx') ? 'Paper index' : chapter);
+        const stem = 'tab-' + section + '-' + (clean(cap) || clean(node.tHead));
+        number(cap, 'Table', ++tables);
+        register(node, cap, stem, node.closest('.tblwrap') || node);
+      }else if(node.matches('details')){
+        const label = node.querySelector(':scope > summary');
+        if(label) register(!node.id && label.id ? label : node, label, 'details-' + section + '-' + clean(label), node);
+      }else if(node.matches('.alg')){
+        const title = node.querySelector('.alg-title');
+        ++algorithms;
+        if(title){
+          const stem = 'alg-' + clean(title);
+          number(title, 'Algorithm', algorithms);
+          register(node, title, stem, node);
+        }
+      }else if(node.matches('.eq')){
+        const formula = clean(node.querySelector('annotation') || node);
+        let code = 0;
+        for(const c of formula) code = (Math.imul(31,code) + c.codePointAt(0)) >>> 0;
+        register(node, node, 'eq-' + section + '-' + code.toString(36), node, 'equation in ' + section.replace(/-/g,' '));
+      }else if(!node.matches('img,svg,button,a,input')){
+        const label = node.querySelector(':scope > .tag,:scope > .qlabel,:scope > header > h4,:scope > h3,:scope > h4,:scope > strong') || node;
+        const title = clean(label);
+        const stem = node.matches('.bridge') ? 'synthesis-' + section : section + '-' + title;
+        register(node, label, stem, label);
+      }
+    }
+  }
+  for(const main of document.querySelectorAll('main:not(.gloss)')){
+    const panels = main.querySelectorAll(':scope > [data-panel]');
+    if(panels.length) panels.forEach(scan);
+    else scan(main);
+  }
+
+  // The glossary scrolls in its own pane and can reorder entries. Keep each
+  // button on its term and let the glossary reveal and select that entry.
+  for(const term of document.querySelectorAll('.gloss .term[id]')){
+    const dt = term.querySelector('dt');
+    if(dt) register(term, dt, term.id);
+  }
+
+  // Compute offsets after layout, never on scroll. Batch all reads before
+  // writing. The margins of diagrams and horizontal scroll areas stay intact.
+  function layout(){
+    const positions = [];
+    const origins = new Map();
+    const narrow = innerWidth <= 900;
+    for(const {node, label, button} of items){
+      const parent = button.offsetParent;
+      if(!parent) continue;
+      if(!label.getClientRects().length){
+        positions.push({button});
+        continue;
+      }
+      if(!origins.has(parent)){
+        const r = parent.getBoundingClientRect();
+        origins.set(parent, parent === document.body && getComputedStyle(parent).position === 'static'
+          ? {x:-scrollX, y:-scrollY} : {x:r.left+parent.clientLeft, y:r.top+parent.clientTop});
+      }
+      const origin = origins.get(parent);
+      const rect = label.getBoundingClientRect();
+      const part = label.querySelector(':scope > .pn');
+      const css = getComputedStyle(label);
+      const top = part ? part.getBoundingClientRect().bottom + parseFloat(getComputedStyle(part).marginBottom)
+        : rect.top + parseFloat(css.paddingTop);
+      const line = parseFloat(css.lineHeight) || parseFloat(css.fontSize) * 1.35;
+      const middle = node.matches('.eq') ? rect.top + rect.height/2 : top + line/2;
+      const outer = node.closest('details,.box,.pcard,.paper,.question') || node;
+      const left = Math.min(outer.getBoundingClientRect().left, rect.left);
+      const inline = narrow || node.matches('.term') || !!node.closest('.panels,.clip2,.imgrid,.pagecard');
+      const x = inline ? rect.left + parseFloat(css.paddingLeft) : left;
+      positions.push({button, x:x-origin.x, y:middle-origin.y});
+    }
+    // Closing a disclosure or moving a card must not leave ink on unrelated text.
+    if(active){
+      const pos = positions.find(p => p.button === active);
+      if(!pos || pos.x === undefined || Math.abs(pos.y - parseFloat(active.style.top)) > 1) clear();
+    }
+    for(const {button, x, y} of positions){
+      button.style.visibility = x === undefined ? 'hidden' : '';
+      if(x === undefined) continue;
+      button.style.left = x + 'px';
+      button.style.top = y + 'px';
+    }
+  }
+  let queued = false, active;
+  function schedule(){
+    if(!queued) requestAnimationFrame(() => { queued = false; layout(); });
+    queued = true;
+  }
+  if(window.ResizeObserver){
+    const observer = new ResizeObserver(schedule);
+    for(const el of document.querySelectorAll('main,.gloss-list')) observer.observe(el);
+    for(const {label} of items) observer.observe(label);
+  }
+  window.addEventListener('resize', schedule);
+  document.addEventListener('toggle', schedule, true);
+  document.addEventListener('tabshown', schedule);
+  layout();
+
+  // Measure only the words. No wrapper may split a link, a formula or a
+  // formatted caption. Coalesce text runs on the same visual line.
+  function rectangles(label){
+    const lines = [];
+    const clip = label.closest('.tblwrap,.eq,.alg')?.getBoundingClientRect();
+    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while(walker.nextNode()){
+      const text = walker.currentNode;
+      if(!text.data.trim() || text.parentElement.closest('.pn,.katex-mathml,button,script,style')) continue;
+      range.selectNodeContents(text);
+      for(const r of range.getClientRects()){
+        const left = clip ? Math.max(clip.left,r.left) : r.left;
+        const right = clip ? Math.min(clip.right,r.right) : r.right;
+        if(!r.height || right <= left) continue;
+        const mid = r.top + r.height/2;
+        const line = lines.find(l => mid >= l.top-2 && mid <= l.bottom+2);
+        if(line){
+          line.left = Math.min(line.left,left);
+          line.right = Math.max(line.right,right);
+          line.top = Math.min(line.top,r.top);
+          line.bottom = Math.max(line.bottom,r.bottom);
+        }else lines.push({left, right, top:r.top, bottom:r.bottom});
+      }
+    }
+    return lines;
+  }
+  let visit = 0, timer;
+  function clear(){
+    clearTimeout(timer);
+    if(active) active.classList.remove('arrived');
+    active = null;
+    document.querySelectorAll('.kit-wash').forEach(mark => mark.remove());
+  }
+  function wash({node,label,button}){
+    clear();
+    active = button;
+    active.classList.add('arrived');
+    const color = getComputedStyle(button).color;
+    const host = node.matches('.term') ? node : document.body;
+    const origin = host === node ? node.getBoundingClientRect() : {left:-scrollX,top:-scrollY};
+    const lines = rectangles(label);
+    const edge = document.documentElement.clientWidth;
+    for(const r of lines){
+      const mark = document.createElement('span');
+      mark.className = 'kit-wash';
+      mark.setAttribute('aria-hidden','true');
+      const x = Math.max(0, r.left-4);
+      Object.assign(mark.style, {background:color, left:(x-origin.left)+'px', top:(r.top-origin.top-1)+'px',
+        width:(Math.min(edge,r.right+4)-x)+'px', height:(r.bottom-r.top+2)+'px'});
+      host.append(mark);
+    }
+    timer = setTimeout(clear, 2350);
+  }
+
+  function go(el){
+    const item = targets.get(el);
+    const token = ++visit;
+    clear();
+    if(!item) return false;
+    const {node, label} = item;
+    if(node.matches('.term')){
+      wash(item);
+      return true;
+    }
+    for(let p = label; p; p = p.parentElement){
+      if(p.matches('details')) p.open = true;
+      if(p.matches('.pcard[hidden]')){
+        const buttons = p.closest('figure')?.querySelectorAll('.fn-b[aria-controls]') || [];
+        for(const b of buttons) if(b.getAttribute('aria-controls') === p.id) b.click();
+      }
+    }
+    function arrive(){
+      if(token !== visit || !label.getClientRects().length) return;
+      const r = label.getBoundingClientRect(), block = node.getBoundingClientRect();
+      let y = r.top - 34;
+      // Keep the caption visible even when its figure is taller than the screen.
+      if(node.matches('figure')) y = Math.min(y, Math.max(block.top-24, r.bottom-innerHeight+84));
+      else if(node.matches('.box,.pcard,.paper,.question,details')) y = block.top - 24;
+      else if(node.matches('table') && node.closest('details')){
+        y = Math.max(node.closest('details').getBoundingClientRect().top - 24, r.top - 118);
+      }
+      // Absolute scrolling bypasses the space reserved above the text for the Home button.
+      const inset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      y = Math.min(y, r.top - inset - 10);
+      scrollTo({top:scrollY+y, behavior:'instant'});
+      wash(item);
+    }
+    // Let native hash navigation, the diagram layout and the fonts settle first.
+    // Do not scroll back to a stale target after another click.
+    schedule();
+    const ready = () => requestAnimationFrame(() => document.fonts.ready.then(arrive));
+    // On reload the browser can restore the last scroll position after the first frame.
+    if(!bundled && document.readyState !== 'complete') window.addEventListener('pageshow', ready, {once:true});
+    else ready();
+    return true;
+  }
+  window.kitShare = {go};
+
+  // The bundle and meeting routers call go directly, including repeated clicks.
+  if(bundled || meeting) return;
+  if(document.querySelector('main.gloss')){
+    const selected = document.querySelector('.term.hit');
+    if(selected) go(selected);
+    return;
+  }
+  function follow(){
+    let id;
+    try{ id = decodeURIComponent(location.hash.slice(1)); }catch(error){ return; }
+    return go(document.getElementById(id));
+  }
+  window.addEventListener('hashchange', follow);
+  document.addEventListener('click', event => {
+    if(event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if(location.hash && link && !link.target && link.hash === location.hash){
+      if(follow()) event.preventDefault();
+    }
+  });
+  if(location.hash) follow();
+})();
+
+
 /* Several tabs in one file: the meeting, and one tab of working notes per open problem (notes-N).
    A tab's own name selects it; any other anchor opens the tab that holds it. An element can list
    its older names in data-alias, so that a link from before a rename still arrives.
@@ -3278,6 +3855,7 @@ document.querySelectorAll('.note-map').forEach(function(figure){
       a.classList.toggle('cur', on);
       if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    document.dispatchEvent(new Event('tabshown'));
   }
   var sheet = document.querySelector('.gloss-sheet');
   var quiet = false, before = null;
@@ -3325,11 +3903,22 @@ document.querySelectorAll('.note-map').forEach(function(figure){
     }
     if(quiet){ quiet = false; if((tabOf(id) || tabs[0]) === document.body.getAttribute('data-tab')) return; }
     show(tabOf(id) || tabs[0]);
-    if(tabs.indexOf(id) >= 0){ window.scrollTo(0, 0); return; }
+    // Let the destination tab set its accent before measuring the label.
+    // A tab-only address also cancels any wash still on the previous tab.
     var el = id && document.getElementById(id);
+    if(window.kitShare.go(el)) return;
+    if(tabs.indexOf(id) >= 0){ window.scrollTo(0, 0); return; }
     if(el){ window.kitRevealProductionNotes(el); el.scrollIntoView(); }
   }
   window.addEventListener('hashchange', route);
+  // Browsers skip hashchange when the reader picks the same chapter a second time.
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest('a[href^="#"]');
+    if(!link || link.target || !link.hash || link.hash !== location.hash || sheetOpen()) return;
+    e.preventDefault();
+    route();
+  });
   if(sheet){
     // A choice inside the sheet replaces its address so one Back still returns to the tab.
     document.addEventListener('kit-glossary-pick', function(e){

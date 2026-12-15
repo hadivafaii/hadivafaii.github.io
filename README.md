@@ -23,24 +23,24 @@ Hadi's workspaces.
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
 | [Value iteration on a frozen LeWM](https://hadivafaii.github.io/results-lewm-value-iter.html) | Planning with a frozen LeWM world model on Push-T by value iteration on a graph of its latent states, against LeWM's own planner and a planner that shortens its plans: the results so far. | Dec 14, 2026 | `proj-hsc/code/lewm-value-iter/results/html-summary/site.html` |
-| [Diffusion against JEPA](https://hadivafaii.github.io/results-diffusion-planning.html) | Planning with video diffusion against planning with a JEPA world model, trained on the same data and scored by the same test: the final results. | Dec 12, 2026 | `proj-hsc/code/diffusion-planning/results/html-summary/site.html` |
-| [T-Gate introduction](https://hadivafaii.github.io/dataset-t-gate.html) | An introduction to the T-Gate dataset, a planning task in which one small visual detail decides which of two routes works: why it exists, how it was made, and what the first results say. | Dec 12, 2026 | `proj-hsc/code/diffusion-planning/results/html-tgate-intro/index.html` |
+| [T-Gate introduction](https://hadivafaii.github.io/dataset-t-gate.html) | An introduction to the T-Gate dataset, a planning task in which one small visual detail decides which of two routes works: why it exists, how it was made, and what the first results say. | Dec 14, 2026 | `proj-hsc/code/diffusion-planning/results/html-tgate-intro/index.html` |
+| [Diffusion against JEPA](https://hadivafaii.github.io/results-diffusion-planning.html) | Planning with video diffusion against planning with a JEPA world model, trained on the same data and scored by the same test: the final results. | Dec 14, 2026 | `proj-hsc/code/diffusion-planning/results/html-summary/site.html` |
 
 **Literature reviews**
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
+| [Planning with world models](https://hadivafaii.github.io/tutorial-planning.html) | Learn how planners use world models, try three interactive simulations and compare Push-T results across evaluation protocols. | Dec 14, 2026 | `proj-hsc/html/html-litrev-planning/site.html` |
 | [JEPA world models that plan](https://hadivafaii.github.io/litrev-jepawm.html) | A review of 152 papers on planning with joint-embedding world models, with an interactive TwoRoom comparison of graph costs, waypoints and value iteration. | Dec 14, 2026 | `proj-hsc/html/html-jepa-marathon/site.html` |
-| [Clone-structured causal graph (CSCG): a tutorial](https://hadivafaii.github.io/tutorial-cscg.html) | How a clone-structured causal graph uses memory to tell identical observations apart, learn a map and plan a route. | Dec 12, 2026 | `proj-hsc/html/html-tutorial-cscg/site.html` |
-| [Generative world models and planners](https://hadivafaii.github.io/litrev-genwm.html) | 289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space. | Dec 12, 2026 | `proj-hsc/html/html-litrev-genwm/site.html` |
-| [Planning with world models](https://hadivafaii.github.io/tutorial-planning.html) | Learn how planners use world models, try three interactive simulations and compare Push-T results across evaluation protocols. | Dec 12, 2026 | `proj-hsc/html/html-litrev-planning/site.html` |
+| [Generative world models and planners](https://hadivafaii.github.io/litrev-genwm.html) | 289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space. | Dec 14, 2026 | `proj-hsc/html/html-litrev-genwm/site.html` |
+| [Clone-structured causal graph (CSCG): a tutorial](https://hadivafaii.github.io/tutorial-cscg.html) | How a clone-structured causal graph uses memory to tell identical observations apart, learn a map and plan a route. | Dec 14, 2026 | `proj-hsc/html/html-tutorial-cscg/site.html` |
 
 **Meeting summaries**
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
-| [Sunday research meeting, Nov 22, 2026](https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas.html) | Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said. | Dec 12, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-22_hadi_utkarsh_tejas.html` |
-| [Sunday research meeting, Nov 29, 2026](https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html) | Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said. | Dec 12, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-29_hadi_utkarsh_tejas.html` |
+| [Sunday research meeting, Nov 29, 2026](https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html) | Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said. | Dec 14, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-29_hadi_utkarsh_tejas.html` |
+| [Sunday research meeting, Nov 22, 2026](https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas.html) | Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said. | Dec 14, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-22_hadi_utkarsh_tejas.html` |
 <!-- /pages -->
 
 ## Commands
