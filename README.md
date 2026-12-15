@@ -30,7 +30,7 @@ Hadi's workspaces.
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
-| [JEPA world models that plan](https://hadivafaii.github.io/litrev-jepawm.html) | A review of 146 papers on planning with joint-embedding world models, with an interactive TwoRoom comparison of graph costs, waypoints and value iteration. | Dec 14, 2026 | `proj-hsc/html/html-jepa-marathon/site.html` |
+| [JEPA world models that plan](https://hadivafaii.github.io/litrev-jepawm.html) | A review of 152 papers on planning with joint-embedding world models, with an interactive TwoRoom comparison of graph costs, waypoints and value iteration. | Dec 14, 2026 | `proj-hsc/html/html-jepa-marathon/site.html` |
 | [Clone-structured causal graph (CSCG): a tutorial](https://hadivafaii.github.io/tutorial-cscg.html) | How a clone-structured causal graph uses memory to tell identical observations apart, learn a map and plan a route. | Dec 12, 2026 | `proj-hsc/html/html-tutorial-cscg/site.html` |
 | [Generative world models and planners](https://hadivafaii.github.io/litrev-genwm.html) | 289 papers on world models and planners that generate observations, and when they beat models that predict only in a latent space. | Dec 12, 2026 | `proj-hsc/html/html-litrev-genwm/site.html` |
 | [Planning with world models](https://hadivafaii.github.io/tutorial-planning.html) | Learn how planners use world models, try three interactive simulations and compare Push-T results across evaluation protocols. | Dec 12, 2026 | `proj-hsc/html/html-litrev-planning/site.html` |
