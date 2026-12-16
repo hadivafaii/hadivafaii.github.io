@@ -535,7 +535,6 @@ a.nextpage .nd{display:block;color:var(--muted)}
 .diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:640px){.diagram-wrap svg{min-width:620px}}
 
-svg.chart .dl{font-size:11.5px;font-weight:600;fill:var(--fg)}
 svg.chart .whc{stroke:var(--c);stroke-width:1.4;opacity:.8}
 svg.chart .ring{stroke:var(--bg);stroke-width:2}
 .panels.two{grid-template-columns:minmax(0,496px) minmax(0,288px);justify-content:center}
@@ -545,7 +544,7 @@ td.rowh{white-space:normal}
 td.rowh i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:.5em}
 @media (max-width:640px){
 .panels.two > [data-compare]:last-child{width:100%;max-width:300px;margin:0 auto}
-svg.chart.lines .tick,svg.chart.lines .axl,svg.chart.lines .dl{font-size:13px}
+svg.chart.lines .tick,svg.chart.lines .axl{font-size:13px}
 svg.chart.lines .ptitle{font-size:15px}
 }
 .s-latent{--c:var(--m-cem)}.s-qrl{--c:var(--m-anchors)}.s-value{--c:var(--m-vcem)}.s-value-rec{--c:var(--m-vcem-rec)}
@@ -638,7 +637,10 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 [data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
-[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
+.lg.is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.legend i.sw.line-key{flex:none;width:20px;height:8px;border-radius:0;
+  background:radial-gradient(circle at center,var(--c) 3px,transparent 3.5px),
+             linear-gradient(var(--c),var(--c)) center / 100% 2px no-repeat}
 .result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
   pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
   font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
@@ -649,6 +651,7 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 .result-swatch.is-hollow{position:relative}
 .result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
 .result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci-label{font-size:10px;font-style:italic;opacity:.74;white-space:nowrap}
 /* Reserve the pin's width so the number stays put when it locks. */
 .result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
   clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
@@ -696,9 +699,10 @@ i.sw.m-vcem-plain{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 /* The cost figures (common/fig_costs.py): small panels, one per cost, each in its method's colour. */
 .costp{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem .6rem;container-type:inline-size}
 .cost-panel{width:min(100%,340px)}
-.cost-title{display:flex;align-items:baseline;justify-content:space-between;gap:.35em;padding-inline:4%;font:13px/1.25 var(--font-ui)}
-.cost-title b{text-wrap:balance}
-.cost-title span{white-space:nowrap}
+.legend.cost-key{align-items:center;justify-content:center;gap:.2em .75em;margin:3px 0 0;line-height:1.3}
+.cost-key .lg{text-wrap:balance}
+.cost-key i.sw.cost-curve{height:3px;width:18px;flex:none}
+.cost-key i.sw.cost-cloud{opacity:.55;flex:none}
 @container (min-width:500px){.cost-panel{width:min(calc((100% - .6rem) / 2),340px)}}
 @container (min-width:750px){.cost-panel{width:calc((100% - 1.2rem) / 3)}}
 svg.cost .cloud{fill:var(--c)}
@@ -711,7 +715,6 @@ svg.cost .hit:hover{fill:var(--c)}
 svg.cost .guide{stroke:var(--border);stroke-width:1;stroke-dasharray:2 3}
 svg.cost .nr{fill:var(--c);opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
-.legend i.sw.cloud-sw{background:var(--m-cem);opacity:.55}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
 .maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
@@ -810,7 +813,8 @@ svg.chart.eo .bv{font-size:11.5px}
 /* Push-T Pro, matched models. Keep the text legible independently of the bars. */
 .pro-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 36px;font:14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
 .pro-costs h4{font:650 16px/1.4 var(--font-ui);margin:0 0 12px}
-.pro-cost>div:first-child{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
+.pro-cost>.legend{justify-content:space-between;gap:.5em;align-items:baseline;margin:0;color:inherit;font:inherit;flex-wrap:nowrap}
+.pro-cost>.legend i.sw{flex:none}
 .pro-cost{margin-block:10px}
 .pro-costs .chart .dot{fill:var(--card);stroke:var(--fg);stroke-width:1}
 .pro-axis{position:relative;margin-inline:0.98%;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-5px}
@@ -940,8 +944,9 @@ figure.gvfig{margin:1.6em 0}
   .box.interim .ic-fig>.kit-copy-link{left:32px!important}
 }
 
-/* fig_measures.py: small panels of bars, one measurement per panel. A bar is identified by the label under it. */
+/* Measurement panels share a key. Labels under the bars identify distinct settings. */
 .mpgrid{display:grid;gap:10px 8px;margin:6px 0 2px;justify-content:center}
+.mpgrid + .legend{justify-content:center}
 .mpgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .mpgrid.three{grid-template-columns:repeat(3,minmax(0,200px))}
 .mpgrid.two{grid-template-columns:repeat(2,minmax(0,200px))}
@@ -1104,7 +1109,7 @@ svg.chart.tf .rl{fill:var(--fg);font-size:11.5px;font-weight:600}
 svg.chart.tf .cnt{fill:var(--fg);font-size:11px;font-weight:650}
 svg.chart.tf .df{fill:var(--muted);font-size:11px}
 svg.chart.tf .df.sig{fill:var(--fg);font-weight:750}
-.legend b.tf-sig{color:var(--fg);font-weight:750}
+.legend i.sw.tf-solved{background:none;box-shadow:inset 0 0 0 1px var(--border)}
 svg.chart.tf .zero{stroke:var(--muted);stroke-width:1}
 svg.chart.tf .grid.minor{stroke-dasharray:2 3}
 svg.chart.tf .ln{stroke-linejoin:round}
@@ -1424,8 +1429,8 @@ try{
 <div class="origin">LeWM · Limits · Figure 4</div>
 <h1>The labels of the failed episodes</h1>
 <figure id="fig-fail-causes">
-<div class="panels tf-one"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 250" role="group" aria-label="The labels of the failed episodes"><line class="grid" x1="10.0" x2="10.0" y1="24" y2="204"/><text class="tick" x="10.0" y="219" text-anchor="start">0</text><line class="grid" x1="136.7" x2="136.7" y1="24" y2="204"/><text class="tick" x="136.7" y="219" text-anchor="middle">50</text><line class="grid" x1="263.3" x2="263.3" y1="24" y2="204"/><text class="tick" x="263.3" y="219" text-anchor="middle">100</text><line class="grid" x1="390.0" x2="390.0" y1="24" y2="204"/><text class="tick" x="390.0" y="219" text-anchor="end">150</text><text class="axl" x="200.0" y="244" text-anchor="middle">episodes, of 150 (50 tasks on three seeds)</text><text class="rl" x="10" y="37">Expert data, goal 100 steps away</text><text class="tick" x="390" y="37" text-anchor="end">96 failed</text><g data-condition="0" data-method="0" data-detail="66 of 96 failures" role="button" tabindex="0" aria-label="expert data, goal 100 steps away, Plan missed its node. 66 of 96 failures"><rect class="seg fc-false-edge" x="10.0" y="43" width="166.2" height="17"/><text class="segt" x="93.1" y="56" text-anchor="middle">66</text></g><g data-condition="0" data-method="1" data-detail="13 of 96 failures" role="button" tabindex="-1" aria-label="expert data, goal 100 steps away, Circling. 13 of 96 failures"><rect class="seg fc-loop" x="177.2" y="43" width="31.9" height="17"/><text class="segt" x="193.2" y="56" text-anchor="middle">13</text></g><g data-condition="0" data-method="2" data-detail="6 of 96 failures" role="button" tabindex="-1" aria-label="expert data, goal 100 steps away, Near miss. 6 of 96 failures"><rect class="seg fc-near-miss" x="210.1" y="43" width="14.2" height="17"/></g><g data-condition="0" data-method="4" data-detail="11 of 96 failures" role="button" tabindex="-1" aria-label="expert data, goal 100 steps away, No label. 11 of 96 failures"><rect class="seg fc-other" x="225.3" y="43" width="26.9" height="17"/><text class="segt" x="238.8" y="56" text-anchor="middle">11</text></g><g data-condition="0" data-method="5" data-detail="54 of 150 solved" data-swatch="var(--border)" role="button" tabindex="-1" aria-label="expert data, goal 100 steps away. 54 of 150 solved"><rect class="rest" x="253.2" y="43.5" width="136.3" height="16" pointer-events="all"/><text class="tick" x="321.6" y="56" text-anchor="middle">54 solved</text></g><text class="rl" x="10" y="83">Expert data, goal from another episode</text><text class="tick" x="390" y="83" text-anchor="end">107 failed</text><g data-condition="1" data-method="0" data-detail="50 of 107 failures" role="button" tabindex="-1" aria-label="expert data, goal from another episode, Plan missed its node. 50 of 107 failures"><rect class="seg fc-false-edge" x="10.0" y="89" width="125.7" height="17"/><text class="segt" x="72.8" y="102" text-anchor="middle">50</text></g><g data-condition="1" data-method="1" data-detail="13 of 107 failures" role="button" tabindex="-1" aria-label="expert data, goal from another episode, Circling. 13 of 107 failures"><rect class="seg fc-loop" x="136.7" y="89" width="31.9" height="17"/><text class="segt" x="152.6" y="102" text-anchor="middle">13</text></g><g data-condition="1" data-method="2" data-detail="8 of 107 failures" role="button" tabindex="-1" aria-label="expert data, goal from another episode, Near miss. 8 of 107 failures"><rect class="seg fc-near-miss" x="169.6" y="89" width="19.3" height="17"/></g><g data-condition="1" data-method="3" data-detail="1 of 107 failures" role="button" tabindex="-1" aria-label="expert data, goal from another episode, No route. 1 of 107 failures"><rect class="seg fc-unreachable" x="189.9" y="89" width="1.5" height="17"/></g><g data-condition="1" data-method="4" data-detail="35 of 107 failures" role="button" tabindex="-1" aria-label="expert data, goal from another episode, No label. 35 of 107 failures"><rect class="seg fc-other" x="192.4" y="89" width="87.7" height="17"/><text class="segt" x="236.2" y="102" text-anchor="middle">35</text></g><g data-condition="1" data-method="5" data-detail="43 of 150 solved" data-swatch="var(--border)" role="button" tabindex="-1" aria-label="expert data, goal from another episode. 43 of 150 solved"><rect class="rest" x="281.1" y="89.5" width="108.4" height="16" pointer-events="all"/><text class="tick" x="335.5" y="102" text-anchor="middle">43 solved</text></g><text class="rl" x="10" y="129">Random-walk data, goal 100 steps away</text><text class="tick" x="390" y="129" text-anchor="end">140 failed</text><g data-condition="2" data-method="0" data-detail="85 of 140 failures" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, Plan missed its node. 85 of 140 failures"><rect class="seg fc-false-edge" x="10.0" y="135" width="214.3" height="17"/><text class="segt" x="117.2" y="148" text-anchor="middle">85</text></g><g data-condition="2" data-method="1" data-detail="5 of 140 failures" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, Circling. 5 of 140 failures"><rect class="seg fc-loop" x="225.3" y="135" width="11.7" height="17"/></g><g data-condition="2" data-method="2" data-detail="32 of 140 failures" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, Near miss. 32 of 140 failures"><rect class="seg fc-near-miss" x="238.0" y="135" width="80.1" height="17"/><text class="segt" x="278.0" y="148" text-anchor="middle">32</text></g><g data-condition="2" data-method="3" data-detail="11 of 140 failures" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, No route. 11 of 140 failures"><rect class="seg fc-unreachable" x="319.1" y="135" width="26.9" height="17"/><text class="segt" x="332.5" y="148" text-anchor="middle">11</text></g><g data-condition="2" data-method="4" data-detail="7 of 140 failures" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, No label. 7 of 140 failures"><rect class="seg fc-other" x="346.9" y="135" width="16.7" height="17"/></g><g data-condition="2" data-method="5" data-detail="10 of 150 solved" data-swatch="var(--border)" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away. 10 of 150 solved"><rect class="rest" x="364.7" y="135.5" width="24.8" height="16" pointer-events="all"/></g><text class="rl" x="10" y="175">Random-walk data, goal from another episode</text><text class="tick" x="390" y="175" text-anchor="end">147 failed</text><g data-condition="3" data-method="0" data-detail="99 of 147 failures" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, Plan missed its node. 99 of 147 failures"><rect class="seg fc-false-edge" x="10.0" y="181" width="249.8" height="17"/><text class="segt" x="134.9" y="194" text-anchor="middle">99</text></g><g data-condition="3" data-method="1" data-detail="1 of 147 failures" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, Circling. 1 of 147 failures"><rect class="seg fc-loop" x="260.8" y="181" width="1.5" height="17"/></g><g data-condition="3" data-method="2" data-detail="35 of 147 failures" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, Near miss. 35 of 147 failures"><rect class="seg fc-near-miss" x="263.3" y="181" width="87.7" height="17"/><text class="segt" x="307.2" y="194" text-anchor="middle">35</text></g><g data-condition="3" data-method="3" data-detail="3 of 147 failures" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, No route. 3 of 147 failures"><rect class="seg fc-unreachable" x="352.0" y="181" width="6.6" height="17"/></g><g data-condition="3" data-method="4" data-detail="9 of 147 failures" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, No label. 9 of 147 failures"><rect class="seg fc-other" x="359.6" y="181" width="21.8" height="17"/><text class="segt" x="370.5" y="194" text-anchor="middle">9</text></g><g data-condition="3" data-method="5" data-detail="3 of 150 solved" data-swatch="var(--border)" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode. 3 of 150 solved"><rect class="rest" x="382.4" y="181.5" width="7.1" height="16" pointer-events="all"/></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw fc-false-edge"></i>Plan missed its node</span><span class="lg"><i class="sw fc-loop"></i>Circling</span><span class="lg"><i class="sw fc-near-miss"></i>Near miss</span><span class="lg"><i class="sw fc-unreachable"></i>No route</span><span class="lg"><i class="sw fc-other"></i>No label</span></div>
-<figcaption>Each bar is one condition with 150 episodes, 50 tasks on three seeds, for the value as CEM's cost with edges from the predictor and the steps-left rule. The colored segments group failures by the first applicable label, with a separate group for episodes that match none. The outline marks the solved episodes. So the segments for circling and near misses are lower bounds. The counts are those of Table 3, from the stage's written report.</figcaption>
+<div class="panels tf-one"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 250" role="group" aria-label="The labels of the failed episodes"><line class="grid" x1="10.0" x2="10.0" y1="24" y2="204"/><text class="tick" x="10.0" y="219" text-anchor="start">0</text><line class="grid" x1="136.7" x2="136.7" y1="24" y2="204"/><text class="tick" x="136.7" y="219" text-anchor="middle">50</text><line class="grid" x1="263.3" x2="263.3" y1="24" y2="204"/><text class="tick" x="263.3" y="219" text-anchor="middle">100</text><line class="grid" x1="390.0" x2="390.0" y1="24" y2="204"/><text class="tick" x="390.0" y="219" text-anchor="end">150</text><text class="axl" x="200.0" y="244" text-anchor="middle">episodes, of 150 (50 tasks on three seeds)</text><text class="rl" x="10" y="37">Expert data, goal 100 steps away</text><text class="tick" x="390" y="37" text-anchor="end">96 failed</text><g data-condition="0" data-method="0" data-detail="66 of 96 failures" data-series="fc-false-edge" role="button" tabindex="0" aria-label="expert data, goal 100 steps away, Plan missed its node. 66 of 96 failures"><rect class="seg fc-false-edge" x="10.0" y="43" width="166.2" height="17"/><text class="segt" x="93.1" y="56" text-anchor="middle">66</text></g><g data-condition="0" data-method="1" data-detail="13 of 96 failures" data-series="fc-loop" role="button" tabindex="-1" aria-label="expert data, goal 100 steps away, Circling. 13 of 96 failures"><rect class="seg fc-loop" x="177.2" y="43" width="31.9" height="17"/><text class="segt" x="193.2" y="56" text-anchor="middle">13</text></g><g data-condition="0" data-method="2" data-detail="6 of 96 failures" data-series="fc-near-miss" role="button" tabindex="-1" aria-label="expert data, goal 100 steps away, Near miss. 6 of 96 failures"><rect class="seg fc-near-miss" x="210.1" y="43" width="14.2" height="17"/></g><g data-condition="0" data-method="4" data-detail="11 of 96 failures" data-series="fc-other" role="button" tabindex="-1" aria-label="expert data, goal 100 steps away, No label. 11 of 96 failures"><rect class="seg fc-other" x="225.3" y="43" width="26.9" height="17"/><text class="segt" x="238.8" y="56" text-anchor="middle">11</text></g><g data-condition="0" data-method="5" data-detail="54 of 150 solved" data-series="tf-solved" data-swatch="var(--border)" role="button" tabindex="-1" aria-label="expert data, goal 100 steps away. 54 of 150 solved"><rect class="rest" x="253.2" y="43.5" width="136.3" height="16" pointer-events="all"/><text class="tick" x="321.6" y="56" text-anchor="middle">54 solved</text></g><text class="rl" x="10" y="83">Expert data, goal from another episode</text><text class="tick" x="390" y="83" text-anchor="end">107 failed</text><g data-condition="1" data-method="0" data-detail="50 of 107 failures" data-series="fc-false-edge" role="button" tabindex="-1" aria-label="expert data, goal from another episode, Plan missed its node. 50 of 107 failures"><rect class="seg fc-false-edge" x="10.0" y="89" width="125.7" height="17"/><text class="segt" x="72.8" y="102" text-anchor="middle">50</text></g><g data-condition="1" data-method="1" data-detail="13 of 107 failures" data-series="fc-loop" role="button" tabindex="-1" aria-label="expert data, goal from another episode, Circling. 13 of 107 failures"><rect class="seg fc-loop" x="136.7" y="89" width="31.9" height="17"/><text class="segt" x="152.6" y="102" text-anchor="middle">13</text></g><g data-condition="1" data-method="2" data-detail="8 of 107 failures" data-series="fc-near-miss" role="button" tabindex="-1" aria-label="expert data, goal from another episode, Near miss. 8 of 107 failures"><rect class="seg fc-near-miss" x="169.6" y="89" width="19.3" height="17"/></g><g data-condition="1" data-method="3" data-detail="1 of 107 failures" data-series="fc-unreachable" role="button" tabindex="-1" aria-label="expert data, goal from another episode, No route. 1 of 107 failures"><rect class="seg fc-unreachable" x="189.9" y="89" width="1.5" height="17"/></g><g data-condition="1" data-method="4" data-detail="35 of 107 failures" data-series="fc-other" role="button" tabindex="-1" aria-label="expert data, goal from another episode, No label. 35 of 107 failures"><rect class="seg fc-other" x="192.4" y="89" width="87.7" height="17"/><text class="segt" x="236.2" y="102" text-anchor="middle">35</text></g><g data-condition="1" data-method="5" data-detail="43 of 150 solved" data-series="tf-solved" data-swatch="var(--border)" role="button" tabindex="-1" aria-label="expert data, goal from another episode. 43 of 150 solved"><rect class="rest" x="281.1" y="89.5" width="108.4" height="16" pointer-events="all"/><text class="tick" x="335.5" y="102" text-anchor="middle">43 solved</text></g><text class="rl" x="10" y="129">Random-walk data, goal 100 steps away</text><text class="tick" x="390" y="129" text-anchor="end">140 failed</text><g data-condition="2" data-method="0" data-detail="85 of 140 failures" data-series="fc-false-edge" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, Plan missed its node. 85 of 140 failures"><rect class="seg fc-false-edge" x="10.0" y="135" width="214.3" height="17"/><text class="segt" x="117.2" y="148" text-anchor="middle">85</text></g><g data-condition="2" data-method="1" data-detail="5 of 140 failures" data-series="fc-loop" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, Circling. 5 of 140 failures"><rect class="seg fc-loop" x="225.3" y="135" width="11.7" height="17"/></g><g data-condition="2" data-method="2" data-detail="32 of 140 failures" data-series="fc-near-miss" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, Near miss. 32 of 140 failures"><rect class="seg fc-near-miss" x="238.0" y="135" width="80.1" height="17"/><text class="segt" x="278.0" y="148" text-anchor="middle">32</text></g><g data-condition="2" data-method="3" data-detail="11 of 140 failures" data-series="fc-unreachable" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, No route. 11 of 140 failures"><rect class="seg fc-unreachable" x="319.1" y="135" width="26.9" height="17"/><text class="segt" x="332.5" y="148" text-anchor="middle">11</text></g><g data-condition="2" data-method="4" data-detail="7 of 140 failures" data-series="fc-other" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away, No label. 7 of 140 failures"><rect class="seg fc-other" x="346.9" y="135" width="16.7" height="17"/></g><g data-condition="2" data-method="5" data-detail="10 of 150 solved" data-series="tf-solved" data-swatch="var(--border)" role="button" tabindex="-1" aria-label="random-walk data, goal 100 steps away. 10 of 150 solved"><rect class="rest" x="364.7" y="135.5" width="24.8" height="16" pointer-events="all"/></g><text class="rl" x="10" y="175">Random-walk data, goal from another episode</text><text class="tick" x="390" y="175" text-anchor="end">147 failed</text><g data-condition="3" data-method="0" data-detail="99 of 147 failures" data-series="fc-false-edge" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, Plan missed its node. 99 of 147 failures"><rect class="seg fc-false-edge" x="10.0" y="181" width="249.8" height="17"/><text class="segt" x="134.9" y="194" text-anchor="middle">99</text></g><g data-condition="3" data-method="1" data-detail="1 of 147 failures" data-series="fc-loop" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, Circling. 1 of 147 failures"><rect class="seg fc-loop" x="260.8" y="181" width="1.5" height="17"/></g><g data-condition="3" data-method="2" data-detail="35 of 147 failures" data-series="fc-near-miss" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, Near miss. 35 of 147 failures"><rect class="seg fc-near-miss" x="263.3" y="181" width="87.7" height="17"/><text class="segt" x="307.2" y="194" text-anchor="middle">35</text></g><g data-condition="3" data-method="3" data-detail="3 of 147 failures" data-series="fc-unreachable" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, No route. 3 of 147 failures"><rect class="seg fc-unreachable" x="352.0" y="181" width="6.6" height="17"/></g><g data-condition="3" data-method="4" data-detail="9 of 147 failures" data-series="fc-other" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode, No label. 9 of 147 failures"><rect class="seg fc-other" x="359.6" y="181" width="21.8" height="17"/><text class="segt" x="370.5" y="194" text-anchor="middle">9</text></g><g data-condition="3" data-method="5" data-detail="3 of 150 solved" data-series="tf-solved" data-swatch="var(--border)" role="button" tabindex="-1" aria-label="random-walk data, goal from another episode. 3 of 150 solved"><rect class="rest" x="382.4" y="181.5" width="7.1" height="16" pointer-events="all"/></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="fc-false-edge"><i class="sw fc-false-edge"></i>Plan missed its node</span><span class="lg" data-series="fc-loop"><i class="sw fc-loop"></i>Circling</span><span class="lg" data-series="fc-near-miss"><i class="sw fc-near-miss"></i>Near miss</span><span class="lg" data-series="fc-unreachable"><i class="sw fc-unreachable"></i>No route</span><span class="lg" data-series="fc-other"><i class="sw fc-other"></i>No label</span><span class="lg" data-series="tf-solved"><i class="sw tf-solved"></i>Solved</span></div>
+<figcaption>Each bar is one condition with 150 episodes, 50 tasks on three seeds, for the value as CEM's cost with edges from the predictor and the steps-left rule. The colored segments group failures by the first applicable label, with a separate group for episodes that match none. So the segments for circling and near misses are lower bounds. The counts are those of Table 3, from the stage's written report.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#limits/fig-fail-causes" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
@@ -1436,7 +1441,8 @@ const resultReadout = (() => {
   let selected;
   const clear = () => {
     if (!selected) return;
-    const {mark, tip} = selected;
+    const {mark, tip, keys} = selected;
+    for (const key of keys) key.classList.remove('is-pinned');
     mark.classList.remove('current');
     mark.setAttribute('aria-pressed', 'false');
     tip.classList.remove('is-pinned');
@@ -1487,9 +1493,29 @@ const resultReadout = (() => {
   new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
 
+  // Resolve series inside one figure. Two methods may use the same color,
+  // and a paired comparison may refer to both entries.
+  function seriesOf(node) {
+    if (node.dataset.series) return node.dataset.series.split(/\s+/);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function legendKeys(root) {
+    const scope = root.closest('[data-legend-scope],figure,.ic-fig');
+    const keys = new Map();
+    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
+      for (const id of seriesOf(item)) keys.set(id, item);
+    }
+    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+  }
+
   function bind(root, tip, selector) {
+    const keysFor = legendKeys(root);
     const marks = Array.from(root.querySelectorAll(selector));
     const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const prefix = document.createElement('span');
+    prefix.className = 'result-ci-label';
+    prefix.textContent = '95% CI';
     const value = document.createElement('span');
     value.className = 'result-value';
     detail.before(value);
@@ -1507,7 +1533,9 @@ const resultReadout = (() => {
     }
     function fill(mark) {
       detail.textContent = mark.dataset.detail || mark.dataset.fact;
-      ci.textContent = mark.dataset.ci || '';
+      const interval = mark.dataset.ci || '';
+      if (interval.startsWith('95% CI ')) ci.replaceChildren(prefix, interval.slice(prefix.textContent.length));
+      else ci.textContent = interval;
       // A plain count in a table may have no series color.
       chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
       end.hidden = !mark.dataset.swatchEnd;
@@ -1521,7 +1549,9 @@ const resultReadout = (() => {
       clear();
       fill(mark);
       paint(mark);
-      selected = {mark, tip, pinned:pin, paint:() => paint(mark)};
+      const keys = pin ? keysFor(mark) : [];
+      for (const key of keys) key.classList.add('is-pinned');
+      selected = {mark, tip, keys, pinned:pin, paint:() => paint(mark)};
       mark.classList.add('current');
       mark.setAttribute('aria-pressed', String(pin));
       tip.classList.toggle('is-pinned', pin);
