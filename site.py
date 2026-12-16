@@ -17,6 +17,9 @@ The address is https://hadivafaii.github.io/NAME.html. NAME is the file's name; 
 site.html it is the folder's name without "html-"; for a results summary it is "results-" and the
 name of the repo. --name overrides the rule once, and pages.json remembers it.
 
+Use --kind sample for an unlisted excerpt with a matching PNG beside its HTML source.
+The site checks both files. Samples stay outside the homepage and README groups.
+
 publish adds a tag that keeps search engines from listing the page and a round button at the top
 left that leads to the homepage, artifacts.html. The button's styles keep the theme control at
 the bottom left, alongside the glossary button, even on pages built with an older kit. The
@@ -283,6 +286,13 @@ def state(name, entry):
         return "copy missing"
     if fingerprint(source) != entry["sha256"]:
         return "behind"
+    if entry["kind"] == "sample":
+        image, copy = source.with_suffix(".png"), DOCS / f"{name}.png"
+        if not image.is_file():
+            return "source missing"
+        sha = fingerprint(image)
+        if not copy.is_file() or entry["image_sha256"] != sha or fingerprint(copy) != sha:
+            return "behind (preview image)"
     if entry.get("stamp") != STAMP:
         return "behind (the button or tag changed)"
     return "current"
@@ -518,14 +528,22 @@ def publish_one(source, record, name=None, kind=None, title=None, description=No
     known = next((n for n, e in record.items() if e["source"] == key), None)
     old = record.get(known, {})
     kind = kind or old.get("kind") or guess_kind(source, text)
-    if kind not in KINDS:
-        fail(f'--kind must be one of {", ".join(KINDS)}')
+    if kind not in KINDS and kind != "sample":
+        fail(f'--kind must be one of {", ".join(KINDS)}, sample')
     name = name or known or default_name(source, kind)
     name = re.sub(r"\.html$", "", name)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name) or name in RESERVED:
         fail(f'"{name}" cannot be a page name: use letters, digits, ".", "_" and "-", and not "{HOME}" or "index"')
     if name in record and record[name]["source"] != key:
         fail(f'the name "{name}" belongs to {record[name]["source"]}; pass another --name')
+    if kind == "sample":
+        image, copy = source.with_suffix(".png"), DOCS / f"{name}.png"
+        if not image.is_file() or f'{SITE}/{name}.png' not in text:
+            fail(f"a sample needs {image.name} and a link to {SITE}/{name}.png")
+        if copy.exists() and not (name == known and old.get("kind") == "sample"):
+            fail(f"{copy.name} is already in use")
+    if known and old["kind"] == "sample" and (known != name or kind != "sample"):
+        (DOCS / f"{known}.png").unlink(missing_ok=True)
     if known and known != name:
         (DOCS / f"{known}.html").unlink(missing_ok=True)
         del record[known]
@@ -543,6 +561,11 @@ def publish_one(source, record, name=None, kind=None, title=None, description=No
         entry["modified"] = datetime.datetime.fromtimestamp(source.stat().st_mtime).isoformat(timespec="minutes")
     DOCS.mkdir(exist_ok=True)
     (DOCS / f"{name}.html").write_text(stamp(text), encoding="utf-8")
+    if kind == "sample":
+        copy.write_bytes(image.read_bytes())
+        entry["image_sha256"] = fingerprint(copy)
+    else:
+        entry.pop("image_sha256", None)
     record[name] = entry
     where = f'{entry["repo"]}@{entry["commit"]}' if entry["commit"] else key
     print(f"{SITE}/{name}.html  <-  {key}" + ("  (the source has uncommitted changes)" if entry["uncommitted"] else ""))
@@ -616,6 +639,8 @@ def cmd_remove(argv):
         fail("give the name of one published page: " + ", ".join(sorted(record)))
     name = re.sub(r"\.html$", "", names[0])
     (DOCS / f"{name}.html").unlink(missing_ok=True)
+    if record[name]["kind"] == "sample":
+        (DOCS / f"{name}.png").unlink(missing_ok=True)
     del record[name]
     save(record)
     write_home(record)
