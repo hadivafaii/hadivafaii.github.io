@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Planning · Benchmarks · Push-T sandbox</title>
+<meta name="description" content="drag on the table to move the disk · simplified physics" data-kit-preview="">
+<meta property="og:type" content="article" data-kit-preview="">
+<meta property="og:title" content="Planning · Benchmarks · Push-T sandbox" data-kit-preview="">
+<meta property="og:description" content="drag on the table to move the disk · simplified physics" data-kit-preview="">
+<meta property="og:url" content="https://hadivafaii.github.io/tutorial-planning--benchmarks--ptSim-title.html" data-kit-preview="">
+<meta property="og:image" content="https://hadivafaii.github.io/tutorial-planning--benchmarks--ptSim-title.png" data-kit-preview="">
+<meta property="og:image:alt" content="Planning · Benchmarks · Push-T sandbox" data-kit-preview="">
+<link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f5f66; --faint:#9a9aa0;
+  --card:#ffffff; --border:#e4e1da; --code:#f3f1ec;
+  --paper-link:#2f5bd3; --accent:#2f5bd3; --accent-soft:#e9eefb;
+  --bridge:#6f42c1; --bridge-soft:#f3edfc;
+  --project:#b0501a; --project-soft:#fcf0e7;
+  --warn:#b42318; --warn-soft:#fdeeed;
+  --mixed:#e8902c;
+  --key:#1f6f4a; --key-soft:#e9f5ee;
+  --enc:#d81b22; --fwd:#25892a; --dec:#1d8fc0;
+  --font-body:"Charter","Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141518; --fg:#e8e6e1; --muted:#a6a6ad; --faint:#74747c;
+    --card:#1c1d21; --border:#2f3137; --code:#24262b;
+    --paper-link:#86a8ff; --accent:#86a8ff; --accent-soft:#1f2842;
+    --bridge:#bb98f2; --bridge-soft:#2a2340;
+    --project:#f2a46e; --project-soft:#3a2617;
+    --warn:#ff8f86; --warn-soft:#3b1e1c;
+    --mixed:#f5b360;
+    --key:#74d39f; --key-soft:#16301f;
+    --enc:#ff7a7f; --fwd:#7ad37e; --dec:#6ccdf2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141518; --fg:#e8e6e1; --muted:#a6a6ad; --faint:#74747c;
+  --card:#1c1d21; --border:#2f3137; --code:#24262b;
+  --paper-link:#86a8ff; --accent:#86a8ff; --accent-soft:#1f2842;
+  --bridge:#bb98f2; --bridge-soft:#2a2340;
+  --project:#f2a46e; --project-soft:#3a2617;
+  --warn:#ff8f86; --warn-soft:#3b1e1c;
+  --mixed:#f5b360;
+  --key:#74d39f; --key-soft:#16301f;
+  --enc:#ff7a7f; --fwd:#7ad37e; --dec:#6ccdf2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1250px;margin:0 auto;padding:0 24px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:calc(100vh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;padding:28px 0 16px;font-family:var(--font-ui);font-size:13.5px;line-height:1.45}
+nav.toc .ttl{font:700 18px/1.2 var(--font-body);letter-spacing:-.2px;margin:22px 0 9px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc .part,.mobile-toc .part{font-weight:600;text-transform:uppercase;color:var(--muted);font-size:10.75px;letter-spacing:.065em;margin:16px 0 6px}
+nav.toc a{display:block;padding:2px 8px;border-radius:6px;color:var(--fg)}
+nav.toc a:hover{background:var(--accent-soft);text-decoration:none}
+nav.toc ol a,.mobile-toc ol a{display:flex;align-items:baseline;position:relative;line-height:1.4;padding:4px 0;border-radius:0;color:color-mix(in srgb,var(--fg) 86%,var(--bg));font-size:13.5px;text-wrap:pretty;overflow-wrap:anywhere}
+.toc-number{flex:none;min-width:26px;padding-right:6px;font:450 11.5px/1.35 var(--font-mono);color:var(--muted)}
+.toc-number.single::before{content:"0" / ""}
+nav.toc ol a:hover,.mobile-toc ol a:hover{color:var(--doc);background:none;text-decoration:none}
+nav.toc ol a.active{font-weight:650;color:var(--doc)}
+nav.toc ol a.active .toc-number{color:inherit;font-weight:600}
+nav.toc ol a.active::before{content:"";position:absolute;top:6px;bottom:6px;left:-11px;width:2.5px;border-radius:3px;background:var(--doc)}
+.layout > nav.toc{padding-left:13px;margin-left:-13px;padding-right:3px;scrollbar-width:thin}
+nav.toc .docmark .docicon{width:46px;height:46px}
+nav.toc .docmark{gap:12px;line-height:1.32;font-size:14.5px}
+nav.toc .docmark span{text-wrap:balance}
+
+/* Definition previews */
+#term-peek{position:fixed;z-index:200;width:min(334px,calc(100vw - 26px));color:var(--fg)}
+/* Cover the ten-pixel gap so a slow pointer can pause on the way to the card. */
+#term-peek::before{content:"";position:absolute;inset: auto 0 100%;height:10px}
+#term-peek.above::before{top:100%;bottom:auto}
+#term-peek .peek-panel{overflow:auto;background:var(--card);border:1px solid var(--border);color:var(--fg);border-radius:11px;box-shadow:0 8px 32px #15191820,0 2px 4px #15191809;padding:15px 18px;font:400 16px/1.45 var(--font-body);text-wrap:pretty;overflow-wrap:anywhere}
+#term-peek a{display:block;width:fit-content;max-width:100%;color:var(--doc);text-underline-offset:3px;font:700 18px/1.2 var(--font-body);margin-bottom:5px}
+#term-peek a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+#term-peek-text{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#term-peek span{display:flex;gap:6px;align-items:center;margin-top:11px;color:var(--muted);font:500 12px/1.35 var(--font-ui)}
+#term-peek span::before{content:"";flex:none;width:14px;height:14px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
+a.gl:is(:hover,:focus-visible){color:var(--doc);text-decoration:underline;text-underline-offset:3px}
+@media print{#term-peek{display:none}}
+
+main{min-width:0;max-width:880px;padding:28px 0 120px}
+header.top{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:10px}
+header.top h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .15em;letter-spacing:-.01em}
+header.top .sub{font-size:1.1em;color:var(--muted)}
+header.top .meta{font-family:var(--font-ui);font-size:13px;color:var(--faint);margin-top:10px}
+h2{font-size:1.65em;line-height:1.2;margin:2.4em 0 .3em;padding-top:.4em;border-top:1px solid var(--border)}
+h2 .pn{display:block;font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+h3{font-size:1.28em;line-height:1.25;margin:1.9em 0 .4em}
+h4{font-family:var(--font-ui);font-size:15px;margin:1.5em 0 .3em}
+p{margin:.75em 0}
+ul,ol{padding-left:1.4em}
+li{margin:.25em 0}
+.lede{font-size:1.06em;color:var(--muted)}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--code);padding:.08em .32em;border-radius:4px}
+.katex{font-size:1.1em}
+.eq{margin:.9em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;position:relative}
+.eq .katex-display{margin:0}
+.eq .katex-display > .katex{padding:0 2px}
+sub,sup{font-size:.72em}
+.box{border-radius:10px;padding:14px 18px;margin:1.3em 0;border:1px solid var(--border);background:var(--card)}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .tag{display:inline-block;font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.box.bridge{background:var(--bridge-soft);border-color:transparent}.box.bridge .tag{color:var(--bridge)}
+.box.project{background:var(--project-soft);border-color:transparent}.box.project .tag{color:var(--project)}
+.dtag{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--bridge);border:1px solid var(--bridge);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
+.box.warn{background:var(--warn-soft);border-color:transparent}.box.warn .tag{color:var(--warn)}
+.box.key{background:var(--key-soft);border-color:transparent}.box.key .tag{color:var(--key)}
+.ui{font-family:var(--font-ui);font-size:15px;line-height:1.55}
+details.more{border:1px solid var(--border);border-radius:10px;padding:8px 16px;margin:1em 0;background:var(--card)}
+details.more > summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;color:var(--fg);padding:4px 0}
+details.more > summary::marker{color:var(--accent)}
+details.more[open] > summary{margin-bottom:6px;color:var(--accent)}
+details.more .sumnote{font-weight:400;color:var(--faint);font-size:12.5px;margin-left:.4em}
+.tbl{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:14px;line-height:1.45;margin:1.1em 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th,.tbl.stack td[data-h]::before{font-family:var(--font-body);font-weight:700;font-size:14px;color:var(--fg)}
+.tbl thead th{background:var(--code)}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;position:relative}
+/* Dense comparison tables get their width from their contents. Short row labels
+   stay on one line, while longer phrases wrap within a readable measure. */
+.tbl.compact{width:auto;max-width:100%}
+.tbl.compact :is(th,td){padding:4px 6px}
+.tbl.compact thead th{vertical-align:bottom;line-height:1.25}
+.tbl.compact .row-label{display:inline-block;inline-size:max-content;max-inline-size:26ch;white-space:normal;overflow-wrap:anywhere}
+.tbl.compact .column-label{display:inline-block;max-inline-size:18ch;white-space:normal;text-wrap:balance}
+.tbl.compact th[scope="colgroup"]{text-align:center}
+.tbl.compact colgroup + colgroup{border-left:1px solid var(--border)}
+.tbl.compact caption{text-align:left;color:var(--muted);font-size:.95em;padding-bottom:.35em}
+.tbl.ev{font-size:13.5px}
+.tbl.ev td.lab{width:9.5em;font-weight:600}
+.tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
+.tbl.idx td.lab{width:9.5em;font-weight:600}
+.tbl.idx .ttl{display:block}
+.tbl.idx .au{display:block;color:var(--faint);font-size:12.5px}
+.tbl.idx td.lk{white-space:nowrap;font-size:12.5px}
+a.pl{color:var(--paper-link);font-family:var(--font-ui);font-weight:600;font-size:.92em}
+figure{margin:1.6em 0}
+figure > svg{display:block;width:100%;height:auto}
+figcaption{font-family:var(--font-ui);font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.cite{font-family:var(--font-ui);font-size:.78em;color:var(--muted)}
+/* chips */
+.chip{display:inline-block;font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 7px;border-radius:999px;white-space:nowrap;margin:1px 2px 1px 0;text-decoration:none}
+a.chip:hover{text-decoration:none;filter:brightness(.95)}
+.chip.against,.chip.mixed{background:none;padding:0;margin-right:.3em;letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
+.chip.against{color:var(--warn)}
+.chip.mixed{color:var(--mixed)}
+.chip.none{color:var(--faint);background:var(--code)}
+.chip.ch{color:var(--accent);background:var(--accent-soft)}
+.chip.alt{color:var(--bridge);background:var(--bridge-soft)}
+/* evidence cards */
+.paper{border:1px solid var(--border);border-radius:10px;padding:11px 16px;margin:.8em 0;background:var(--card);font-family:var(--font-ui);font-size:14.5px;line-height:1.5}
+.paper h4{margin:0 0 .3em;font-size:15px}
+.paper h4 .where{font-weight:400;color:var(--faint);font-size:12.5px;margin-left:.5em}
+.paper p{margin:.3em 0}
+.cards{margin:1em 0}
+/* figure primitives (inline SVG) */
+.f-box{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+.f-hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.f-enc{fill:var(--card);stroke:var(--enc);stroke-width:1.8}
+.f-fwd{fill:var(--card);stroke:var(--fwd);stroke-width:1.8}
+.f-t{fill:var(--fg);font-family:var(--font-ui);font-size:14px}
+.f-tb{fill:var(--fg);font-family:var(--font-ui);font-size:14px;font-weight:650}
+.f-s{fill:var(--muted);font-family:var(--font-ui);font-size:12px}
+.f-m{fill:var(--fg);font-family:KaTeX_Math,var(--font-body);font-size:17px;font-style:italic}
+.f-line{stroke:var(--muted);stroke-width:1.6;fill:none}
+.f-acc{stroke:var(--accent);stroke-width:2;fill:none}
+.f-dash{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.f-badge{fill:var(--warn)}
+.f-badget{fill:var(--bg);font-family:var(--font-ui);font-size:12.5px;font-weight:700}
+.f-arrowhead{fill:var(--muted)}
+.f-arrowacc{fill:var(--accent)}
+/* evidence counts: one bar per failure mode, split into for / against / mixed */
+.count{font-family:var(--font-ui);font-size:14.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--border);padding-left:12px;margin:1em 0 1.4em}
+.count b{color:var(--fg)}
+/* Counted evidence. Each nonempty group opens one checked result and its paper links. */
+.count.verdicts{border:0;padding:0;overflow-wrap:anywhere}
+.verdicts ul{padding:0;margin:0;list-style:none}
+.verdicts li{margin:0;border-top:1px solid var(--border)}
+.verdicts li:last-child{border-bottom:1px solid var(--border)}
+.verdicts .favor{--tone:var(--key)}
+.verdicts .against{--tone:var(--warn)}
+.verdicts .mixed{--tone:var(--bridge)}
+.verdict-line{display:grid;grid-template-columns:1em 8.5em 1fr;align-items:baseline;gap:0 .4em;padding:.6em .4em;color:var(--fg)}
+.verdict-line b{color:var(--tone)}
+.verdict-line .cn{font:700 1.48em/1.15 var(--font-body);font-variant-numeric:tabular-nums;margin-right:.2em}
+.verdict-line::before{content:""}
+summary.verdict-line{cursor:pointer}
+summary.verdict-line::-webkit-details-marker{display:none}
+summary.verdict-line::before{content:"▸";color:var(--tone)}
+details[open] > .verdict-line::before{content:"▾"}
+.verdicts details[open],summary.verdict-line:hover{background:color-mix(in srgb,var(--tone) 7%,var(--bg))}
+.verdicts details p{margin:0;padding:0 1em .8em 1.8em}
+@media(max-width:560px){
+  .verdict-line{grid-template-columns:1em 1fr}
+  .verdict-line>span{grid-column:2}
+}
+.tbl.map td{vertical-align:middle}
+.tbl.map td.n{width:15em}
+.ebarrow{display:flex;align-items:center;gap:8px}
+.ebarrow .num{width:1.6em;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ebartrack{flex:1;min-width:80px}
+.ebar{display:flex;height:11px;border-radius:2px;overflow:hidden}
+.ebar span{display:block;height:100%}
+.ebar .for{background:var(--accent)}.ebar .ag{background:var(--warn)}.ebar .mx{background:var(--mixed)}
+.legend{font-family:var(--font-ui);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px;margin:-.4em 0 1em}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .for{background:var(--accent)}.legend .ag{background:var(--warn)}.legend .mx{background:var(--mixed)}
+/* Flow figures: HTML boxes and labels over an SVG layer of arrows, laid out by figure.js from a JSON spec */
+[hidden]{display:none!important}
+.nowrap{white-space:nowrap}
+figure.map{scroll-margin-top:14px}
+.map-panel{container-type:inline-size}
+.map-panel + .map-panel{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.map-heading{display:flex;align-items:baseline;gap:1em;margin:0 0 14px;font:14px/1.35 var(--font-ui);color:var(--muted)}
+.map-heading b{font-size:17px;letter-spacing:-.015em;color:var(--fg)}
+@container (max-width:639px){
+  .map-heading{font-size:13px;gap:.8em}
+  .map-heading b{font-size:16px}
+}
+.flow{position:relative;width:100%;--k:1;display:flex;flex-wrap:wrap;gap:8px}
+.flow.ready{display:block}
+.flow svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.flow:not(.ready) svg.wires,.flow:not(.ready) .fl,.flow:not(.ready) .badge{display:none}
+.flow.ready .fn{position:absolute}
+.fn{font-size:max(12px,calc(var(--k) * 16.5px))}
+.fn-b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;width:100%;height:100%;margin:0;padding:.15em .4em;font:inherit;line-height:1.16;color:var(--fg);text-align:center;cursor:pointer;background:var(--card);border:1.5px solid var(--border);border-radius:10px;-webkit-appearance:none;appearance:none;transition:box-shadow .12s ease,background-color .12s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.flow:not(.ready) .fn-b{padding:.5em .8em}
+.fn.square .fn-b{border-radius:6px}
+.fn.hl .fn-b{background:var(--accent-soft);border-color:var(--accent)}
+.fn.enc .fn-b{border-color:var(--enc);border-width:1.8px}
+.fn.fwd .fn-b{border-color:var(--fwd);border-width:1.8px}
+.fn.dec .fn-b{border-color:var(--dec);border-width:1.8px}
+/* A badge takes the place of the corner cue and links directly to its chapter. */
+.fn-b[data-card]{scroll-margin-block:12px 76px}
+.fn-b[data-card]::after{content:"+";content:"+" / "";position:absolute;right:.35em;top:.16em;font:500 .9em/1 var(--font-ui);color:var(--muted)}
+.fn-b[data-card]:has(+ .badges)::after{display:none}
+.fn-b[data-card].active::after{content:"−";content:"−" / "";color:var(--accent)}
+@media (hover:hover){.fn-b[data-card]:hover{box-shadow:0 0 0 1px var(--accent)}}
+.fn-b[data-card].active{box-shadow:0 0 0 2px var(--accent)}
+.fn-b:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.fn-b .nt{font-family:var(--font-ui);font-weight:650}
+.fn-b .ns{font-family:var(--font-ui);font-size:max(10px,.82em);color:var(--muted);line-height:1.18}
+.fn-b .nm{font-size:1em;line-height:1.24}
+.fn-b .katex{font-size:1.05em}
+.badges{position:absolute;right:-.62em;top:-.62em;display:flex;gap:max(.22em,calc(26px - 1.17em))}
+.badge{display:flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--warn);color:var(--bg);font-family:var(--font-ui);font-size:.78em;font-weight:700;line-height:1;text-decoration:none}
+/* Keep the small chapter discs, with separate touch targets even on a narrow phone. */
+.badges .badge{position:relative}
+.badges .badge::before{content:"";position:absolute;inset:min(0px,calc(50% - 13px))}
+.badge:hover{text-decoration:none;opacity:.85}
+.badge:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fl{position:absolute;font-family:var(--font-ui);font-size:max(11px,calc(var(--k) * 14.5px));line-height:1.25;color:var(--muted)}
+.fl.math{color:var(--fg);font-size:max(11.5px,calc(var(--k) * 15px))}
+.flow .f-line{stroke-width:1.6}
+.pcard{scroll-margin-block:14px calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 18px 10px;margin-top:14px}
+.pcard.enc{border-left-color:var(--enc)}.pcard.fwd{border-left-color:var(--fwd)}.pcard.dec{border-left-color:var(--dec)}
+.pcard:focus{outline:none}
+.pcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pcard header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pcard h4{margin:0;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.pc-close{flex:none;min-height:32px;font-family:var(--font-ui);font-size:13px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:6px;padding:2px 13px;cursor:pointer}
+.pc-close:hover{color:var(--fg)}
+.pc-close:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pcard p{margin:.55em 0;overflow-wrap:anywhere}
+.pcard .fails{font-family:var(--font-ui);font-size:14px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;margin-top:10px}
+@media (max-width:360px){.fn-b{gap:.12em;line-height:1.12}}
+@media (max-width:640px){
+  .pcard{padding:10px 12px 8px}
+  .pcard header{gap:8px}
+  .pcard h4{font-size:16px}
+  .pc-close{min-height:36px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.fn-b{transition:none}}
+/* Page identity: a stripe that stays in view, a large icon, coloured chapter rules */
+body::before{content:"";position:fixed;z-index:60;left:0;right:0;top:0;height:calc(5px + env(safe-area-inset-top,0px));background:var(--doc-solid)}
+h2{border-top:2px solid var(--doc)}
+h2 .pn{color:var(--doc)}
+.docicon{display:block;flex:none}
+.docmark{display:flex;align-items:center;gap:11px;margin:0 0 16px;font-family:var(--font-ui);font-size:15px;font-weight:700;line-height:1.25;color:var(--doc)}
+.docmark .docicon{width:58px;height:58px}
+/* the mark is a link to the top of the page; it keeps its own look among the links of the contents list */
+nav.toc a.docmark{display:flex;padding:0;border-radius:0;color:var(--doc);text-decoration:none}
+nav.toc a.docmark:hover{background:none}
+.hdrmark{float:left;margin:3px 16px 8px 0}
+.hdrmark .docicon{width:84px;height:84px}
+header.top,.hdrwrap{display:flow-root}
+@media (min-width:901px){.layout .hdrmark{display:none}}
+@media (max-width:900px){.hdrmark .docicon{width:60px;height:60px}}
+/* A link to another page takes that page's colour */
+a[data-doc]{color:var(--c)}
+/* Navigation between the pages of the review */
+.sitenav{font-family:var(--font-ui);font-size:13px;display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin:0 0 14px}
+.sitenav a{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px;border:1px solid var(--border);border-radius:999px;background:var(--card)}
+.sitenav a:hover{text-decoration:none;border-color:var(--c)}
+.sitenav a.cur{background:var(--doc-solid);border-color:var(--doc-solid);color:#fff;font-weight:650}
+.sitenav .docicon{width:17px;height:17px}
+/* Census bars: the label column fits the longest label */
+.census{display:grid;grid-template-columns:max-content minmax(70px,1fr) max-content;gap:3px 10px;align-items:center;max-width:620px;margin:1em 0;font-family:var(--font-ui);font-size:13.5px;line-height:1.35}
+.census .row{display:contents}
+.census .lab{white-space:nowrap}
+.census .track{display:block;height:9px;background:var(--code);border-radius:2px;overflow:hidden}
+.census .stack{display:flex;height:100%}
+.census .fill{height:100%;border-radius:2px}
+.census .fill2{height:100%;background:var(--accent);opacity:.35}
+.census .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.census .band{grid-column:1/-1;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;margin:9px 0 1px;border-top:1px solid var(--border);padding-top:8px}
+.census .band a{color:inherit}
+.g1{background:var(--accent)}.g2{background:var(--bridge)}.g3{background:var(--faint)}.g4{background:var(--key)}
+@media (max-width:560px){.census{grid-template-columns:minmax(0,56%) minmax(44px,1fr) max-content}.census .lab{white-space:normal}}
+/* algorithm boxes, in the manner of LaTeX's algorithm package */
+.alg{margin:1.5em 0;border-top:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);font-size:.95em;line-height:1.5;overflow-x:auto}
+.alg-title{padding:.3em .1em;border-bottom:.75px solid var(--fg)}
+.alg-io{padding:.4em .1em 0}
+.alg ol{list-style:none;margin:0;padding:.3em 0 .5em;counter-reset:alg}
+.alg li{counter-increment:alg;position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.5em;margin:0;padding:.14em .1em .14em 1.9em}
+.alg li::before{content:counter(alg) ":";position:absolute;left:0;width:1.5em;text-align:right;font-size:.86em;color:var(--faint)}
+.alg li.in{padding-left:3.2em}
+.alg li.in::after{content:"";position:absolute;left:2.25em;top:0;bottom:0;border-left:1px solid var(--faint);opacity:.6}
+.alg .cm{margin-left:auto;color:var(--muted);font-size:.94em}
+/* full derivations open from a card */
+details.deriv{border:1px solid var(--border);border-left:4px solid var(--bridge);border-radius:10px;padding:8px 16px;margin:1.1em 0;background:var(--card)}
+details.deriv > summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;padding:4px 0}
+details.deriv > summary::marker{color:var(--bridge)}
+details.deriv[open] > summary{margin-bottom:6px;color:var(--bridge)}
+.labels{font-family:var(--font-ui);font-size:13px;color:var(--muted);line-height:1.6;margin:.3em 0 1em}
+/* Takeaway and note boxes: the page forms of \boxit and \note in the Overleaf template */
+:root{--take:#4d4d4d;--take-soft:#fffbd1;--note:#345a8a;--note-soft:#f4f1ef}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--take:#b9b39a;--take-soft:#33301a;--note:#8fb2e6;--note-soft:#1e2530}}
+:root[data-theme="dark"]{--take:#b9b39a;--take-soft:#33301a;--note:#8fb2e6;--note-soft:#1e2530}
+.box.takeaway{background:var(--take-soft);border-color:var(--take);text-align:center}
+.box.takeaway .tag{display:block;text-align:left;color:var(--fg)}
+.box.note{background:var(--note-soft);border-color:var(--note);border-radius:0}
+.box.note .tag{color:var(--note)}
+/* An equation the reader must carry forward: <div class="eq key">. \boxed{...} inside the math also works. */
+.eq.key{border:1.2px solid var(--fg);border-radius:4px;padding:12px 14px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+/* Colours that follow the theme inside math: \htmlClass{k-fg}{...} */
+.katex .k-fg,.katex .k-fg *{color:var(--fg)!important}
+/* The sentence that states the verification pass */
+.verified{font-family:var(--font-ui);font-size:14.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--key);padding-left:12px;margin:1em 0 1.4em}
+/* Reading guide cards and tables */
+main.guide h2{font-size:1.45em;margin:2em 0 .4em;padding-top:.5em}
+main.guide section{display:block}
+ul.verified{list-style:none;padding-left:12px}
+ul.verified li{margin:.15em 0}
+main.guide h3{font-size:1.12em;margin:1.5em 0 .3em}
+main.guide .sub{font-size:1.1em;color:var(--muted)}
+main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--faint);margin-top:10px}
+main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
+.pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
+.pagecard > .docicon{width:54px;height:54px;margin-top:3px}
+.pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
+.pagecard h3 a{font-weight:700}
+.pagecard .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.pagecard p{margin:.45em 0}
+.pagecard .inside{font-family:var(--font-ui);font-size:14px;line-height:1.5;color:var(--muted)}
+table.nums{width:auto;margin:.6em 0 .7em}
+table.nums td{font-variant-numeric:tabular-nums}
+table.nums .pct{color:var(--muted);margin-left:.25em}
+.tbl.paths td:first-child{min-width:7.5em;font-weight:650}
+@media (max-width:700px){
+  main.guide h1{font-size:1.8em}
+  .pagecard{grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:14px 14px 14px 12px}
+  .pagecard > .docicon{width:40px;height:40px}
+  table.nums .pct{display:block;margin-left:0}
+  /* a wide table whose rows stack on a phone: <table class="tbl stack"> with data-h on each cell */
+  .tbl.stack thead{display:none}
+  .tbl.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--border)}
+  .tbl.stack td{display:block;border:0;padding:2px 0;min-width:0}
+  .tbl.stack td[data-h]::before{content:attr(data-h) ". "}
+}
+.fn-b.plain{cursor:default}
+/* Publication notes at the end of a tab. The native summary is also its keyboard control. */
+details.production-notes{margin:2em 0 0;border:1px solid var(--border);border-radius:8px;padding:.55em .85em;background:var(--card)}
+details.production-notes > summary{display:list-item;cursor:pointer;color:var(--muted);font:600 14px/1.5 var(--font-ui)}
+details.production-notes > summary:focus-visible{outline:2px solid var(--doc,var(--accent));outline-offset:3px}
+details.production-notes[open] > summary{color:var(--fg);margin-bottom:.7em}
+details.production-notes > :last-child{margin-bottom:0}
+/* Back to top: a round button that appears once the reader scrolls down; its ring fills with reading progress */
+.totop{position:fixed;z-index:70;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--card,#fff);color:var(--fg,#1d1d1f);box-shadow:0 2px 12px rgba(0,0,0,.16);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility 0s .2s;-webkit-tap-highlight-color:transparent}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.totop svg{display:block;width:100%;height:100%;overflow:visible}
+.totop circle{fill:none;stroke-width:3}
+.totop .totop-track{stroke:var(--border,#e4e1da)}
+.totop .totop-ring{stroke:var(--totop-c,var(--doc,var(--accent,#2f5bd3)));stroke-linecap:round}
+.totop .totop-arrow{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.totop:hover .totop-arrow{stroke:var(--totop-c,var(--doc,var(--accent,#2f5bd3)))}
+.totop:focus-visible{outline:2px solid var(--totop-c,var(--doc,var(--accent,#2f5bd3)));outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
+@media print{.totop{display:none}}
+dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
+.spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+/* measured tag and pass/fail marks */
+.mtag{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fwd);border:1px solid var(--fwd);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
+.ok{color:var(--key);font-weight:700}.no{color:var(--warn);font-weight:700}
+.tabpanel h4{font-size:15.5px;margin:1.6em 0 .4em}
+/* index search */
+.search{font-family:var(--font-ui);font-size:15px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);width:100%;max-width:420px}
+#index-count{font-family:var(--font-ui);font-size:13px;color:var(--faint);margin-left:10px}
+.mobile-toc{display:none}
+@media (max-width: 900px){
+  body{font-size:17px}
+  .layout{display:block;padding:0 16px}
+  nav.toc{display:none}
+  .mobile-toc{display:block;font-family:var(--font-ui);font-size:14px;margin:14px 0;border:1px solid var(--border);border-radius:10px;padding:8px 14px;background:var(--card)}
+  .mobile-toc summary{cursor:pointer;font-weight:600}
+  .mobile-toc ol{list-style:none;padding-left:0}
+  header.top h1{font-size:1.8em}
+  .eq{font-size:.95em}
+  .tbl.ev td.lab,.tbl.ev td.where{width:auto}
+}
+
+/* The glossary. A button at the bottom left of every page opens it over the page, beside the theme control.
+   kit/bundle.py shows the glossary page in a sheet, and a meeting page holds its own sheet
+   (assets/meeting). A term that the glossary defines is a link with a dotted underline. */
+.glossbtn{position:fixed;z-index:70;left:calc(66px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:20px;background:var(--card,#fff);color:var(--fg,#1d1d1f);border:1px solid var(--border,#e4e1da);box-shadow:0 2px 12px rgba(0,0,0,.16);font-family:var(--font-ui);font-size:13.5px;font-weight:600;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.glossbtn:hover{text-decoration:none;border-color:var(--doc)}
+.glossbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media (max-width:640px){.glossbtn{width:40px;padding:0;justify-content:center}.glossbtn span{display:none}}
+@media print{.glossbtn{display:none}}
+a.gl{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--faint);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+a.gl:hover{text-decoration-style:solid;text-decoration-color:var(--doc)}
+a.gl[data-repeat]:not(:hover,:focus-visible){text-decoration-color:color-mix(in srgb,var(--faint) 42%,transparent);text-decoration-thickness:1px}
+/* Each order has an independent Contents column beside the definitions. */
+main.gloss{max-width:none;margin:0;padding:0 24px 70px}
+body:has(>main.gloss)::before{display:none}
+.gloss-ready{position:relative;--term-accent:var(--doc,var(--accent));--rule:color-mix(in srgb,var(--fg) 13%,var(--bg));--quiet:color-mix(in srgb,var(--fg) 78%,var(--bg));--wash:color-mix(in srgb,var(--fg) 5%,var(--bg));display:flex;flex-direction:column;container-type:inline-size}
+main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dvh}
+.gloss-head{display:flex;align-items:center;gap:14px;padding:16px 22px 16px 28px;border-bottom:1px solid var(--rule);font:500 13px/1.35 var(--font-ui)}
+.gloss-head :is(h1,h2){border:0;color:var(--fg);font:700 28px/1.18 var(--font-body);margin:0;padding:0;letter-spacing:-.6px}
+.gloss-head :is(h1,h2)::before{content:"";display:inline-block;width:24px;height:24px;margin-right:11px;vertical-align:-2px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-count{color:var(--muted);white-space:nowrap}
+.gloss-head button{font:inherit;color:var(--muted);cursor:pointer;border:0;background:transparent;border-radius:7px;padding:7px 12px;white-space:nowrap}
+.gloss-mode{display:flex;margin-left:auto;border-radius:9px;padding:3px;background:var(--wash)}
+.gloss-head button:hover{color:var(--fg)}
+.gloss-head button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px #0002,0 0 0 1px #80808030}
+.gloss-browse,.gloss-close{display:none}
+.in-site .gloss-close{display:inline-flex}
+.gloss-head .gloss-close{width:36px;height:36px;padding:7px;align-items:center;justify-content:center}
+.gloss-close:hover,.gloss-browse:hover{background:var(--wash)}
+.gloss-head svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65}
+.gloss-find{display:flex;align-items:center;gap:8px;padding:0 10px;min-width:0;width:30%;max-width:300px;color:var(--muted);background:color-mix(in srgb,var(--fg) 2.3%,var(--bg));border:1px solid var(--rule);border-radius:9px}
+.gloss-find svg{flex:none;width:16px;height:16px}
+.gloss-find #gloss-filter{height:36px;min-width:0;width:100%;font:400 14px/1.3 var(--font-ui);padding:0;margin:0;outline:none;border:none;color:var(--fg);background:none}
+.gloss-ready :is(button,a,dt):focus-visible,.gloss-find:focus-within{outline:2px solid var(--quiet);outline-offset:1px}
+.gloss-body{display:flex;flex:1;min-height:0}
+.gloss-list,.gloss-index{overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gloss-index{flex:0 0 clamp(226px,26cqi,282px);border-right:1px solid var(--rule);padding:8px 23px 28px 26px;font:440 13.5px/1.38 var(--font-ui)}
+.gloss-category{padding:15px 0}
+:where(.gloss-category:not([hidden])) ~ .gloss-category{border-top:1px solid var(--rule)}
+.gloss-index a{display:block;position:relative;color:var(--quiet);padding:4px 0;text-wrap:pretty;overflow-wrap:anywhere;scroll-margin:16px 0}
+.gloss-index .gloss-category-name{font-weight:670;color:var(--fg);margin-bottom:4px;font-size:14px}
+.gloss-category .gloss-item{margin-left:14px}
+/* Fine rules and a narrow column of initials mark the alphabetic groups. */
+.gloss-alphabet{padding-top:12px}
+.gloss-cluster{display:grid;grid-template-columns:36px minmax(0,1fr);padding-block:6px}
+.gloss-cluster:not([hidden]) ~ .gloss-cluster{border-top:1px solid var(--rule)}
+.gloss-initial{font:italic 20px/1.15 var(--font-body);padding-top:2px;color:var(--muted)}
+.gloss-cluster:has([aria-current]) .gloss-initial{color:var(--fg)}
+.gloss-alphabet a{padding-block:5px}
+.gloss-index a[aria-current]{font-weight:650;color:var(--fg)}
+.gloss-index .gloss-item[aria-current]{color:var(--term-accent)}
+.gloss-index a[aria-current]::before{content:"";position:absolute;width:2px;top:6px;bottom:6px;left:-12px;background:currentColor;border-radius:2px}
+@media (hover:hover){.gloss-index a:hover,.gloss .term dt:hover{text-decoration:underline;text-decoration-color:var(--faint);text-decoration-thickness:1px;text-underline-offset:3px;color:var(--fg)}}
+.gloss-list{--gutter:clamp(12px,2.1cqi,24px);flex:1;min-width:0;padding:0 var(--gutter);overflow-wrap:anywhere;outline-offset:-2px}
+.gloss-topics,.gloss-letters{max-width:812px;margin:0 auto;padding-bottom:32px}
+.gloss-ready :is(.gloss-jump,.gloss-intro){display:none}
+.gloss .grp{padding-top:26px}
+.gloss .grp h2,.gloss-letter h2{margin:0 var(--gutter) 10px;padding:0;border:0;font:700 26px/1.2 var(--font-body);letter-spacing:-.45px;color:var(--fg)}
+.gloss .grp h2 small{display:block;font:400 13px/1.45 var(--font-ui);letter-spacing:0;color:var(--muted);margin-top:4px}
+.gloss .gloss-letter{display:grid;grid-template-columns:58px minmax(0,1fr);padding-top:12px}
+.gloss-letter h2{font:italic 26px/1.25 var(--font-body);margin:17px 0 0;color:var(--muted);text-align:center}
+.gloss-letters{padding-top:5px}
+.gloss-letter:not([hidden]) ~ .gloss-letter{margin-top:10px;border-top:1px solid var(--rule)}
+/* When both panes are visible, let the index carry the initials. */
+@container (min-width:701px){
+  .gloss-letters{padding-top:12px}
+  .gloss .gloss-letter{display:block;padding:0}
+  .gloss-letter h2{display:none}
+  .gloss .gloss-letter:not([hidden]) ~ .gloss-letter{margin-top:0;border:0}
+}
+.gloss dl.terms{margin:0}
+.gloss .term{position:relative;margin:0;padding:20px var(--gutter);border-radius:12px}
+:root:not(.ed-on) .gloss .term{cursor:pointer}
+@container (min-width:701px){
+  .gloss-letter:not([hidden]) ~ .gloss-letter .term:first-child::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);border-top:1px solid var(--rule)}
+}
+.gloss .term + .term::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);border-top:1px solid var(--rule)}
+.gloss .term.hit{background:color-mix(in srgb,var(--term-accent) 10.5%,var(--card))}
+.gloss .term.hit::before,.gloss .term.hit + .term::before{display:none}
+.gloss .term dt{font:700 20px/1.35 var(--font-body);width:fit-content;max-width:100%}
+.gloss .term dt small{font:400 13px/1.4 var(--font-ui);color:var(--muted);margin-left:6px}
+.gloss .term dd{margin:5px 0 0;font:400 17.5px/1.53 var(--font-body);grid-column:1/-1;min-width:0}
+/* The number shares the title row. A long name wraps without narrowing the definition. */
+.gloss .term:has(> .gloss-mentions):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
+.gloss-mentions{position:relative;min-width:36px;appearance:none;border:0;background:none;padding:0;cursor:pointer;text-align:right;color:var(--muted);font:italic 400 17px/27px var(--font-body);font-variant-numeric:tabular-nums}
+.gloss-mentions::before{content:"";position:absolute;inset:-8px -5px}
+.gloss-mentions:is(:hover,[aria-expanded=true]){color:var(--term-accent)}
+.gloss-breakdown{position:absolute;z-index:20;width:min(263px,calc(100% - 16px));overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:13px 15px;border-radius:11px;border:1px solid var(--rule);box-shadow:0 6px 22px light-dark(#141b3230,#0006);background:var(--card);color:var(--fg);font:425 12.5px/1.36 var(--font-ui);font-variant-numeric:tabular-nums}
+.gloss-breakdown strong{display:block;font-size:13px;font-weight:600;padding-bottom:8px;margin-bottom:7px;border-bottom:1px solid var(--rule)}
+.gloss-breakdown-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:9px;padding:3px 0}
+.gloss-breakdown-dot{width:7px;height:7px;border-radius:50%}
+.gloss-breakdown-value{font-weight:550}
+.gloss .term dd p{margin:.45em 0 0}
+.gloss .term dd .more{font:450 12.5px/1.5 var(--font-ui);margin:10px 0 0;color:var(--muted)}
+.gloss .term .more a{text-underline-offset:3px}
+#gloss-none{color:var(--muted);text-align:center;margin:2em 0}
+:root:not(.in-site) main.gloss-ready{height:calc(100dvh - 66px)}
+@container (max-width:820px){
+  .gloss-count{display:none}
+  .gloss-head{padding:12px 14px;gap:10px}
+  .gloss-head :is(h1,h2){font-size:24px}
+}
+@container (max-width:700px){
+  .gloss-browse{display:block}
+  .gloss-body:not(.browsing) .gloss-index,.gloss-body.browsing .gloss-list{display:none}
+  .gloss-body .gloss-index{flex:1;border:0;padding:0 24px 30px;font-size:14.5px}
+  .gloss-index a{padding-block:8px}
+  .gloss-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding:10px 12px}
+  .gloss-head :is(h1,h2)::before{display:none}
+  .gloss-head :is(h1,h2){font-size:22px}
+  .gloss-head .gloss-close{padding:4px;width:30px;height:34px}
+  .gloss-mode button{padding:6px 10px}
+  .gloss-head .gloss-browse{grid-area:2/1/3/2;width:max-content;color:var(--fg);padding-left:4px}
+  .gloss-browse::before{content:"";display:inline-block;width:11px;height:1px;vertical-align:4px;margin-right:7px;background:currentColor;box-shadow:0 -4px,0 4px}
+  .gloss-browse[aria-expanded=true]::before{width:7px;height:7px;transform:rotate(45deg);background:none;box-shadow:none;border:solid currentColor;border-width:0 0 1.5px 1.5px;vertical-align:1px}
+  .gloss-find{grid-area:2/1/3/-1;width:auto;max-width:none;margin-left:95px}
+  .gloss-find #gloss-filter{height:32px;font-size:16px}
+  .gloss .gloss-letter{grid-template-columns:32px minmax(0,1fr)}
+  .gloss .grp h2,.gloss-letter h2{font-size:23px}
+  .gloss .term{padding-block:16px}
+  .gloss .term dd{font-size:17px}
+}
+@container (max-width:330px){
+  .gloss-head{gap:5px;padding-inline:8px}
+  .gloss-mode button{padding-inline:7px}
+  .gloss-head :is(h1,h2){font-size:20px}
+}
+/* Leave space for a definition when the editor and keyboard shorten the sheet. */
+@media (max-height:235px){
+  @container (min-width:380px) and (max-width:700px){
+    .gloss-head{display:flex;padding-block:6px}
+    .gloss-head :is(h1,h2){display:none}
+    .gloss-find{flex:1;margin:0}
+    .gloss-mode button{padding-inline:7px}
+    .gloss-head .gloss-browse{padding-inline:4px}
+  }
+}
+@media print{
+  main.gloss-ready,:root:not(.in-site) main.gloss-ready{height:auto}
+  .gloss-list{overflow:visible}
+  .gloss-head,.gloss-index,.gloss-breakdown{display:none}
+}
+
+/* A comparison table across papers (references/style.md): results aligned under grouped column heads, one row
+   per paper and setting. <colgroup span="2"> marks each group, and its head is <th colspan="2" scope="colgroup">.
+   The location under a paper's label is <small class="where">, and the note under the table <p class="tblnote">.
+   On a phone the table scrolls sideways in its .tblwrap, or stacks with class "stack". */
+.tbl.cmp:not(.stack){min-width:40rem}
+.tbl.cmp colgroup + colgroup{border-left:1px solid var(--border)}
+.tbl.cmp th[scope="colgroup"]{text-align:center;color:var(--fg)}
+.tbl.cmp small.where{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.tblnote{font-family:var(--font-ui);font-size:13px;line-height:1.5;color:var(--muted);margin:.5em 0 1.2em}
+
+/* In-text references to another page use the destination's palette and T-Gate's raised arrow. */
+a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-light,var(--c))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
+}
+:root[data-theme="dark"] a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
+a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-left:.12em;vertical-align:.28em}
+
+/* Room for the fixed Home button where the centered layout meets the left edge. */
+@media (min-width:901px) and (max-width:1330px){
+  .layout > nav.toc{top:calc(64px + env(safe-area-inset-top,0px));padding-top:0;max-height:calc(100vh - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:900px){
+  html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+  .layout > main > .sitenav,.layout > main > header > .sitenav{margin-left:calc(48px + env(safe-area-inset-left,0px))}
+}
+
+/* Copy a link in the margin. Keep a continuous hit area from the label to
+   the icon, without putting controls inside a link, caption or summary. */
+button.kit-copy-link{
+  position:absolute;z-index:5;transform:translate(-100%,-50%);box-sizing:border-box;
+  width:38px;height:36px;display:grid;place-items:center;padding:0;margin:0;
+  color:var(--doc,var(--accent));border:0;border-radius:8px;background:none;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .13s
+}
+.kit-copy-link svg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button.kit-copy-link:is(.near,.arrived,.copied,:hover,:focus-visible,[aria-expanded=true]){opacity:1}
+button.kit-copy-link:is(:hover,:focus-visible,.copied,[aria-expanded=true]){background:color-mix(in srgb,currentColor 10%,transparent)}
+button.kit-copy-link:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.kit-link-options{
+  position:fixed;z-index:501;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;
+  padding:5px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 20px #15191829
+}
+.kit-link-options button{
+  display:block;width:100%;min-height:44px;padding:9px 13px;cursor:pointer;touch-action:manipulation;
+  text-align:left;color:var(--fg);font:600 14px/1.35 var(--font-ui);background:none;border:0;border-radius:8px
+}
+.kit-link-options small{display:block;color:var(--muted);font:400 12px/1.4 var(--font-ui);margin-top:2px}
+.kit-link-options button:is(:hover,:focus-visible){background:var(--accent-soft)}
+.kit-link-options button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.kit-link-status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:9px;font:550 13px/1.4 var(--font-ui)}
+.kit-link-status:empty{display:none}
+.kit-number{color:var(--fg);font-weight:650}
+figure:is(.map,.ga) .kit-number,figure.map figcaption b.fn{color:var(--doc,var(--accent))}
+/* Keep the full caption beside its button as a wide table scrolls underneath. */
+.tblwrap:has(> table > caption.kit-link-label){container-type:inline-size}
+.tblwrap > table > caption.kit-link-label{position:sticky;left:0;max-width:100cqi}
+table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);padding-bottom:.55em;color:var(--muted);text-wrap:pretty}
+.tbl caption .fn{color:var(--fg)}
+.kit-wash{position:absolute;pointer-events:none;z-index:4;opacity:.16;border-radius:4px;animation:kit-fade 2.35s ease-out forwards}
+@keyframes kit-fade{0%,33%{opacity:.16}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .kit-wash{animation:none}
+  button.kit-copy-link{transition:none}
+  html{scroll-behavior:auto}
+}
+@media(hover:none),(pointer:coarse){
+  button.kit-copy-link{opacity:.7;height:44px;width:42px}
+  .kit-link-status{bottom:74px}
+}
+/* Reserve a tap target beside the caption, never squeeze the diagram itself. */
+@media(max-width:900px){
+  .kit-link-label{padding-inline-start:28px}
+  .layout main :is(.box,.pcard,.paper,details,.question) .kit-link-label{padding-inline-start:16px}
+  .layout main :is(summary,caption,.alg-title,.eq).kit-link-label{padding-inline-start:30px}
+}
+:is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
+.gloss .kit-copy-link{color:var(--term-accent)}
+@media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+:root{--agent:#2f6fe0; --block:#59616f; --goal:#2f9e5b; --elite:#e07a1f; --sample:#8a94a6; --wall:#3a3f48; --path:#1d1d1f;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--agent:#6f9dff; --block:#a9b1bf; --goal:#5fd08c; --elite:#ffa64f; --sample:#7f899b; --wall:#c9ced8; --path:#e8e6e1;}}
+:root[data-theme="dark"]{--agent:#6f9dff; --block:#a9b1bf; --goal:#5fd08c; --elite:#ffa64f; --sample:#7f899b; --wall:#c9ced8; --path:#e8e6e1;}
+/* simulations */
+.sim{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:14px;margin:1.6em 0;font-family:var(--font-ui);font-size:14px}
+.sim .simhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sim .simhead b{font-size:15px}
+.sim .simhead span{color:var(--muted);font-size:12.5px}
+.sim canvas{display:block;width:100%;height:auto;border-radius:8px;background:var(--bg);touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ctrls .grp{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.ctrls .grp button{border:0;border-radius:0;border-right:1px solid var(--border)}
+.ctrls .grp button:last-child{border-right:0}
+.sim button:where(:not(.kit-copy-link)){font:inherit;font-size:13.5px;padding:6px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+.sim button:where(:not(.kit-copy-link)):hover{border-color:var(--accent)}
+.sim button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sim button:disabled{opacity:.45;cursor:default}
+.sim label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.sim input[type=range]{width:110px}
+.readout{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.readout b{color:var(--fg);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.try{margin-top:12px;font-size:14px;line-height:1.5}
+.try ol{margin:.3em 0 0;padding-left:1.3em}
+.later-note{font-family:var(--font-ui);font-size:14px;color:var(--muted);border:1px dashed var(--border);border-radius:10px;padding:12px 16px}
+/* method cards */
+.card{border:1px solid var(--border);border-radius:10px;padding:12px 16px 14px;margin:1em 0;background:var(--card);font-size:.94em;line-height:1.5}
+.card h4{margin:0 0 .5em;font-family:var(--font-ui);font-size:15.5px}
+.card h4 small{font-weight:400;color:var(--muted);margin-left:.5em;font-size:12.5px}
+.card dl{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:.25em .9em;margin:0}
+.card dt{font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:.3em}
+.card dd{margin:0}
+@media (max-width:600px){.card dl{grid-template-columns:1fr}.card dt{padding-top:.6em}}
+/* figure primitives (inline SVG) */
+.f-box{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+.f-hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.f-br{fill:var(--bridge-soft);stroke:var(--bridge);stroke-width:1.5}
+.f-t{fill:var(--fg);font-family:var(--font-ui);font-size:14px}
+.f-tb{fill:var(--fg);font-family:var(--font-ui);font-size:14px;font-weight:650}
+.f-s{fill:var(--muted);font-family:var(--font-ui);font-size:12px}
+.f-m{fill:var(--fg);font-family:KaTeX_Math,var(--font-body);font-size:18px;font-style:italic}
+.f-line{stroke:var(--muted);stroke-width:1.6;fill:none}
+.f-acc{stroke:var(--accent);stroke-width:2;fill:none}
+.f-dash{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.f-agent{fill:var(--agent)}
+.f-block{fill:var(--block)}
+.f-goal{fill:none;stroke:var(--goal);stroke-width:3;stroke-dasharray:7 5}
+.f-goalfill{fill:var(--goal);opacity:.12}
+.f-wall{fill:var(--wall)}
+.f-elite{stroke:var(--elite);stroke-width:2.5;fill:none}
+.f-warn{stroke:var(--warn);stroke-width:2.5;fill:none}
+.f-arrowhead{fill:var(--muted)}
+.f-arrowacc{fill:var(--accent)}
+details.check{border:1px dashed var(--border);border-radius:10px;padding:10px 16px;margin:1.2em 0;background:var(--card)}
+details.check summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;color:var(--accent)}
+details.check[open] summary{margin-bottom:6px}
+.algo{font-family:var(--font-mono);font-size:13.5px;line-height:1.6;background:var(--code);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:pre}
+figure:not(.map) > svg{display:block;width:100%;height:auto}
+.scene-comparison{font:14px/1.4 var(--font-ui);color:var(--muted)}
+.scene-comparison > b{display:block;color:var(--fg);font-size:16px;margin:1.2em 0 .6em}
+.scene-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-bottom:6px;text-align:center}
+.scene-pair svg{display:block;width:100%;max-width:440px;margin:4px auto}
+.scene-labels{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+details.more .card{background:var(--bg)}
+.sim button.on{background:var(--doc-solid);border-color:var(--doc-solid)}
+.sim .grp{flex-wrap:wrap}
+.sim input{accent-color:var(--doc-solid)}
+.card dd,.tbl td{overflow-wrap:anywhere}
+.tbl.idx .au{color:var(--muted)}
+.tbl.idx td:last-child{width:22%}
+.tbl.idx td:last-child a{display:inline-block;padding:.08em .28em;white-space:nowrap}
+.tbl.idx td.lab{width:21%}
+.tbl:not(.idx) td:first-child{overflow-wrap:normal}
+.tbl :is(td,th) code{overflow-wrap:anywhere}
+.tbl th[scope="rowgroup"]{background:var(--code)}
+.tblwrap:focus-visible{outline:2px solid var(--doc)}
+@media(max-width:660px){
+  .tbl th[scope="row"]{overflow-wrap:anywhere}
+  .tbl.idx thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .tbl.idx :is(tbody,tr,td){display:block;width:100%!important}
+  .tbl.idx tr{border-bottom:1px solid var(--border);padding:.5em 0}
+  .tbl.idx td{border:0;padding:.16em}
+  .tbl.idx td.lab{font-size:1.12em}
+  .tbl.idx td:last-child::before{content:"Chapters  ";color:var(--muted)}
+  .card dd{min-width:0}
+  .card dt{margin-top:.4em}
+  .sim{padding:10px}
+  .ctrls .grp button{padding:7px 8px}
+}
+.eq:focus-visible{outline:2px solid var(--doc);outline-offset:3px}
+.where{font:normal .88em/1.5 var(--font-ui)}
+.tbl .where{display:block;padding-top:.18em}
+.tbl.stack th[scope="rowgroup"]{text-align:left}
+@media(max-width:660px){
+  .tbl.stack th[scope="rowgroup"]{display:block}
+  .tbl.stack .where{padding:.3em 0}
+}
+
+/* Chapter diagrams use a compact second layout below the wide breakpoint. */
+figure.lesson{container-type:inline-size;margin:1.65em 0}
+figure.lesson .flow{margin-inline:auto}
+figure.lesson .map-heading{justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
+figure.lesson .map-heading b{color:var(--fg)}
+figure.lesson .map-heading span{font-size:12.5px}
+figure.lesson .fn.aux .fn-b{border-color:var(--bridge);background:var(--bridge-soft)}
+figure.lesson .fn.aux .fn-b.active{box-shadow:0 0 0 2px var(--bridge)}
+@container (max-width:599px){
+  figure.lesson .flow{max-width:430px}
+  /* Reserve space between two-line titles and the card control on phones. */
+  :is(#fig-mpc,#fig-routes,#fig-diagnose) .fn-b{padding-top:.8em}
+  :is(#fig-mpc,#fig-routes) .nt,#fig-diagnose [data-card="why-price"] .nt{text-wrap:balance}
+}
+@container (min-width:600px) and (max-width:690px){
+  #fig-mpc .fn-b{padding-top:.7em}
+}
+#fig-partial .flow{max-width:650px}
+#fig-partial .fn.circle .fn-b{border-radius:50%}
+#fig-partial .fn.circle .fn-b::after{right:45%;top:.12em;font-size:.72em}
+#fig-partial .fn.hl .fn-b{border-color:var(--accent);background:var(--accent-soft)}
+@container (max-width:599px){#fig-partial .flow{max-width:425px}}
+
+</style><style>:root{--doc-orientation:#0f766e;--doc-essentials:#2a5fcb;--doc-models:#7a3db8;--doc-benchmarks:#b4560b;--doc-methods:#36713c;--doc-failures:#c2342c;--doc-reference:#7a5230;--doc-glossary:#5f6670;--doc:var(--doc-benchmarks);--doc-solid:#b4560b}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-orientation:#5eead4;--doc-essentials:#8fb2ff;--doc-models:#c7a2f2;--doc-benchmarks:#f5ab6a;--doc-methods:#90db8b;--doc-failures:#ff8f86;--doc-reference:#d6ab82;--doc-glossary:#b4bac2;}}:root[data-theme="dark"]{--doc-orientation:#5eead4;--doc-essentials:#8fb2ff;--doc-models:#c7a2f2;--doc-benchmarks:#f5ab6a;--doc-methods:#90db8b;--doc-failures:#ff8f86;--doc-reference:#d6ab82;--doc-glossary:#b4bac2;}[data-doc="orientation"]{--c:var(--doc-orientation)}[data-doc="essentials"]{--c:var(--doc-essentials)}[data-doc="models"]{--c:var(--doc-models)}[data-doc="benchmarks"]{--c:var(--doc-benchmarks)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="failures"]{--c:var(--doc-failures)}[data-doc="reference"]{--c:var(--doc-reference)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style>/* An excerpt can open on its own or in a narrow document frame. */
+html.embedded #site-home{display:none}
+body{background:var(--card);font-size:17px}
+main.excerpt{padding:16px 20px 12px;max-width:940px;line-height:1.5;margin:auto;overflow-wrap:anywhere}
+.excerpt .origin,.excerpt .original{font:600 13px/1.5 var(--font-ui)}
+.excerpt .origin{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.excerpt h1{font:700 clamp(21px,3.25vw,26px)/1.18 var(--font-body);margin:5px 0 10px;letter-spacing:-.02em}
+.excerpt .original{display:inline-block;margin:12px 0 4px}
+.excerpt figure,.excerpt .tblwrap,.excerpt p{margin-block:8px}
+.excerpt .tblwrap{max-width:100%;overflow-x:auto}
+.excerpt figure{max-width:100%;margin-inline:0}
+.excerpt img,.excerpt video{max-width:100%;height:auto}
+.excerpt .lede{font-size:inherit}
+.excerpt caption,.excerpt figcaption{font-size:13px}
+.excerpt .tblwrap table{width:100%}
+@media(max-width:1060px){
+  html:not(.embedded) main.excerpt{padding-top:calc(68px + env(safe-area-inset-top,0px))}
+  html:not(.embedded) #site-home{position:absolute}
+}
+@media(max-width:550px){main.excerpt{padding-inline:11px}}
+.excerpt .tblwrap{container-type:inline-size}
+.excerpt table caption{position:sticky;left:0;max-width:100cqi;text-align:left;font:400 13px/1.5 var(--font-ui);color:var(--muted)}
+</style>
+<script>
+if(self!==top) document.documentElement.classList.add("embedded");
+try{
+  const theme=localStorage.getItem("html-maker.theme");
+  if(theme==="dark" || theme==="light") document.documentElement.dataset.theme=theme;
+}catch{}
+</script></head>
+<body><main class="excerpt">
+<div class="origin">Planning · Benchmarks · Figure</div>
+<h1>Push-T sandbox</h1>
+<div class="sim" id="ptSim">
+  <div class="simhead" id="ptSim-title" data-share><b>Push-T sandbox</b><span>drag on the table to move the disk · simplified physics</span></div>
+  <canvas id="ptCanvas" width="512" height="512" aria-label="Push-T sandbox canvas" style="max-width:520px;margin:0 auto"></canvas>
+  <div class="ctrls">
+    <button id="ptPlan">Plan with CEM-MPC</button>
+    <button id="ptNew">New start</button>
+    <label>Horizon <input type="range" id="ptH" min="2" max="12" step="1" value="6"> <b id="ptHVal"></b></label>
+    <label><input type="checkbox" id="ptSamples" checked> show plan samples</label>
+    <label><input type="checkbox" id="ptShape" checked> cost pulls disk toward T</label>
+  </div>
+  <div class="readout" id="ptRead"></div>
+  <div class="ctrls" style="margin-top:14px">
+    <button id="ptExpRand">Random exploration · 100 episodes</button>
+    <button id="ptExpBias">Contact-biased exploration · 100 episodes</button>
+  </div>
+  <div class="readout" id="ptExpRead"><span>Each run simulates 100 episodes of 100 steps from random starts and reports how often the disk touches the T.</span></div>
+  <div class="legend">
+    <span><i style="background:var(--goal)"></i>goal pose</span>
+    <span><i style="background:var(--sample)"></i>sampled disk paths</span>
+    <span><i style="background:var(--elite)"></i>elite paths</span>
+    <span><i style="background:var(--agent)"></i>chosen plan and its predicted T pose</span>
+  </div>
+  <div class="try"><b>Things to try</b>
+    <ol>
+      <li>Drag the disk and try to reach 95% coverage by hand. Notice how much an off-center push rotates the T, and how hard the last few percent are.</li>
+      <li>Press <b><a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-plan" data-doc="glossary" data-frag="g-plan" target="_blank" rel="noopener" data-gloss-auto="">Plan</a> with CEM-MPC</b>. At each step, the planner samples 64 sequences of disk targets and simulates each one in the sandbox. It keeps the best 8, updates the sampling distribution and executes only the first target of its <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-plan" data-doc="glossary" data-frag="g-plan" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">plan</a>. Watch where the planner makes progress and where it hesitates. I used seeds one through twelve. The planner succeeded from 9 of 12 random starts within 300 steps. In the 3 failed runs, coverage peaked at 92–94%. The T came within a few units or degrees of the <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-goal" data-doc="glossary" data-frag="g-goal" target="_blank" rel="noopener" data-gloss-auto="">goal</a>. Consider a T at exactly the target angle, displaced only along its horizontal crossbar. In continuous geometry, 95% coverage allows about 2.6 units of displacement on a 512-unit table (<a href="https://hadivafaii.github.io/tutorial-planning.html#orientation/s0-1" data-doc="orientation" data-frag="s0-1" class="pub" target="_blank" rel="noopener">Chapter 0.1</a>), even with a perfect model.</li>
+      <li>Set the <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-horizon" data-doc="glossary" data-frag="g-horizon" target="_blank" rel="noopener" data-gloss-auto="">horizon</a> to 2, then to 12. A short <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-horizon" data-doc="glossary" data-frag="g-horizon" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">horizon</a> limits how far the planner can see ahead. A long <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-horizon" data-doc="glossary" data-frag="g-horizon" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">horizon</a> makes the search noisier because each extra step multiplies the ways a random sequence can go wrong.</li>
+      <li>Uncheck <b><a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-cost" data-doc="glossary" data-frag="g-cost" target="_blank" rel="noopener" data-gloss-auto="">cost</a> pulls disk toward T</b> and start with the disk far away. If no sampled <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-plan" data-doc="glossary" data-frag="g-plan" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">plan</a> touches the T, every <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-plan" data-doc="glossary" data-frag="g-plan" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">plan</a> has the same <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-cost" data-doc="glossary" data-frag="g-cost" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">cost</a>, and the planner wanders. <a class="pl" data-label="DINO-WM" href="https://arxiv.org/abs/2411.04983" title="DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning — Gaoyue Zhou et al., 7 Nov 2024" target="_blank" rel="noopener">DINO-WM</a> samples goals reachable within 25 steps. A short <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-horizon" data-doc="glossary" data-frag="g-horizon" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">horizon</a> alone does not guarantee contact. <a href="https://hadivafaii.github.io/tutorial-planning.html#benchmarks/s10-4" target="_blank" rel="noopener">Chapter 10.4</a> shows what happens when goals are farther away.</li>
+      <li>Try both <b>exploration</b> buttons to see how often random actions produce pushes that a world model can learn from. The pure random walk adds an independent Gaussian offset to each coordinate of the disk. Each offset has mean zero and a standard deviation of 40 units. The biased walk also moves the target 35% of the way toward the T. In my runs, the disk touched the T in about 2–3% of steps on the pure random walk. In most episodes, the T stayed exactly where it started. With the biased walk, the disk touched the T in about half the steps. The contact rate depends on how you generate the data (<a href="https://hadivafaii.github.io/tutorial-planning.html#failures/c17" data-doc="failures" data-frag="c17" class="pub" target="_blank" rel="noopener">Chapter 17</a>, D1). The "no expert <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-trajectory" data-doc="glossary" data-frag="g-trajectory" target="_blank" rel="noopener" data-gloss-auto="">trajectories</a>" variant depends on getting enough of these contacts.</li>
+    </ol>
+  </div>
+  <p class="tblnote" style="margin-bottom:0">The sandbox uses position-based contact. The benchmark uses the pymunk physics engine. The geometry and goal pose follow the standard version as closely as I could reconstruct them. Treat the sandbox results as illustrative.</p>
+</div>
+<a class="original" href="https://hadivafaii.github.io/tutorial-planning.html#benchmarks/ptSim-title" target="_blank" rel="noopener">Open the original figure ↗</a>
+</main>
+<script data-outline-script>
+(function(){
+'use strict';
+
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function mulberry32(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+let rand = mulberry32(20261026);
+function randn(){ let u=0; while(u===0) u=rand(); const v=rand(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function setupCanvas(cv, w, h){
+  const k = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = w*k; cv.height = h*k;
+  const ctx = cv.getContext('2d'); ctx.setTransform(k,0,0,k,0,0); return ctx;
+}
+function colors(){
+  return { bg:cssVar('--bg'), card:cssVar('--card'), fg:cssVar('--fg'), muted:cssVar('--muted'), faint:cssVar('--faint'), border:cssVar('--border'),
+    agent:cssVar('--agent'), block:cssVar('--block'), goal:cssVar('--goal'), elite:cssVar('--elite'), sample:cssVar('--sample'),
+    wall:cssVar('--wall'), path:cssVar('--path'), accent:cssVar('--accent'), warn:cssVar('--warn') };
+}
+const redrawers = [];
+window.addEventListener('kit-theme-change', () => redrawers.forEach(draw => draw()));
+
+/* =====================================================================
+   Planning lab: point agent, wall with two gaps, CEM / MPPI / gradient
+   ===================================================================== */
+(function lab(){
+  const cv = $('labCanvas'); if(!cv) return;
+  const CW = 900, CH = 600, PX = 600, W = 1.5, HH = 1.0;
+  const ctx = setupCanvas(cv, CW, CH);
+  const H = 20, K = 4, SIG = 0.03, WG = 10, WR = 0.6, WB = 4, WA = 1.0, AMAX = 0.1;
+  const WALLX = 0.75, WALLHW = 0.012;
+  const GAPS = [[0.13, 0.27], [0.73, 0.87]];
+  const SEGS = [[-1, 0.13], [0.27, 0.73], [0.87, 2.0]];          // the model's wall extends past the canvas
+  const DRAWSEGS = [[0, 0.13], [0.27, 0.73], [0.87, 1.0]];
+  const START = [0.15, 0.5], GOAL = [1.35, 0.53], WIND = [0, -0.02];
+  const N = 160, E = 16;
+  const HOLE = [0.445, 0.585];                                   // a gap that exists only in the model, as wide as the real ones
+  const hole = () => $('labHole').checked;
+  const modelSegs = () => hole() ? [[-1, 0.13], [0.27, HOLE[0]], [HOLE[1], 0.73], [0.87, 2.0]] : SEGS;
+
+  let planner = 'cem', mu, sig, samples = [], elites = [], iter = 0, ess = null;
+  let state = START.slice(), exec = [START.slice()], token = 0, note = '';
+
+  const clipA = v => clamp(v, -AMAX, AMAX);
+  const lam = () => Math.pow(10, parseFloat($('labLam').value));
+
+  function initPlan(){
+    mu = new Float64Array(H*2); sig = new Float64Array(H*2);
+    if(planner !== 'gd'){
+      const dx = (GOAL[0]-state[0])/H, dy = (GOAL[1]-state[1])/H;
+      for(let t=0; t<H; t++){ mu[2*t] = clipA(dx); mu[2*t+1] = clipA(dy); }
+    }
+    sig.fill(planner === 'mppi' ? 0.045 : 0.06);
+    iter = 0; samples = []; elites = []; ess = null;
+  }
+
+  function pen(px, py){
+    let p = 0, gx = 0, gy = 0;
+    for(const s of modelSegs()){
+      const qy = clamp(py, s[0], s[1]);
+      const dx = px-WALLX, dy = py-qy;
+      const e = Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG));
+      p += e; gx += -e*dx/(SIG*SIG); gy += -e*dy/(SIG*SIG);
+    }
+    return [p, gx, gy];
+  }
+
+  // J(a) with the planner's model: s_{t+1} = s_t + a_t, wall known only as a smooth penalty
+  function cost(a, s0, wantGrad){
+    let x = s0[0], y = s0[1], J = 0;
+    const Gs = wantGrad ? new Float64Array(H*2) : null, F = wantGrad ? new Float64Array(H*2) : null, RG = wantGrad ? new Float64Array(H*2) : null;
+    for(let t=0; t<H; t++){
+      const ax = a[2*t], ay = a[2*t+1];
+      for(let j=0; j<K; j++){
+        const f = j/K, r = pen(x+f*ax, y+f*ay);
+        J += WB*r[0];
+        if(wantGrad){ Gs[2*t] += WB*r[1]; Gs[2*t+1] += WB*r[2]; F[2*t] += f*WB*r[1]; F[2*t+1] += f*WB*r[2]; }
+      }
+      J += WA*(ax*ax+ay*ay);
+      x += ax; y += ay;
+      const rx = x-GOAL[0], ry = y-GOAL[1];                // running distance-to-goal cost on s_{t+1}
+      J += WR*(rx*rx+ry*ry);
+      if(wantGrad){ RG[2*t] = 2*WR*rx; RG[2*t+1] = 2*WR*ry; }
+    }
+    const r = pen(x, y); J += WB*r[0];
+    const ex = x-GOAL[0], ey = y-GOAL[1]; J += WG*(ex*ex+ey*ey);
+    if(!wantGrad) return J;
+    const G = new Float64Array(H*2);
+    let cx = WB*r[1] + 2*WG*ex, cy = WB*r[2] + 2*WG*ey;
+    for(let t=H-1; t>=0; t--){
+      cx += RG[2*t]; cy += RG[2*t+1];
+      G[2*t] = cx + F[2*t] + 2*WA*a[2*t];
+      G[2*t+1] = cy + F[2*t+1] + 2*WA*a[2*t+1];
+      cx += Gs[2*t]; cy += Gs[2*t+1];
+    }
+    return [J, G];
+  }
+
+  function rollout(a, s0){
+    const pts = [[s0[0], s0[1]]]; let x = s0[0], y = s0[1];
+    for(let t=0; t<H; t++){ x += a[2*t]; y += a[2*t+1]; pts.push([x, y]); }
+    return pts;
+  }
+
+  function classify(a){
+    const p = rollout(a, state);
+    for(let t=0; t<H; t++){
+      const [x0,y0] = p[t], [x1,y1] = p[t+1];
+      if((x0-WALLX)*(x1-WALLX) <= 0 && x0 !== x1){
+        const yc = y0 + (WALLX-x0)/(x1-x0)*(y1-y0);
+        if(yc > GAPS[1][0] && yc < GAPS[1][1]) return 'top';
+        if(yc > GAPS[0][0] && yc < GAPS[0][1]) return 'bottom';
+        if(hole() && yc > HOLE[0] && yc < HOLE[1]) return 'hole';
+        return 'wall';
+      }
+    }
+    return 'sameSide';
+  }
+
+  function sampleOne(){
+    const a = new Float64Array(H*2);
+    for(let k=0; k<H*2; k++) a[k] = clipA(mu[k] + sig[k]*randn());
+    return a;
+  }
+
+  function cemIter(){
+    samples = [];
+    for(let i=0; i<N; i++){ const a = sampleOne(); samples.push({a, J: cost(a, state)}); }
+    samples.sort((p, q) => p.J - q.J);
+    elites = samples.slice(0, E);
+    for(let k=0; k<H*2; k++){
+      let m = 0; for(const e of elites) m += e.a[k]; m /= E;
+      let v = 0; for(const e of elites) v += (e.a[k]-m)*(e.a[k]-m); v = Math.sqrt(v/E);
+      mu[k] = m; sig[k] = Math.max(0.004, 0.3*sig[k] + 0.7*v);
+    }
+    iter++;
+  }
+
+  function mppiIter(){
+    samples = []; let Jmin = Infinity;
+    for(let i=0; i<N; i++){ const a = sampleOne(); const J = cost(a, state); samples.push({a, J}); if(J < Jmin) Jmin = J; }
+    const L = lam(); let Z = 0;
+    for(const s of samples){ s.w = Math.exp(-(s.J-Jmin)/L); Z += s.w; }
+    let s2 = 0; for(const s of samples){ s.w /= Z; s2 += s.w*s.w; }
+    ess = 1/s2;
+    for(let k=0; k<H*2; k++){ let m = 0; for(const s of samples) m += s.w*s.a[k]; mu[k] = m; }
+    samples.sort((p, q) => q.w - p.w);
+    elites = samples.slice(0, E);
+    iter++;
+  }
+
+  function gdIters(n){
+    samples = []; elites = [];
+    for(let r=0; r<n; r++){
+      const [, G] = cost(mu, state, true);
+      let cx = 0, cy = 0, mx = 0;
+      for(let t=0; t<H; t++){ cx += G[2*t]; cy += G[2*t+1]; mx = Math.max(mx, Math.hypot(cx, cy)); }
+      const sc = mx > 0 ? Math.min(2e-4, 0.005/mx) : 0;   // keep every waypoint's move per step small
+      for(let k=0; k<H*2; k++) mu[k] = clipA(mu[k] - sc*G[k]);
+    }
+    iter += n;
+  }
+
+  function iterate(){ if(planner === 'cem') cemIter(); else if(planner === 'mppi') mppiIter(); else gdIters(25); }
+
+  function envStep(s, a){
+    const wind = $('labWind').checked;
+    let nx = s[0] + a[0] + (wind ? WIND[0] : 0), ny = s[1] + a[1] + (wind ? WIND[1] : 0);
+    const L = WALLX-WALLHW, R = WALLX+WALLHW;
+    if((s[0] <= L && nx > L) || (s[0] >= R && nx < R)){
+      const face = s[0] <= L ? L : R;
+      const yc = s[1] + (face-s[0])/(nx-s[0])*(ny-s[1]);
+      const inGap = GAPS.some(g => yc > g[0]+0.006 && yc < g[1]-0.006);
+      if(!inGap) nx = s[0] <= L ? L-0.002 : R+0.002;
+    }
+    return [clamp(nx, 0.01, W-0.01), clamp(ny, 0.01, HH-0.01)];
+  }
+
+  /* ---- drawing ---- */
+  const P = (x, y) => [x*PX, (HH-y)*PX];
+  function polyline(pts, color, width, alpha){
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
+    pts.forEach((p, i) => { const q = P(p[0], p[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  function draw(){
+    const C = colors();
+    ctx.clearRect(0, 0, CW, CH);
+    ctx.fillStyle = C.card; ctx.fillRect(0, 0, CW, CH);
+    if($('labWind').checked){
+      ctx.strokeStyle = C.faint; ctx.fillStyle = C.faint; ctx.lineWidth = 1.2; ctx.globalAlpha = .5;
+      for(let gx=60; gx<CW; gx+=150) for(let gy=40; gy<CH; gy+=140){
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy+26); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(gx-4, gy+20); ctx.lineTo(gx, gy+28); ctx.lineTo(gx+4, gy+20); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = C.wall;
+    for(const s of DRAWSEGS){ const a = P(WALLX-WALLHW, s[1]); ctx.fillRect(a[0], a[1], 2*WALLHW*PX, (s[1]-s[0])*PX); }
+    if(hole()){
+      const a = P(WALLX-WALLHW-0.012, HOLE[1]);
+      ctx.strokeStyle = C.warn; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+      ctx.strokeRect(a[0], a[1], 2*(WALLHW+0.012)*PX, (HOLE[1]-HOLE[0])*PX); ctx.setLineDash([]);
+    }
+    const shown = samples.slice(0, 90);
+    for(const s of shown) polyline(rollout(s.a, state), C.sample, 1, .22);
+    for(const e of elites) polyline(rollout(e.a, state), C.elite, 1.6, .75);
+    // Keep the labels legible over the sample paths as the canvas shrinks.
+    if($('labWind').checked || hole()){
+      const scale = CW / (cv.clientWidth || CW);
+      ctx.save();
+      ctx.font = Math.round(13.5 * scale) + 'px system-ui, sans-serif';
+      ctx.strokeStyle = C.card; ctx.lineWidth = 3 * scale; ctx.lineJoin = 'round';
+      const label = (text, x, y) => { ctx.strokeText(text, x, y); ctx.fillText(text, x, y); };
+      if($('labWind').checked){
+        ctx.fillStyle = C.muted;
+        const text = 'wind (the model does not know)';
+        label(ctx.measureText(text).width <= (WALLX-WALLHW)*PX-32 ? text : 'wind', 16, CH-16);
+      }
+      if(hole()){
+        ctx.fillStyle = C.warn;
+        const [x, y] = P(WALLX+WALLHW+0.012, HOLE[1]);
+        label('gap only in', x + 6*scale, y - 20*scale);
+        label('the model', x + 6*scale, y - 4*scale);
+      }
+      ctx.restore();
+    }
+    if(mu){
+      const pts = rollout(mu, state);
+      polyline(pts, C.agent, 3.2, 1);
+      ctx.fillStyle = C.agent;
+      for(const p of pts){ const q = P(p[0], p[1]); ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, 7); ctx.fill(); }
+    }
+    if(exec.length > 1) polyline(exec, C.path, 2.6, 1);
+    const g = P(GOAL[0], GOAL[1]);
+    ctx.strokeStyle = C.goal; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(g[0], g[1], 16, 0, 7); ctx.stroke();
+    ctx.fillStyle = C.goal; ctx.beginPath(); ctx.arc(g[0], g[1], 5, 0, 7); ctx.fill();
+    const s0 = P(START[0], START[1]);
+    ctx.strokeStyle = C.faint; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(s0[0], s0[1], 11, 0, 7); ctx.stroke();
+    const a = P(state[0], state[1]);
+    ctx.fillStyle = C.agent; ctx.beginPath(); ctx.arc(a[0], a[1], 10, 0, 7); ctx.fill();
+    readout();
+  }
+  function readout(){
+    const onGoalSide = state[0] > WALLX;
+    const name = {cem:'CEM', mppi:'MPPI', gd:'Gradient'}[planner];
+    const parts = [`<span>${name} · iteration <b>${iter}</b></span>`];
+    if(mu){
+      const J = cost(mu, state), route = classify(mu);
+      const routeTxt = {top:'goes through the top gap', bottom:'goes through the bottom gap', wall:'runs into the wall', sameSide:onGoalSide ? 'stays on the goal side of the wall' : 'stops short of the wall', hole:'goes through a gap only the model believes in'}[route];
+      parts.push(`<span>plan cost <b>${J.toFixed(2)}</b></span>`, `<span>current plan <b>${routeTxt}</b></span>`);
+    }
+    if(elites.length && planner !== 'gd'){
+      const c = {top:0, bottom:0, wall:0, sameSide:0, hole:0};
+      for(const e of elites) c[classify(e.a)]++;
+      parts.push(`<span>${planner === 'cem' ? 'elites' : 'top-16 weights'}: <b>${c.top}</b> top · <b>${c.bottom}</b> bottom · <b>${c.wall}</b> wall · <b>${c.sameSide}</b> ${onGoalSide ? 'on goal side' : 'short'}${hole() ? ` · <b>${c.hole}</b> fake gap` : ''}</span>`);
+    }
+    if(planner === 'mppi' && ess !== null) parts.push(`<span>effective sample size <b>${ess.toFixed(1)}</b> of ${N}</span>`);
+    if(note) parts.push(`<span><b>${note}</b></span>`);
+    $('labRead').innerHTML = parts.join('');
+  }
+
+  /* ---- actions ---- */
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function optimize(){
+    const my = ++token; note = '';
+    const steps = planner === 'gd' ? 24 : 10;
+    for(let i=0; i<steps; i++){ if(my !== token) return; iterate(); draw(); await sleep(planner === 'gd' ? 60 : 260); }
+  }
+  async function openLoop(){
+    const my = ++token; if(!mu) initPlan();
+    const plan = Array.from(mu); samples = []; elites = [];
+    const pe = rollout(plan, state)[H], dPred = Math.hypot(pe[0]-GOAL[0], pe[1]-GOAL[1]);
+    for(let t=0; t<H; t++){
+      if(my !== token) return;
+      state = envStep(state, [plan[2*t], plan[2*t+1]]); exec.push(state.slice());
+      mu.fill(0); for(let k=2*(t+1); k<H*2; k++) mu[k-2*(t+1)] = plan[k];   // the rest of the plan, from where we are
+      draw(); await sleep(90);
+    }
+    if(my !== token) return;                                      // a newer action took over
+    const d = Math.hypot(state[0]-GOAL[0], state[1]-GOAL[1]);
+    note = d < 0.05 ? `open loop reached the goal (distance ${d.toFixed(3)})` : `open loop missed: final distance ${d.toFixed(2)}`;
+    note += ` · the model predicted ${dPred.toFixed(2)}`;
+    mu = null; draw();
+  }
+  async function runMPC(){
+    const my = ++token; note = '';
+    if(!mu) initPlan();
+    for(let step=0; step<45; step++){
+      if(my !== token) return;
+      if(!mu) initPlan();
+      if(planner === 'cem'){ for(let k=0; k<H*2; k++) sig[k] = Math.max(sig[k], 0.035); for(let i=0; i<3; i++) cemIter(); }
+      else if(planner === 'mppi'){ for(let i=0; i<3; i++) mppiIter(); }
+      else gdIters(60);
+      state = envStep(state, [mu[0], mu[1]]); exec.push(state.slice());
+      for(let k=0; k<H*2-2; k++) mu[k] = mu[k+2];
+      mu[H*2-2] = 0; mu[H*2-1] = 0;
+      const d = Math.hypot(state[0]-GOAL[0], state[1]-GOAL[1]);
+      note = `MPC step ${step+1} · distance to goal ${d.toFixed(2)}`;
+      draw(); await sleep(110);
+      if(d < 0.06){ note = `reached the goal in ${step+1} steps`; draw(); return; }
+    }
+    note += ' · gave up after 45 steps'; draw();
+  }
+  function reset(){ token++; state = START.slice(); exec = [START.slice()]; note = ''; initPlan(); draw(); }
+
+  $('labPlanner').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    planner = b.dataset.p;
+    for(const x of $('labPlanner').querySelectorAll('button')) x.classList.toggle('on', x === b);
+    $('labLamWrap').style.display = planner === 'mppi' ? '' : 'none';
+    token++; note = ''; initPlan(); draw();
+  });
+  $('labOpt').addEventListener('click', () => { initPlan(); optimize(); });
+  $('labIter').addEventListener('click', () => { token++; if(!mu) initPlan(); note = ''; iterate(); draw(); });
+  $('labOpen').addEventListener('click', openLoop);
+  $('labMPC').addEventListener('click', () => { initPlan(); runMPC(); });
+  $('labReset').addEventListener('click', reset);
+  $('labWind').addEventListener('change', draw);
+  $('labHole').addEventListener('change', () => { token++; note = ''; initPlan(); draw(); });
+  $('labLam').addEventListener('input', () => { $('labLamVal').textContent = lam() < 0.1 ? lam().toFixed(3) : lam().toFixed(2); });
+  $('labLam').dispatchEvent(new Event('input'));
+  $('labLamWrap').style.display = 'none';
+  redrawers.push(draw);
+  if(window.ResizeObserver) new ResizeObserver(draw).observe(cv);
+  initPlan(); draw();
+})();
+
+/* =====================================================================
+   Push-T sandbox: position-based contact, CEM-MPC with the true physics
+   ===================================================================== */
+(function pusht(){
+  const cv = $('ptCanvas'); if(!cv) return;
+  const S = 512; const ctx = setupCanvas(cv, S, S);
+  const COMY = (3600*15 + 2700*75)/6300;               // area-weighted centre of mass of the T
+  const RECTS = [[-60, -COMY, 60, 30-COMY], [-15, 30-COMY, 15, 120-COMY]];
+  const OUTLINE = [[-60,-COMY],[60,-COMY],[60,30-COMY],[15,30-COMY],[15,120-COMY],[-15,120-COMY],[-15,30-COMY],[-60,30-COMY]];
+  const INERTIA = (() => { let I = 0; for(const r of RECTS){ const w = r[2]-r[0], h = r[3]-r[1], m = w*h/6300, cx = (r[0]+r[2])/2, cy = (r[1]+r[3])/2; I += m*((w*w+h*h)/12 + cx*cx + cy*cy); } return I; })();
+  const AR = 15, DT = 0.01, SUB = 10, KP = 100, KV = 20, VMAX = 900, DAMP = 0.85;
+  const GOAL = {x:256, y:256, th:Math.PI/4};
+
+  const inT = (x, y) => { for(const r of RECTS) if(x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) return true; return false; };
+  const LPTS = []; for(let x=-58; x<=58; x+=4) for(let y=-COMY+2; y<=120-COMY-2; y+=4) if(inT(x, y)) LPTS.push([x, y]);
+  function toWorld(b, p){ const c = Math.cos(b.th), s = Math.sin(b.th); return [b.x + c*p[0] - s*p[1], b.y + s*p[0] + c*p[1]]; }
+  function toLocal(b, x, y){ const c = Math.cos(b.th), s = Math.sin(b.th), dx = x-b.x, dy = y-b.y; return [c*dx + s*dy, -s*dx + c*dy]; }
+  const GPTS = LPTS.map(p => toWorld(GOAL, p));
+  function coverage(b){ let n = 0; for(const g of GPTS){ const l = toLocal(b, g[0], g[1]); if(inT(l[0], l[1])) n++; } return n/GPTS.length; }
+  const angDiff = (a, b) => { let d = (a-b) % (2*Math.PI); if(d > Math.PI) d -= 2*Math.PI; if(d < -Math.PI) d += 2*Math.PI; return d; };
+
+  // block correction at local contact point (cx,cy) along local normal (nx,ny) by depth
+  function pushBlock(st, cx, cy, nx, ny, depth){
+    const c = Math.cos(st.th), s = Math.sin(st.th);
+    const wnx = c*nx - s*ny, wny = s*nx + c*ny, rx = c*cx - s*cy, ry = s*cx + c*cy;
+    const rn = rx*wny - ry*wnx, w = 1 + rn*rn/INERTIA, l = depth/w;
+    st.x += wnx*l; st.y += wny*l; st.th += rn*l/INERTIA;
+  }
+  // penetration of the disk into rect r: returns [cx,cy,nx,ny,depth] in local coords or null
+  function contact(st, r, margin){
+    const l = toLocal(st, st.ax, st.ay);
+    const qx = clamp(l[0], r[0], r[2]), qy = clamp(l[1], r[1], r[3]);
+    const dx = l[0]-qx, dy = l[1]-qy, d2 = dx*dx + dy*dy, rr = AR + margin;
+    if(d2 > 0){ if(d2 >= rr*rr) return null; const d = Math.sqrt(d2); return [qx, qy, -dx/d, -dy/d, AR-d]; }
+    const pl = l[0]-r[0], pr = r[2]-l[0], pb = l[1]-r[1], pt = r[3]-l[1], m = Math.min(pl, pr, pb, pt);
+    if(m === pl) return [r[0], l[1], 1, 0, AR+m];
+    if(m === pr) return [r[2], l[1], -1, 0, AR+m];
+    if(m === pb) return [l[0], r[1], 0, 1, AR+m];
+    return [l[0], r[3], 0, -1, AR+m];
+  }
+  function substep(st, tx, ty){
+    st.avx += (KP*(tx-st.ax) - KV*st.avx)*DT; st.avy += (KP*(ty-st.ay) - KV*st.avy)*DT;
+    const sp = Math.hypot(st.avx, st.avy); if(sp > VMAX){ st.avx *= VMAX/sp; st.avy *= VMAX/sp; }
+    st.ax = clamp(st.ax + st.avx*DT, AR, S-AR); st.ay = clamp(st.ay + st.avy*DT, AR, S-AR);
+    const ox = st.x, oy = st.y, oth = st.th;
+    st.x += st.vx*DT; st.y += st.vy*DT; st.th += st.w*DT;
+    let touched = false;
+    for(let it=0; it<3; it++){
+      for(const r of RECTS){ const c = contact(st, r, 0); if(c && c[4] > 0){ pushBlock(st, c[0], c[1], c[2], c[3], c[4]); touched = true; } }
+      for(const p of OUTLINE){
+        const w = toWorld(st, p);
+        if(w[0] < 0) pushWallLocal(st, p, 1, 0, -w[0]);
+        else if(w[0] > S) pushWallLocal(st, p, -1, 0, w[0]-S);
+        if(w[1] < 0) pushWallLocal(st, p, 0, 1, -w[1]);
+        else if(w[1] > S) pushWallLocal(st, p, 0, -1, w[1]-S);
+      }
+    }
+    for(const r of RECTS){                                // block pinned: the disk yields
+      const c = contact(st, r, 0);
+      if(c && c[4] > 0.01){
+        const cs = Math.cos(st.th), sn = Math.sin(st.th), wnx = cs*c[2] - sn*c[3], wny = sn*c[2] + cs*c[3];
+        st.ax -= wnx*c[4]; st.ay -= wny*c[4];
+        const vn = st.avx*wnx + st.avy*wny; if(vn > 0){ st.avx -= vn*wnx; st.avy -= vn*wny; }
+      }
+    }
+    st.vx = (st.x-ox)/DT*DAMP; st.vy = (st.y-oy)/DT*DAMP; st.w = (st.th-oth)/DT*DAMP;
+    return touched;
+  }
+  function pushWallLocal(st, p, wnx, wny, depth){        // wall normal given in world coords
+    const c = Math.cos(st.th), s = Math.sin(st.th);
+    const nx = c*wnx + s*wny, ny = -s*wnx + c*wny;       // to local
+    pushBlock(st, p[0], p[1], nx, ny, depth);
+  }
+  function ctrlStep(st, tx, ty){ let t = false; for(let k=0; k<SUB; k++) t = substep(st, tx, ty) || t; return t; }
+  const clone = st => Object.assign({}, st);
+
+  function randomStart(r){
+    for(let tries=0; tries<200; tries++){
+      const st = {ax: 40+r()*432, ay: 40+r()*432, avx:0, avy:0, x: 110+r()*292, y: 110+r()*292, th: (r()*2-1)*Math.PI, vx:0, vy:0, w:0};
+      const l = toLocal(st, st.ax, st.ay);
+      let ok = true; for(const R of RECTS) if(l[0] > R[0]-AR-4 && l[0] < R[2]+AR+4 && l[1] > R[1]-AR-4 && l[1] < R[3]+AR+4) ok = false;
+      if(ok && coverage(st) < 0.3 && Math.hypot(st.x-GOAL.x, st.y-GOAL.y) > 120) return st;
+    }
+    return {ax:80, ay:420, avx:0, avy:0, x:150, y:330, th:-0.4, vx:0, vy:0, w:0};
+  }
+
+  /* ---- planner: CEM over sequences of disk targets, rolled out in the true physics ---- */
+  function stageCost(s){ return Math.hypot(s.x-GOAL.x, s.y-GOAL.y)/100 + 0.8*Math.abs(angDiff(s.th, GOAL.th)); }
+  function evalPlan(st0, a, Hc){
+    const s = clone(st0), traj = [[s.ax, s.ay]]; let run = 0;
+    for(let k=0; k<Hc; k++){ ctrlStep(s, a[2*k], a[2*k+1]); traj.push([s.ax, s.ay]); run += stageCost(s); }
+    let J = stageCost(s) + 0.3*run/Hc + 3*(1 - coverage(s));
+    if($('ptShape').checked) J += 0.4*Math.max(0, Math.hypot(s.ax-s.x, s.ay-s.y) - 55)/100;
+    return {J, traj, fin: {x:s.x, y:s.y, th:s.th}};
+  }
+  let plan = null, shown = null;
+  function planCEM(st){
+    const Hc = parseInt($('ptH').value, 10), NS = 64, NE = 8, IT = 3;
+    const near = coverage(st) > 0.8;                     // close to the goal: search finely
+    const m = new Float64Array(Hc*2), sg = new Float64Array(Hc*2).fill(near ? 12 : 70);
+    for(let k=0; k<Hc; k++){
+      const j = k+1;
+      if(plan && 2*j+1 < plan.length){ m[2*k] = plan[2*j]; m[2*k+1] = plan[2*j+1]; }
+      else if(plan && plan.length >= 2){ m[2*k] = plan[plan.length-2]; m[2*k+1] = plan[plan.length-1]; }
+      else { m[2*k] = st.ax; m[2*k+1] = st.ay; }
+    }
+    let best = null, all = [], el = [];
+    for(let it=0; it<IT; it++){
+      all = [];
+      for(let i=0; i<NS; i++){
+        const a = new Float64Array(Hc*2);
+        if(i === 0) a.set(m); else for(let k=0; k<Hc*2; k++) a[k] = clamp(m[k] + sg[k]*randn(), 10, S-10);
+        const r = evalPlan(st, a, Hc); r.a = a; all.push(r);
+      }
+      all.sort((p, q) => p.J - q.J); el = all.slice(0, NE);
+      if(!best || el[0].J < best.J) best = el[0];
+      for(let k=0; k<Hc*2; k++){
+        let mm = 0; for(const e of el) mm += e.a[k]; mm /= NE;
+        let v = 0; for(const e of el) v += (e.a[k]-mm)*(e.a[k]-mm); v = Math.sqrt(v/NE);
+        m[k] = mm; sg[k] = Math.max(near ? 1.5 : 6, 0.5*sg[k] + 0.5*v);
+      }
+    }
+    plan = best.a; shown = {all, el, best};
+  }
+
+  /* ---- state, loop, input ---- */
+  let st = randomStart(rand), planning = false, dragging = false, ptr = null, steps = 0, frame = 0, status = '';
+  function newStart(){ st = randomStart(rand); plan = null; shown = null; steps = 0; status = ''; setPlanning(false); }
+  function setPlanning(on){ planning = on; $('ptPlan').classList.toggle('on', on); $('ptPlan').textContent = on ? 'Stop planner' : 'Plan with CEM-MPC'; if(on){ plan = null; status = ''; } }
+
+  function toCanvas(e){ const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*S, (e.clientY-r.top)/r.height*S]; }
+  cv.addEventListener('pointerdown', e => { dragging = true; ptr = toCanvas(e); setPlanning(false); shown = null; cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+  cv.addEventListener('pointermove', e => { if(dragging) ptr = toCanvas(e); });
+  const up = () => { dragging = false; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+
+  function tick(){
+    // A tab retains its state, but should not run the planner out of sight.
+    if(document.hidden || getComputedStyle(document.body).visibility === 'hidden'
+        || (window.frameElement && window.frameElement.classList.contains('off'))){
+      requestAnimationFrame(tick);
+      return;
+    }
+    frame++;
+    if(planning){
+      if(frame % 3 === 0){
+        planCEM(st); ctrlStep(st, plan[0], plan[1]); steps++;
+        const cov = coverage(st);
+        if(cov >= 0.95){ status = `success after ${steps} steps`; setPlanning(false); }
+        else if(steps >= 300){ status = 'stopped at the 300-step limit'; setPlanning(false); }
+      }
+    } else {
+      const tx = dragging && ptr ? ptr[0] : st.ax, ty = dragging && ptr ? ptr[1] : st.ay;
+      for(let k=0; k<2; k++) substep(st, tx, ty);
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  function drawT(b, fill, stroke, dash, alpha){
+    ctx.save(); ctx.globalAlpha = alpha === undefined ? 1 : alpha; ctx.translate(b.x, b.y); ctx.rotate(b.th);
+    ctx.beginPath(); OUTLINE.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+    if(fill){ ctx.fillStyle = fill; ctx.fill(); }
+    if(stroke){ ctx.setLineDash(dash || []); ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); ctx.setLineDash([]); }
+    ctx.restore();
+  }
+  function line(pts, color, width, alpha){
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
+    pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  function draw(){
+    const C = colors();
+    ctx.clearRect(0, 0, S, S); ctx.fillStyle = C.card; ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = C.border; ctx.lineWidth = 2; ctx.strokeRect(1, 1, S-2, S-2);
+    drawT(GOAL, C.goal, null, null, .12); drawT(GOAL, null, C.goal, [8, 6], 1);
+    if(shown && $('ptSamples').checked){
+      for(const r of shown.all) line(r.traj, C.sample, 1, .25);
+      for(const r of shown.el) line(r.traj, C.elite, 1.5, .7);
+      drawT(shown.best.fin, null, C.agent, [5, 4], .9);
+      line(shown.best.traj, C.agent, 2.5, 1);
+    }
+    drawT(st, C.block, null, null, 1);
+    ctx.fillStyle = C.agent; ctx.beginPath(); ctx.arc(st.ax, st.ay, AR, 0, 7); ctx.fill();
+    if(dragging && ptr){ ctx.strokeStyle = C.agent; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(ptr[0], ptr[1], 5, 0, 7); ctx.stroke(); }
+    const cov = coverage(st);
+    const okc = cov >= 0.95;
+    $('ptRead').innerHTML = `<span>coverage <b style="color:${okc ? C.goal : C.fg}">${(cov*100).toFixed(1)}%</b>${okc ? ' · <b style="color:' + C.goal + '">success</b>' : ''}</span>` +
+      `<span>position error <b>${Math.hypot(st.x-GOAL.x, st.y-GOAL.y).toFixed(0)}</b> · angle error <b>${(Math.abs(angDiff(st.th, GOAL.th))*180/Math.PI).toFixed(0)}°</b></span>` +
+      (planning || steps ? `<span>planner steps <b>${steps}</b></span>` : '') + (status ? `<span><b>${status}</b></span>` : '');
+  }
+
+  function explore(biased){
+    const r = mulberry32(biased ? 99 : 7), gn = () => { let u = 0; while(u === 0) u = r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r()); };
+    let contactSteps = 0, total = 0, movedEp = 0; const disp = [];
+    for(let ep=0; ep<100; ep++){
+      const s = randomStart(r), x0 = s.x, y0 = s.y, th0 = s.th;
+      for(let t=0; t<100; t++){
+        let tx, ty;
+        if(biased){ tx = s.ax + 0.35*(s.x-s.ax) + 40*gn(); ty = s.ay + 0.35*(s.y-s.ay) + 40*gn(); }
+        else { tx = s.ax + 40*gn(); ty = s.ay + 40*gn(); }
+        if(ctrlStep(s, clamp(tx, 10, S-10), clamp(ty, 10, S-10))) contactSteps++;
+        total++;
+      }
+      const d = Math.hypot(s.x-x0, s.y-y0), da = Math.abs(angDiff(s.th, th0));
+      disp.push(d); if(d > 20 || da > 0.17) movedEp++;
+    }
+    disp.sort((a, b) => a-b);
+    const med = disp[50];
+    $('ptExpRead').innerHTML = `<span>${biased ? 'Contact-biased' : 'Pure random'} walk: disk touched the T in <b>${(100*contactSteps/total).toFixed(1)}%</b> of steps</span>` +
+      `<span>T moved more than 20 units or 10° in <b>${movedEp}</b> of 100 episodes</span><span>median T displacement <b>${med.toFixed(0)}</b> units</span>`;
+  }
+
+  $('ptPlan').addEventListener('click', () => { setPlanning(!planning); if(planning) steps = 0; });
+  $('ptNew').addEventListener('click', newStart);
+  $('ptH').addEventListener('input', () => { $('ptHVal').textContent = $('ptH').value + ' steps'; plan = null; });
+  $('ptH').dispatchEvent(new Event('input'));
+  $('ptExpRand').addEventListener('click', () => explore(false));
+  $('ptExpBias').addEventListener('click', () => explore(true));
+  if(/[?&]debug/.test(location.search)) window.__pt = {        // test hook, only with ?debug in the URL
+    run(n, seed){ if(seed !== undefined) rand = mulberry32(seed); st = randomStart(rand); plan = null; const covs = [];
+      for(let i=0; i<n; i++){ planCEM(st); ctrlStep(st, plan[0], plan[1]); const c = coverage(st); covs.push(c); if(c >= 0.95) break; }
+      return {steps: covs.length, final: covs[covs.length-1], best: Math.max(...covs), pos: Math.hypot(st.x-GOAL.x, st.y-GOAL.y), ang: Math.abs(angDiff(st.th, GOAL.th))*180/Math.PI}; },
+    explore, draw };
+  requestAnimationFrame(tick);
+})();
+
+/* =====================================================================
+   Diffusion sampler: probability-flow ODE with the exact score of a
+   two-mode Gaussian mixture (variance-exploding form x_s = x_0 + s*eps)
+   ===================================================================== */
+(function diffusion(){
+  const cv = $('dfCanvas'); if(!cv) return;
+  const CW = 720, CH = 480, ctx = setupCanvas(cv, CW, CH);
+  const X0 = -3, X1 = 3, Y0 = -2, Y1 = 2, S = CW/(X1-X0);
+  const MU = [[-1.3, 0.9], [1.3, 0.9]], SD = 0.22, SMAX = 10, SMIN = 0.002, N = 300;
+  const STEM = [-0.25, 0.15, 0.25, 1.3], BAR = [-0.95, 1.3, 0.95, 1.65];
+  const P = (x, y) => [(x-X0)*S, (Y1-y)*S];
+  const inRect = (x, y, r) => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];
+  const inT = (x, y) => inRect(x, y, STEM) || inRect(x, y, BAR);
+  const r0 = mulberry32(5), gn = () => { let u = 0; while(u === 0) u = r0(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r0()); };
+  const data = []; for(let i=0; i<240; i++){ const m = MU[i%2]; data.push([m[0] + SD*gn(), m[1] + SD*gn()]); }
+  let paths = [], shown = 0, anim = 0;
+
+  // exact posterior prior * exp(-g x): each component shifts by -g SD^2 in x and is reweighted by exp(-g mu_x)
+  function comps(g){
+    const w = MU.map(m => Math.exp(-g*m[0])), Z = w[0] + w[1];
+    return MU.map((m, k) => ({mx: m[0] - g*SD*SD, my: m[1], w: w[k]/Z}));
+  }
+  function score(x, y, s, C){
+    const v = SD*SD + s*s; let lw = C.map(c => Math.log(c.w) - ((x-c.mx)**2 + (y-c.my)**2)/(2*v));
+    const mx = Math.max(...lw); let Z = 0; const r = lw.map(l => { const e = Math.exp(l-mx); Z += e; return e; });
+    let gx = 0, gy = 0; C.forEach((c, k) => { gx += r[k]/Z*(c.mx-x)/v; gy += r[k]/Z*(c.my-y)/v; });
+    return [gx, gy];
+  }
+  function sample(){
+    const steps = parseInt($('dfSteps').value, 10), g = parseFloat($('dfGuide').value), C = comps(g);
+    const sig = []; for(let i=0; i<=steps; i++) sig.push(SMAX*Math.pow(SMIN/SMAX, i/steps));
+    paths = [];
+    for(let n=0; n<N; n++){
+      let x = SMAX*randn(), y = SMAX*randn(); const pth = [[x, y]];
+      for(let i=0; i<steps; i++){ const [gx, gy] = score(x, y, sig[i], C), h = (sig[i]-sig[i+1])*sig[i]; x += h*gx; y += h*gy; pth.push([x, y]); }
+      paths.push(pth);
+    }
+    shown = 0; anim++; const my = anim, total = steps;
+    const step = () => { if(my !== anim) return; shown = Math.min(total, shown + Math.max(1, Math.ceil(total/40))); draw(); if(shown < total) requestAnimationFrame(step); };
+    if(document.hidden){ shown = total; draw(); } else requestAnimationFrame(step);
+    setTimeout(() => { if(my === anim && shown < total){ shown = total; draw(); } }, 1500);   // rAF pauses in hidden tabs
+    readout(g, C);
+  }
+  function readout(g, C){
+    let L = 0, R = 0, T = 0;
+    for(const p of paths){ const [x, y] = p[p.length-1]; if(inT(x, y)) T++; else if(x < 0) L++; else R++; }
+    $('dfRead').innerHTML = paths.length ? `<span>left <b>${(100*L/N).toFixed(0)}%</b> · right <b>${(100*R/N).toFixed(0)}%</b> · inside the T <b>${(100*T/N).toFixed(0)}%</b></span><span>exact posterior mass on the left mode <b>${(100*C[0].w).toFixed(0)}%</b></span>` : '<span>press Sample</span>';
+  }
+  function draw(){
+    const Cc = colors();
+    ctx.clearRect(0, 0, CW, CH); ctx.fillStyle = Cc.card; ctx.fillRect(0, 0, CW, CH);
+    ctx.fillStyle = Cc.block;
+    for(const r of [STEM, BAR]){ const a = P(r[0], r[3]); ctx.fillRect(a[0], a[1], (r[2]-r[0])*S, (r[3]-r[1])*S); }
+    const d = P(0, -1.45); ctx.fillStyle = Cc.agent; ctx.beginPath(); ctx.arc(d[0], d[1], 14, 0, 7); ctx.fill();
+    ctx.fillStyle = Cc.elite; ctx.globalAlpha = .55;
+    for(const q of data){ const a = P(q[0], q[1]); ctx.beginPath(); ctx.arc(a[0], a[1], 2.6, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    if(paths.length){
+      const k = Math.min(shown, paths[0].length-1);
+      if($('dfTraj').checked){
+        ctx.strokeStyle = Cc.agent; ctx.lineWidth = 1; ctx.globalAlpha = .13;
+        for(const p of paths){ ctx.beginPath(); for(let i=0; i<=k; i++){ const a = P(Math.max(X0, Math.min(X1, p[i][0])), Math.max(Y0, Math.min(Y1, p[i][1]))); i ? ctx.lineTo(a[0], a[1]) : ctx.moveTo(a[0], a[1]); } ctx.stroke(); }
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = Cc.agent;
+      for(const p of paths){ const q = p[k]; const a = P(q[0], q[1]); ctx.beginPath(); ctx.arc(a[0], a[1], 3, 0, 7); ctx.fill(); }
+    }
+    const m = P(0, 0.9); ctx.strokeStyle = Cc.warn; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(m[0]-9, m[1]-9); ctx.lineTo(m[0]+9, m[1]+9); ctx.moveTo(m[0]+9, m[1]-9); ctx.lineTo(m[0]-9, m[1]+9); ctx.stroke();
+  }
+  $('dfSample').addEventListener('click', sample);
+  $('dfSteps').addEventListener('input', () => { $('dfStepsVal').textContent = $('dfSteps').value; });
+  $('dfGuide').addEventListener('input', () => { $('dfGuideVal').textContent = parseFloat($('dfGuide').value).toFixed(1); });
+  $('dfTraj').addEventListener('change', draw);
+  $('dfSteps').dispatchEvent(new Event('input')); $('dfGuide').dispatchEvent(new Event('input'));
+  redrawers.push(draw);
+  if(/[?&]debug/.test(location.search)) window.__df = {sample, get paths(){ return paths; }};
+  draw(); readout(0, comps(0));
+})();
+
+})();
+</script>
+<a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
+<style>
+#site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
+#site-home:hover,#site-home:focus-visible{color:#1d1d1f}
+#site-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #site-home{background:#26282d;color:#9a9fa8}:root:not([data-theme="light"]) #site-home:hover{color:#e8e6e1}}
+:root[data-theme="dark"] #site-home{background:#26282d;color:#9a9fa8}
+:root[data-theme="dark"] #site-home:hover{color:#e8e6e1}
+/* Older kits place the theme button at the top and open its menu downward. */
+#kit-theme-control{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#kit-theme-options{top:auto;bottom:calc(100% + 6px)}
+/* Keep both corners clear of the glossary. On phones save the width for reading. */
+@media (min-width:641px),(orientation:landscape){
+  iframe.kit-overlay,.gloss-sheet .gloss{max-width:calc(100vw - 130px - 2 * env(safe-area-inset-left,0px))}
+}
+@media (max-width:640px) and (orientation:portrait){
+  iframe.kit-overlay,.gloss-sheet .gloss{
+    --edge:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+    max-height:calc(100vh - 130px - 2 * var(--edge));
+    max-height:calc(100dvh - 130px - 2 * var(--edge))
+  }
+}
+@media print{#site-home{display:none}}
+</style>
+</body></html>

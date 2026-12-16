@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Robot learning · Evidence on imagination at test time</title>
+<meta name="description" content="Paper · Location in paper · What it shows" data-kit-preview="">
+<meta property="og:type" content="article" data-kit-preview="">
+<meta property="og:title" content="Robot learning · Evidence on imagination at test time" data-kit-preview="">
+<meta property="og:description" content="Paper · Location in paper · What it shows" data-kit-preview="">
+<meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--rb--tab-counter-evidence-5-evidence-on-whether-generating-a-future-at-test.html" data-kit-preview="">
+<meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--rb--tab-counter-evidence-5-evidence-on-whether-generating-a-future-at-test.png" data-kit-preview="">
+<meta property="og:image:alt" content="Robot learning · Evidence on imagination at test time" data-kit-preview="">
+<link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f5f66; --faint:#9a9aa0; --secondary-text:#686870;
+  --card:#ffffff; --border:#e4e1da; --code:#f3f1ec;
+  --paper-link:#2f5bd3; --accent:#2f5bd3; --accent-soft:#e9eefb;
+  --bridge:#6f42c1; --bridge-soft:#f3edfc;
+  --project:#b0501a; --project-soft:#fcf0e7;
+  --warn:#b42318; --warn-soft:#fdeeed;
+  --mixed:#e8902c; --mixed-text:#994e04;
+  --key:#1f6f4a; --key-soft:#e9f5ee;
+  --enc:#d81b22; --fwd:#25892a; --dec:#1d8fc0;
+  --font-body:"Charter","Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141518; --fg:#e8e6e1; --muted:#a6a6ad; --faint:#74747c; --secondary-text:#9999a2;
+    --card:#1c1d21; --border:#2f3137; --code:#24262b;
+    --paper-link:#86a8ff; --accent:#86a8ff; --accent-soft:#1f2842;
+    --bridge:#bb98f2; --bridge-soft:#2a2340;
+    --project:#f2a46e; --project-soft:#3a2617;
+    --warn:#ff8f86; --warn-soft:#3b1e1c;
+    --mixed:#f5b360; --mixed-text:var(--mixed);
+    --key:#74d39f; --key-soft:#16301f;
+    --enc:#ff7a7f; --fwd:#7ad37e; --dec:#6ccdf2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141518; --fg:#e8e6e1; --muted:#a6a6ad; --faint:#74747c; --secondary-text:#9999a2;
+  --card:#1c1d21; --border:#2f3137; --code:#24262b;
+  --paper-link:#86a8ff; --accent:#86a8ff; --accent-soft:#1f2842;
+  --bridge:#bb98f2; --bridge-soft:#2a2340;
+  --project:#f2a46e; --project-soft:#3a2617;
+  --warn:#ff8f86; --warn-soft:#3b1e1c;
+  --mixed:#f5b360; --mixed-text:var(--mixed);
+  --key:#74d39f; --key-soft:#16301f;
+  --enc:#ff7a7f; --fwd:#7ad37e; --dec:#6ccdf2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1250px;margin:0 auto;padding:0 24px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:calc(100vh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;padding:28px 0 16px;font-family:var(--font-ui);font-size:13.5px;line-height:1.45}
+nav.toc .ttl{font:700 18px/1.2 var(--font-body);letter-spacing:-.2px;margin:22px 0 9px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc .part,.mobile-toc .part{font-weight:600;text-transform:uppercase;color:var(--muted);font-size:10.75px;letter-spacing:.065em;margin:16px 0 6px}
+nav.toc a{display:block;padding:2px 8px;border-radius:6px;color:var(--fg)}
+nav.toc a:hover{background:var(--accent-soft);text-decoration:none}
+nav.toc ol a,.mobile-toc ol a{display:flex;align-items:baseline;position:relative;line-height:1.4;padding:4px 0;border-radius:0;color:color-mix(in srgb,var(--fg) 86%,var(--bg));font-size:13.5px;text-wrap:pretty;overflow-wrap:anywhere}
+.toc-number{flex:none;min-width:26px;padding-right:6px;font:450 11.5px/1.35 var(--font-mono);color:var(--muted)}
+.toc-number.single::before{content:"0" / ""}
+nav.toc ol a:hover,.mobile-toc ol a:hover{color:var(--doc);background:none;text-decoration:none}
+nav.toc ol a.active{font-weight:650;color:var(--doc)}
+nav.toc ol a.active .toc-number{color:inherit;font-weight:600}
+nav.toc ol a.active::before{content:"";position:absolute;top:6px;bottom:6px;left:-11px;width:2.5px;border-radius:3px;background:var(--doc)}
+.layout > nav.toc{padding-left:13px;margin-left:-13px;padding-right:3px;scrollbar-width:thin}
+nav.toc .docmark .docicon{width:46px;height:46px}
+nav.toc .docmark{gap:12px;line-height:1.32;font-size:14.5px}
+nav.toc .docmark span{text-wrap:balance}
+
+/* Definition previews */
+#term-peek{position:fixed;z-index:200;width:min(334px,calc(100vw - 26px));color:var(--fg)}
+/* Cover the ten-pixel gap so a slow pointer can pause on the way to the card. */
+#term-peek::before{content:"";position:absolute;inset: auto 0 100%;height:10px}
+#term-peek.above::before{top:100%;bottom:auto}
+#term-peek .peek-panel{overflow:auto;background:var(--card);border:1px solid var(--border);color:var(--fg);border-radius:11px;box-shadow:0 8px 32px #15191820,0 2px 4px #15191809;padding:15px 18px;font:400 16px/1.45 var(--font-body);text-wrap:pretty;overflow-wrap:anywhere}
+#term-peek a{display:block;width:fit-content;max-width:100%;color:var(--doc);text-underline-offset:3px;font:700 18px/1.2 var(--font-body);margin-bottom:5px}
+#term-peek a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+#term-peek-text{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#term-peek span{display:flex;gap:6px;align-items:center;margin-top:11px;color:var(--muted);font:500 12px/1.35 var(--font-ui)}
+#term-peek span::before{content:"";flex:none;width:14px;height:14px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
+a.gl:is(:hover,:focus-visible){color:var(--doc);text-decoration:underline;text-underline-offset:3px}
+@media print{#term-peek{display:none}}
+
+main{min-width:0;max-width:880px;padding:28px 0 120px}
+header.top{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:10px}
+header.top h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .15em;letter-spacing:-.01em}
+header.top .sub{font-size:1.1em;color:var(--muted)}
+header.top .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary-text);margin-top:10px}
+h2{font-size:1.65em;line-height:1.2;margin:2.4em 0 .3em;padding-top:.4em;border-top:1px solid var(--border)}
+h2 .pn{display:block;font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+h3{font-size:1.28em;line-height:1.25;margin:1.9em 0 .4em}
+h4{font-family:var(--font-ui);font-size:15px;margin:1.5em 0 .3em}
+p{margin:.75em 0}
+ul,ol{padding-left:1.4em}
+li{margin:.25em 0}
+.lede{font-size:1.06em;color:var(--muted)}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--code);padding:.08em .32em;border-radius:4px}
+.katex{font-size:1.1em}
+.eq{margin:.9em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;position:relative}
+.eq .katex-display{margin:0}
+.eq .katex-display > .katex{padding:0 2px}
+sub,sup{font-size:.72em}
+.box{border-radius:10px;padding:14px 18px;margin:1.3em 0;border:1px solid var(--border);background:var(--card)}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .tag{display:inline-block;font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.box.bridge{background:var(--bridge-soft);border-color:transparent}.box.bridge .tag{color:var(--bridge)}
+.box.project{background:var(--project-soft);border-color:transparent}.box.project .tag{color:var(--project)}
+.dtag{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--bridge);border:1px solid var(--bridge);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
+.box.warn{background:var(--warn-soft);border-color:transparent}.box.warn .tag{color:var(--warn)}
+.box.key{background:var(--key-soft);border-color:transparent}.box.key .tag{color:var(--key)}
+.ui{font-family:var(--font-ui);font-size:15px;line-height:1.55}
+details.more{border:1px solid var(--border);border-radius:10px;padding:8px 16px;margin:1em 0;background:var(--card)}
+details.more > summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;color:var(--fg);padding:4px 0}
+details.more > summary::marker{color:var(--accent)}
+details.more[open] > summary{margin-bottom:6px;color:var(--accent)}
+details.more .sumnote{font-weight:400;color:var(--secondary-text);font-size:12.5px;margin-left:.4em}
+.tbl{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:14px;line-height:1.45;margin:1.1em 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th,.tbl.stack td[data-h]::before{font-family:var(--font-body);font-weight:700;font-size:14px;color:var(--fg)}
+.tbl thead th{background:var(--code)}
+.tbl th a.pl{font:inherit}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;position:relative;container-type:inline-size}
+/* Dense comparison tables get their width from their contents. Short row labels
+   stay on one line, while longer phrases wrap within a readable measure. */
+.tbl.compact{width:auto;max-width:100%}
+.tbl.compact :is(th,td){padding:4px 6px}
+.tbl.compact thead th{vertical-align:bottom;line-height:1.25}
+.tbl.compact .row-label{display:inline-block;inline-size:max-content;max-inline-size:26ch;white-space:normal;overflow-wrap:anywhere}
+.tbl.compact .column-label{display:inline-block;max-inline-size:18ch;white-space:normal;text-wrap:balance}
+.tbl.compact th[scope="colgroup"]{text-align:center}
+.tbl.compact colgroup + colgroup{border-left:1px solid var(--border)}
+.tbl caption{text-align:left;max-inline-size:min(82ch,100cqi);color:var(--muted);font-size:.95em;padding-bottom:.35em}
+.tbl.ev{font-size:13.5px}
+.tbl.ev th.lab{width:9.5em}
+.tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
+.tbl.idx th.lab{width:9.5em}
+.tbl.idx td.tt{min-width:15em;width:40%}
+.tbl.idx td:not(.tt) .chip{white-space:normal}
+.tbl.views{min-width:38rem}
+.tbl.idx .ttl{display:block}
+.tbl.idx .au{display:block;color:var(--secondary-text);font-size:12.5px}
+.tbl.idx td.lk{white-space:nowrap;font-size:12.5px}
+a.pl{color:var(--paper-link);font-family:var(--font-ui);font-weight:600;font-size:.92em}
+figure{margin:1.6em 0}
+figure > svg{display:block;width:100%;height:auto}
+figcaption{font-family:var(--font-ui);font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.cite{font-family:var(--font-ui);font-size:.78em;color:var(--muted)}
+/* chips */
+.chip{display:inline-block;font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 7px;border-radius:999px;white-space:nowrap;margin:1px 2px 1px 0;text-decoration:none}
+a.chip:hover{text-decoration:none;filter:brightness(.95)}
+.chip.against,.chip.mixed{background:none;padding:0;margin-right:.3em;letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
+.chip.against{color:var(--warn)}
+.chip.mixed{color:var(--mixed-text)}
+.chip.none{color:var(--secondary-text);background:var(--code)}
+.chip.ch{color:var(--accent);background:var(--accent-soft)}
+.chip.alt{color:var(--bridge);background:var(--bridge-soft)}
+/* evidence cards */
+.paper{border:1px solid var(--border);border-radius:10px;padding:11px 16px;margin:.8em 0;background:var(--card);font-family:var(--font-ui);font-size:14.5px;line-height:1.5}
+.paper h4{margin:0 0 .3em;font-size:15px}
+.paper h4 .where{font-weight:400;color:var(--secondary-text);font-size:12.5px;margin-left:.5em}
+.paper p{margin:.3em 0}
+.cards{margin:1em 0}
+/* figure primitives (inline SVG) */
+.f-box{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+.f-hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.f-enc{fill:var(--card);stroke:var(--enc);stroke-width:1.8}
+.f-fwd{fill:var(--card);stroke:var(--fwd);stroke-width:1.8}
+.f-t{fill:var(--fg);font-family:var(--font-ui);font-size:14px}
+.f-tb{fill:var(--fg);font-family:var(--font-ui);font-size:14px;font-weight:650}
+.f-s{fill:var(--muted);font-family:var(--font-ui);font-size:12px}
+.f-m{fill:var(--fg);font-family:KaTeX_Math,var(--font-body);font-size:17px;font-style:italic}
+.f-line{stroke:var(--muted);stroke-width:1.6;fill:none}
+.f-acc{stroke:var(--accent);stroke-width:2;fill:none}
+.f-dash{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.f-badge{fill:var(--warn)}
+.f-badget{fill:var(--bg);font-family:var(--font-ui);font-size:12.5px;font-weight:700}
+.f-arrowhead{fill:var(--muted)}
+.f-arrowacc{fill:var(--accent)}
+/* evidence counts: one bar per failure mode, split into for / against / mixed */
+.count{font-family:var(--font-ui);font-size:14.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--border);padding-left:12px;margin:1em 0 1.4em}
+.count b{color:var(--fg)}
+.tbl.map :is(td,th){vertical-align:middle}
+/* Counted evidence. Each nonempty group opens one checked result and its paper links. */
+.count.verdicts{border:0;padding:0;overflow-wrap:anywhere}
+.verdicts ul{padding:0;margin:0;list-style:none}
+.verdicts li{margin:0;border-top:1px solid var(--border)}
+.verdicts li:last-child{border-bottom:1px solid var(--border)}
+.verdicts .favor{--tone:var(--key)}
+.verdicts .against{--tone:var(--warn)}
+.verdicts .mixed{--tone:var(--bridge)}
+.verdict-line{display:grid;grid-template-columns:1em 8.5em 1fr;align-items:baseline;gap:0 .4em;padding:.6em .4em;color:var(--fg)}
+.verdict-line b{color:var(--tone)}
+.verdict-line .cn{font:700 1.48em/1.15 var(--font-body);font-variant-numeric:tabular-nums;margin-right:.2em}
+.verdict-line::before{content:""}
+summary.verdict-line{cursor:pointer}
+summary.verdict-line::-webkit-details-marker{display:none}
+summary.verdict-line::before{content:"▸";color:var(--tone)}
+details[open] > .verdict-line::before{content:"▾"}
+.verdicts details[open],summary.verdict-line:hover{background:color-mix(in srgb,var(--tone) 7%,var(--bg))}
+.verdicts details p{margin:0;padding:0 1em .8em 1.8em}
+@media(max-width:560px){
+  .verdict-line{grid-template-columns:1em 1fr}
+  .verdict-line>span{grid-column:2}
+}
+.tbl.map td.n{width:15em}
+@media (max-width:560px){
+  .tbl.map td.n{width:45%}
+  .tbl.map :is(th,td){padding-inline:4px}
+  .tbl.map .ebartrack{min-width:0}
+}
+.ebarrow{display:flex;align-items:center;gap:8px}
+.ebarrow .num{width:1.6em;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ebartrack{flex:1;min-width:80px}
+.ebar{display:flex;height:11px;border-radius:2px;overflow:hidden}
+.ebar span{display:block;height:100%}
+.ebar .for{background:var(--accent)}.ebar .ag{background:var(--warn)}.ebar .mx{background:var(--mixed)}
+.legend{font-family:var(--font-ui);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px;margin:-.4em 0 1em}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .for{background:var(--accent)}.legend .ag{background:var(--warn)}.legend .mx{background:var(--mixed)}
+/* Flow figures: HTML boxes and labels over an SVG layer of arrows, laid out by figure.js from a JSON spec */
+[hidden]{display:none!important}
+.nowrap{white-space:nowrap}
+figure.map{scroll-margin-top:14px}
+/* Keep the two-column opening maps close to body type size on a small tablet. */
+figure.map:not([data-evidence]){container-type:inline-size}
+@container (width < 600px){
+  figure.map:not([data-evidence]) > .flow{max-width:460px;margin-inline:auto}
+}
+.flow .fn-b :is(.nt,.ns){text-wrap:balance}
+.map-panel{container-type:inline-size}
+.map-panel + .map-panel{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.map-heading{display:flex;align-items:baseline;gap:1em;margin:0 0 14px;font:14px/1.35 var(--font-ui);color:var(--muted)}
+.map-heading b{font-size:17px;letter-spacing:-.015em;color:var(--fg)}
+@container (max-width:639px){
+  .map-heading{font-size:13px;gap:.8em}
+  .map-heading b{font-size:16px}
+}
+.flow{position:relative;width:100%;--k:1;display:flex;flex-wrap:wrap;gap:8px}
+.flow.ready{display:block}
+.flow svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.flow:not(.ready) svg.wires,.flow:not(.ready) .fl,.flow:not(.ready) .badge{display:none}
+.flow.ready .fn{position:absolute}
+.fn{font-size:max(12px,calc(var(--k) * 16.5px))}
+.fn-b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;width:100%;height:100%;margin:0;padding:.15em .4em;font:inherit;line-height:1.16;color:var(--fg);text-align:center;cursor:pointer;background:var(--card);border:1.5px solid var(--border);border-radius:10px;-webkit-appearance:none;appearance:none;transition:box-shadow .12s ease,background-color .12s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.flow:not(.ready) .fn-b{padding:.5em .8em}
+.fn.square .fn-b{border-radius:6px}
+.fn.hl .fn-b{background:var(--accent-soft);border-color:var(--accent)}
+.fn.enc .fn-b{border-color:var(--enc);border-width:1.8px}
+.fn.fwd .fn-b{border-color:var(--fwd);border-width:1.8px}
+.fn.dec .fn-b{border-color:var(--dec);border-width:1.8px}
+/* A badge takes the place of the corner cue and links directly to its chapter. */
+.fn-b[data-card]{scroll-margin-block:12px 76px}
+.fn-b[data-card]::after{content:"+";content:"+" / "";position:absolute;right:.04em;top:-.84em;display:grid;place-items:center;width:1.15em;height:1.15em;border:1px solid var(--border);border-radius:50%;background:var(--card);font:500 .9em/1 var(--font-ui);color:var(--muted)}
+.fn-b[data-card]:has(+ .badges)::after{display:none}
+.fn-b[data-card].active::after{content:"−";content:"−" / "";color:var(--accent)}
+@media (hover:hover){.fn-b[data-card]:hover{box-shadow:0 0 0 1px var(--accent)}}
+.fn-b[data-card].active{box-shadow:0 0 0 2px var(--accent)}
+.fn-b:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.fn-b .nt{font-family:var(--font-ui);font-weight:650}
+.fn-b .ns{font-family:var(--font-ui);font-size:max(10px,.82em);color:var(--muted);line-height:1.18}
+.fn-b .nm{font-size:1em;line-height:1.24}
+figure.map[data-evidence] .fn-b[data-card]::after{display:none}
+/* The comparison figures have no chapter badges. A chevron marks the disclosure. */
+figure.map[data-evidence] .fn-b .nt{display:flex;align-items:center;gap:.48em}
+figure.map[data-evidence] .fn-b .nt::after{content:"";width:.4em;height:.4em;flex:none;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:translateY(-.1em) rotate(45deg)}
+figure.map[data-evidence] .fn-b.active .nt::after{transform:translateY(.1em) rotate(225deg)}
+.fn-b .katex{font-size:1.05em}
+.badges{position:absolute;right:-.62em;top:-.84em;display:flex;gap:max(.22em,calc(26px - 1.17em))}
+/* Leave the first line of the box clear when several badges share it. */
+.badges:has(.badge + .badge){top:-.98em}
+.badge{display:flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--warn);color:var(--bg);font-family:var(--font-ui);font-size:.78em;font-weight:700;line-height:1;text-decoration:none}
+/* Keep the small chapter discs, with separate touch targets even on a narrow phone. */
+.badges .badge{position:relative}
+.badges .badge::before{content:"";position:absolute;inset:min(0px,calc(50% - 13px))}
+.badge:hover{text-decoration:none;opacity:.85}
+.badge:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fl{position:absolute;font-family:var(--font-ui);font-size:max(11px,calc(var(--k) * 14.5px));line-height:1.25;color:var(--muted)}
+.fl.math{color:var(--fg);font-size:max(11.5px,calc(var(--k) * 15px))}
+.flow .f-line{stroke-width:1.6}
+.pcard{scroll-margin-block:14px calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 18px 10px;margin-top:14px}
+.pcard.enc{border-left-color:var(--enc)}.pcard.fwd{border-left-color:var(--fwd)}.pcard.dec{border-left-color:var(--dec)}
+.pcard:focus{outline:none}
+.pcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pcard header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pcard h4{margin:0;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.pc-close{flex:none;min-height:32px;font-family:var(--font-ui);font-size:13px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:6px;padding:2px 13px;cursor:pointer}
+.pc-close:hover{color:var(--fg)}
+.pc-close:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* Let independent formulas share a row only when each one fits. */
+.pcard .eq-pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5em 2em;margin:.9em 0}
+.pcard .eq-pair .eq{margin:0}
+.pcard p{margin:.55em 0;overflow-wrap:anywhere}
+.pcard .fails{font-family:var(--font-ui);font-size:14px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;margin-top:10px}
+@media (max-width:360px){.fn-b{gap:.12em;line-height:1.12}}
+@media (max-width:640px){
+  .pcard{padding:10px 12px 8px}
+  .pcard header{gap:8px}
+  .pcard .eq.wide{font-size:clamp(.72em,3.84vw,.95em)}
+  .pcard h4{font-size:16px}
+  .pc-close{min-height:36px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.fn-b{transition:none}}
+/* Page identity: a stripe that stays in view, a large icon, coloured chapter rules */
+body::before{content:"";position:fixed;z-index:60;left:0;right:0;top:0;height:calc(5px + env(safe-area-inset-top,0px));background:var(--doc-solid)}
+/* Leave space below the fixed stripe when a link lands on a caption or heading. */
+html:has(.layout){scroll-padding-top:calc(16px + env(safe-area-inset-top,0px))}
+h2{border-top:2px solid var(--doc)}
+h2 .pn{color:var(--doc)}
+.docicon{display:block;flex:none}
+.docmark{display:flex;align-items:center;gap:11px;margin:0 0 16px;font-family:var(--font-ui);font-size:15px;font-weight:700;line-height:1.25;color:var(--doc)}
+.docmark .docicon{width:58px;height:58px}
+/* the mark is a link to the top of the page; it keeps its own look among the links of the contents list */
+nav.toc a.docmark{display:flex;padding:0;border-radius:0;color:var(--doc);text-decoration:none}
+nav.toc a.docmark:hover{background:none}
+.hdrmark{float:left;margin:3px 16px 8px 0}
+.hdrmark .docicon{width:84px;height:84px}
+header.top,.hdrwrap{display:flow-root}
+@media (min-width:901px){.layout .hdrmark{display:none}}
+header h1{text-wrap:balance}
+header .meta time{white-space:nowrap}
+@media (max-width:900px){
+  .hdrmark .docicon{width:60px;height:60px}
+  .layout .hdrmark + .meta{display:flow-root;align-content:center;margin-top:0;min-height:66px;text-wrap:balance}
+  .layout header h1{clear:both}
+}
+/* A link to another page takes that page's colour */
+a[data-doc]{color:var(--c)}
+/* Navigation between the pages of the review */
+.sitenav{font-family:var(--font-ui);font-size:13px;display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin:0 0 14px}
+.sitenav a{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px;border:1px solid var(--border);border-radius:999px;background:var(--card)}
+.sitenav a:hover{text-decoration:none;border-color:var(--c)}
+.sitenav a.cur{background:var(--doc-solid);border-color:var(--doc-solid);color:#fff;font-weight:650}
+.sitenav .docicon{width:17px;height:17px}
+/* Census bars: the label column fits the longest label */
+.census{display:grid;grid-template-columns:max-content minmax(70px,1fr) max-content;gap:3px 10px;align-items:center;max-width:620px;margin:1em 0;font-family:var(--font-ui);font-size:13.5px;line-height:1.35}
+.census .row{display:contents}
+.census .lab{white-space:nowrap}
+.census .track{display:block;height:9px;background:var(--code);border-radius:2px;overflow:hidden}
+.census .stack{display:flex;height:100%}
+.census .fill{height:100%;border-radius:2px}
+.census .fill2{height:100%;background:var(--accent);opacity:.35}
+.census .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.census .band{grid-column:1/-1;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;margin:9px 0 1px;border-top:1px solid var(--border);padding-top:8px}
+.census .band a{color:inherit}
+.g1{background:var(--accent)}.g2{background:var(--bridge)}.g3{background:var(--faint)}.g4{background:var(--key)}
+@media (max-width:560px){.census{grid-template-columns:minmax(0,56%) minmax(44px,1fr) max-content}.census .lab{white-space:normal}}
+/* algorithm boxes, in the manner of LaTeX's algorithm package */
+.alg{margin:1.5em 0;border-top:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);font-size:.95em;line-height:1.5;overflow-x:auto}
+.alg-title{padding:.3em .1em;border-bottom:.75px solid var(--fg)}
+.alg-io{padding:.4em .1em 0}
+.alg ol{list-style:none;margin:0;padding:.3em 0 .5em;counter-reset:alg}
+.alg li{counter-increment:alg;position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.5em;margin:0;padding:.14em .1em .14em 1.9em}
+.alg li::before{content:counter(alg) ":";position:absolute;left:0;width:1.5em;text-align:right;font-size:.86em;color:var(--secondary-text)}
+.alg li.in{padding-left:3.2em}
+.alg li.in::after{content:"";position:absolute;left:2.25em;top:0;bottom:0;border-left:1px solid var(--faint);opacity:.6}
+.alg .cm{margin-left:auto;color:var(--muted);font-size:.94em}
+/* full derivations open from a card */
+details.deriv{border:1px solid var(--border);border-left:4px solid var(--bridge);border-radius:10px;padding:8px 16px;margin:1.1em 0;background:var(--card)}
+details.deriv > summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;padding:4px 0}
+details.deriv > summary::marker{color:var(--bridge)}
+details.deriv[open] > summary{margin-bottom:6px;color:var(--bridge)}
+.labels{font-family:var(--font-ui);font-size:13px;color:var(--muted);line-height:1.6;margin:.3em 0 1em}
+/* Takeaway and note boxes: the page forms of \boxit and \note in the Overleaf template */
+:root{--take:#4d4d4d;--take-soft:#fffbd1;--note:#345a8a;--note-soft:#f4f1ef}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--take:#b9b39a;--take-soft:#33301a;--note:#8fb2e6;--note-soft:#1e2530}}
+:root[data-theme="dark"]{--take:#b9b39a;--take-soft:#33301a;--note:#8fb2e6;--note-soft:#1e2530}
+.box.takeaway{background:var(--take-soft);border-color:var(--take);text-align:center}
+.box.takeaway .tag{display:block;text-align:left;color:var(--fg)}
+.box.note{background:var(--note-soft);border-color:var(--note);border-radius:0}
+.box.note .tag{color:var(--note)}
+/* An equation the reader must carry forward: <div class="eq key">. \boxed{...} inside the math also works. */
+.eq.key{border:1.2px solid var(--fg);border-radius:4px;padding:12px 14px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+/* Colours that follow the theme inside math: \htmlClass{k-fg}{...} */
+.katex .k-fg,.katex .k-fg *{color:var(--fg)!important}
+/* The sentence that states the verification pass */
+.verified{font-family:var(--font-ui);font-size:14.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--key);padding-left:12px;margin:1em 0 1.4em}
+/* Reading guide cards and tables */
+main.guide h2{font-size:1.45em;margin:2em 0 .4em;padding-top:.5em}
+main.guide section{display:block}
+ul.verified{list-style:none;padding-left:12px}
+ul.verified li{margin:.15em 0}
+main.guide h3{font-size:1.12em;margin:1.5em 0 .3em}
+main.guide .sub{font-size:1.1em;color:var(--muted)}
+main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary-text);margin-top:10px}
+main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
+.pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
+.pagecard > .docicon{width:54px;height:54px;margin-top:3px}
+.pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
+.pagecard h3 a{font-weight:700}
+.pagecard .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.pagecard p{margin:.45em 0}
+.pagecard .inside{font-family:var(--font-ui);font-size:14px;line-height:1.5;color:var(--muted)}
+table.nums{width:auto;margin:.6em 0 .7em}
+table.nums td{font-variant-numeric:tabular-nums}
+table.nums .pct{color:var(--muted);margin-left:.25em}
+.tbl.paths th[scope="row"]{min-width:7.5em}
+@media (max-width:700px){
+  main.guide h1{font-size:1.8em}
+  .pagecard{grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:14px 14px 14px 12px}
+  .pagecard > .docicon{width:40px;height:40px}
+  table.nums .pct{display:block;margin-left:0}
+  /* Keep the column headings available to assistive technology when each row becomes a card. */
+  .tbl.stack,.tbl.stack tbody{display:block;width:100%}
+  .tbl.stack caption{display:block}
+  .tbl.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tbl.stack tbody tr{display:block;padding:10px 0;border-bottom:1px solid var(--border)}
+  .tbl.stack tbody :is(th,td){display:block;border:0;padding:2px 0;min-width:0;text-align:left;overflow-wrap:break-word}
+  .tbl.stack tbody th{margin-bottom:2px}
+  .tbl.stack tbody th .row-label{max-inline-size:100%}
+  .tbl.stack colgroup{display:none}
+  .tbl.stack td[data-h]::before{content:attr(data-h) ". "}
+}
+.fn-b.plain{cursor:default}
+/* Back to top: a round button that appears once the reader scrolls down; its ring fills with reading progress */
+.totop{position:fixed;z-index:70;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--card,#fff);color:var(--fg,#1d1d1f);box-shadow:0 2px 12px rgba(0,0,0,.16);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility 0s .2s;-webkit-tap-highlight-color:transparent}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.totop svg{display:block;width:100%;height:100%;overflow:visible}
+.totop circle{fill:none;stroke-width:3}
+.totop .totop-track{stroke:var(--border,#e4e1da)}
+.totop .totop-ring{stroke:var(--totop-c,var(--doc,var(--accent,#2f5bd3)));stroke-linecap:round}
+.totop .totop-arrow{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.totop:hover .totop-arrow{stroke:var(--totop-c,var(--doc,var(--accent,#2f5bd3)))}
+.totop:focus-visible{outline:2px solid var(--totop-c,var(--doc,var(--accent,#2f5bd3)));outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
+@media print{.totop{display:none}}
+/* Keep the stacked diagram close to body text size until the wide layout fits. */
+#policy-routes{container-type:inline-size}
+@container (width < 600px){
+  #policy-routes .flow{max-width:420px;margin-inline:auto}
+}
+dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
+.spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+/* measured tag and pass/fail marks */
+.mtag{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fwd);border:1px solid var(--fwd);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
+.ok{color:var(--key);font-weight:700}.no{color:var(--warn);font-weight:700}
+.tabpanel h4{font-size:15.5px;margin:1.6em 0 .4em}
+/* index search */
+.search{font-family:var(--font-ui);font-size:15px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);width:100%;max-width:420px}
+#index-count{font-family:var(--font-ui);font-size:13px;color:var(--secondary-text);margin-left:10px}
+.mobile-toc{display:none}
+@media (max-width: 900px){
+  body{font-size:17px}
+  .layout{display:block;padding:0 16px}
+  nav.toc{display:none}
+  .mobile-toc{display:block;font-family:var(--font-ui);font-size:14px;margin:14px 0;border:1px solid var(--border);border-radius:10px;padding:8px 14px;background:var(--card)}
+  .mobile-toc summary{cursor:pointer;font-weight:600}
+  .mobile-toc ol{list-style:none;padding-left:0}
+  header.top h1{font-size:1.8em}
+  .eq{font-size:.95em}
+  .tbl.ev th.lab,.tbl.ev td.where{width:auto}
+}
+
+/* The glossary. A button at the bottom left of every page opens it over the page, beside the theme control.
+   kit/bundle.py shows the glossary page in a sheet, and a meeting page holds its own sheet
+   (assets/meeting). A term that the glossary defines is a link with a dotted underline. */
+.glossbtn{position:fixed;z-index:70;left:calc(66px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:20px;background:var(--card,#fff);color:var(--fg,#1d1d1f);border:1px solid var(--border,#e4e1da);box-shadow:0 2px 12px rgba(0,0,0,.16);font-family:var(--font-ui);font-size:13.5px;font-weight:600;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.glossbtn:hover{text-decoration:none;border-color:var(--doc)}
+.glossbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media (max-width:640px){.glossbtn{width:40px;padding:0;justify-content:center}.glossbtn span{display:none}}
+@media print{.glossbtn{display:none}}
+a.gl{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--faint);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+a.gl:hover{text-decoration-style:solid;text-decoration-color:var(--doc)}
+a.gl[data-repeat]:not(:hover,:focus-visible){text-decoration-color:color-mix(in srgb,var(--faint) 42%,transparent);text-decoration-thickness:1px}
+/* Each order has an independent Contents column beside the definitions. */
+main.gloss{max-width:none;margin:0;padding:0 24px 70px}
+body:has(>main.gloss)::before{display:none}
+.gloss-ready{position:relative;--term-accent:var(--doc,var(--accent));--rule:color-mix(in srgb,var(--fg) 13%,var(--bg));--quiet:color-mix(in srgb,var(--fg) 78%,var(--bg));--wash:color-mix(in srgb,var(--fg) 5%,var(--bg));display:flex;flex-direction:column;container-type:inline-size}
+main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dvh}
+.gloss-head{display:flex;align-items:center;gap:14px;padding:16px 22px 16px 28px;border-bottom:1px solid var(--rule);font:500 13px/1.35 var(--font-ui)}
+.gloss-head :is(h1,h2){border:0;color:var(--fg);font:700 28px/1.18 var(--font-body);margin:0;padding:0;letter-spacing:-.6px}
+.gloss-head :is(h1,h2)::before{content:"";display:inline-block;width:24px;height:24px;margin-right:11px;vertical-align:-2px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-count{color:var(--muted);white-space:nowrap}
+.gloss-head button{font:inherit;color:var(--muted);cursor:pointer;border:0;background:transparent;border-radius:7px;padding:7px 12px;white-space:nowrap}
+.gloss-mode{display:flex;margin-left:auto;border-radius:9px;padding:3px;background:var(--wash)}
+.gloss-head button:hover{color:var(--fg)}
+.gloss-head button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px #0002,0 0 0 1px #80808030}
+.gloss-browse,.gloss-close{display:none}
+.in-site .gloss-close{display:inline-flex}
+.gloss-head .gloss-close{width:36px;height:36px;padding:7px;align-items:center;justify-content:center}
+.gloss-close:hover,.gloss-browse:hover{background:var(--wash)}
+.gloss-head svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65}
+.gloss-find{display:flex;align-items:center;gap:8px;padding:0 10px;min-width:0;width:30%;max-width:300px;color:var(--muted);background:color-mix(in srgb,var(--fg) 2.3%,var(--bg));border:1px solid var(--rule);border-radius:9px}
+.gloss-find svg{flex:none;width:16px;height:16px}
+.gloss-find #gloss-filter{height:36px;min-width:0;width:100%;font:400 14px/1.3 var(--font-ui);padding:0;margin:0;outline:none;border:none;color:var(--fg);background:none}
+.gloss-ready :is(button,a,dt):focus-visible,.gloss-find:focus-within{outline:2px solid var(--quiet);outline-offset:1px}
+.gloss-body{display:flex;flex:1;min-height:0}
+.gloss-list,.gloss-index{overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gloss-index{flex:0 0 clamp(226px,26cqi,282px);border-right:1px solid var(--rule);padding:8px 23px 28px 26px;font:440 13.5px/1.38 var(--font-ui)}
+.gloss-category{padding:15px 0}
+:where(.gloss-category:not([hidden])) ~ .gloss-category{border-top:1px solid var(--rule)}
+.gloss-index a{display:block;position:relative;color:var(--quiet);padding:4px 0;text-wrap:pretty;overflow-wrap:anywhere;scroll-margin:16px 0}
+.gloss-index .gloss-category-name{font-weight:670;color:var(--fg);margin-bottom:4px;font-size:14px}
+.gloss-category .gloss-item{margin-left:14px}
+/* Fine rules and a narrow column of initials mark the alphabetic groups. */
+.gloss-alphabet{padding-top:12px}
+.gloss-cluster{display:grid;grid-template-columns:36px minmax(0,1fr);padding-block:6px}
+.gloss-cluster:not([hidden]) ~ .gloss-cluster{border-top:1px solid var(--rule)}
+.gloss-initial{font:italic 20px/1.15 var(--font-body);padding-top:2px;color:var(--muted)}
+.gloss-cluster:has([aria-current]) .gloss-initial{color:var(--fg)}
+.gloss-alphabet a{padding-block:5px}
+.gloss-index a[aria-current]{font-weight:650;color:var(--fg)}
+.gloss-index .gloss-item[aria-current]{color:var(--term-accent)}
+.gloss-index a[aria-current]::before{content:"";position:absolute;width:2px;top:6px;bottom:6px;left:-12px;background:currentColor;border-radius:2px}
+@media (hover:hover){.gloss-index a:hover,.gloss .term dt:hover{text-decoration:underline;text-decoration-color:var(--faint);text-decoration-thickness:1px;text-underline-offset:3px;color:var(--fg)}}
+.gloss-list{--gutter:clamp(12px,2.1cqi,24px);flex:1;min-width:0;padding:0 var(--gutter);overflow-wrap:anywhere;outline-offset:-2px}
+.gloss-topics,.gloss-letters{max-width:812px;margin:0 auto;padding-bottom:32px}
+.gloss-ready :is(.gloss-jump,.gloss-intro){display:none}
+.gloss .grp{padding-top:26px}
+.gloss .grp h2,.gloss-letter h2{margin:0 var(--gutter) 10px;padding:0;border:0;font:700 26px/1.2 var(--font-body);letter-spacing:-.45px;color:var(--fg)}
+.gloss .grp h2 small{display:block;font:400 13px/1.45 var(--font-ui);letter-spacing:0;color:var(--muted);margin-top:4px}
+.gloss .gloss-letter{display:grid;grid-template-columns:58px minmax(0,1fr);padding-top:12px}
+.gloss-letter h2{font:italic 26px/1.25 var(--font-body);margin:17px 0 0;color:var(--muted);text-align:center}
+.gloss-letters{padding-top:5px}
+.gloss-letter:not([hidden]) ~ .gloss-letter{margin-top:10px;border-top:1px solid var(--rule)}
+/* When both panes are visible, let the index carry the initials. */
+@container (min-width:701px){
+  .gloss-letters{padding-top:12px}
+  .gloss .gloss-letter{display:block;padding:0}
+  .gloss-letter h2{display:none}
+  .gloss .gloss-letter:not([hidden]) ~ .gloss-letter{margin-top:0;border:0}
+}
+.gloss dl.terms{margin:0}
+.gloss .term{position:relative;margin:0;padding:20px var(--gutter);border-radius:12px}
+:root:not(.ed-on) .gloss .term{cursor:pointer}
+@container (min-width:701px){
+  .gloss-letter:not([hidden]) ~ .gloss-letter .term:first-child::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);border-top:1px solid var(--rule)}
+}
+.gloss .term + .term::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);border-top:1px solid var(--rule)}
+.gloss .term.hit{background:color-mix(in srgb,var(--term-accent) 10.5%,var(--card))}
+.gloss .term.hit::before,.gloss .term.hit + .term::before{display:none}
+.gloss .term dt{font:700 20px/1.35 var(--font-body);width:fit-content;max-width:100%}
+.gloss .term dt small{font:400 13px/1.4 var(--font-ui);color:var(--muted);margin-left:6px}
+.gloss .term dd{margin:5px 0 0;font:400 17.5px/1.53 var(--font-body);grid-column:1/-1;min-width:0}
+/* The number shares the title row. A long name wraps without narrowing the definition. */
+.gloss .term:has(> .gloss-mentions):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
+.gloss-mentions{position:relative;min-width:36px;appearance:none;border:0;background:none;padding:0;cursor:pointer;text-align:right;color:var(--muted);font:italic 400 17px/27px var(--font-body);font-variant-numeric:tabular-nums}
+.gloss-mentions::before{content:"";position:absolute;inset:-8px -5px}
+.gloss-mentions:is(:hover,[aria-expanded=true]){color:var(--term-accent)}
+.gloss-breakdown{position:absolute;z-index:20;width:min(263px,calc(100% - 16px));overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:13px 15px;border-radius:11px;border:1px solid var(--rule);box-shadow:0 6px 22px light-dark(#141b3230,#0006);background:var(--card);color:var(--fg);font:425 12.5px/1.36 var(--font-ui);font-variant-numeric:tabular-nums}
+.gloss-breakdown strong{display:block;font-size:13px;font-weight:600;padding-bottom:8px;margin-bottom:7px;border-bottom:1px solid var(--rule)}
+.gloss-breakdown-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:9px;padding:3px 0}
+.gloss-breakdown-dot{width:7px;height:7px;border-radius:50%}
+.gloss-breakdown-value{font-weight:550}
+.gloss .term dd p{margin:.45em 0 0}
+.gloss .term dd .more{font:450 12.5px/1.5 var(--font-ui);margin:10px 0 0;color:var(--muted)}
+.gloss .term .more a{text-underline-offset:3px}
+#gloss-none{color:var(--muted);text-align:center;margin:2em 0}
+:root:not(.in-site) main.gloss-ready{height:calc(100dvh - 66px)}
+@container (max-width:820px){
+  .gloss-count{display:none}
+  .gloss-head{padding:12px 14px;gap:10px}
+  .gloss-head :is(h1,h2){font-size:24px}
+}
+@container (max-width:700px){
+  .gloss-browse{display:block}
+  .gloss-body:not(.browsing) .gloss-index,.gloss-body.browsing .gloss-list{display:none}
+  .gloss-body .gloss-index{flex:1;border:0;padding:0 24px 30px;font-size:14.5px}
+  .gloss-index a{padding-block:8px}
+  .gloss-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding:10px 12px}
+  .gloss-head :is(h1,h2)::before{display:none}
+  .gloss-head :is(h1,h2){font-size:22px}
+  .gloss-head .gloss-close{padding:4px;width:30px;height:34px}
+  .gloss-mode button{padding:6px 10px}
+  .gloss-head .gloss-browse{grid-area:2/1/3/2;width:max-content;color:var(--fg);padding-left:4px}
+  .gloss-browse::before{content:"";display:inline-block;width:11px;height:1px;vertical-align:4px;margin-right:7px;background:currentColor;box-shadow:0 -4px,0 4px}
+  .gloss-browse[aria-expanded=true]::before{width:7px;height:7px;transform:rotate(45deg);background:none;box-shadow:none;border:solid currentColor;border-width:0 0 1.5px 1.5px;vertical-align:1px}
+  .gloss-find{grid-area:2/1/3/-1;width:auto;max-width:none;margin-left:95px}
+  .gloss-find #gloss-filter{height:32px;font-size:16px}
+  .gloss .gloss-letter{grid-template-columns:32px minmax(0,1fr)}
+  .gloss .grp h2,.gloss-letter h2{font-size:23px}
+  .gloss .term{padding-block:16px}
+  .gloss .term dd{font-size:17px}
+}
+@container (max-width:330px){
+  .gloss-head{gap:5px;padding-inline:8px}
+  .gloss-mode button{padding-inline:7px}
+  .gloss-head :is(h1,h2){font-size:20px}
+}
+/* Leave space for a definition when the editor and keyboard shorten the sheet. */
+@media (max-height:235px){
+  @container (min-width:380px) and (max-width:700px){
+    .gloss-head{display:flex;padding-block:6px}
+    .gloss-head :is(h1,h2){display:none}
+    .gloss-find{flex:1;margin:0}
+    .gloss-mode button{padding-inline:7px}
+    .gloss-head .gloss-browse{padding-inline:4px}
+  }
+}
+@media print{
+  main.gloss-ready,:root:not(.in-site) main.gloss-ready{height:auto}
+  .gloss-list{overflow:visible}
+  .gloss-head,.gloss-index,.gloss-breakdown{display:none}
+}
+
+/* A comparison table across papers (references/style.md): results aligned under grouped column heads, one row
+   per paper and setting. <colgroup span="2"> marks each group, and its head is <th colspan="2" scope="colgroup">.
+   The location under a paper's label is <small class="where">, and the note under the table <p class="tblnote">.
+   On a phone the table scrolls sideways in its .tblwrap, or stacks with class "stack". */
+.tbl.cmp:not(.stack){min-width:40rem}
+.tbl.cmp colgroup + colgroup{border-left:1px solid var(--border)}
+.tbl.cmp th[scope="colgroup"]{text-align:center;color:var(--fg)}
+.tbl.cmp small.where{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.tblnote{font-family:var(--font-ui);font-size:13px;line-height:1.5;color:var(--muted);margin:.5em 0 1.2em}
+
+/* Publication notes at the end of a tab. The native summary is also its keyboard control. */
+details.production-notes{margin:2em 0 0;border:1px solid var(--border);border-radius:8px;padding:.55em .85em;background:var(--card)}
+details.production-notes > summary{display:list-item;cursor:pointer;color:var(--muted);font:600 14px/1.5 var(--font-ui)}
+details.production-notes > summary:focus-visible{outline:2px solid var(--doc,var(--accent));outline-offset:3px}
+details.production-notes[open] > summary{color:var(--fg);margin-bottom:.7em}
+details.production-notes > :last-child{margin-bottom:0}
+
+/* In-text references to another page use the destination's palette and T-Gate's raised arrow. */
+a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-light,var(--c))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
+}
+:root[data-theme="dark"] a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
+a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-left:.12em;vertical-align:.28em}
+
+/* Room for the fixed Home button where the centered layout meets the left edge. */
+@media (min-width:901px) and (max-width:1330px){
+  .layout > nav.toc{top:calc(64px + env(safe-area-inset-top,0px));padding-top:0;max-height:calc(100vh - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:900px){
+  html:has(.layout){scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+  .layout > main > .sitenav,.layout > main > header > .sitenav{margin-left:calc(48px + env(safe-area-inset-left,0px))}
+}
+
+/* Copy a link in the margin. Keep a continuous hit area from the label to
+   the icon, without putting controls inside a link, caption or summary. */
+button.kit-copy-link{
+  position:absolute;z-index:5;transform:translate(-100%,-50%);box-sizing:border-box;
+  width:38px;height:36px;display:grid;place-items:center;padding:0;margin:0;
+  color:var(--doc,var(--accent));border:0;border-radius:8px;background:none;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .13s
+}
+.kit-copy-link svg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button.kit-copy-link:is(.near,.arrived,.copied,:hover,:focus-visible,[aria-expanded=true]){opacity:1}
+button.kit-copy-link:is(:hover,:focus-visible,.copied,[aria-expanded=true]){background:color-mix(in srgb,currentColor 10%,transparent)}
+button.kit-copy-link:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.kit-link-options{
+  position:fixed;z-index:501;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;
+  padding:5px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 20px #15191829
+}
+.kit-link-options button{
+  display:block;width:100%;min-height:44px;padding:9px 13px;cursor:pointer;touch-action:manipulation;
+  text-align:left;color:var(--fg);font:600 14px/1.35 var(--font-ui);background:none;border:0;border-radius:8px
+}
+.kit-link-options small{display:block;color:var(--muted);font:400 12px/1.4 var(--font-ui);margin-top:2px}
+.kit-link-options button:is(:hover,:focus-visible){background:var(--accent-soft)}
+.kit-link-options button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.kit-link-status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:9px;font:550 13px/1.4 var(--font-ui)}
+.kit-link-status:empty{display:none}
+.kit-number{color:var(--fg);font-weight:650}
+figure:is(.map,.ga) .kit-number,figure.map figcaption b.fn{color:var(--doc,var(--accent))}
+/* Keep the full caption beside its button as a wide table scrolls underneath. */
+.tblwrap:has(> table > caption.kit-link-label){container-type:inline-size}
+.tblwrap > table > caption.kit-link-label{position:sticky;left:0;max-width:100cqi}
+table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);padding-bottom:.55em;color:var(--muted);text-wrap:pretty}
+.tbl caption .fn{color:var(--fg)}
+.kit-wash{position:absolute;pointer-events:none;z-index:4;opacity:.16;border-radius:4px;animation:kit-fade 2.35s ease-out forwards}
+@keyframes kit-fade{0%,33%{opacity:.16}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .kit-wash{animation:none}
+  button.kit-copy-link{transition:none}
+  html{scroll-behavior:auto}
+}
+@media(hover:none),(pointer:coarse){
+  button.kit-copy-link{opacity:.7;height:44px;width:42px}
+  .kit-link-status{bottom:74px}
+}
+/* Reserve a tap target beside the caption, never squeeze the diagram itself. */
+@media(max-width:900px){
+  .kit-link-label{padding-inline-start:28px}
+  .layout main :is(.box,.pcard,.paper,details,.question) .kit-link-label{padding-inline-start:16px}
+  .layout main :is(summary,caption,.alg-title,.eq).kit-link-label{padding-inline-start:30px}
+}
+:is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
+.gloss .kit-copy-link{color:var(--term-accent)}
+@media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+</style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-rb);--doc-solid:#c2342c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style>/* An excerpt can open on its own or in a narrow document frame. */
+html.embedded #site-home{display:none}
+body{background:var(--card);font-size:17px}
+main.excerpt{padding:16px 20px 12px;max-width:940px;line-height:1.5;margin:auto;overflow-wrap:anywhere}
+.excerpt .origin,.excerpt .original{font:600 13px/1.5 var(--font-ui)}
+.excerpt .origin{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.excerpt h1{font:700 clamp(21px,3.25vw,26px)/1.18 var(--font-body);margin:5px 0 10px;letter-spacing:-.02em}
+.excerpt .original{display:inline-block;margin:12px 0 4px}
+.excerpt figure,.excerpt .tblwrap,.excerpt p{margin-block:8px}
+.excerpt .tblwrap{max-width:100%;overflow-x:auto}
+.excerpt figure{max-width:100%;margin-inline:0}
+.excerpt img,.excerpt video{max-width:100%;height:auto}
+.excerpt .lede{font-size:inherit}
+.excerpt caption,.excerpt figcaption{font-size:13px}
+.excerpt .tblwrap table{width:100%}
+@media(max-width:1060px){
+  html:not(.embedded) main.excerpt{padding-top:calc(68px + env(safe-area-inset-top,0px))}
+  html:not(.embedded) #site-home{position:absolute}
+}
+@media(max-width:550px){main.excerpt{padding-inline:11px}}
+.excerpt .tblwrap{container-type:inline-size}
+.excerpt table caption{position:sticky;left:0;max-width:100cqi;text-align:left;font:400 13px/1.5 var(--font-ui);color:var(--muted)}
+</style>
+<script>
+if(self!==top) document.documentElement.classList.add("embedded");
+try{
+  const theme=localStorage.getItem("html-maker.theme");
+  if(theme==="dark" || theme==="light") document.documentElement.dataset.theme=theme;
+}catch{}
+</script></head>
+<body><main class="excerpt">
+<div class="origin">Robot learning · Table</div>
+<h1>Evidence on imagination at test time</h1>
+<div class="tblwrap"><table class="tbl ev stack" id="tab-counter-evidence-5-evidence-on-whether-generating-a-future-at-test" data-outline-title="Evidence on imagination at test time"><caption>Evidence on whether generating a future at test time helps a robot act beyond what it learns from predicting that future during training.</caption><thead><tr><th scope="col">Paper</th><th scope="col">Location in paper</th><th scope="col">What it shows</th></tr></thead><tbody>
+<tr><th scope="row" class="lab"><a class="pl" data-label="ATM" href="https://arxiv.org/abs/2401.00025" title="Any-point Trajectory Modeling for Policy Learning — Chuan Wen et al., 28 Dec 2023" target="_blank" rel="noopener">ATM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2401.00025v3#S5.SS3" target="_blank" rel="noopener">Sec. V-C</a>, <a href="https://arxiv.org/pdf/2401.00025v3#page=9" target="_blank" rel="noopener">Fig. 10</a></td><td data-h="What it shows">Simulation, LIBERO, the same architecture and data. The authors retrain the policy for each length of the predicted point tracks it is conditioned on (values only in Fig. 10). Track length 0, which reduces ATM to the behavior cloning baseline, and short tracks lower success sharply, and 16 steps is best on average. Longer tracks (32, 64) lower success on LIBERO-Long and LIBERO-Goal. The paper attributes this to longer predictions, which are noisier and less relevant for short-horizon subgoals. Track length 0 also removes the benefit of pretraining the track model. The paper's second account of the same ablation tests only 4, 8 and 16 steps. It says longer tracks generally do better, except on LIBERO-Object, where 8 steps is best.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Best-of-N-WAM" href="https://arxiv.org/abs/2610.37196" title="How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop — Haojia Gao et al., 27 Oct 2026" target="_blank" rel="noopener">Best-of-N-WAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.37196v1#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>, <a href="https://arxiv.org/html/2610.37196v1#S5.F4" target="_blank" rel="noopener">Fig. 4</a>; <a href="https://arxiv.org/html/2610.37196v1#A1" target="_blank" rel="noopener">App. A</a>, <a href="https://arxiv.org/html/2610.37196v1#A1.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2610.37196v1#S5.SS4" target="_blank" rel="noopener">Sec. 5.4</a>; <a href="https://arxiv.org/html/2610.37196v1#A7" target="_blank" rel="noopener">App. G</a></td><td data-h="What it shows">Simulation, Cosmos Policy on TurnOnStove and LIBERO-Plus. The policy picks the best of N perturbed action candidates. <span class="chip mixed">Mixed</span> a linear probe of the imagined future ranks the candidates (rho +0.31 and +0.37 on TurnOnStove, 0.26/0.20 on LIBERO-Plus). It does so with no detectable loss against the same probe applied to the real future (paired difference +0.04, inside the pre-registered ±0.15 band). For Streaming-WAM the probe reaches rho 0.16 on 192 new states. These are rankings, not control tests. In nested cross-validation within tasks, a ranker that uses only the current state and the commanded direction gains +1.9 points, against +2.5 for the full model. With whole tasks held out, the full model (+0.005), the imagined-future ranker (+0.004) and the state-by-direction ranker (+0.007) cannot be separated. The folds and pipeline are the same, and one ingredient changes at a time.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="CompactWAM" href="https://arxiv.org/abs/2611.33799" title="Dynamic Forcing: Learning Action-Grounded Sparse Dynamic Representations with Dense Future Guidance for World Action Models — Ziqiang Li et al., 25 Nov 2026" target="_blank" rel="noopener">CompactWAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.33799v1#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2611.33799v1#S4.T4" target="_blank" rel="noopener">Tab. 4</a>, <a href="https://arxiv.org/html/2611.33799v1#S4.T5" target="_blank" rel="noopener">Tab. 5</a></td><td data-h="What it shows">Simulation, the same trained checkpoint, no retraining. Removing the compact dynamic tokens at inference (Current-Only) gives 22.1% on LIBERO and 5.7% on LIBERO-Plus, against 98.4% and 77.9% with the tokens. On RoboTwin 2.0 clean/randomized it gives 3.1/0.4% against 82.8/23.2%. The paper interprets this as reliance on the learned dynamic context, but the authors remove the tokens from a policy trained with them. <span class="chip against">Against</span> the sparse pathway (36 compact tokens, no dense modeling of the future) gets 98.4/77.9% on LIBERO/LIBERO-Plus, against 98.9/79.4% for the pathway with a dense future. On RoboTwin 2.0 clean/randomized it gets 82.8/23.2% against 84.6/21.3% (separate action experts). Guidance from the dense future, used only in training, raises the sparse expert at a fixed budget of 36 tokens on LIBERO-Plus. The sparse expert scores 63.5% with gradients blocked to the backbone, 70.0% with action gradients, 76.3% with functional guidance, 75.2% with distribution matching, and 77.9% with both (LIBERO 96.7-98.5%).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Cosmos-Policy" href="https://arxiv.org/abs/2601.16163" title="Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning — Moo Jin Kim et al., 22 Jan 2026" target="_blank" rel="noopener">Cosmos-Policy</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2601.16163v1#A1.SS4.SSS1" target="_blank" rel="noopener">App. A.4.1</a>, <a href="https://arxiv.org/html/2601.16163v1#A1.T5" target="_blank" rel="noopener">Tab. 5</a>; <a href="https://arxiv.org/html/2601.16163v1#A1.T4" target="_blank" rel="noopener">Tab. 4</a>; <a href="https://arxiv.org/html/2601.16163v1#A1.SS3.SSS1" target="_blank" rel="noopener">App. A.3.1</a></td><td data-h="What it shows">Simulation, RoboCasa (3600 trials) and LIBERO, the same hyperparameters and compute. <span class="chip mixed">Mixed</span> a policy trained to predict only actions reaches 44.4% on RoboCasa, against 62.5-67.1% when it also predicts the future state. On LIBERO, removing the auxiliary targets gives 97.0 against 98.5. The paper concludes that training the policy to also predict the future state is crucial. When Cosmos Policy serves as a direct policy, it discards the predicted future at test time. But it still generates future-state latents in parallel with the actions before discarding them. So the test does not separate the training objective from generation at test time.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Decision-Diffuser" href="https://arxiv.org/abs/2211.15657" title="Is Conditional Generative Modeling all you need for Decision-Making? — Anurag Ajay et al., 28 Nov 2022" target="_blank" rel="noopener">Decision-Diffuser</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2211.15657v4#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2211.15657v4#S4.T2" target="_blank" rel="noopener">Tab. 2</a></td><td data-h="What it shows">Simulation, three D4RL Hopper datasets, the same data. Decision Diffuser diffuses future states and acts through an inverse dynamics model. It scores 111.8, 79.3 and 100, against 105.6, 54.1 and 66.5 for CondMLPDiffuser, a return-conditioned diffusion over the current action only. What the two models generate differs (a trajectory of future states against one action). So the row tests future prediction and the change of output together.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Evo-World" href="https://arxiv.org/abs/2610.12936" title="Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision — Zile Zhong et al., 9 Oct 2026" target="_blank" rel="noopener">Evo-World</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.12936v1#S5.SS1" target="_blank" rel="noopener">Sec. 5.1</a>, <a href="https://arxiv.org/html/2610.12936v1#S5.T3" target="_blank" rel="noopener">Tab. 3</a> (A); <a href="https://arxiv.org/html/2610.12936v1#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2610.12936v1#S5.T3" target="_blank" rel="noopener">Tab. 3</a> (B); <a href="https://arxiv.org/html/2610.12936v1#A2" target="_blank" rel="noopener">App. B</a>, <a href="https://arxiv.org/html/2610.12936v1#A2.T2" target="_blank" rel="noopener">Tab. A2</a>; <a href="https://arxiv.org/html/2610.12936v1#A4" target="_blank" rel="noopener">App. D</a>, <a href="https://arxiv.org/html/2610.12936v1#A4.T3" target="_blank" rel="noopener">Tab. A3</a></td><td data-h="What it shows">Simulation, average over the tiers of Meta-World MT50, the same compute. The policy predicts an encoding of the future. With no prediction it scores 80.6%. Predicting a DINOv2 encoding of the future RGB frame gives 84.3%, and predicting an encoding of the optical-flow rendering gives 91.1%. The paper attributes the gain to the motion target, which suppresses static appearance. With FiLM conditioning, the current plus the predicted motion representation gives 91.1%, against 83.7% for the current representation only, 85.5% for the predicted one only and 81.0% for noise. Under supervision with future frames the scores are 84.3% against 81.7% for the current representation only. The authors train each variant separately, so the trained representation also differs. <span class="chip mixed">Mixed</span> a linear probe with no control test decodes the future displacement of the end effector from frozen representations. Decoding is better from the current than from the predicted representation (R2 0.661 against 0.508 for optical flow, 0.497 against 0.421 for the future frame).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Fast-WAM" href="https://arxiv.org/abs/2603.16666" title="Fast-WAM: Do World Action Models Need Test-time Future Imagination? — Tianyuan Yuan et al., 17 Mar 2026" target="_blank" rel="noopener">Fast-WAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2603.16666v2#S4.SS3.SSS2" target="_blank" rel="noopener">Sec. 4.3.2</a>-<a href="https://arxiv.org/html/2603.16666v2#S4.SS3.SSS3" target="_blank" rel="noopener">4.3.3</a>, <a href="https://arxiv.org/html/2603.16666v2#S4.T1" target="_blank" rel="noopener">Tabs. 1</a>-<a href="https://arxiv.org/html/2603.16666v2#S4.T2" target="_blank" rel="noopener">2</a>, <a href="https://arxiv.org/html/2603.16666v2#S4.F4" target="_blank" rel="noopener">Fig. 4</a>; <a href="https://arxiv.org/html/2603.16666v2#A1.SS1" target="_blank" rel="noopener">App. A.1</a>, <a href="https://arxiv.org/html/2603.16666v2#A1.T3" target="_blank" rel="noopener">Tab. 3</a></td><td data-h="What it shows"><span class="chip against">Against</span> Fast-WAM generates no future at test time. The authors compare it with variants that imagine the future and then execute, with backbone, tokenization and recipe kept as aligned as possible. On simulated RoboTwin Fast-WAM scores 91.8, against 90.6 (Joint) and 91.3 (IDM). On LIBERO it scores 97.6 against 98.5 and 98.0. On real towel folding the three are comparable: IDM has the highest success and Fast-WAM the shortest completion time. Per task the variants swing both ways (Press Stapler clean 90 against 52/50, Move Stapler Pad clean 77 against 85/89). Removing only the video co-training loss, with the same architecture and inference, lowers RoboTwin from 91.8 to 83.8 and LIBERO from 97.6 to 93.5, and real towel folding falls to 10% success. So the training objective helps and generation at test time does not. The paper concludes that the main value of video prediction lies in shaping representations during training.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="FLARE" href="https://arxiv.org/abs/2505.15659" title="FLARE: Robot Learning with Implicit World Modeling — Ruijie Zheng et al., 21 May 2025" target="_blank" rel="noopener">FLARE</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2505.15659v1#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2505.15659v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2505.15659v1#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/html/2505.15659v1#S4.T2" target="_blank" rel="noopener">Tab. 2</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, the same architecture and data with and without the future-alignment loss, and no future frames generated at test time. At 80k steps FLARE reaches 70.1% against 61.9% for the policy alone on RoboCasa, and 55.0% against 44.0% on GR1. The policy alone at 160k steps reaches 44.1% on GR1, so the paper says the gain does not come from more training steps. The alignment target matters on GR1: no FLARE loss gives 43.9%, SigLIP2 tokens 49.6%, average-pooled SigLIP2 50.9%, and an action-aware embedding 55.0%. A future-prediction objective helps with no generation at test time, which supports the representation interpretation.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Flex-pi" href="https://arxiv.org/abs/2608.10860" title="Flex-$π$: A Multi-Stream World-Action Model with Compute Flexibility — Ge Yan et al., 11 Aug 2026" target="_blank" rel="noopener">Flex-pi</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2608.10860v3#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a>, <a href="https://arxiv.org/html/2608.10860v3#S4.F11" target="_blank" rel="noopener">Figs. 11</a>-<a href="https://arxiv.org/html/2608.10860v3#S4.F12" target="_blank" rel="noopener">12</a>; <a href="https://arxiv.org/html/2608.10860v3#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>; <a href="https://arxiv.org/html/2608.10860v3#A7.SS1" target="_blank" rel="noopener">App. G.1</a>, <a href="https://arxiv.org/html/2608.10860v3#A7.F15" target="_blank" rel="noopener">Fig. 15</a>; <a href="https://arxiv.org/html/2608.10860v3#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/html/2608.10860v3#S4.T1" target="_blank" rel="noopener">Tabs. 1</a>-<a href="https://arxiv.org/html/2608.10860v3#S4.T2" target="_blank" rel="noopener">2</a>; <a href="https://arxiv.org/html/2608.10860v3#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2608.10860v3#S4.F9" target="_blank" rel="noopener">Fig. 9</a>(a); <a href="https://arxiv.org/html/2608.10860v3#A7.SS2" target="_blank" rel="noopener">App. G.2</a></td><td data-h="What it shows">The checkpoint is the same, and only the streams generated at inference change. On five simulated RoboTwin tasks with 50 demonstrations and RGB-only input, action-only generation scores 40.2% (about 60 ms). Adding video gives 60.4%, and all streams give 63.8% (about 193 ms). On the real YAM robot, joint generation raises success by 13% on average over action-only generation, and task completion by a further 6.5%. <span class="chip against">Against</span> with full data the two modes tie: 94.6% in both on RoboTwin (50 tasks), 88.6% in both on LIBERO-Plus, and 98.4 against 98.5 on LIBERO. Under real out-of-distribution shift, task completion drops by 4.7 points (joint) and 4.1 (action-only). The paper attributes the robustness to the representation learned in training. Training without cross-modality forcing, with the same streams observed, lowers success by 21%. <span class="chip mixed">Mixed</span> adding DINO and pointmap streams raises success by 6.8% and a further 20%, but these streams change both the inputs and the prediction targets. Withholding the depth input at deployment costs nothing measurable on Put Plate on Rack.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="FLIP" href="https://arxiv.org/abs/2412.08261" title="FLIP: Flow-Centric Generative Planning as General-Purpose Manipulation World Model — Chongkai Gao et al., 11 Dec 2024" target="_blank" rel="noopener">FLIP</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2412.08261v2#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>, <a href="https://arxiv.org/html/2412.08261v2#S5.F6.fig1" target="_blank" rel="noopener">Fig. 5</a></td><td data-h="What it shows">Simulation, LIBERO-LONG, 10 action-labeled demonstrations per task. Policies conditioned on FLIP's generated flow plans, video plans or both reach higher success than Diffusion Policy and ATM-DP. The policy conditioned on both flow and video has the best mean (values only in the figure). The paper says dense flow and high-quality future videos are better conditions than sparse flow. The paper states nothing as held equal between FLIP's policies and the baselines.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Gen2Act" href="https://arxiv.org/abs/2409.16283" title="Gen2Act: Human Video Generation in Novel Scenarios enables Generalizable Robot Manipulation — Homanga Bharadhwaj et al., 24 Sep 2024" target="_blank" rel="noopener">Gen2Act</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2409.16283v1#S4.SS3" target="_blank" rel="noopener">Sec. IV-C</a>, <a href="https://arxiv.org/html/2409.16283v1#S4.SS5" target="_blank" rel="noopener">IV-E</a>, <a href="https://arxiv.org/html/2409.16283v1#S4.T1" target="_blank" rel="noopener">Tab. I</a></td><td data-h="What it shows">Real robot, average over four levels of generalization, the same data. The policy conditioned on the full generated human video reaches 60%. RT1-GC, conditioned only on the last frame of the generated video (a goal image), reaches 26% (object type 58 against 5, motion type 30 against 0). RT1-GC uses the RT1 architecture, so the architecture also differs. The paper says generating human video, combined with predicting tracks, helps on unseen tasks.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="GlanceWAM" href="https://arxiv.org/abs/2608.23927" title="GlanceWAM: Sparse Test-Time Imagination for World-Action Models — Linhan Wang et al., 25 Aug 2026" target="_blank" rel="noopener">GlanceWAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2608.23927v3#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, Tab. 3a, <a href="https://arxiv.org/html/2608.23927v3#S4.F7.fig2" target="_blank" rel="noopener">Fig. 7</a>; <a href="https://arxiv.org/html/2608.23927v3#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2608.23927v3#S4.F5" target="_blank" rel="noopener">Fig. 5</a>; <a href="https://arxiv.org/html/2608.23927v3#A4" target="_blank" rel="noopener">App. D</a></td><td data-h="What it shows">Simulation, RoboCasa kitchen, 24 tasks in held-out scenes, 50 demonstrations per task, the same architecture, data and compute. Conditioning on a lookahead reaches 71.5% (single-layer) and 72.2% (multi-layer). Video-action co-training without lookahead reaches 64.4% and plateaus near 64% at 60k steps. On the same checkpoint, zeroing all lookahead tokens at evaluation drops success from 71.5% to 61.6%, and pinning the lookahead offset to one frame gives 61.8%. Success rises from 66.3% with a 1.4 s lookahead to 71.6% at 3.0 s. On a real IMETA Y1, with 5 tasks, 50 trials each and the same 50 demonstrations per task, GlanceWAM reaches 79.2%. pi0.5 reaches 69.6%, and Fast-WAM, which models video only at training time, 48.0%. Backbones, sizes and pretraining differ, and GlanceWAM trails pi0.5 on pick and place (58% against 72%).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="GR-1" href="https://arxiv.org/abs/2312.13139" title="Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation — Hongtao Wu et al., 20 Dec 2023" target="_blank" rel="noopener">GR-1</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2312.13139v2#A1.SS4" target="_blank" rel="noopener">App. A.4</a>, <a href="https://arxiv.org/html/2312.13139v2#A1.T4" target="_blank" rel="noopener">Tabs. 4</a>-<a href="https://arxiv.org/html/2312.13139v2#A1.T5" target="_blank" rel="noopener">5</a>, <a href="https://arxiv.org/html/2312.13139v2#A1.F7" target="_blank" rel="noopener">Fig. 7</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> without pre-training, adding the objective of predicting the future frame raises the average length on simulated CALVIN from 3.33 to 3.82 (ABCD-&gt;D), from 2.40 to 2.65 (ABC-&gt;D) and from 1.04 to 1.52 (10% data). But this variant has lower real-robot pick-and-place success than the variant with neither pre-training nor video prediction (values only in the figure). The paper suggests that video prediction without pre-training may not be robust. The architecture and data are the same. Predicting the frame 1, 3 or 5 steps ahead gives an average length of 3.61, 3.82 and 3.67 on ABCD-&gt;D. The paper hypothesizes that frames too far ahead guide immediate actions poorly.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="GVP-WM" href="https://arxiv.org/abs/2602.01960" title="Grounding Generated Videos in Feasible Plans via World Models — Christos Ziakas et al., 2 Feb 2026" target="_blank" rel="noopener">GVP-WM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2602.01960v3#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a>, <a href="https://arxiv.org/html/2602.01960v3#S4.T4" target="_blank" rel="noopener">Tab. 4</a>; <a href="https://arxiv.org/html/2602.01960v3#A2.SS1" target="_blank" rel="noopener">App. B.1</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> simulation, Push-T at T=25, the same planner. Without video guidance (random latent initialization, no alignment loss) the planner succeeds in 0.68 of episodes. It succeeds in 0.56 with zero-shot video plans, 0.82 with fine-tuned plans and 0.98 with oracle plans. So imagined video helps only when it is adapted to the domain or comes from an expert, and zero-shot plans do worse than none. The paper says the effect of removing video guidance depends on the quality of the video.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="IDM-Sample-Efficiency" href="https://arxiv.org/abs/2602.02762" title="On the Sample Efficiency of Inverse Dynamics Models for Semi-Supervised Imitation Learning — Sacha Morin et al., 2 Feb 2026" target="_blank" rel="noopener">IDM-Sample-Efficiency</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2602.02762v2#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2602.02762v2#S5.F7" target="_blank" rel="noopener">Fig. 7</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> simulated Push-T and LIBERO-10, the same multitask UVA model with the same architecture and data. Sampling UVA as a video model plus inverse dynamics (generate the next frames, then infer the actions) gives equal or better performance than sampling it directly as a policy (values only in the figure). Generation at test time does not hurt, but the paper reports no clear gain. The paper says UVA learns capable inverse dynamics models from relatively few samples.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Imagination-free-WAM" href="https://arxiv.org/abs/2611.04527" title="Future Representation Distillation for Imagination-free World Action Models — Jaehyeong Jo et al., 3 Nov 2026" target="_blank" rel="noopener">Imagination-free-WAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.04527v2#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/pdf/2611.04527v2#page=9" target="_blank" rel="noopener">Fig. 4</a>; <a href="https://arxiv.org/html/2611.04527v2#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2611.04527v2#S4.T1" target="_blank" rel="noopener">Tabs. 1</a>-<a href="https://arxiv.org/html/2611.04527v2#S4.T3" target="_blank" rel="noopener">3</a>; <a href="https://arxiv.org/html/2611.04527v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2611.04527v2#S4.F3" target="_blank" rel="noopener">Fig. 3</a></td><td data-h="What it shows"><span class="chip against">Against</span> real DROID, 10 tasks x 5 rollouts. DreamFree, which generates no video at test time, reaches 64% success and 83% progress. The video-generating DreamZero reaches 56% and 71.8%, and pi0.5 16% and 33.5% (public checkpoints with their own inference setup). On simulated LIBERO DreamFree averages 98.6, against 98.5 for LingBot-VA and 97.7 for Motus, with the baseline numbers taken from another paper. Removing the distillation loss drops success from 98.6 to 94.6 (LIBERO) and from 71.7 to 47.2 (RoboCasa). Removing the generative loss gives 98.0 and 55.6. <span class="chip mixed">Mixed</span> on simulated RoboCasa-Kitchen (24 tasks, 50 demonstrations each), DreamFree 14B reaches 71.7%, against 67.1% for the video-generating Cosmos Policy. Fast-WAM, which also imagines nothing, gets 44.4% (5B) and 44.7% (14B). In probes of frozen features (no control test), the DreamFree encoder applied to the current frame gives a lower action-probe error than VAE latents of the current plus future frames.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Iso-Dream" href="https://arxiv.org/abs/2205.13817" title="Iso-Dream: Isolating and Leveraging Noncontrollable Visual Dynamics in World Models — Minting Pan et al., 27 May 2022" target="_blank" rel="noopener">Iso-Dream</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2205.13817v3#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2205.13817v3#S4.F4" target="_blank" rel="noopener">Fig. 4</a>(b)</td><td data-h="What it shows">Simulation, CARLA highway driving, 3 seeds. A policy that attends to rolled-out future states of the parts of the scene it does not control (future state attention) scores higher than a variant that only concatenates the current controllable and noncontrollable states (curves only, no printed numbers). The paper says rolling out the noncontrollable states lets the agent preview the future states of other vehicles and avoid collisions. The paper states nothing as held equal, and the task is driving, not manipulation.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="iWAM" href="https://arxiv.org/abs/2611.33141" title="iWAM: Efficient Action Prediction from World Models without Explicit Future Prediction — Vansh Kapoor et al., 24 Nov 2026" target="_blank" rel="noopener">iWAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.33141v1#S4" target="_blank" rel="noopener">Sec. 4</a>, <a href="https://arxiv.org/html/2611.33141v1#S4.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2611.33141v1#S4" target="_blank" rel="noopener">Sec. 4</a>, <a href="https://arxiv.org/html/2611.33141v1#S4.T3" target="_blank" rel="noopener">Tab. 3</a>, <a href="https://arxiv.org/html/2611.33141v1#S4.F1" target="_blank" rel="noopener">Fig. 1</a>; <a href="https://arxiv.org/html/2611.33141v1#S6" target="_blank" rel="noopener">Sec. 6</a>, <a href="https://arxiv.org/html/2611.33141v1#S6.T5.fig1" target="_blank" rel="noopener">Tab. 4</a>, <a href="https://arxiv.org/pdf/2611.33141v1#page=13" target="_blank" rel="noopener">Tab. 5</a>, <a href="https://arxiv.org/html/2611.33141v1#S6.T6" target="_blank" rel="noopener">Tab. 6</a></td><td data-h="What it shows">Trained on DROID and tested on unseen tasks, 20 trials per task. FastWAM, which uses only features of the current observation, succeeds in 9.2% in DROID simulation and 13.3% on the real robot. IDM, conditioned on a generated future, succeeds in 96.7% and 80.0%. FastWAM trains jointly, and IDM trains in two stages and uses 8 video denoising steps at inference. Trained on LIBERO and tested on LIBERO-PRO perturbations (simulation), IDM scores 51.6% against 44.5% for FastWAM with joint training, and 54.4% against 51.3% with two-stage training. <span class="chip against">Against</span> iWAM makes one pass of the same trained video model and generates no future. In DROID simulation iWAM reaches 93.3% (flow) and 91.7% (MIP), against 96.7% for IDM. On the real robot iWAM (MIP) reaches 85.0% against 80.0%, and on LIBERO-PRO the two are comparable (Tab. 5). The paper attributes this to the flow map, which amortizes generation so that one pass exposes information specific to the future.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="JAM" href="https://arxiv.org/abs/2610.37219" title="Vision-Language-Action or World-Action? Just Action Models — Yonghao Yu et al., 27 Oct 2026" target="_blank" rel="noopener">JAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.37219v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2610.37219v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2610.37219v1#A3.SS5" target="_blank" rel="noopener">App. C.5</a>, <a href="https://arxiv.org/html/2610.37219v1#A3.T14" target="_blank" rel="noopener">Tab. 14</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, LIBERO-Plus, the same architecture, data and hyperparameters, and no variant generates future frames at inference. Supervising on recorded futures during training alone raises success for every backbone. FastWAM rises from 45.55 (action-only) to 55.31 (generation) or 64.54 (foresight). ImageWAM rises from 61.35 to 65.27 or 79.95, Qwen3.5-2B from 77.03 to 81.14, and DINOv2-L from 68.26 to 70.39. The paper says the recorded futures supervise the features that the action expert uses, without entering the action path. A future-prediction objective helps with no generation at test time, which supports the representation interpretation.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LaDi-WM" href="https://arxiv.org/abs/2505.11528" title="LaDi-WM: A Latent Diffusion-based World Model for Predictive Manipulation — Yuhang Huang et al., 13 May 2025" target="_blank" rel="noopener">LaDi-WM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2505.11528v6#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2505.11528v6#S4.T4" target="_blank" rel="noopener">Tab. 4</a>; <a href="https://arxiv.org/html/2505.11528v6#A6" target="_blank" rel="noopener">App. F</a>, <a href="https://arxiv.org/html/2505.11528v6#A6.T9" target="_blank" rel="noopener">Tab. 9</a>; <a href="https://arxiv.org/html/2505.11528v6#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2505.11528v6#S4.T5" target="_blank" rel="noopener">Tab. 5</a></td><td data-h="What it shows">Simulation, LIBERO-LONG, 10 demonstrations per task, the same policy. Without imagination the policy scores 40.8%. With 1 iteration of imagined latents it scores 60.7%, with 2 iterations 68.7%, and it stays flat at 3-4 iterations (67.9-68.2%). Feeding a copy of the current observation as the 'future' gives 40.2%. On a real CR10 arm, with 7 tasks and 10 fine-tuning demonstrations per task, the policy guided by imagination averages 60.0%, against 40.0% for behavior cloning without the world model. The paper attributes the gain to guidance from the world model. The paper states nothing else as held equal.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LaST" href="https://arxiv.org/abs/2611.23974" title="LaST1.0: A Unified Latent World-Action Model with Control-Centric SpatioTemporal Reasoning — Hao Chen et al., 18 Nov 2026" target="_blank" rel="noopener">LaST</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.23974v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2611.23974v1#S4.F3" target="_blank" rel="noopener">Fig. 3</a>(a), <a href="https://arxiv.org/html/2611.23974v1#S4.F3" target="_blank" rel="noopener">Fig. 3</a>(c), <a href="https://arxiv.org/html/2611.23974v1#S4.T6" target="_blank" rel="noopener">Tab. 6</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, RLBench, 10 tasks, 50 rollouts each. LaST1.0 omits its future-latent branch at inference. With the branch omitted (decoupled mask), LaST1.0 scores 92.0%. With coupled attention, where actions attend to the predicted latents and the branch runs at deployment, it scores 89.2%. The future-latent objective helps only in training. Future wrist-view VGGT-Omega register targets give 92.0%, against 89.6% for pooled VGGT-Omega, 87.8% for Uni3D-g, 85.4% for the Wan 2.2 VAE, 83.6% for DINOv3-H+, and 81.8% with no latent supervision. A future geometry latent gives 88.2%, against 82.4% for a latent of the current observation. A latent loss weight of 0 gives 81.8%, against 92.0% at 0.1. The architecture and data are the same, and the alternative targets are pooled to 16 tokens per future timestep.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LBP" href="https://arxiv.org/abs/2505.06861" title="Efficient Robotic Policy Learning via Latent Space Backward Planning — Dongxiu Liu et al., 11 May 2025" target="_blank" rel="noopener">LBP</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2505.06861v2#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>, <a href="https://arxiv.org/html/2505.06861v2#S5.T2" target="_blank" rel="noopener">Tabs. 2</a>-<a href="https://arxiv.org/html/2505.06861v2#S5.T3" target="_blank" rel="noopener">3</a>; <a href="https://arxiv.org/html/2505.06861v2#A4" target="_blank" rel="noopener">App. D</a>, <a href="https://arxiv.org/html/2505.06861v2#A4.T7" target="_blank" rel="noopener">Tabs. 7</a>-<a href="https://arxiv.org/html/2505.06861v2#A4.T10" target="_blank" rel="noopener">10</a></td><td data-h="What it shows">The authors remove the latent planner and keep the architecture, which reduces LBP to LCBC. On simulated LIBERO-LONG, success drops from 88.6% to 77.3%, and conditioning on the final goal only gives 83.3%. On the real robot LCBC scores 78.7/60.4/55.0/41.8 on the four tasks, against 84.6/77.9/72.5/67.1 for LBP. The paper says the predicted subgoals are necessary, and the gap widens at later stages of the task.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LeanWAM" href="https://arxiv.org/abs/2611.31740" title="LeanWAM: Learning Latent World Action Models from Frozen Video Models — Shaolong Li et al., 24 Nov 2026" target="_blank" rel="noopener">LeanWAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.31740v1#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2611.31740v1#S5.T2" target="_blank" rel="noopener">Tab. 2</a>, <a href="https://arxiv.org/html/2611.31740v1#S5.T3" target="_blank" rel="noopener">Tab. 3</a>; <a href="https://arxiv.org/html/2611.31740v1#S5.SS4" target="_blank" rel="noopener">Sec. 5.4</a>, <a href="https://arxiv.org/html/2611.31740v1#S5.T5" target="_blank" rel="noopener">Tab. 5</a>; <a href="https://arxiv.org/html/2611.31740v1#A3.SS5" target="_blank" rel="noopener">App. C.5</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation. LeanWAM generates no video at test time. It gets 84.6% LIBERO-Plus total, against 51.5-83.4% for the WAMs listed. On RoboTwin 2.0 (10 tasks) it gets 93.1%, against 89.5% for Motus and Fast-WAM, which run video models. The baseline numbers come from the baselines' papers, the RoboTwin baselines are trained on 50 tasks, and sizes differ (1.4B against 1.3-7B). The distillation targets act only in training. On LIBERO-Plus total (10,030 episodes, one training run each), action-only Stage 2 gives 75.8% against 84.6% for LeanWAM. World distillation only gives 79.3%, and code distillation only 80.4%. Removing the alignment to DINOv3/VGGT features gives 82.2%, and replacing it with heads that predict future DINOv3 features and depth gives 78.0%.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LIBERO-Occ" href="https://arxiv.org/abs/2606.10862" title="LIBERO-Occ: Evaluating and Improving Vision-Language-Action Models under Scene-Induced Occlusion via Viewpoint Imagination — Taishan Li et al., 9 Jun 2026" target="_blank" rel="noopener">LIBERO-Occ</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2606.10862v2#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2606.10862v2#S4.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2606.10862v2#S4.SS6.SSS2" target="_blank" rel="noopener">Sec. 4.6.2</a>, <a href="https://arxiv.org/html/2606.10862v2#S4.T5" target="_blank" rel="noopener">Tab. 5</a></td><td data-h="What it shows">Simulation, LIBERO-Occ, 500 rollouts per suite (100 in the ablation), the same data. VIM imagines a wrist view before acting. With the primary view only, VIM averages 65.05%, against 57.10% for UniVLA, the best baseline. Feeding VIM's generated view to UniVLA raises UniVLA from 55.25% to 62.00%. The paper says the generated view contains evidence about the task that the primary camera cannot see. The two UniVLA baseline numbers come from different tables.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LiteNWM" href="https://arxiv.org/abs/2610.12368" title="LiteNWM: Efficient Latent World Models for Onboard Visual Navigation in the Wild — Linkai Liu et al., 8 Oct 2026" target="_blank" rel="noopener">LiteNWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.12368v1#S4.SS3" target="_blank" rel="noopener">Sec. IV-C</a>, Tab. II; <a href="https://arxiv.org/html/2610.12368v1#A2" target="_blank" rel="noopener">App. B</a>-<a href="https://arxiv.org/html/2610.12368v1#A2" target="_blank" rel="noopener">B</a>, Tab. VI</td><td data-h="What it shows"><span class="chip mixed">Mixed</span> offline navigation data, with no control test. The metric is the macro ATE of the selected candidate, with matched, separately trained scorers. With no predicted future the ATE is 0.4790, and with a static repeat of the DINO features it is 0.4803. Predicting only H4 gives 0.4662, and predicting H1-H4 gives 0.4431. Pairing candidates with the wrong futures raises the ATE to 0.4925. The data and encoder are the same. The paper says predicted futures improve selection over both controls, and that the scorer uses correctly paired futures.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Long-WAM" href="https://arxiv.org/abs/2610.10528" title="Long-WAM: Scaling the Context of World-Action Models — Wei Huang et al., 7 Oct 2026" target="_blank" rel="noopener">Long-WAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.10528v1#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>; <a href="https://arxiv.org/html/2610.10528v1#S4.T2.fig1" target="_blank" rel="noopener">Tabs. 1</a>-<a href="https://arxiv.org/html/2610.10528v1#S4.T2.fig2" target="_blank" rel="noopener">2</a></td><td data-h="What it shows">Simulation. The authors compare Long-WAM without future-video denoising (w/o V), with co-denoising (CoD), and as a video-first IDM. The LIBERO averages are 97.3 / 97.8 / 99.5 (LIBERO-Long 94.5 / 95.8 / 99.5; the Sec. 5.3 text gives 97.8 for CoD). The RoboTwin 2.0 averages are 92.0 / 93.6 / 94.4. The paper states nothing as held equal. It suggests that first estimating how an interaction will evolve helps coordinate actions across substeps, and that this uses partially denoised latents without decoding pixels.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="mimic-video" href="https://arxiv.org/abs/2512.15692" title="mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs — Jonas Pai et al., 17 Dec 2025" target="_blank" rel="noopener">mimic-video</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2512.15692v2#S5.SS3" target="_blank" rel="noopener">Sec. V-C</a>, <a href="https://arxiv.org/pdf/2512.15692v2#page=8" target="_blank" rel="noopener">Figs. 7</a>-<a href="https://arxiv.org/pdf/2512.15692v2#page=8" target="_blank" rel="noopener">8</a>; App. E</td><td data-h="What it shows"><span class="chip against">Against</span> simulation, SIMPLER-Bridge, the same architecture and data. The authors sweep the flow time of the video at inference. Average success is best at tau_v=1 (a pure-noise future, one backbone pass, no video generated), and worse toward full reconstruction (values only in the figure; the Fig. 7 caption instead says performance peaks at an intermediate noise level). The paper attributes this to two causes: artifacts in the generated video, which act as out-of-distribution conditioning, and hidden states close to the identity at low noise. <span class="chip mixed">Mixed</span> with noisy ground-truth latents, the MSE of action reconstruction is lowest near tau_v=0.4 and rises sharply toward tau_v=0 (no control test).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="MotionRep" href="https://arxiv.org/abs/2611.34644" title="Motion Beyond Pixels: Learning Future Visual Representations for Object-Centric Dynamics — Chengzhi Zhao et al., 25 Nov 2026" target="_blank" rel="noopener">MotionRep</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.34644v1#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/html/2611.34644v1#S4.T6" target="_blank" rel="noopener">Tab. 6</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> offline flow forecasting on RoboTwin, with no control test. Conditioning the flow only on DINO features of the first frame, without generating future DINO features, gives ADE/FDE 0.0517/0.1147 and PWT 0.5483. Generating future DINO features gives 0.0315/0.0738 and 0.6570. The data and architecture are the same. The paper says the predicted DINO representations give visual states that evolve over time and constrain the generated flow.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Motus" href="https://arxiv.org/abs/2512.13030" title="Motus: A Unified Latent Action World Model — Hongzhe Bi et al., 15 Dec 2025" target="_blank" rel="noopener">Motus</a></th><td class="where" data-h="Location in paper">App. 7.2, <a href="https://arxiv.org/html/2512.13030v2#S7.T8" target="_blank" rel="noopener">Tab. 8</a></td><td data-h="What it shows">Simulation, RoboTwin 2.0 randomized, the same trained model. In VLA mode, Motus outputs actions without generating video and gets 83.90%. Joint prediction of video and actions gets 87.02%. Only the inference mode differs. The paper calls the VLA-mode result competitive with the joint mode.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="MoWAM" href="https://arxiv.org/abs/2609.20709" title="MoWAM: Explicit Future Motion Prediction for Efficient World Action Models — Jiayu Wang et al., 17 Sep 2026" target="_blank" rel="noopener">MoWAM</a></th><td class="where" data-h="Location in paper">Sec. IV-B1-B3, Tabs. I-III; Sec. IV-C2-C3, <a href="https://arxiv.org/html/2609.20709v1#S4.T4" target="_blank" rel="noopener">Tab. IV</a></td><td data-h="What it shows">The architecture, data and compute are the same. Fast-WAM, which generates no future at test time, scores 70.43 on simulated LIBERO-Plus (out of distribution). The video-generating Joint-WAM scores 80.57 and IDM-WAM 80.14. In distribution on LIBERO the scores are 96.5, 98.75 and 98.2. In the ablation (trained on LIBERO-Long, tested on its LIBERO-Plus settings), motion supervision without conditioning gives 70.86. Full MoWAM, which conditions on its predicted motion, gives 76, and no motion gives 65.71. On a real FR3, with 20 trials per task, MoWAM averages 80%, against 45% for Fast-WAM and 71.67% for Motus (Motus has embodied pretraining). <span class="chip against">Against</span> freezing the pretrained video DiT drops MoWAM from 76.0 to 33.14, below the 65.71 of training the video model without motion. The paper says learning how the scene evolves, through future video prediction during training, remains critical, with no video generated at test time. <span class="chip mixed">Mixed</span> MoWAM (compact end-effector motion, no video at test time) averages 81.43, against 80.57 and 80.14. But it trails the best results with a video future under the Initial and Camera shifts.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="MRQ" href="https://arxiv.org/abs/2501.16142" title="Towards General-Purpose Model-Free Reinforcement Learning — Scott Fujimoto et al., 27 Jan 2025" target="_blank" rel="noopener">MRQ</a></th><td class="where" data-h="Location in paper">Sec. 5.2, <a href="https://arxiv.org/pdf/2501.16142v1#page=9" target="_blank" rel="noopener">Tab. 2</a>; App. D</td><td data-h="What it shows"><span class="chip against">Against</span> simulation (Gym, DMC proprioceptive and visual, Atari), 5 seeds, the same architecture and hyperparameters. The authors remove the model-based representation losses, so the encoder trains end to end with the <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-value" data-doc="glossary" data-frag="g-value" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">value function</a>. The normalized score changes by -0.56 (Gym), -0.19 (DMC proprioceptive), -0.07 (DMC visual) and -0.78 (Atari). MR.Q is a model-free algorithm that uses the model-based objective only to learn its representation, and it avoids planning and simulated trajectories. So the gain comes from training.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="MuZero-Model" href="https://arxiv.org/abs/2306.00840" title="What model does MuZero learn? — Jinke He et al., 1 Jun 2023" target="_blank" rel="noopener">MuZero-Model</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2306.00840v4#S6" target="_blank" rel="noopener">Sec. 6</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> a statement in the conclusion of an empirical study of MuZero's learned model, with no control test that isolates it. The learned model is of limited use for improving the policy. So the paper speculates that MuZero's success may come from the model giving the algorithm a more powerful representation of values and policies, a role similar to that in model-free planning, rather than from planning with accurate predictions.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="NWM-Audit" href="https://arxiv.org/abs/2611.34739" title="Was the Model Given the Right Action? Auditing and Repairing Action Interfaces in Navigation World Models — Ajmain Istiak Apon et al., 25 Nov 2026" target="_blank" rel="noopener">NWM-Audit</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.34739v1#A17" target="_blank" rel="noopener">App. Q</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, World-in-World Active Recognition in Habitat, first 100 episodes, a Qwen2.5-VL-7B planner. With NWM rollouts (50 diffusion steps), the planner succeeds in 28/100 episodes, with either the released or the repaired action conversion. The same planner without NWM succeeds in 31/100. Only the imagined rollouts shown to the planner differ. World-in-World runs NWM at 50 diffusion steps rather than 250.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="PILOT" href="https://arxiv.org/abs/2610.14335" title="PILOT: Guiding Long-Horizon World-Model Planning for Robot Manipulation with Imagined Subgoals and Policy Priors — Yang Liu et al., 9 Oct 2026" target="_blank" rel="noopener">PILOT</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.14335v1#S4.SS2" target="_blank" rel="noopener">Sec. IV-B</a>, <a href="https://arxiv.org/html/2610.14335v1#S4.T1" target="_blank" rel="noopener">Tab. I</a>; <a href="https://arxiv.org/html/2610.14335v1#S4.SS3" target="_blank" rel="noopener">Sec. IV-C</a>, <a href="https://arxiv.org/html/2610.14335v1#S4.T2" target="_blank" rel="noopener">Tab. II</a>, <a href="https://arxiv.org/pdf/2610.14335v1#page=7" target="_blank" rel="noopener">Fig. 9</a></td><td data-h="What it shows">Real UR5e, 80 trials per method, the same world model, horizon h=2 and a CEM budget with generic initialization. Planning toward video-generated subgoals reaches 55.0% success, against 0.0% when planning toward the final goal image. In simulation, with the same pi0 prior and planner, planning directly toward the final goal reaches 46.7/0.0/0.0% on Push-T short/medium/long and 0.0% on LIBERO-10. With generated subgoals it reaches 80.0/63.3/53.3% and 60.0%. Only the objective changes. The paper attributes the gap to intermediate objectives, which let short local planning get past preparatory actions.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Residual-Modeling" href="https://arxiv.org/abs/2610.12231" title="Residual Modeling Closes the Regression and Generative Policy Gap in Robot Learning — Yuchen Zhou et al., 8 Oct 2026" target="_blank" rel="noopener">Residual-Modeling</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.12231v2#A1.SS4.SSS6" target="_blank" rel="noopener">App. A.4.6</a>; <a href="https://arxiv.org/html/2610.12231v2#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2610.12231v2#S5.T2" target="_blank" rel="noopener">Tab. 2</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, Cosmos3-Nano on LIBERO-10, 10 seeds, the same architecture and hyperparameters. An HT action branch that predicts in one joint pass without generating video reaches 96.50. The Flow-Policy with its native 30-step joint sampler of video and actions reaches 95.60. The action loss also changes (Student-t regression against flow matching), and video noise still enters through joint attention, so the HT policy remains stochastic.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="ReWAM" href="https://arxiv.org/abs/2609.38163" title="Rethinking Representations for World-Action Modeling — Haoyi Jiang et al., 29 Sep 2026" target="_blank" rel="noopener">ReWAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2609.38163v1#A3" target="_blank" rel="noopener">App. C</a>, <a href="https://arxiv.org/html/2609.38163v1#A3.T9" target="_blank" rel="noopener">Tab. 9</a>; Sec. 4.3, <a href="https://arxiv.org/pdf/2609.38163v1#page=8" target="_blank" rel="noopener">Tab. 5</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, RoboTwin 2.0 clean/random. In the raw DINO WAM, with the same backbone and architecture, disabling the world loss lowers success from 71.00/71.54 to 68.40/68.55. The world branch generates no future states at inference, so the objective helps through training alone. Letting the gradients of the world loss reach the bottleneck through the path of the current state lowers success from 90.70/89.12 (action gradients only) to 84.32/82.90. Letting them through the paths of the current and future states lowers it to 79.40/77.40. So gradients of world prediction that reach the shared representation hurt control.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="RIFT-WAM" href="https://arxiv.org/abs/2608.11521" title="Keep the Future, Drop the Rollout: RIFT for World Action Models — Chushan Zhang et al., 12 Aug 2026" target="_blank" rel="noopener">RIFT-WAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2608.11521v3#S3.SS4" target="_blank" rel="noopener">Sec. 3.4</a>-<a href="https://arxiv.org/html/2608.11521v3#S3.SS5" target="_blank" rel="noopener">3.5</a>, <a href="https://arxiv.org/html/2608.11521v3#S3.F2" target="_blank" rel="noopener">Fig. 2</a>; <a href="https://arxiv.org/html/2608.11521v3#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>-<a href="https://arxiv.org/html/2608.11521v3#S5.SS4" target="_blank" rel="noopener">5.4</a>, <a href="https://arxiv.org/html/2608.11521v3#S5.T1" target="_blank" rel="noopener">Tabs. 1</a>-<a href="https://arxiv.org/html/2608.11521v3#S5.T3" target="_blank" rel="noopener">3</a>, <a href="https://arxiv.org/html/2608.11521v3#S5.F4" target="_blank" rel="noopener">Figs. 4</a>-<a href="https://arxiv.org/html/2608.11521v3#S5.F5" target="_blank" rel="noopener">5</a>; <a href="https://arxiv.org/html/2608.11521v3#A4" target="_blank" rel="noopener">App. D</a>, <a href="https://arxiv.org/html/2608.11521v3#A4.T6" target="_blank" rel="noopener">Tab. 6</a>; <a href="https://arxiv.org/html/2608.11521v3#A8" target="_blank" rel="noopener">App. H</a>, <a href="https://arxiv.org/html/2608.11521v3#A8.T7" target="_blank" rel="noopener">Tab. 7</a></td><td data-h="What it shows">Simulation, the same backbone, data and 20k steps. On LIBERO (3 runs x 2,000 trials), Fast-WAM, which generates no future at test time, succeeds in 96.8, against 98.4 for Joint, 98.6 for IDM and 98.8 for Rift. On LIBERO-Plus out of distribution (10,030 variants), Fast-WAM scores 49.73, against 68.06, 71.36 and 81.07. On a real Galaxea R1 Lite, with three tasks x 50 trials, Fast-WAM succeeds in 26.7%, Fast-WAM-Joint (rollout) in 39.3%, and Rift in 45.3%. In four trained WAMs, masking attention to future tokens cuts LIBERO success from 98.4-98.6% to 0.0-32.0%, an out-of-distribution intervention. Rift writes the future cache in one pass with anticipation tokens instead of a rollout. <span class="chip mixed">Mixed</span> on RoboTwin 2.0 (clean/randomized), Rift (92.9/92.6) leads Fast-WAM, which uses only the current observation (91.9/91.6). LingBot-VA, which rolls out the future, leads Fast-WAM only on clean scenes (92.4/91.4). Fast-WAM-Joint, which also rolls out, trails Fast-WAM (91.0/91.1), and PFD, which does not roll out, reaches 92.5/92.1. In Fast-WAM-Joint and Cosmos Policy, a fixed, fully denoised future cache keeps success at 97.9/98.2%, against 98.4/98.4% with rollout. So the iterative rollout matters little, while the content of the future does.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Seer" href="https://arxiv.org/abs/2412.15109" title="Predictive Inverse Dynamics Models are Scalable Learners for Robotic Manipulation — Yang Tian et al., 19 Dec 2024" target="_blank" rel="noopener">Seer</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2412.15109v1#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a>, <a href="https://arxiv.org/html/2412.15109v1#S4.T3" target="_blank" rel="noopener">Tab. 3</a>(a)</td><td data-h="What it shows">Simulation, CALVIN ABC-D, trained from scratch, the same architecture and data. Plain behavior cloning reaches an average length of 3.31. Adding the future-image loss as an auxiliary objective gives 3.41. Conditioning the action on the predicted foresight latent (inverse dynamics) gives 3.64. The paper interprets this as evidence that visual expectations that guide actions work better than predicting future images alone.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="SLAC" href="https://arxiv.org/abs/1907.00953" title="Stochastic Latent Actor-Critic: Deep Reinforcement Learning with a Latent Variable Model — Alex X. Lee et al., 1 Jul 2019" target="_blank" rel="noopener">SLAC</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/1907.00953v4#S6.SS1" target="_blank" rel="noopener">Sec. 6.1</a>, <a href="https://arxiv.org/html/1907.00953v4#S6.F3" target="_blank" rel="noopener">Fig. 3</a>; <a href="https://arxiv.org/html/1907.00953v4#S6.SS2" target="_blank" rel="noopener">Sec. 6.2</a>, <a href="https://arxiv.org/html/1907.00953v4#S6.F5.3" target="_blank" rel="noopener">Fig. 5</a>(c); <a href="https://arxiv.org/html/1907.00953v4#A3" target="_blank" rel="noopener">App. C</a>; <a href="https://arxiv.org/html/1907.00953v4#A4" target="_blank" rel="noopener">App. D</a>, <a href="https://arxiv.org/html/1907.00953v4#A4.F10" target="_blank" rel="noopener">Fig. 10</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, 4 DMC tasks from images, 10 seeds. SLAC learns an actor-critic on the latent representation of a predictive model. Its sample efficiency is comparable to or better than model-based PlaNet and model-free SAC from pixels, D4PG, MPO and DVRL. It is near SAC from the true state, and comparable to or slightly better than DrQ (curves only; the paper states nothing as held equal). Pretraining the latent model on data from random actions before RL speeds learning. Little or no pretraining gives slower learning, and in some tasks a worse final return. The paper attributes the gain to the predictive model, which overcomes the bottleneck of representation learning.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="SuSIE" href="https://arxiv.org/abs/2310.10639" title="Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models — Kevin Black et al., 16 Oct 2023" target="_blank" rel="noopener">SuSIE</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2310.10639v1#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2310.10639v1#S5.T1" target="_blank" rel="noopener">Tabs. 1</a>-<a href="https://arxiv.org/html/2310.10639v1#S5.T2" target="_blank" rel="noopener">2</a>; <a href="https://arxiv.org/html/2310.10639v1#A1.SS2.SSS3" target="_blank" rel="noopener">App. A.2.3</a>; <a href="https://arxiv.org/html/2310.10639v1#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>, <a href="https://arxiv.org/html/2310.10639v1#S5.T3" target="_blank" rel="noopener">Tab. 3</a>; <a href="https://arxiv.org/html/2310.10639v1#A2" target="_blank" rel="noopener">App. B</a></td><td data-h="What it shows">The first baseline is LCBC, a language-conditioned policy with the same architecture and hyperparameters and no subgoals. On simulated CALVIN, success for 1-5 chained instructions is 0.87/0.69/0.49/0.38/0.26 for SuSIE, against 0.67/0.31/0.17/0.10/0.06 for LCBC. On the real robot SuSIE averages 0.87 against 0.63 in Scene A, 0.50 against 0.20 in Scene B, and 0.88 against 0.18 in Scene C. RT-2-X, a 55B model trained on over 1.1M trajectories, scores 0.43 / 0.00 / 0.75. The second baseline is Oracle GCBC, the same low-level policy given the real final goal image. On the real robot SuSIE scores 0.87 against 0.83 in Scene A, 0.50 against 0.05 in Scene B, and 0.88 against 0.78 in Scene C (10 trials per task). On CALVIN it scores 0.95 against 0.66 on four single tasks. Oracle GCBC is higher on eggplant in pot, toothpaste and open/close drawer. SuSIE adds an InstructPix2Pix subgoal model, co-trained on Something-Something in the real setting. The paper attributes the gain to the precision of near-term subgoals.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="UniPi" href="https://arxiv.org/abs/2302.00111" title="Learning Universal Policies via Text-Guided Video Generation — Yilun Du et al., 31 Jan 2023" target="_blank" rel="noopener">UniPi</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2302.00111v3#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2302.00111v3#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2302.00111v3#A1.SS3" target="_blank" rel="noopener">App. A.3</a>; <a href="https://arxiv.org/html/2302.00111v3#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2302.00111v3#S4.T3" target="_blank" rel="noopener">Tab. 3</a></td><td data-h="What it shows">Simulation, the same U-Net. UniPi generates video and then applies inverse dynamics. The baseline is a Diffuser-style diffusion over future controls. On combinatorial block tasks UniPi scores 59.1 / 53.2 on seen place / relation tasks against 9.0 / 11.2, and 60.1 / 46.1 on new ones against 12.5 / 9.6 (transformer BC and TT reach at most 19.4). On 3 unseen CLIPort tasks, after training on 10, UniPi scores 51.6 / 75.5 / 45.7 against 14.8 / 15.9 / 10.5 (other baselines at most 21.7). The baseline diffuses future controls instead of future frames, so what is generated changes along with the readout.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="UniviewVLA" href="https://arxiv.org/abs/2606.21501" title="UniviewVLA: A Unified Multiview Vision-Language-Action Model with World Modeling — Tao Xu et al., 19 Jun 2026" target="_blank" rel="noopener">UniviewVLA</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2606.21501v1#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>, <a href="https://arxiv.org/html/2606.21501v1#S5.T3" target="_blank" rel="noopener">Tab. 3</a>; <a href="https://arxiv.org/html/2606.21501v1#S5.SS4" target="_blank" rel="noopener">Sec. 5.4</a>, <a href="https://arxiv.org/html/2606.21501v1#S5.T4" target="_blank" rel="noopener">Tab. 4</a>; <a href="https://arxiv.org/html/2606.21501v1#S5.SS5" target="_blank" rel="noopener">Sec. 5.5</a>, <a href="https://arxiv.org/html/2606.21501v1#S5.F6" target="_blank" rel="noopener">Fig. 6</a></td><td data-h="What it shows">UniviewVLA conditions its actions on generated tokens of an auxiliary view. The first baseline is a two-camera policy with the same two-stage design for future views, the same architecture and the same data. On simulated LIBERO UniviewVLA averages 95.8 against 93.0, on CALVIN 4.60 against 4.42, and on six occlusion tasks 73.3 (entropy selection) or 67.0 (fixed view) against 40.0. On real ALOHA, with 2 occlusion tasks and 15 trials each, it succeeds in 53.3% (Oreo-to-Plate) and 46.7% (Occluded-Doll Move), against 13.3% and 20.0%. <span class="chip mixed">Mixed</span> the second baseline has a real third camera at a manually selected viewpoint. Against it, UniviewVLA scores 95.8 against 95.2 on LIBERO, 4.60 against 4.54 on CALVIN, and 67.0 or 73.3 against 66.3 on the occlusion tasks. On the real robot it scores 53.3 against 40.0 on Oreo-to-Plate, but 46.7 against 53.3 on Occluded-Doll Move. The paper says generated views give the gains of extra viewpoint coverage without the cost of deploying a camera.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="UVA" href="https://arxiv.org/abs/2503.00200" title="Unified Video Action Model — Shuang Li et al., 28 Feb 2025" target="_blank" rel="noopener">UVA</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2503.00200v3#S5.SS3" target="_blank" rel="noopener">Sec. V-C</a>, <a href="https://arxiv.org/html/2503.00200v3#S5.SS4" target="_blank" rel="noopener">V-D</a>, <a href="https://arxiv.org/pdf/2503.00200v3#page=5" target="_blank" rel="noopener">Tab. I</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, success on PushT / ToolHang / PushT-M / Libero10, the same data. UVA trains with a video loss but skips video generation at test time, and scores 0.98 / 0.88 / 0.88 / 0.90. UniPi, which generates pixel video at test time and then applies inverse dynamics, scores 0.42 / 0.00 / 0.19 / 0.00. UVA-action, trained without the video generation part, scores 0.45 / 0.62 / 0.46 / 0.86. So the training objective helps, and generation at test time is not needed. The paper attributes the gain to video supervision, which shapes the joint latent. UniPi here is a reimplementation in pixel space with a separate ResNet inverse model.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="UWM" href="https://arxiv.org/abs/2504.02792" title="Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets — Chuning Zhu et al., 3 Apr 2025" target="_blank" rel="noopener">UWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2504.02792v3#S4.SS2.SSS2" target="_blank" rel="noopener">Sec. IV-B2</a>, <a href="https://arxiv.org/html/2504.02792v3#S4.T1" target="_blank" rel="noopener">Tab. I</a>; App. B1; <a href="https://arxiv.org/html/2504.02792v3#S4.SS3" target="_blank" rel="noopener">Sec. IV-C</a>, <a href="https://arxiv.org/html/2504.02792v3#S4.T2" target="_blank" rel="noopener">Tab. II</a>; App. D2, <a href="https://arxiv.org/html/2504.02792v3#A1.T8" target="_blank" rel="noopener">Tab. VIII</a>; Sec. IV-D3-D4, <a href="https://arxiv.org/html/2504.02792v3#S4.T4" target="_blank" rel="noopener">Tab. IV</a>, <a href="https://arxiv.org/pdf/2504.02792v3#page=10" target="_blank" rel="noopener">Fig. 10</a></td><td data-h="What it shows"><span class="chip against">Against</span> UWM in policy mode generates no image at test time. DP is the same backbone without image tokens, trained on the same data. On a real Franka, pretrained on 2000 DROID trajectories, with 50 initial conditions per task (20 for Rice-Cooker), UWM beats DP on all 5 tasks in distribution (Stack-Bowls 0.86 against 0.48). It also beats DP in all 4 out-of-distribution settings (Stack-Bowls 0.76 against 0.36). On simulated LIBERO (3 seeds x 50 initializations) UWM averages 0.79 against 0.71. On the real robot, predicting future observations beats reconstructing current ones (0.86/0.76 against 0.70/0.66 on Stack-Bowls/Block-Cabinet; DP 0.48/0.60). Co-training on 2000 action-free DROID videos raises UWM on every task (Stack-Bowls from 0.86 to 0.92). The gains come from the training objective, with no generation at test time. Trained from scratch on task demonstrations, UWM and DP perform similarly (values only as bars).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="VPP" href="https://arxiv.org/abs/2412.14803" title="Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations — Yucheng Hu et al., 19 Dec 2024" target="_blank" rel="noopener">VPP</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2412.14803v2#A3.SS2" target="_blank" rel="noopener">App. C.2</a>, <a href="https://arxiv.org/html/2412.14803v2#A3.T11" target="_blank" rel="noopener">Tabs. 11</a>-<a href="https://arxiv.org/html/2412.14803v2#A3.T12" target="_blank" rel="noopener">12</a>; <a href="https://arxiv.org/html/2412.14803v2#S5.SS1" target="_blank" rel="noopener">Sec. 5.1</a>-<a href="https://arxiv.org/html/2412.14803v2#S5.SS3" target="_blank" rel="noopener">5.3</a>, <a href="https://arxiv.org/html/2412.14803v2#S4.T1" target="_blank" rel="noopener">Tabs. 1</a>-<a href="https://arxiv.org/html/2412.14803v2#S5.T3" target="_blank" rel="noopener">3</a>, <a href="https://arxiv.org/html/2412.14803v2#S5.T5" target="_blank" rel="noopener">5</a>; <a href="https://arxiv.org/html/2412.14803v2#A1" target="_blank" rel="noopener">App. A</a>, <a href="https://arxiv.org/html/2412.14803v2#A1.T6" target="_blank" rel="noopener">Tabs. 6</a>-<a href="https://arxiv.org/html/2412.14803v2#A1.T7" target="_blank" rel="noopener">7</a></td><td data-h="What it shows"><span class="chip against">Against</span> VPP uses the features of a video diffusion model after one forward pass and generates no video. On simulated CALVIN ABC-&gt;D, a variant with 2 denoising steps scores 4.19, against 4.33 for one step. With all else unchanged, swapping the encoder gives 4.33 for video diffusion features, against 2.58 for Stable-VAE (not fine-tuned), 1.23 for VC-1 and 1.54 for Voltron. VPP also beats methods that generate goal images. Its CALVIN average length is 4.33, against 2.69 for Susie and 0.92 for Uni-Pi (Diffusion Policy 0.56, GR-1 3.06; several baseline numbers copied from the original papers). On a real Panda, VPP scores 0.85 on seen tasks against 0.56 for Susie. On a real Xhand it scores 0.75 against 0.45 on seen tasks and 0.60 against 0.28 on unseen ones. The baselines use their own architectures and pretraining. The paper credits the predictive property of representations inside video diffusion models.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="WAM-Generalize" href="https://arxiv.org/abs/2609.34981" title="What Makes World Action Models Generalize? An Empirical Study of Test-Time Future Modeling — Renping Zhou et al., 28 Sep 2026" target="_blank" rel="noopener">WAM-Generalize</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2609.34981v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2609.34981v2#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2609.34981v2#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2609.34981v2#S4.F2" target="_blank" rel="noopener">Fig. 2</a>; <a href="https://arxiv.org/html/2609.34981v2#S6.SS3" target="_blank" rel="noopener">Sec. 6.3</a>, <a href="https://arxiv.org/html/2609.34981v2#S6.T2" target="_blank" rel="noopener">Tab. 2</a>, <a href="https://arxiv.org/html/2609.34981v2#S6.F5" target="_blank" rel="noopener">Fig. 5</a>; <a href="https://arxiv.org/html/2609.34981v2#A1.SS2" target="_blank" rel="noopener">App. A.2</a>-<a href="https://arxiv.org/html/2609.34981v2#A1.SS3" target="_blank" rel="noopener">A.3</a>, <a href="https://arxiv.org/html/2609.34981v2#A1.T2" target="_blank" rel="noopener">Tabs. A2</a>-<a href="https://arxiv.org/html/2609.34981v2#A1.T3" target="_blank" rel="noopener">A3</a></td><td data-h="What it shows">Simulation, and only the attention mask differs. The explicit WAM denoises the future at test time, and the latent WAM drops its future tokens. The explicit WAM scores 97.75 against 96.85 on LIBERO and 67.72 against 53.75 on LIBERO-Plus. On held-out tasks it scores 6.25 against 2.10 without action-free video, and 69.90 against 5.90 with it. <span class="chip against">Against</span> in one explicit model on LIBERO-Spatial, a single pass of the video expert over pure-noise future tokens beats the latent model by 26.44, 8.2, 13.4 and 89.8 points in four settings. Nine further denoising passes reach at best -1.62, +1.8, +0.8 and +0.8 relative to that single pass. The paper says the gain comes from the intermediate representation that the action expert uses, not from the generated future. <span class="chip mixed">Mixed</span> Simple-WAM makes one pass over noised future tokens, never denoises them, and uses a different schedule of flow times. Simple-WAM leads the explicit WAM on seven of eight measurements (LIBERO-Plus 79.5 against 67.7), but loses on RoboTwin held-out tasks with video (44.5 against 47.3). On real Aloha, with 4 tasks and 30 runs each, the latent FastWAM scores 87.6, the explicit FastWAM-Joint 87.0 and Simple-WAM 85.3 in distribution. Under perturbation they score 25.2, 68.3 and 69.2.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="WAM-Visual-Reps" href="https://arxiv.org/abs/2610.13024" title="What Visual Representations Do World Action Models Need? — Kai Liu et al., 9 Oct 2026" target="_blank" rel="noopener">WAM-Visual-Reps</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.13024v1#A4.SS2" target="_blank" rel="noopener">App. D.2</a>, <a href="https://arxiv.org/html/2610.13024v1#A4.T9" target="_blank" rel="noopener">Tab. 9</a>; <a href="https://arxiv.org/html/2610.13024v1#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2610.13024v1#S4.F3" target="_blank" rel="noopener">Fig. 3</a>(b); <a href="https://arxiv.org/html/2610.13024v1#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a>, <a href="https://arxiv.org/html/2610.13024v1#S4.T2" target="_blank" rel="noopener">Tab. 2</a>(a); <a href="https://arxiv.org/html/2610.13024v1#A2.SS1" target="_blank" rel="noopener">App. B.1</a></td><td data-h="What it shows">Simulation, LIBERO-Plus with DINOv3 under channel-wise concatenation, the same compute and hyperparameters. Features of the current frame only, with no future features generated at inference, give 76.5%. Predicting future features only gives 81.9%, and both give 84.0%. On LIBERO / LIBERO-Plus, direct action prediction, which generates no future visual tokens, scores 96.8 / 70.8 (VAE only) and 98.4 / 79.4 (with the paper's recipe). Video-then-action IDM scores 98.6 / 73.6 and 99.1 / 87.7. The paper presents the IDM results as validating its recipe across formulations, not as a comparison of formulations. The formulations differ in attention masks, and IDM trains on clean ground-truth future tokens.</td></tr>
+</tbody></table></div>
+<a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#rb/tab-counter-evidence-5-evidence-on-whether-generating-a-future-at-test" target="_blank" rel="noopener">Open the original table ↗</a>
+</main>
+
+<a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
+<style>
+#site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
+#site-home:hover,#site-home:focus-visible{color:#1d1d1f}
+#site-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #site-home{background:#26282d;color:#9a9fa8}:root:not([data-theme="light"]) #site-home:hover{color:#e8e6e1}}
+:root[data-theme="dark"] #site-home{background:#26282d;color:#9a9fa8}
+:root[data-theme="dark"] #site-home:hover{color:#e8e6e1}
+/* Older kits place the theme button at the top and open its menu downward. */
+#kit-theme-control{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#kit-theme-options{top:auto;bottom:calc(100% + 6px)}
+/* Keep both corners clear of the glossary. On phones save the width for reading. */
+@media (min-width:641px),(orientation:landscape){
+  iframe.kit-overlay,.gloss-sheet .gloss{max-width:calc(100vw - 130px - 2 * env(safe-area-inset-left,0px))}
+}
+@media (max-width:640px) and (orientation:portrait){
+  iframe.kit-overlay,.gloss-sheet .gloss{
+    --edge:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+    max-height:calc(100vh - 130px - 2 * var(--edge));
+    max-height:calc(100dvh - 130px - 2 * var(--edge))
+  }
+}
+@media print{#site-home{display:none}}
+</style>
+</body></html>

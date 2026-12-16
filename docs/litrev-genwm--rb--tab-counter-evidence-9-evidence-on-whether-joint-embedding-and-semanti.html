@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Robot learning · Evidence on joint-embedding and semantic latents</title>
+<meta name="description" content="Paper · Location in paper · What it shows" data-kit-preview="">
+<meta property="og:type" content="article" data-kit-preview="">
+<meta property="og:title" content="Robot learning · Evidence on joint-embedding and semantic latents" data-kit-preview="">
+<meta property="og:description" content="Paper · Location in paper · What it shows" data-kit-preview="">
+<meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--rb--tab-counter-evidence-9-evidence-on-whether-joint-embedding-and-semanti.html" data-kit-preview="">
+<meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--rb--tab-counter-evidence-9-evidence-on-whether-joint-embedding-and-semanti.png" data-kit-preview="">
+<meta property="og:image:alt" content="Robot learning · Evidence on joint-embedding and semantic latents" data-kit-preview="">
+<link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f5f66; --faint:#9a9aa0; --secondary-text:#686870;
+  --card:#ffffff; --border:#e4e1da; --code:#f3f1ec;
+  --paper-link:#2f5bd3; --accent:#2f5bd3; --accent-soft:#e9eefb;
+  --bridge:#6f42c1; --bridge-soft:#f3edfc;
+  --project:#b0501a; --project-soft:#fcf0e7;
+  --warn:#b42318; --warn-soft:#fdeeed;
+  --mixed:#e8902c; --mixed-text:#994e04;
+  --key:#1f6f4a; --key-soft:#e9f5ee;
+  --enc:#d81b22; --fwd:#25892a; --dec:#1d8fc0;
+  --font-body:"Charter","Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141518; --fg:#e8e6e1; --muted:#a6a6ad; --faint:#74747c; --secondary-text:#9999a2;
+    --card:#1c1d21; --border:#2f3137; --code:#24262b;
+    --paper-link:#86a8ff; --accent:#86a8ff; --accent-soft:#1f2842;
+    --bridge:#bb98f2; --bridge-soft:#2a2340;
+    --project:#f2a46e; --project-soft:#3a2617;
+    --warn:#ff8f86; --warn-soft:#3b1e1c;
+    --mixed:#f5b360; --mixed-text:var(--mixed);
+    --key:#74d39f; --key-soft:#16301f;
+    --enc:#ff7a7f; --fwd:#7ad37e; --dec:#6ccdf2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141518; --fg:#e8e6e1; --muted:#a6a6ad; --faint:#74747c; --secondary-text:#9999a2;
+  --card:#1c1d21; --border:#2f3137; --code:#24262b;
+  --paper-link:#86a8ff; --accent:#86a8ff; --accent-soft:#1f2842;
+  --bridge:#bb98f2; --bridge-soft:#2a2340;
+  --project:#f2a46e; --project-soft:#3a2617;
+  --warn:#ff8f86; --warn-soft:#3b1e1c;
+  --mixed:#f5b360; --mixed-text:var(--mixed);
+  --key:#74d39f; --key-soft:#16301f;
+  --enc:#ff7a7f; --fwd:#7ad37e; --dec:#6ccdf2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1250px;margin:0 auto;padding:0 24px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:calc(100vh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;padding:28px 0 16px;font-family:var(--font-ui);font-size:13.5px;line-height:1.45}
+nav.toc .ttl{font:700 18px/1.2 var(--font-body);letter-spacing:-.2px;margin:22px 0 9px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc .part,.mobile-toc .part{font-weight:600;text-transform:uppercase;color:var(--muted);font-size:10.75px;letter-spacing:.065em;margin:16px 0 6px}
+nav.toc a{display:block;padding:2px 8px;border-radius:6px;color:var(--fg)}
+nav.toc a:hover{background:var(--accent-soft);text-decoration:none}
+nav.toc ol a,.mobile-toc ol a{display:flex;align-items:baseline;position:relative;line-height:1.4;padding:4px 0;border-radius:0;color:color-mix(in srgb,var(--fg) 86%,var(--bg));font-size:13.5px;text-wrap:pretty;overflow-wrap:anywhere}
+.toc-number{flex:none;min-width:26px;padding-right:6px;font:450 11.5px/1.35 var(--font-mono);color:var(--muted)}
+.toc-number.single::before{content:"0" / ""}
+nav.toc ol a:hover,.mobile-toc ol a:hover{color:var(--doc);background:none;text-decoration:none}
+nav.toc ol a.active{font-weight:650;color:var(--doc)}
+nav.toc ol a.active .toc-number{color:inherit;font-weight:600}
+nav.toc ol a.active::before{content:"";position:absolute;top:6px;bottom:6px;left:-11px;width:2.5px;border-radius:3px;background:var(--doc)}
+.layout > nav.toc{padding-left:13px;margin-left:-13px;padding-right:3px;scrollbar-width:thin}
+nav.toc .docmark .docicon{width:46px;height:46px}
+nav.toc .docmark{gap:12px;line-height:1.32;font-size:14.5px}
+nav.toc .docmark span{text-wrap:balance}
+
+/* Definition previews */
+#term-peek{position:fixed;z-index:200;width:min(334px,calc(100vw - 26px));color:var(--fg)}
+/* Cover the ten-pixel gap so a slow pointer can pause on the way to the card. */
+#term-peek::before{content:"";position:absolute;inset: auto 0 100%;height:10px}
+#term-peek.above::before{top:100%;bottom:auto}
+#term-peek .peek-panel{overflow:auto;background:var(--card);border:1px solid var(--border);color:var(--fg);border-radius:11px;box-shadow:0 8px 32px #15191820,0 2px 4px #15191809;padding:15px 18px;font:400 16px/1.45 var(--font-body);text-wrap:pretty;overflow-wrap:anywhere}
+#term-peek a{display:block;width:fit-content;max-width:100%;color:var(--doc);text-underline-offset:3px;font:700 18px/1.2 var(--font-body);margin-bottom:5px}
+#term-peek a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+#term-peek-text{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#term-peek span{display:flex;gap:6px;align-items:center;margin-top:11px;color:var(--muted);font:500 12px/1.35 var(--font-ui)}
+#term-peek span::before{content:"";flex:none;width:14px;height:14px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
+a.gl:is(:hover,:focus-visible){color:var(--doc);text-decoration:underline;text-underline-offset:3px}
+@media print{#term-peek{display:none}}
+
+main{min-width:0;max-width:880px;padding:28px 0 120px}
+header.top{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:10px}
+header.top h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .15em;letter-spacing:-.01em}
+header.top .sub{font-size:1.1em;color:var(--muted)}
+header.top .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary-text);margin-top:10px}
+h2{font-size:1.65em;line-height:1.2;margin:2.4em 0 .3em;padding-top:.4em;border-top:1px solid var(--border)}
+h2 .pn{display:block;font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+h3{font-size:1.28em;line-height:1.25;margin:1.9em 0 .4em}
+h4{font-family:var(--font-ui);font-size:15px;margin:1.5em 0 .3em}
+p{margin:.75em 0}
+ul,ol{padding-left:1.4em}
+li{margin:.25em 0}
+.lede{font-size:1.06em;color:var(--muted)}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--code);padding:.08em .32em;border-radius:4px}
+.katex{font-size:1.1em}
+.eq{margin:.9em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;position:relative}
+.eq .katex-display{margin:0}
+.eq .katex-display > .katex{padding:0 2px}
+sub,sup{font-size:.72em}
+.box{border-radius:10px;padding:14px 18px;margin:1.3em 0;border:1px solid var(--border);background:var(--card)}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .tag{display:inline-block;font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.box.bridge{background:var(--bridge-soft);border-color:transparent}.box.bridge .tag{color:var(--bridge)}
+.box.project{background:var(--project-soft);border-color:transparent}.box.project .tag{color:var(--project)}
+.dtag{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--bridge);border:1px solid var(--bridge);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
+.box.warn{background:var(--warn-soft);border-color:transparent}.box.warn .tag{color:var(--warn)}
+.box.key{background:var(--key-soft);border-color:transparent}.box.key .tag{color:var(--key)}
+.ui{font-family:var(--font-ui);font-size:15px;line-height:1.55}
+details.more{border:1px solid var(--border);border-radius:10px;padding:8px 16px;margin:1em 0;background:var(--card)}
+details.more > summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;color:var(--fg);padding:4px 0}
+details.more > summary::marker{color:var(--accent)}
+details.more[open] > summary{margin-bottom:6px;color:var(--accent)}
+details.more .sumnote{font-weight:400;color:var(--secondary-text);font-size:12.5px;margin-left:.4em}
+.tbl{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:14px;line-height:1.45;margin:1.1em 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th,.tbl.stack td[data-h]::before{font-family:var(--font-body);font-weight:700;font-size:14px;color:var(--fg)}
+.tbl thead th{background:var(--code)}
+.tbl th a.pl{font:inherit}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;position:relative;container-type:inline-size}
+/* Dense comparison tables get their width from their contents. Short row labels
+   stay on one line, while longer phrases wrap within a readable measure. */
+.tbl.compact{width:auto;max-width:100%}
+.tbl.compact :is(th,td){padding:4px 6px}
+.tbl.compact thead th{vertical-align:bottom;line-height:1.25}
+.tbl.compact .row-label{display:inline-block;inline-size:max-content;max-inline-size:26ch;white-space:normal;overflow-wrap:anywhere}
+.tbl.compact .column-label{display:inline-block;max-inline-size:18ch;white-space:normal;text-wrap:balance}
+.tbl.compact th[scope="colgroup"]{text-align:center}
+.tbl.compact colgroup + colgroup{border-left:1px solid var(--border)}
+.tbl caption{text-align:left;max-inline-size:min(82ch,100cqi);color:var(--muted);font-size:.95em;padding-bottom:.35em}
+.tbl.ev{font-size:13.5px}
+.tbl.ev th.lab{width:9.5em}
+.tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
+.tbl.idx th.lab{width:9.5em}
+.tbl.idx td.tt{min-width:15em;width:40%}
+.tbl.idx td:not(.tt) .chip{white-space:normal}
+.tbl.views{min-width:38rem}
+.tbl.idx .ttl{display:block}
+.tbl.idx .au{display:block;color:var(--secondary-text);font-size:12.5px}
+.tbl.idx td.lk{white-space:nowrap;font-size:12.5px}
+a.pl{color:var(--paper-link);font-family:var(--font-ui);font-weight:600;font-size:.92em}
+figure{margin:1.6em 0}
+figure > svg{display:block;width:100%;height:auto}
+figcaption{font-family:var(--font-ui);font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.cite{font-family:var(--font-ui);font-size:.78em;color:var(--muted)}
+/* chips */
+.chip{display:inline-block;font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 7px;border-radius:999px;white-space:nowrap;margin:1px 2px 1px 0;text-decoration:none}
+a.chip:hover{text-decoration:none;filter:brightness(.95)}
+.chip.against,.chip.mixed{background:none;padding:0;margin-right:.3em;letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
+.chip.against{color:var(--warn)}
+.chip.mixed{color:var(--mixed-text)}
+.chip.none{color:var(--secondary-text);background:var(--code)}
+.chip.ch{color:var(--accent);background:var(--accent-soft)}
+.chip.alt{color:var(--bridge);background:var(--bridge-soft)}
+/* evidence cards */
+.paper{border:1px solid var(--border);border-radius:10px;padding:11px 16px;margin:.8em 0;background:var(--card);font-family:var(--font-ui);font-size:14.5px;line-height:1.5}
+.paper h4{margin:0 0 .3em;font-size:15px}
+.paper h4 .where{font-weight:400;color:var(--secondary-text);font-size:12.5px;margin-left:.5em}
+.paper p{margin:.3em 0}
+.cards{margin:1em 0}
+/* figure primitives (inline SVG) */
+.f-box{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+.f-hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.f-enc{fill:var(--card);stroke:var(--enc);stroke-width:1.8}
+.f-fwd{fill:var(--card);stroke:var(--fwd);stroke-width:1.8}
+.f-t{fill:var(--fg);font-family:var(--font-ui);font-size:14px}
+.f-tb{fill:var(--fg);font-family:var(--font-ui);font-size:14px;font-weight:650}
+.f-s{fill:var(--muted);font-family:var(--font-ui);font-size:12px}
+.f-m{fill:var(--fg);font-family:KaTeX_Math,var(--font-body);font-size:17px;font-style:italic}
+.f-line{stroke:var(--muted);stroke-width:1.6;fill:none}
+.f-acc{stroke:var(--accent);stroke-width:2;fill:none}
+.f-dash{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.f-badge{fill:var(--warn)}
+.f-badget{fill:var(--bg);font-family:var(--font-ui);font-size:12.5px;font-weight:700}
+.f-arrowhead{fill:var(--muted)}
+.f-arrowacc{fill:var(--accent)}
+/* evidence counts: one bar per failure mode, split into for / against / mixed */
+.count{font-family:var(--font-ui);font-size:14.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--border);padding-left:12px;margin:1em 0 1.4em}
+.count b{color:var(--fg)}
+.tbl.map :is(td,th){vertical-align:middle}
+/* Counted evidence. Each nonempty group opens one checked result and its paper links. */
+.count.verdicts{border:0;padding:0;overflow-wrap:anywhere}
+.verdicts ul{padding:0;margin:0;list-style:none}
+.verdicts li{margin:0;border-top:1px solid var(--border)}
+.verdicts li:last-child{border-bottom:1px solid var(--border)}
+.verdicts .favor{--tone:var(--key)}
+.verdicts .against{--tone:var(--warn)}
+.verdicts .mixed{--tone:var(--bridge)}
+.verdict-line{display:grid;grid-template-columns:1em 8.5em 1fr;align-items:baseline;gap:0 .4em;padding:.6em .4em;color:var(--fg)}
+.verdict-line b{color:var(--tone)}
+.verdict-line .cn{font:700 1.48em/1.15 var(--font-body);font-variant-numeric:tabular-nums;margin-right:.2em}
+.verdict-line::before{content:""}
+summary.verdict-line{cursor:pointer}
+summary.verdict-line::-webkit-details-marker{display:none}
+summary.verdict-line::before{content:"▸";color:var(--tone)}
+details[open] > .verdict-line::before{content:"▾"}
+.verdicts details[open],summary.verdict-line:hover{background:color-mix(in srgb,var(--tone) 7%,var(--bg))}
+.verdicts details p{margin:0;padding:0 1em .8em 1.8em}
+@media(max-width:560px){
+  .verdict-line{grid-template-columns:1em 1fr}
+  .verdict-line>span{grid-column:2}
+}
+.tbl.map td.n{width:15em}
+@media (max-width:560px){
+  .tbl.map td.n{width:45%}
+  .tbl.map :is(th,td){padding-inline:4px}
+  .tbl.map .ebartrack{min-width:0}
+}
+.ebarrow{display:flex;align-items:center;gap:8px}
+.ebarrow .num{width:1.6em;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ebartrack{flex:1;min-width:80px}
+.ebar{display:flex;height:11px;border-radius:2px;overflow:hidden}
+.ebar span{display:block;height:100%}
+.ebar .for{background:var(--accent)}.ebar .ag{background:var(--warn)}.ebar .mx{background:var(--mixed)}
+.legend{font-family:var(--font-ui);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px;margin:-.4em 0 1em}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .for{background:var(--accent)}.legend .ag{background:var(--warn)}.legend .mx{background:var(--mixed)}
+/* Flow figures: HTML boxes and labels over an SVG layer of arrows, laid out by figure.js from a JSON spec */
+[hidden]{display:none!important}
+.nowrap{white-space:nowrap}
+figure.map{scroll-margin-top:14px}
+/* Keep the two-column opening maps close to body type size on a small tablet. */
+figure.map:not([data-evidence]){container-type:inline-size}
+@container (width < 600px){
+  figure.map:not([data-evidence]) > .flow{max-width:460px;margin-inline:auto}
+}
+.flow .fn-b :is(.nt,.ns){text-wrap:balance}
+.map-panel{container-type:inline-size}
+.map-panel + .map-panel{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.map-heading{display:flex;align-items:baseline;gap:1em;margin:0 0 14px;font:14px/1.35 var(--font-ui);color:var(--muted)}
+.map-heading b{font-size:17px;letter-spacing:-.015em;color:var(--fg)}
+@container (max-width:639px){
+  .map-heading{font-size:13px;gap:.8em}
+  .map-heading b{font-size:16px}
+}
+.flow{position:relative;width:100%;--k:1;display:flex;flex-wrap:wrap;gap:8px}
+.flow.ready{display:block}
+.flow svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.flow:not(.ready) svg.wires,.flow:not(.ready) .fl,.flow:not(.ready) .badge{display:none}
+.flow.ready .fn{position:absolute}
+.fn{font-size:max(12px,calc(var(--k) * 16.5px))}
+.fn-b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;width:100%;height:100%;margin:0;padding:.15em .4em;font:inherit;line-height:1.16;color:var(--fg);text-align:center;cursor:pointer;background:var(--card);border:1.5px solid var(--border);border-radius:10px;-webkit-appearance:none;appearance:none;transition:box-shadow .12s ease,background-color .12s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.flow:not(.ready) .fn-b{padding:.5em .8em}
+.fn.square .fn-b{border-radius:6px}
+.fn.hl .fn-b{background:var(--accent-soft);border-color:var(--accent)}
+.fn.enc .fn-b{border-color:var(--enc);border-width:1.8px}
+.fn.fwd .fn-b{border-color:var(--fwd);border-width:1.8px}
+.fn.dec .fn-b{border-color:var(--dec);border-width:1.8px}
+/* A badge takes the place of the corner cue and links directly to its chapter. */
+.fn-b[data-card]{scroll-margin-block:12px 76px}
+.fn-b[data-card]::after{content:"+";content:"+" / "";position:absolute;right:.04em;top:-.84em;display:grid;place-items:center;width:1.15em;height:1.15em;border:1px solid var(--border);border-radius:50%;background:var(--card);font:500 .9em/1 var(--font-ui);color:var(--muted)}
+.fn-b[data-card]:has(+ .badges)::after{display:none}
+.fn-b[data-card].active::after{content:"−";content:"−" / "";color:var(--accent)}
+@media (hover:hover){.fn-b[data-card]:hover{box-shadow:0 0 0 1px var(--accent)}}
+.fn-b[data-card].active{box-shadow:0 0 0 2px var(--accent)}
+.fn-b:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.fn-b .nt{font-family:var(--font-ui);font-weight:650}
+.fn-b .ns{font-family:var(--font-ui);font-size:max(10px,.82em);color:var(--muted);line-height:1.18}
+.fn-b .nm{font-size:1em;line-height:1.24}
+figure.map[data-evidence] .fn-b[data-card]::after{display:none}
+/* The comparison figures have no chapter badges. A chevron marks the disclosure. */
+figure.map[data-evidence] .fn-b .nt{display:flex;align-items:center;gap:.48em}
+figure.map[data-evidence] .fn-b .nt::after{content:"";width:.4em;height:.4em;flex:none;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:translateY(-.1em) rotate(45deg)}
+figure.map[data-evidence] .fn-b.active .nt::after{transform:translateY(.1em) rotate(225deg)}
+.fn-b .katex{font-size:1.05em}
+.badges{position:absolute;right:-.62em;top:-.84em;display:flex;gap:max(.22em,calc(26px - 1.17em))}
+/* Leave the first line of the box clear when several badges share it. */
+.badges:has(.badge + .badge){top:-.98em}
+.badge{display:flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--warn);color:var(--bg);font-family:var(--font-ui);font-size:.78em;font-weight:700;line-height:1;text-decoration:none}
+/* Keep the small chapter discs, with separate touch targets even on a narrow phone. */
+.badges .badge{position:relative}
+.badges .badge::before{content:"";position:absolute;inset:min(0px,calc(50% - 13px))}
+.badge:hover{text-decoration:none;opacity:.85}
+.badge:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fl{position:absolute;font-family:var(--font-ui);font-size:max(11px,calc(var(--k) * 14.5px));line-height:1.25;color:var(--muted)}
+.fl.math{color:var(--fg);font-size:max(11.5px,calc(var(--k) * 15px))}
+.flow .f-line{stroke-width:1.6}
+.pcard{scroll-margin-block:14px calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 18px 10px;margin-top:14px}
+.pcard.enc{border-left-color:var(--enc)}.pcard.fwd{border-left-color:var(--fwd)}.pcard.dec{border-left-color:var(--dec)}
+.pcard:focus{outline:none}
+.pcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pcard header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pcard h4{margin:0;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.pc-close{flex:none;min-height:32px;font-family:var(--font-ui);font-size:13px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:6px;padding:2px 13px;cursor:pointer}
+.pc-close:hover{color:var(--fg)}
+.pc-close:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* Let independent formulas share a row only when each one fits. */
+.pcard .eq-pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5em 2em;margin:.9em 0}
+.pcard .eq-pair .eq{margin:0}
+.pcard p{margin:.55em 0;overflow-wrap:anywhere}
+.pcard .fails{font-family:var(--font-ui);font-size:14px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;margin-top:10px}
+@media (max-width:360px){.fn-b{gap:.12em;line-height:1.12}}
+@media (max-width:640px){
+  .pcard{padding:10px 12px 8px}
+  .pcard header{gap:8px}
+  .pcard .eq.wide{font-size:clamp(.72em,3.84vw,.95em)}
+  .pcard h4{font-size:16px}
+  .pc-close{min-height:36px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.fn-b{transition:none}}
+/* Page identity: a stripe that stays in view, a large icon, coloured chapter rules */
+body::before{content:"";position:fixed;z-index:60;left:0;right:0;top:0;height:calc(5px + env(safe-area-inset-top,0px));background:var(--doc-solid)}
+/* Leave space below the fixed stripe when a link lands on a caption or heading. */
+html:has(.layout){scroll-padding-top:calc(16px + env(safe-area-inset-top,0px))}
+h2{border-top:2px solid var(--doc)}
+h2 .pn{color:var(--doc)}
+.docicon{display:block;flex:none}
+.docmark{display:flex;align-items:center;gap:11px;margin:0 0 16px;font-family:var(--font-ui);font-size:15px;font-weight:700;line-height:1.25;color:var(--doc)}
+.docmark .docicon{width:58px;height:58px}
+/* the mark is a link to the top of the page; it keeps its own look among the links of the contents list */
+nav.toc a.docmark{display:flex;padding:0;border-radius:0;color:var(--doc);text-decoration:none}
+nav.toc a.docmark:hover{background:none}
+.hdrmark{float:left;margin:3px 16px 8px 0}
+.hdrmark .docicon{width:84px;height:84px}
+header.top,.hdrwrap{display:flow-root}
+@media (min-width:901px){.layout .hdrmark{display:none}}
+header h1{text-wrap:balance}
+header .meta time{white-space:nowrap}
+@media (max-width:900px){
+  .hdrmark .docicon{width:60px;height:60px}
+  .layout .hdrmark + .meta{display:flow-root;align-content:center;margin-top:0;min-height:66px;text-wrap:balance}
+  .layout header h1{clear:both}
+}
+/* A link to another page takes that page's colour */
+a[data-doc]{color:var(--c)}
+/* Navigation between the pages of the review */
+.sitenav{font-family:var(--font-ui);font-size:13px;display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin:0 0 14px}
+.sitenav a{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px;border:1px solid var(--border);border-radius:999px;background:var(--card)}
+.sitenav a:hover{text-decoration:none;border-color:var(--c)}
+.sitenav a.cur{background:var(--doc-solid);border-color:var(--doc-solid);color:#fff;font-weight:650}
+.sitenav .docicon{width:17px;height:17px}
+/* Census bars: the label column fits the longest label */
+.census{display:grid;grid-template-columns:max-content minmax(70px,1fr) max-content;gap:3px 10px;align-items:center;max-width:620px;margin:1em 0;font-family:var(--font-ui);font-size:13.5px;line-height:1.35}
+.census .row{display:contents}
+.census .lab{white-space:nowrap}
+.census .track{display:block;height:9px;background:var(--code);border-radius:2px;overflow:hidden}
+.census .stack{display:flex;height:100%}
+.census .fill{height:100%;border-radius:2px}
+.census .fill2{height:100%;background:var(--accent);opacity:.35}
+.census .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.census .band{grid-column:1/-1;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;margin:9px 0 1px;border-top:1px solid var(--border);padding-top:8px}
+.census .band a{color:inherit}
+.g1{background:var(--accent)}.g2{background:var(--bridge)}.g3{background:var(--faint)}.g4{background:var(--key)}
+@media (max-width:560px){.census{grid-template-columns:minmax(0,56%) minmax(44px,1fr) max-content}.census .lab{white-space:normal}}
+/* algorithm boxes, in the manner of LaTeX's algorithm package */
+.alg{margin:1.5em 0;border-top:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);font-size:.95em;line-height:1.5;overflow-x:auto}
+.alg-title{padding:.3em .1em;border-bottom:.75px solid var(--fg)}
+.alg-io{padding:.4em .1em 0}
+.alg ol{list-style:none;margin:0;padding:.3em 0 .5em;counter-reset:alg}
+.alg li{counter-increment:alg;position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.5em;margin:0;padding:.14em .1em .14em 1.9em}
+.alg li::before{content:counter(alg) ":";position:absolute;left:0;width:1.5em;text-align:right;font-size:.86em;color:var(--secondary-text)}
+.alg li.in{padding-left:3.2em}
+.alg li.in::after{content:"";position:absolute;left:2.25em;top:0;bottom:0;border-left:1px solid var(--faint);opacity:.6}
+.alg .cm{margin-left:auto;color:var(--muted);font-size:.94em}
+/* full derivations open from a card */
+details.deriv{border:1px solid var(--border);border-left:4px solid var(--bridge);border-radius:10px;padding:8px 16px;margin:1.1em 0;background:var(--card)}
+details.deriv > summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;padding:4px 0}
+details.deriv > summary::marker{color:var(--bridge)}
+details.deriv[open] > summary{margin-bottom:6px;color:var(--bridge)}
+.labels{font-family:var(--font-ui);font-size:13px;color:var(--muted);line-height:1.6;margin:.3em 0 1em}
+/* Takeaway and note boxes: the page forms of \boxit and \note in the Overleaf template */
+:root{--take:#4d4d4d;--take-soft:#fffbd1;--note:#345a8a;--note-soft:#f4f1ef}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--take:#b9b39a;--take-soft:#33301a;--note:#8fb2e6;--note-soft:#1e2530}}
+:root[data-theme="dark"]{--take:#b9b39a;--take-soft:#33301a;--note:#8fb2e6;--note-soft:#1e2530}
+.box.takeaway{background:var(--take-soft);border-color:var(--take);text-align:center}
+.box.takeaway .tag{display:block;text-align:left;color:var(--fg)}
+.box.note{background:var(--note-soft);border-color:var(--note);border-radius:0}
+.box.note .tag{color:var(--note)}
+/* An equation the reader must carry forward: <div class="eq key">. \boxed{...} inside the math also works. */
+.eq.key{border:1.2px solid var(--fg);border-radius:4px;padding:12px 14px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+/* Colours that follow the theme inside math: \htmlClass{k-fg}{...} */
+.katex .k-fg,.katex .k-fg *{color:var(--fg)!important}
+/* The sentence that states the verification pass */
+.verified{font-family:var(--font-ui);font-size:14.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--key);padding-left:12px;margin:1em 0 1.4em}
+/* Reading guide cards and tables */
+main.guide h2{font-size:1.45em;margin:2em 0 .4em;padding-top:.5em}
+main.guide section{display:block}
+ul.verified{list-style:none;padding-left:12px}
+ul.verified li{margin:.15em 0}
+main.guide h3{font-size:1.12em;margin:1.5em 0 .3em}
+main.guide .sub{font-size:1.1em;color:var(--muted)}
+main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary-text);margin-top:10px}
+main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
+.pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
+.pagecard > .docicon{width:54px;height:54px;margin-top:3px}
+.pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
+.pagecard h3 a{font-weight:700}
+.pagecard .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.pagecard p{margin:.45em 0}
+.pagecard .inside{font-family:var(--font-ui);font-size:14px;line-height:1.5;color:var(--muted)}
+table.nums{width:auto;margin:.6em 0 .7em}
+table.nums td{font-variant-numeric:tabular-nums}
+table.nums .pct{color:var(--muted);margin-left:.25em}
+.tbl.paths th[scope="row"]{min-width:7.5em}
+@media (max-width:700px){
+  main.guide h1{font-size:1.8em}
+  .pagecard{grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:14px 14px 14px 12px}
+  .pagecard > .docicon{width:40px;height:40px}
+  table.nums .pct{display:block;margin-left:0}
+  /* Keep the column headings available to assistive technology when each row becomes a card. */
+  .tbl.stack,.tbl.stack tbody{display:block;width:100%}
+  .tbl.stack caption{display:block}
+  .tbl.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tbl.stack tbody tr{display:block;padding:10px 0;border-bottom:1px solid var(--border)}
+  .tbl.stack tbody :is(th,td){display:block;border:0;padding:2px 0;min-width:0;text-align:left;overflow-wrap:break-word}
+  .tbl.stack tbody th{margin-bottom:2px}
+  .tbl.stack tbody th .row-label{max-inline-size:100%}
+  .tbl.stack colgroup{display:none}
+  .tbl.stack td[data-h]::before{content:attr(data-h) ". "}
+}
+.fn-b.plain{cursor:default}
+/* Back to top: a round button that appears once the reader scrolls down; its ring fills with reading progress */
+.totop{position:fixed;z-index:70;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--card,#fff);color:var(--fg,#1d1d1f);box-shadow:0 2px 12px rgba(0,0,0,.16);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility 0s .2s;-webkit-tap-highlight-color:transparent}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.totop svg{display:block;width:100%;height:100%;overflow:visible}
+.totop circle{fill:none;stroke-width:3}
+.totop .totop-track{stroke:var(--border,#e4e1da)}
+.totop .totop-ring{stroke:var(--totop-c,var(--doc,var(--accent,#2f5bd3)));stroke-linecap:round}
+.totop .totop-arrow{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.totop:hover .totop-arrow{stroke:var(--totop-c,var(--doc,var(--accent,#2f5bd3)))}
+.totop:focus-visible{outline:2px solid var(--totop-c,var(--doc,var(--accent,#2f5bd3)));outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
+@media print{.totop{display:none}}
+/* Keep the stacked diagram close to body text size until the wide layout fits. */
+#policy-routes{container-type:inline-size}
+@container (width < 600px){
+  #policy-routes .flow{max-width:420px;margin-inline:auto}
+}
+dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
+.spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+/* measured tag and pass/fail marks */
+.mtag{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fwd);border:1px solid var(--fwd);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
+.ok{color:var(--key);font-weight:700}.no{color:var(--warn);font-weight:700}
+.tabpanel h4{font-size:15.5px;margin:1.6em 0 .4em}
+/* index search */
+.search{font-family:var(--font-ui);font-size:15px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);width:100%;max-width:420px}
+#index-count{font-family:var(--font-ui);font-size:13px;color:var(--secondary-text);margin-left:10px}
+.mobile-toc{display:none}
+@media (max-width: 900px){
+  body{font-size:17px}
+  .layout{display:block;padding:0 16px}
+  nav.toc{display:none}
+  .mobile-toc{display:block;font-family:var(--font-ui);font-size:14px;margin:14px 0;border:1px solid var(--border);border-radius:10px;padding:8px 14px;background:var(--card)}
+  .mobile-toc summary{cursor:pointer;font-weight:600}
+  .mobile-toc ol{list-style:none;padding-left:0}
+  header.top h1{font-size:1.8em}
+  .eq{font-size:.95em}
+  .tbl.ev th.lab,.tbl.ev td.where{width:auto}
+}
+
+/* The glossary. A button at the bottom left of every page opens it over the page, beside the theme control.
+   kit/bundle.py shows the glossary page in a sheet, and a meeting page holds its own sheet
+   (assets/meeting). A term that the glossary defines is a link with a dotted underline. */
+.glossbtn{position:fixed;z-index:70;left:calc(66px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:20px;background:var(--card,#fff);color:var(--fg,#1d1d1f);border:1px solid var(--border,#e4e1da);box-shadow:0 2px 12px rgba(0,0,0,.16);font-family:var(--font-ui);font-size:13.5px;font-weight:600;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.glossbtn:hover{text-decoration:none;border-color:var(--doc)}
+.glossbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media (max-width:640px){.glossbtn{width:40px;padding:0;justify-content:center}.glossbtn span{display:none}}
+@media print{.glossbtn{display:none}}
+a.gl{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--faint);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+a.gl:hover{text-decoration-style:solid;text-decoration-color:var(--doc)}
+a.gl[data-repeat]:not(:hover,:focus-visible){text-decoration-color:color-mix(in srgb,var(--faint) 42%,transparent);text-decoration-thickness:1px}
+/* Each order has an independent Contents column beside the definitions. */
+main.gloss{max-width:none;margin:0;padding:0 24px 70px}
+body:has(>main.gloss)::before{display:none}
+.gloss-ready{position:relative;--term-accent:var(--doc,var(--accent));--rule:color-mix(in srgb,var(--fg) 13%,var(--bg));--quiet:color-mix(in srgb,var(--fg) 78%,var(--bg));--wash:color-mix(in srgb,var(--fg) 5%,var(--bg));display:flex;flex-direction:column;container-type:inline-size}
+main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dvh}
+.gloss-head{display:flex;align-items:center;gap:14px;padding:16px 22px 16px 28px;border-bottom:1px solid var(--rule);font:500 13px/1.35 var(--font-ui)}
+.gloss-head :is(h1,h2){border:0;color:var(--fg);font:700 28px/1.18 var(--font-body);margin:0;padding:0;letter-spacing:-.6px}
+.gloss-head :is(h1,h2)::before{content:"";display:inline-block;width:24px;height:24px;margin-right:11px;vertical-align:-2px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-count{color:var(--muted);white-space:nowrap}
+.gloss-head button{font:inherit;color:var(--muted);cursor:pointer;border:0;background:transparent;border-radius:7px;padding:7px 12px;white-space:nowrap}
+.gloss-mode{display:flex;margin-left:auto;border-radius:9px;padding:3px;background:var(--wash)}
+.gloss-head button:hover{color:var(--fg)}
+.gloss-head button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px #0002,0 0 0 1px #80808030}
+.gloss-browse,.gloss-close{display:none}
+.in-site .gloss-close{display:inline-flex}
+.gloss-head .gloss-close{width:36px;height:36px;padding:7px;align-items:center;justify-content:center}
+.gloss-close:hover,.gloss-browse:hover{background:var(--wash)}
+.gloss-head svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65}
+.gloss-find{display:flex;align-items:center;gap:8px;padding:0 10px;min-width:0;width:30%;max-width:300px;color:var(--muted);background:color-mix(in srgb,var(--fg) 2.3%,var(--bg));border:1px solid var(--rule);border-radius:9px}
+.gloss-find svg{flex:none;width:16px;height:16px}
+.gloss-find #gloss-filter{height:36px;min-width:0;width:100%;font:400 14px/1.3 var(--font-ui);padding:0;margin:0;outline:none;border:none;color:var(--fg);background:none}
+.gloss-ready :is(button,a,dt):focus-visible,.gloss-find:focus-within{outline:2px solid var(--quiet);outline-offset:1px}
+.gloss-body{display:flex;flex:1;min-height:0}
+.gloss-list,.gloss-index{overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gloss-index{flex:0 0 clamp(226px,26cqi,282px);border-right:1px solid var(--rule);padding:8px 23px 28px 26px;font:440 13.5px/1.38 var(--font-ui)}
+.gloss-category{padding:15px 0}
+:where(.gloss-category:not([hidden])) ~ .gloss-category{border-top:1px solid var(--rule)}
+.gloss-index a{display:block;position:relative;color:var(--quiet);padding:4px 0;text-wrap:pretty;overflow-wrap:anywhere;scroll-margin:16px 0}
+.gloss-index .gloss-category-name{font-weight:670;color:var(--fg);margin-bottom:4px;font-size:14px}
+.gloss-category .gloss-item{margin-left:14px}
+/* Fine rules and a narrow column of initials mark the alphabetic groups. */
+.gloss-alphabet{padding-top:12px}
+.gloss-cluster{display:grid;grid-template-columns:36px minmax(0,1fr);padding-block:6px}
+.gloss-cluster:not([hidden]) ~ .gloss-cluster{border-top:1px solid var(--rule)}
+.gloss-initial{font:italic 20px/1.15 var(--font-body);padding-top:2px;color:var(--muted)}
+.gloss-cluster:has([aria-current]) .gloss-initial{color:var(--fg)}
+.gloss-alphabet a{padding-block:5px}
+.gloss-index a[aria-current]{font-weight:650;color:var(--fg)}
+.gloss-index .gloss-item[aria-current]{color:var(--term-accent)}
+.gloss-index a[aria-current]::before{content:"";position:absolute;width:2px;top:6px;bottom:6px;left:-12px;background:currentColor;border-radius:2px}
+@media (hover:hover){.gloss-index a:hover,.gloss .term dt:hover{text-decoration:underline;text-decoration-color:var(--faint);text-decoration-thickness:1px;text-underline-offset:3px;color:var(--fg)}}
+.gloss-list{--gutter:clamp(12px,2.1cqi,24px);flex:1;min-width:0;padding:0 var(--gutter);overflow-wrap:anywhere;outline-offset:-2px}
+.gloss-topics,.gloss-letters{max-width:812px;margin:0 auto;padding-bottom:32px}
+.gloss-ready :is(.gloss-jump,.gloss-intro){display:none}
+.gloss .grp{padding-top:26px}
+.gloss .grp h2,.gloss-letter h2{margin:0 var(--gutter) 10px;padding:0;border:0;font:700 26px/1.2 var(--font-body);letter-spacing:-.45px;color:var(--fg)}
+.gloss .grp h2 small{display:block;font:400 13px/1.45 var(--font-ui);letter-spacing:0;color:var(--muted);margin-top:4px}
+.gloss .gloss-letter{display:grid;grid-template-columns:58px minmax(0,1fr);padding-top:12px}
+.gloss-letter h2{font:italic 26px/1.25 var(--font-body);margin:17px 0 0;color:var(--muted);text-align:center}
+.gloss-letters{padding-top:5px}
+.gloss-letter:not([hidden]) ~ .gloss-letter{margin-top:10px;border-top:1px solid var(--rule)}
+/* When both panes are visible, let the index carry the initials. */
+@container (min-width:701px){
+  .gloss-letters{padding-top:12px}
+  .gloss .gloss-letter{display:block;padding:0}
+  .gloss-letter h2{display:none}
+  .gloss .gloss-letter:not([hidden]) ~ .gloss-letter{margin-top:0;border:0}
+}
+.gloss dl.terms{margin:0}
+.gloss .term{position:relative;margin:0;padding:20px var(--gutter);border-radius:12px}
+:root:not(.ed-on) .gloss .term{cursor:pointer}
+@container (min-width:701px){
+  .gloss-letter:not([hidden]) ~ .gloss-letter .term:first-child::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);border-top:1px solid var(--rule)}
+}
+.gloss .term + .term::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);border-top:1px solid var(--rule)}
+.gloss .term.hit{background:color-mix(in srgb,var(--term-accent) 10.5%,var(--card))}
+.gloss .term.hit::before,.gloss .term.hit + .term::before{display:none}
+.gloss .term dt{font:700 20px/1.35 var(--font-body);width:fit-content;max-width:100%}
+.gloss .term dt small{font:400 13px/1.4 var(--font-ui);color:var(--muted);margin-left:6px}
+.gloss .term dd{margin:5px 0 0;font:400 17.5px/1.53 var(--font-body);grid-column:1/-1;min-width:0}
+/* The number shares the title row. A long name wraps without narrowing the definition. */
+.gloss .term:has(> .gloss-mentions):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
+.gloss-mentions{position:relative;min-width:36px;appearance:none;border:0;background:none;padding:0;cursor:pointer;text-align:right;color:var(--muted);font:italic 400 17px/27px var(--font-body);font-variant-numeric:tabular-nums}
+.gloss-mentions::before{content:"";position:absolute;inset:-8px -5px}
+.gloss-mentions:is(:hover,[aria-expanded=true]){color:var(--term-accent)}
+.gloss-breakdown{position:absolute;z-index:20;width:min(263px,calc(100% - 16px));overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:13px 15px;border-radius:11px;border:1px solid var(--rule);box-shadow:0 6px 22px light-dark(#141b3230,#0006);background:var(--card);color:var(--fg);font:425 12.5px/1.36 var(--font-ui);font-variant-numeric:tabular-nums}
+.gloss-breakdown strong{display:block;font-size:13px;font-weight:600;padding-bottom:8px;margin-bottom:7px;border-bottom:1px solid var(--rule)}
+.gloss-breakdown-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:9px;padding:3px 0}
+.gloss-breakdown-dot{width:7px;height:7px;border-radius:50%}
+.gloss-breakdown-value{font-weight:550}
+.gloss .term dd p{margin:.45em 0 0}
+.gloss .term dd .more{font:450 12.5px/1.5 var(--font-ui);margin:10px 0 0;color:var(--muted)}
+.gloss .term .more a{text-underline-offset:3px}
+#gloss-none{color:var(--muted);text-align:center;margin:2em 0}
+:root:not(.in-site) main.gloss-ready{height:calc(100dvh - 66px)}
+@container (max-width:820px){
+  .gloss-count{display:none}
+  .gloss-head{padding:12px 14px;gap:10px}
+  .gloss-head :is(h1,h2){font-size:24px}
+}
+@container (max-width:700px){
+  .gloss-browse{display:block}
+  .gloss-body:not(.browsing) .gloss-index,.gloss-body.browsing .gloss-list{display:none}
+  .gloss-body .gloss-index{flex:1;border:0;padding:0 24px 30px;font-size:14.5px}
+  .gloss-index a{padding-block:8px}
+  .gloss-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding:10px 12px}
+  .gloss-head :is(h1,h2)::before{display:none}
+  .gloss-head :is(h1,h2){font-size:22px}
+  .gloss-head .gloss-close{padding:4px;width:30px;height:34px}
+  .gloss-mode button{padding:6px 10px}
+  .gloss-head .gloss-browse{grid-area:2/1/3/2;width:max-content;color:var(--fg);padding-left:4px}
+  .gloss-browse::before{content:"";display:inline-block;width:11px;height:1px;vertical-align:4px;margin-right:7px;background:currentColor;box-shadow:0 -4px,0 4px}
+  .gloss-browse[aria-expanded=true]::before{width:7px;height:7px;transform:rotate(45deg);background:none;box-shadow:none;border:solid currentColor;border-width:0 0 1.5px 1.5px;vertical-align:1px}
+  .gloss-find{grid-area:2/1/3/-1;width:auto;max-width:none;margin-left:95px}
+  .gloss-find #gloss-filter{height:32px;font-size:16px}
+  .gloss .gloss-letter{grid-template-columns:32px minmax(0,1fr)}
+  .gloss .grp h2,.gloss-letter h2{font-size:23px}
+  .gloss .term{padding-block:16px}
+  .gloss .term dd{font-size:17px}
+}
+@container (max-width:330px){
+  .gloss-head{gap:5px;padding-inline:8px}
+  .gloss-mode button{padding-inline:7px}
+  .gloss-head :is(h1,h2){font-size:20px}
+}
+/* Leave space for a definition when the editor and keyboard shorten the sheet. */
+@media (max-height:235px){
+  @container (min-width:380px) and (max-width:700px){
+    .gloss-head{display:flex;padding-block:6px}
+    .gloss-head :is(h1,h2){display:none}
+    .gloss-find{flex:1;margin:0}
+    .gloss-mode button{padding-inline:7px}
+    .gloss-head .gloss-browse{padding-inline:4px}
+  }
+}
+@media print{
+  main.gloss-ready,:root:not(.in-site) main.gloss-ready{height:auto}
+  .gloss-list{overflow:visible}
+  .gloss-head,.gloss-index,.gloss-breakdown{display:none}
+}
+
+/* A comparison table across papers (references/style.md): results aligned under grouped column heads, one row
+   per paper and setting. <colgroup span="2"> marks each group, and its head is <th colspan="2" scope="colgroup">.
+   The location under a paper's label is <small class="where">, and the note under the table <p class="tblnote">.
+   On a phone the table scrolls sideways in its .tblwrap, or stacks with class "stack". */
+.tbl.cmp:not(.stack){min-width:40rem}
+.tbl.cmp colgroup + colgroup{border-left:1px solid var(--border)}
+.tbl.cmp th[scope="colgroup"]{text-align:center;color:var(--fg)}
+.tbl.cmp small.where{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.tblnote{font-family:var(--font-ui);font-size:13px;line-height:1.5;color:var(--muted);margin:.5em 0 1.2em}
+
+/* Publication notes at the end of a tab. The native summary is also its keyboard control. */
+details.production-notes{margin:2em 0 0;border:1px solid var(--border);border-radius:8px;padding:.55em .85em;background:var(--card)}
+details.production-notes > summary{display:list-item;cursor:pointer;color:var(--muted);font:600 14px/1.5 var(--font-ui)}
+details.production-notes > summary:focus-visible{outline:2px solid var(--doc,var(--accent));outline-offset:3px}
+details.production-notes[open] > summary{color:var(--fg);margin-bottom:.7em}
+details.production-notes > :last-child{margin-bottom:0}
+
+/* In-text references to another page use the destination's palette and T-Gate's raised arrow. */
+a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-light,var(--c))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
+}
+:root[data-theme="dark"] a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-dark,var(--c))}
+a:is(.pub,[data-pub-panel])::after{content:"↗" / "";font-size:.72em;margin-left:.12em;vertical-align:.28em}
+
+/* Room for the fixed Home button where the centered layout meets the left edge. */
+@media (min-width:901px) and (max-width:1330px){
+  .layout > nav.toc{top:calc(64px + env(safe-area-inset-top,0px));padding-top:0;max-height:calc(100vh - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:900px){
+  html:has(.layout){scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+  .layout > main > .sitenav,.layout > main > header > .sitenav{margin-left:calc(48px + env(safe-area-inset-left,0px))}
+}
+
+/* Copy a link in the margin. Keep a continuous hit area from the label to
+   the icon, without putting controls inside a link, caption or summary. */
+button.kit-copy-link{
+  position:absolute;z-index:5;transform:translate(-100%,-50%);box-sizing:border-box;
+  width:38px;height:36px;display:grid;place-items:center;padding:0;margin:0;
+  color:var(--doc,var(--accent));border:0;border-radius:8px;background:none;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .13s
+}
+.kit-copy-link svg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button.kit-copy-link:is(.near,.arrived,.copied,:hover,:focus-visible,[aria-expanded=true]){opacity:1}
+button.kit-copy-link:is(:hover,:focus-visible,.copied,[aria-expanded=true]){background:color-mix(in srgb,currentColor 10%,transparent)}
+button.kit-copy-link:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.kit-link-options{
+  position:fixed;z-index:501;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;
+  padding:5px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 20px #15191829
+}
+.kit-link-options button{
+  display:block;width:100%;min-height:44px;padding:9px 13px;cursor:pointer;touch-action:manipulation;
+  text-align:left;color:var(--fg);font:600 14px/1.35 var(--font-ui);background:none;border:0;border-radius:8px
+}
+.kit-link-options small{display:block;color:var(--muted);font:400 12px/1.4 var(--font-ui);margin-top:2px}
+.kit-link-options button:is(:hover,:focus-visible){background:var(--accent-soft)}
+.kit-link-options button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.kit-link-status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:9px;font:550 13px/1.4 var(--font-ui)}
+.kit-link-status:empty{display:none}
+.kit-number{color:var(--fg);font-weight:650}
+figure:is(.map,.ga) .kit-number,figure.map figcaption b.fn{color:var(--doc,var(--accent))}
+/* Keep the full caption beside its button as a wide table scrolls underneath. */
+.tblwrap:has(> table > caption.kit-link-label){container-type:inline-size}
+.tblwrap > table > caption.kit-link-label{position:sticky;left:0;max-width:100cqi}
+table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);padding-bottom:.55em;color:var(--muted);text-wrap:pretty}
+.tbl caption .fn{color:var(--fg)}
+.kit-wash{position:absolute;pointer-events:none;z-index:4;opacity:.16;border-radius:4px;animation:kit-fade 2.35s ease-out forwards}
+@keyframes kit-fade{0%,33%{opacity:.16}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .kit-wash{animation:none}
+  button.kit-copy-link{transition:none}
+  html{scroll-behavior:auto}
+}
+@media(hover:none),(pointer:coarse){
+  button.kit-copy-link{opacity:.7;height:44px;width:42px}
+  .kit-link-status{bottom:74px}
+}
+/* Reserve a tap target beside the caption, never squeeze the diagram itself. */
+@media(max-width:900px){
+  .kit-link-label{padding-inline-start:28px}
+  .layout main :is(.box,.pcard,.paper,details,.question) .kit-link-label{padding-inline-start:16px}
+  .layout main :is(summary,caption,.alg-title,.eq).kit-link-label{padding-inline-start:30px}
+}
+:is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
+.gloss .kit-copy-link{color:var(--term-accent)}
+@media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+</style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-rb);--doc-solid:#c2342c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style>/* An excerpt can open on its own or in a narrow document frame. */
+html.embedded #site-home{display:none}
+body{background:var(--card);font-size:17px}
+main.excerpt{padding:16px 20px 12px;max-width:940px;line-height:1.5;margin:auto;overflow-wrap:anywhere}
+.excerpt .origin,.excerpt .original{font:600 13px/1.5 var(--font-ui)}
+.excerpt .origin{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.excerpt h1{font:700 clamp(21px,3.25vw,26px)/1.18 var(--font-body);margin:5px 0 10px;letter-spacing:-.02em}
+.excerpt .original{display:inline-block;margin:12px 0 4px}
+.excerpt figure,.excerpt .tblwrap,.excerpt p{margin-block:8px}
+.excerpt .tblwrap{max-width:100%;overflow-x:auto}
+.excerpt figure{max-width:100%;margin-inline:0}
+.excerpt img,.excerpt video{max-width:100%;height:auto}
+.excerpt .lede{font-size:inherit}
+.excerpt caption,.excerpt figcaption{font-size:13px}
+.excerpt .tblwrap table{width:100%}
+@media(max-width:1060px){
+  html:not(.embedded) main.excerpt{padding-top:calc(68px + env(safe-area-inset-top,0px))}
+  html:not(.embedded) #site-home{position:absolute}
+}
+@media(max-width:550px){main.excerpt{padding-inline:11px}}
+.excerpt .tblwrap{container-type:inline-size}
+.excerpt table caption{position:sticky;left:0;max-width:100cqi;text-align:left;font:400 13px/1.5 var(--font-ui);color:var(--muted)}
+</style>
+<script>
+if(self!==top) document.documentElement.classList.add("embedded");
+try{
+  const theme=localStorage.getItem("html-maker.theme");
+  if(theme==="dark" || theme==="light") document.documentElement.dataset.theme=theme;
+}catch{}
+</script></head>
+<body><main class="excerpt">
+<div class="origin">Robot learning · Table</div>
+<h1>Evidence on joint-embedding and semantic latents</h1>
+<div class="tblwrap"><table class="tbl ev stack" id="tab-counter-evidence-9-evidence-on-whether-joint-embedding-and-semanti" data-outline-title="Evidence on joint-embedding and semantic latents"><caption>Evidence on whether joint-embedding and semantic latents do better than generative or reconstruction-trained latents in robot learning.</caption><thead><tr><th scope="col">Paper</th><th scope="col">Location in paper</th><th scope="col">What it shows</th></tr></thead><tbody>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Action-Relevant-Latents" href="https://arxiv.org/abs/2606.07687" title="What Makes Video World Model Latents Action-Relevant: Prediction over Reconstruction — Jewon Yeom et al., 5 Jun 2026" target="_blank" rel="noopener">Action-Relevant-Latents</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2606.07687v2#S4.SS6" target="_blank" rel="noopener">Sec. 4.6</a>, <a href="https://arxiv.org/html/2606.07687v2#S4.T4" target="_blank" rel="noopener">Tab. 4</a>; <a href="https://arxiv.org/html/2606.07687v2#A14" target="_blank" rel="noopener">App. N</a>; <a href="https://arxiv.org/html/2606.07687v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2606.07687v2#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2606.07687v2#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2606.07687v2#S4.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2606.07687v2#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a>, <a href="https://arxiv.org/html/2606.07687v2#S4.T3" target="_blank" rel="noopener">Tab. 3</a>; <a href="https://arxiv.org/html/2606.07687v2#A4" target="_blank" rel="noopener">App. D</a>, <a href="https://arxiv.org/html/2606.07687v2#A4.T10" target="_blank" rel="noopener">Tab. 10</a></td><td data-h="What it shows">Simulation (LIBERO). <span class="chip against">Against</span> the authors fine-tune pi0.5 with an auxiliary target that predicts a latent of the future, with a single policy seed. On LIBERO-PRO All, pi0.5 scores 69.0 with the pixel-diffusion DIFF+ID target, 67.5 with V-JEPA 2+ID and 65.0 with Web-DINO, against 68.7 without a target. The LIBERO averages are 93.8, 90.2 and 93.5, against 93.0. The data and compute are the same, but the loss and weight that couple each target differ. <span class="chip mixed">Mixed</span> action probes, with no control test. After tuning by inverse dynamics, the probe R2 is 0.84 for V-JEPA 2, 0.75 for VideoMAE, 0.57 for DIFF, -0.04 for Dreamer 4, -0.29 for Cosmos-1 and -0.41 for the SDXL VAE. With matched updates from the same checkpoint, V-JEPA 2 reaches 0.863 against 0.829 for VideoMAE. At noise 0.15, V-JEPA 2 +ID reaches 0.66, against 0.11 for VideoMAE +ID and -2.20 for SDXL VAE +ID. V-JEPA also leads on CALVIN (0.88) and MetaWorld (0.59). The backbones differ in data, architecture and size. The paper says the probe R2 does not rank the policies monotonically.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Aerial-Nav" href="https://arxiv.org/abs/2608.05597" title="Uncertainty-Aware World Model for Aerial Image-Goal Navigation — Deyi Zhu et al., 6 Aug 2026" target="_blank" rel="noopener">Aerial-Nav</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2608.05597v1#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>, <a href="https://arxiv.org/html/2608.05597v1#S5.T3" target="_blank" rel="noopener">Tab. 3</a>; <a href="https://arxiv.org/html/2608.05597v1#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2608.05597v1#S5.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2608.05597v1#A6" target="_blank" rel="noopener">App. F</a>, <a href="https://arxiv.org/html/2608.05597v1#A4.T9.13" target="_blank" rel="noopener">Tab. 9</a></td><td data-h="What it shows">Two deterministic models score candidates in DINOv3 latents. NWM generates RGB and scores it with <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-lpips" data-doc="glossary" data-frag="g-lpips" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">LPIPS</a>. The data and planner are the same. In online AirSim simulation over 100 episodes, success is 70% (the deterministic baseline) and 76% (UA-NWM), against 63% for NWM. NWM has 195M parameters, against 115M/122M. <span class="chip mixed">Mixed</span> offline ranking of 32 NoMaD candidates, with no control test: ATE 1.27 and 1.09 against 1.37. On RECON and GO Stanford with NWM's official 250 steps, UA-NWM reaches 0.92-0.94 and 1.51-1.68, against 0.99-1.01 and 2.06-2.11 for NWM. The paper attributes the gain to scoring only the residual that lies outside an uncertainty subspace.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="AnyGoal" href="https://arxiv.org/abs/2610.26844" title="AnyGoal: On World Model Generalization Beyond Expert Rollouts — Heejeong Nam et al., 19 Oct 2026" target="_blank" rel="noopener">AnyGoal</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.26844v2#A9.SS3" target="_blank" rel="noopener">App. I.3</a>; <a href="https://arxiv.org/html/2610.26844v2#A9.SS1" target="_blank" rel="noopener">App. I.1</a>, <a href="https://arxiv.org/html/2610.26844v2#A9.T12" target="_blank" rel="noopener">Tab. 12</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> simulation, the same CEM planner. On base tasks the JEPA-style models plan better on Push-T (LeWM 84.70, SMWM 84.70, DINO-WM 74.00, against 43.30 for the generative DriftWorld and 5.30 for IRASim) and on Cube. But on Insert-Peg DriftWorld (63.33) beats LeWM (26.67) and DINO-WM (35.33), though SMWM (70.00) is highest. Under goal shifts the <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-generative-dynamics" data-doc="glossary" data-frag="g-generative-dynamics" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">generative models</a> often degrade less in rollout error, but this does not carry over consistently to planning. Architectures, representations and training schedules differ. The paper declines to rank the families.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="CLWM" href="https://arxiv.org/abs/2609.05834" title="Learning Counterfactual World Models for Embodied Reasoning under Partial Observability — Todd Y. Zhou et al., 5 Sep 2026" target="_blank" rel="noopener">CLWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2609.05834v2#S6.SS1" target="_blank" rel="noopener">Sec. 6.1</a>, <a href="https://arxiv.org/html/2609.05834v2#S6.T1" target="_blank" rel="noopener">Tab. 1</a></td><td data-h="What it shows">Simulation, 5 seeds, 100 test episodes, the same planner. RSSM-Recon, trained by reconstruction, has the lowest success: 47.8 on Occluded Push and 52.4 on Aliased Maze. The contrastive CPC-RSSM reaches 58.4/61.5, a decoder-free model in the style of TD-MPC 65.1/67.3, and the contrastive counterfactual CLWM 74.6/78.9. On Deferred Kitchen, RSSM-Recon's return is 43.2, against 53.9, 62.8 and 72.3. CLWM also uses privileged outcome labels and longer runs (about 24 h against about 12 h). The paper attributes CLWM's gain to counterfactual negatives.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="CompACT" href="https://arxiv.org/abs/2603.05438" title="Planning in 8 Tokens: A Compact Discrete Tokenizer for Latent World Model — Dongwon Kim et al., 5 Mar 2026" target="_blank" rel="noopener">CompACT</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2603.05438v2#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/html/2603.05438v2#S4.T4" target="_blank" rel="noopener">Tabs. 4</a>-<a href="https://arxiv.org/html/2603.05438v2#S4.T6" target="_blank" rel="noopener">6</a>; App. G.1; <a href="https://arxiv.org/html/2603.05438v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2603.05438v2#S4.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2603.05438v2#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2603.05438v2#S4.T3" target="_blank" rel="noopener">Tab. 3</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> offline navigation planning on RECON with a world model in the style of NWM and CEM, with no control test. CompACT, built on frozen DINOv3 semantic tokens, reaches ATE 1.330 with 16 tokens and 1.373 with 8. The SD-VAE with 784 continuous tokens reaches 1.262, and FlexTok 1.484 (64 tokens) and 1.625 (16). On SCAND the values are 1.358/1.391 for CompACT, against 1.065 for the SD-VAE and 1.578/1.503 for FlexTok. Fine-tuning the DINOv3 encoder during tokenizer training worsens ATE from 1.330 to 1.472, and rFID from 2.40 to 5.22. On RoboNet, inverse dynamics on CompACT tokens reaches L1 0.091 and R2 0.716, against 0.093 and 0.684 for MaskGIT-VQGAN. Token counts and generation methods differ.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="DINO-WM" href="https://arxiv.org/abs/2411.04983" title="DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning — Gaoyue Zhou et al., 7 Nov 2024" target="_blank" rel="noopener">DINO-WM</a></th><td class="where" data-h="Location in paper">Sec. 4.3, Tab. 1; App. A.4.2, Tab. 9; Sec. 4.4, Tab. 3; Sec. 4.6, Figs. 6-7</td><td data-h="What it shows">Simulation, MPC with models trained on the same offline data. DINO-WM is compared with IRIS and DreamerV3, which train by reconstruction. On Push-T DINO-WM's success rate is 0.90, against 0.32/0.30, and on Reach 0.92 against 0.18/0.64. On Rope its Chamfer distance is 0.41 against 1.11/2.49, and on Granular 0.26 against 0.37/1.05 (lower is better). The architectures and encoders differ. On Push-T, the predictor without a decoder loss reaches a success rate of 0.92, against 0.80 when a reconstruction loss is back-propagated into it. <span class="chip mixed">Mixed</span> on Maze DINO-WM scores 0.98 against 1.00 for DreamerV3, and on Wall 0.96 against 1.00, so the two are on par. With no control test, a linear state probe has lower loss on DINO patch features (DINO-B 0.014/0.504/0.163) than on MAE features (0.856/0.804/0.711). The pixel-diffusion model AVDC diverges over long rollouts (qualitative).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Doubt-WMs" href="https://arxiv.org/abs/2611.34830" title="Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models — Simon Baur et al., 25 Nov 2026" target="_blank" rel="noopener">Doubt-WMs</a></th><td class="where" data-h="Location in paper">App. C, <a href="https://arxiv.org/html/2611.34830v1#Sx3.T10" target="_blank" rel="noopener">Tab. 10</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> simulation, CEM without a penalty, a goal 25 steps ahead, a budget of 50 steps. The joint-embedding LeWM and Dreamer, which trains by reconstruction, are comparable in most of 10 environments. LeWM is higher on PushT (83.0 against 30.5) and Cube double (84.5 against 58.5). It is lower on TwoRoom (85.0 against 91.5), PointMaze (91.0 against 99.5) and Ball-in-cup (60.5 against 71.0). The data and planner are the same. LeWM is a ViT-Tiny at 224 px with a goal cost in embedding space. DreamerV3 is the small model at 64 px with a goal cost on decoded pixels (with posterior divergence in PushT). There is one instance per paradigm.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Dreaming" href="https://arxiv.org/abs/2007.14535" title="Dreaming: Model-based Reinforcement Learning by Latent Imagination without Reconstruction — Masashi Okada et al., 29 Jul 2020" target="_blank" rel="noopener">Dreaming</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2007.14535v2#S5.SS1" target="_blank" rel="noopener">Sec. V-A</a>, <a href="https://arxiv.org/html/2007.14535v2#S5.T1" target="_blank" rel="noopener">Tab. I</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> simulation, 4 seeds. Dreaming is contrastive and decoder-free, and Dreamer trains by reconstruction. Dreaming is higher on the five tasks where objects vanish, including UR5-reach (845 against 652) and Connector-insert (629 against 169), and on pole swing-ups. The two show no significant difference on manipulation of large objects. Dreaming is lower on 3 of 4 locomotion tasks (Walker-walk 469 against 955). The hyperparameters are the same, and Dreaming adds an independent linear dynamics model and random-crop augmentation. The paper attributes the gains to reconstruction, which loses small objects. It attributes the loss on locomotion to velocity cues that lie in the background texture.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="EgoWAM" href="https://arxiv.org/abs/2607.08436" title="EgoWAM: World Action Models Beyond Pixels with In-the-Wild Egocentric Human Data — Baoyu Li et al., 8 Jul 2026" target="_blank" rel="noopener">EgoWAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2607.08436v2#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a> (Q2), <a href="https://arxiv.org/html/2607.08436v2#S4.F3" target="_blank" rel="noopener">Fig. 3</a>, <a href="https://arxiv.org/html/2607.08436v2#S4.F5" target="_blank" rel="noopener">Fig. 5</a>; <a href="https://arxiv.org/html/2607.08436v2#A1.SS4" target="_blank" rel="noopener">App. A.4</a>; <a href="https://arxiv.org/html/2607.08436v2#A1.SS3" target="_blank" rel="noopener">App. A.3</a>, <a href="https://arxiv.org/html/2607.08436v2#A1.F11" target="_blank" rel="noopener">Fig. 11</a>; <a href="https://arxiv.org/html/2607.08436v2#A4.SS3" target="_blank" rel="noopener">App. D.3</a>, <a href="https://arxiv.org/html/2607.08436v2#A4.T4" target="_blank" rel="noopener">Tab. 4</a></td><td data-h="What it shows">Real robot, three bimanual tasks, 20 in-domain and 20 OOD rollouts each, the same architecture and data. As world-model targets, DINO features and 3D flow outperform prediction of pixel-VAE latents. The abstract reports gains of up to 4× OOD for DINO and 20–30% in-domain for 3D flow, without specifying the baseline. Pixel-PT beats 3D flow on one of twelve metrics. On cup-on-saucer with EgoVerse, the pixel variants stay at 45-50% in-domain success, against 70-90% for DINO and 3D flow. In simulation on RoboTwin 2.0 with 100 seeds, pick-diverse-bottles gives 28% for DINO, 19% for 3D flow, 17% for Pixel and 9% for BC. Stack-bowls-three gives 16% for 3D flow, 8% for DINO and 0% for Pixel. Head sizes differ by target (about 1.4B for Pixel-PT, 19.6M for DINO).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="FLARE" href="https://arxiv.org/abs/2505.15659" title="FLARE: Robot Learning with Implicit World Modeling — Ruijie Zheng et al., 21 May 2025" target="_blank" rel="noopener">FLARE</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2505.15659v1#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2505.15659v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a></td><td data-h="What it shows">Simulation, multitask, 50 episodes per task, the same data. FLARE aligns the policy's features with embeddings of the future. It reaches 70.1% on 24 RoboCasa tasks and 55.0% on 24 GR1 tasks. UWM, which jointly denoises image VAE latents and actions, reaches 60.8% and 29.5%. The architectures differ, and UWM trains for 400k gradient steps against 80k for FLARE. The paper credits its compact, action-aware latent objective, and argues that pixel reconstruction competes with action prediction for capacity.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="GPC" href="https://arxiv.org/abs/2502.00622" title="Inference-Time Enhancement of Generative Robot Policies via Predictive World Modeling — Han Qi et al., 2 Feb 2025" target="_blank" rel="noopener">GPC</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2502.00622v4#S5.SS2" target="_blank" rel="noopener">Sec. V-B</a>, <a href="https://arxiv.org/html/2502.00622v4#S5.T2" target="_blank" rel="noopener">Tab. II</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, four vision-based tasks, the same data and planner. GPC-RANK with a diffusion world model in pixel space scores 0.739/0.767/0.989/0.730 (Push-T, Triangle Drawing, Block Stacking, Cube &amp; Sphere Swapping). LaDi-WM, a latent diffusion world model on pretrained visual features, scores 0.683/0.680/0.933/0.410. The DreamerV3 latent world model scores 0.649/0.732/0.983/0.700.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="GR-1" href="https://arxiv.org/abs/2312.13139" title="Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation — Hongtao Wu et al., 20 Dec 2023" target="_blank" rel="noopener">GR-1</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2312.13139v2#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2312.13139v2#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2312.13139v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2312.13139v2#S4.T2" target="_blank" rel="noopener">Tab. 2</a></td><td data-h="What it shows"><span class="chip against">Against</span> GR-1 uses generative video pre-training on Ego4D. MT-R3M uses a frozen R3M encoder, also pre-trained on Ego4D. In CALVIN simulation, GR-1's average length is 4.21 against 2.08 (ABCD to D), 3.06 against 0.93 (ABC to D) and 2.00 against 0.61 (10% data). On a real Kinova arm, its success is 0.79 against 0.15 (seen objects), 0.73 against 0.13 (unseen instances) and 0.30 against 0.10 (unseen categories). The R3M encoder is frozen, and GR-1 also predicts future frames during fine-tuning.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="JAM" href="https://arxiv.org/abs/2610.37219" title="Vision-Language-Action or World-Action? Just Action Models — Yonghao Yu et al., 27 Oct 2026" target="_blank" rel="noopener">JAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.37219v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2610.37219v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2610.37219v1#A4.SS7" target="_blank" rel="noopener">App. D.7</a>, <a href="https://arxiv.org/html/2610.37219v1#A4.T20" target="_blank" rel="noopener">Tab. 20</a>; <a href="https://arxiv.org/html/2610.37219v1#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/html/2610.37219v1#S4.T5.fig1" target="_blank" rel="noopener">Tab. 4</a>; <a href="https://arxiv.org/html/2610.37219v1#A4.SS3" target="_blank" rel="noopener">App. D.3</a>, <a href="https://arxiv.org/html/2610.37219v1#A4.T19" target="_blank" rel="noopener">Tab. 19</a>; <a href="https://arxiv.org/html/2610.37219v1#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2610.37219v1#S4.T3.fig2" target="_blank" rel="noopener">Tab. 3</a></td><td data-h="What it shows">Simulation, the same data, architecture and compute, with only the loss on recorded futures changed. Replacing the generative loss with prediction of foresight features raises FastWAM on LIBERO/LIBERO-Plus from 97.00/55.31 to 98.15/64.54, with the frozen VAE tokenizer as the target (97.45/55.58 with pretrained Wan targets). It raises ImageWAM from 92.90/65.27 to 96.75/79.95. The 95% confidence intervals from bootstrapping over tasks exclude zero. <span class="chip against">Against</span> on RoboTwin 2.0 the foresight versions are within a point: JAM (Wan) scores 91.4 against 91.2 for FastWAM, and JAM (Ovis-U1) 89.9 against 89.0 for ImageWAM. Across backbones with the same objective, the generative Ovis-U1 scores 96.75/79.95, DINOv2-L 96.30/70.39 and Qwen3.5-2B 96.55/81.14. Sizes and action interfaces differ.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LaDi-WM" href="https://arxiv.org/abs/2505.11528" title="LaDi-WM: A Latent Diffusion-based World Model for Predictive Manipulation — Yuhang Huang et al., 13 May 2025" target="_blank" rel="noopener">LaDi-WM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2505.11528v6#A6" target="_blank" rel="noopener">App. F</a>, <a href="https://arxiv.org/html/2505.11528v6#A6.T10" target="_blank" rel="noopener">Tab. 10</a>; <a href="https://arxiv.org/html/2505.11528v6#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2505.11528v6#S4.T5" target="_blank" rel="noopener">Tab. 5</a></td><td data-h="What it shows">LaDi-WM's diffusion world model normally works in frozen DINO+SigLIP latents. The same network diffusing pixels instead reaches 54.0% against 68.7% in LIBERO-LONG simulation, and 51.4% against 60.0% over 7 real tasks. The pixel variant removes the stage that extracts latents. The paper attributes the gap to a compact latent space from pretrained foundation models, which generalizes better.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LARY" href="https://arxiv.org/abs/2604.11689" title="LARY: A Latent Action Representation Yielding Benchmark for Generalizable Vision-to-Action Alignment — Dujun Nie et al., 13 Apr 2026" target="_blank" rel="noopener">LARY</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2604.11689v1#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, Tabs. 1-<a href="https://arxiv.org/html/2604.11689v1#S4.T2" target="_blank" rel="noopener">2</a>; <a href="https://arxiv.org/html/2604.11689v1#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>, <a href="https://arxiv.org/html/2604.11689v1#S5.T6" target="_blank" rel="noopener">Tab. 6</a>; <a href="https://arxiv.org/html/2604.11689v1#A3" target="_blank" rel="noopener">App. C</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> offline probes on human and robot clips, no control test. In action classification with an attentive probe, the average top-1 is 76.62 for V-JEPA 2 and 68.68 for DINOv3, against 49.36 for the Wan2.2 VAE and 47.48 for the FLUX.2 VAE. In end-effector regression the MSE averages 0.25 and 0.19, against 0.30 and 0.35. But FLUX.2 is best on VLABench at stride 5 (0.04 against 0.07 and 0.06), and over strides 5/15/30 the Wan2.2 VAE (0.16) edges DINOv3 (0.17). Among latent action models in the style of LAPA, with the same data and 100,000 steps, LAPA-DINOv3, which reconstructs features, reaches 49.17 accuracy, against 40.78 for LAPA-MAGVIT2, which reconstructs pixels. Parameter counts differ (84.05M to 704.69M).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LaST" href="https://arxiv.org/abs/2611.23974" title="LaST1.0: A Unified Latent World-Action Model with Control-Centric SpatioTemporal Reasoning — Hao Chen et al., 18 Nov 2026" target="_blank" rel="noopener">LaST</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.23974v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2611.23974v1#S4.F3" target="_blank" rel="noopener">Fig. 3</a>(a), <a href="https://arxiv.org/html/2611.23974v1#S4.F3" target="_blank" rel="noopener">Fig. 3</a>(d), <a href="https://arxiv.org/html/2611.23974v1#S4.T5" target="_blank" rel="noopener">Tab. 5</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, RLBench, the same architecture, data and hyperparameters. As an auxiliary target that predicts a future latent from a frozen encoder, Wan 2.2 VAE latents, trained by reconstruction, give 85.4%. DINOv3-H+ semantic latents give 83.6%. The probe error of the end-effector-object position is 1.88 cm against 2.69 cm. As the policy's input interface, an embedder of raw patches with no encoder gives 92.0%, the Wan2.2 VAE 87.4%, and the SigLIP2 vision encoder 84.8%.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LBP" href="https://arxiv.org/abs/2505.06861" title="Efficient Robotic Policy Learning via Latent Space Backward Planning — Dongxiu Liu et al., 11 May 2025" target="_blank" rel="noopener">LBP</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2505.06861v2#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2505.06861v2#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/pdf/2505.06861v2#page=7" target="_blank" rel="noopener">Fig. 4</a>; <a href="https://arxiv.org/html/2505.06861v2#A4" target="_blank" rel="noopener">App. D</a>, <a href="https://arxiv.org/html/2505.06861v2#A4.T7" target="_blank" rel="noopener">Tabs. 7</a>-<a href="https://arxiv.org/html/2505.06861v2#A4.T10" target="_blank" rel="noopener">10</a></td><td data-h="What it shows">LBP plans latent subgoals in the frozen DecisionNCE/SigLIP space. SuSIE generates subgoal images with diffusion. The low-level policy architecture is the same. In LIBERO-LONG simulation, LBP scores 88.6%/85.0% against 76.3% for SuSIE. On a real AIRBOT, the average scores are 84.6 against 60.4 (Stack 3 cups), 77.9 against 46.2 (Move cups), 72.5 against 42.5 (Stack 4 cups) and 67.1 against 17.7 (Shift cups). The planners differ (MLPs against a fine-tuned image-editing diffusion model), and SuSIE's policy takes no language. The paper credits backward planning, and notes hallucinated SuSIE subgoals in the real world.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LDP" href="https://arxiv.org/abs/2504.16925" title="Latent Diffusion Planning for Imitation Learning — Amber Xie et al., 23 Apr 2025" target="_blank" rel="noopener">LDP</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2504.16925v1#A1.SS1.SSS1" target="_blank" rel="noopener">App. A.1.1</a>, <a href="https://arxiv.org/html/2504.16925v1#A1.T5" target="_blank" rel="noopener">Tab. 5</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, Lift, Can and Square. Planning over frozen DINOv2 embeddings instead of the VAE latents trained by reconstruction gives 0% at 384 dimensions. Projected randomly to 16 dimensions, the embeddings give 0.44/0.03/0.01. LDP + Action-Free + Subopt reaches 1.00/0.98/0.83. The batch size (128 for DINOv2) and latent dimension differ. The paper hypothesizes that planning over a large latent space is hard, and that a compact learned latent space is crucial.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LeanWAM" href="https://arxiv.org/abs/2611.31740" title="LeanWAM: Learning Latent World Action Models from Frozen Video Models — Shaolong Li et al., 24 Nov 2026" target="_blank" rel="noopener">LeanWAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.31740v1#S3" target="_blank" rel="noopener">Sec. 3</a>, <a href="https://arxiv.org/html/2611.31740v1#S2.F3" target="_blank" rel="noopener">Fig. 3</a>(a)</td><td data-h="What it shows"><span class="chip mixed">Mixed</span> an attentive action probe on held-out LIBERO episodes (simulation data), three seeds, no control test. DINOv3 patch features give a higher action R2 than Wan VAE latents. Frozen features of the pretrained video model have the lowest mean (R2 = 0.30), against 0.66 after video-action training on robot data. The data and hyperparameters are the same. The paper calls this consistent with evidence that semantic latents support action recovery.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LiteNWM" href="https://arxiv.org/abs/2610.12368" title="LiteNWM: Efficient Latent World Models for Onboard Visual Navigation in the Wild — Linkai Liu et al., 8 Oct 2026" target="_blank" rel="noopener">LiteNWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.12368v1#S4.SS2" target="_blank" rel="noopener">Sec. IV-B</a>, Tab. I</td><td data-h="What it shows"><span class="chip mixed">Mixed</span> offline reranking at H=4 of the same pools of NoMaD candidates on navigation data, no control test. LiteNWM, which predicts DINOv3 latents, reaches ATE 0.33/0.38/0.66 on RECON/SCAND/SACSoN. NoMaD+NWM-XL, which generates RGB, reaches 0.44/0.45/0.77, and LiteNWM has higher SR@1 on all three. Reranking with DINO-WM gives 0.42/0.58/0.74, better than NWM on two datasets and worse on SCAND. The scorers and selection procedures differ, and the paper notes that NWM was designed for eight-step rollouts and a terminal <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-lpips" data-doc="glossary" data-frag="g-lpips" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">LPIPS</a> objective.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="LRC-JEPA" href="https://arxiv.org/abs/2609.34375" title="LRC-JEPA: Disentangling Dynamics and Residual Context for Efficient World Models — Luzhe Huang et al., 28 Sep 2026" target="_blank" rel="noopener">LRC-JEPA</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2609.34375v1#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2609.34375v1#S4.F3" target="_blank" rel="noopener">Figs. 3</a>-<a href="https://arxiv.org/html/2609.34375v1#S4.F4" target="_blank" rel="noopener">4</a>, <a href="https://arxiv.org/html/2609.34375v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2609.34375v1#S5" target="_blank" rel="noopener">Sec. 5</a>, <a href="https://arxiv.org/html/2609.34375v1#S5.T3" target="_blank" rel="noopener">Tab. 3</a></td><td data-h="What it shows">Simulated CEM planning and offline Bridge-v2 retrieval. <span class="chip against">Against</span> LRC-JEPA adds a second latent stream, trained by reconstruction, to a JEPA world model. Against a pure JEPA world model (LWM) with the same number of parameters, this raises average CEM success over four simulated environments by 9 percentage points (the paper prints only this difference in its text). When the authors block the reconstruction gradients from reaching the predictive latent, Push-T success falls from 96.0% to 92.0%. <span class="chip mixed">Mixed</span> offline recall@1/5/10 of the expert action on Bridge-v2, with no control test. LRC-JEPA reaches 0.38/0.64/0.72, against 0.06/0.12/0.18 for the parameter-matched LWM and 0.10/0.28/0.32 with the reconstruction gradients blocked. Against world models on pretrained semantic encoders, the 5.5M LRC-JEPA is highest on Push-T and Reacher, and competitive on TwoRoom and Cube with DINO-WM, V-JEPA2-GAP-AC and C-JEPA. Its Bridge-v2 recall of 0.38/0.64/0.72 compares with 0.36/0.54/0.62 for V-JEPA2-GAP-AC (303.9M) and 0.34/0.54/0.58 for DINO-WM (22.1M).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Monotone-Cost" href="https://arxiv.org/abs/2608.09073" title="Latent World Models with Monotone Planning Costs for Image-Goal Navigation — Amirhosein Chahe et al., 10 Aug 2026" target="_blank" rel="noopener">Monotone-Cost</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2608.09073v2#S4.SS2" target="_blank" rel="noopener">Sec. IV-B</a>, <a href="https://arxiv.org/html/2608.09073v2#S4.T1" target="_blank" rel="noopener">Tab. I</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> offline, on held-out GNM trajectories, CEM in all world models, no control test. The DINOv2-latent model with rollout loss and monotone cost shaping has AOE 7.63 deg, against 14.57 for NWM's pixel video-diffusion rollouts (ADE 0.99 against 1.04 m). But the plain DINO-WM latent baselines are worse than NWM (AOE 20.27 and 21.82, ADE 3.47 and 2.09 m). The objectives and predictor architectures differ, and the paper credits its predictor, its rollout training and its cost shaping.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="MotionRep" href="https://arxiv.org/abs/2611.34644" title="Motion Beyond Pixels: Learning Future Visual Representations for Object-Centric Dynamics — Chengzhi Zhao et al., 25 Nov 2026" target="_blank" rel="noopener">MotionRep</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.34644v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2611.34644v1#S3.T1" target="_blank" rel="noopener">Tab. 1</a>, <a href="https://arxiv.org/html/2611.34644v1#S4.T3.fig1" target="_blank" rel="noopener">Tab. 2</a>, <a href="https://arxiv.org/html/2611.34644v1#S4.T3.fig2" target="_blank" rel="noopener">Tab. 3</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> forecasting 3D object flow on simulated and real offline data, no control test. Both models generate visuals and flow jointly. MotionRep works in DINO-VAE latents and WorldFlow in RGB-VAE latents. Their ADE (m) is 0.0447 against 0.0510 on Sim7, 0.0657 against 0.0810 on Real3, 0.0567 against 0.0600 on SpatialCog, and 0.0612 against 0.1346 on unseen RoboMind. The data are the same, but the models differ, and MotionRep uses 3 denoising steps against 40 for WorldFlow. The paper attributes the gain to DINO representations, which capture object semantics and spatial structure rather than low-level appearance.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="MoWM" href="https://arxiv.org/abs/2509.21797" title="MoWM: Mixture-of-World-Models for Embodied Planning via Latent-to-Pixel Feature Modulation — Yangcheng Yu et al., 26 Sep 2025" target="_blank" rel="noopener">MoWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2509.21797v3#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2509.21797v3#S4.T2" target="_blank" rel="noopener">Tab. 2</a></td><td data-h="What it shows">CALVIN ABC to D, simulation. Fusing features of the V-JEPA 2 latent world model with video-diffusion features gives an average length of 4.10 (concatenation) and 3.80 (cross-attention), against 3.70 for video-diffusion features alone. Success on the 5th task is 0.675 against 0.560. The paper reports no variant with the latent features alone, so the fused models add features rather than replace them. The paper attributes the gain to the latent model, which emphasizes motion, while pixel features carry redundant static content.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="MVP-Real" href="https://arxiv.org/abs/2210.03109" title="Real-World Robot Learning with Masked Visual Pre-training — Ilija Radosavovic et al., 6 Oct 2022" target="_blank" rel="noopener">MVP-Real</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2210.03109v1#S5.SS1" target="_blank" rel="noopener">Sec. 5.1</a>, <a href="https://arxiv.org/html/2210.03109v1#S4.F4" target="_blank" rel="noopener">Figs. 4</a>-<a href="https://arxiv.org/html/2210.03109v1#S4.F5" target="_blank" rel="noopener">5</a>; <a href="https://arxiv.org/html/2210.03109v1#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2210.03109v1#S5.F6" target="_blank" rel="noopener">Fig. 6</a>; <a href="https://arxiv.org/html/2210.03109v1#S5.SS4" target="_blank" rel="noopener">Sec. 5.4</a>, <a href="https://arxiv.org/html/2210.03109v1#S5.T1" target="_blank" rel="noopener">Tab. 1</a></td><td data-h="What it shows"><span class="chip against">Against</span> real xArm, with ViT-B for both encoders. The MAE encoder, trained by reconstruction, outperforms the language-supervised CLIP by up to 75% on six tasks. It matches CLIP's success with 80 demonstrations using half as many (figures only). The pretraining data differ (CLIP 400M image-text pairs, MAE 4.5M Ego images). On PickFruit, MAE encoders reach 68.8% (ViT-S), 93.8% (ViT-B) and 100.0% (ViT-L), against 31.3% for R3M ResNet-50 and 18.8% for CLIP. Backbones and sizes differ.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="MWM" href="https://arxiv.org/abs/2206.14244" title="Masked World Models for Visual Control — Younggyo Seo et al., 28 Jun 2022" target="_blank" rel="noopener">MWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2206.14244v3#A11" target="_blank" rel="noopener">App. K</a>, <a href="https://arxiv.org/html/2206.14244v3#A11.F14" target="_blank" rel="noopener">Fig. 14</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> simulation, Meta-world Reach, Push and Pick Place, 4 runs, learning curves only. DreamerV2 with a contrastive representation outperforms DreamerV2 with reconstruction. But MWM, which reconstructs with a masked autoencoder and decouples the dynamics, outperforms the contrastive DreamerV2, especially on Pick Place. MWM also changes the architecture (a ViT <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-autoencoder" data-doc="glossary" data-frag="g-autoencoder" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">autoencoder</a> with feature masking). The paper credits MWM's decoupled design, and says contrastive learning could capture details of small objects better.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="NFWM" href="https://arxiv.org/abs/2611.33872" title="Normalizing Flows are Capable World Models — Zijia Li et al., 25 Nov 2026" target="_blank" rel="noopener">NFWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.33872v1#S5.SS4" target="_blank" rel="noopener">Sec. 5.4</a>, <a href="https://arxiv.org/html/2611.33872v1#S5.F7" target="_blank" rel="noopener">Fig. 7</a>; <a href="https://arxiv.org/html/2611.33872v1#A2.SS4" target="_blank" rel="noopener">App. B.4</a>; <a href="https://arxiv.org/html/2611.33872v1#A6.SS1" target="_blank" rel="noopener">App. F.1</a>, <a href="https://arxiv.org/html/2611.33872v1#A6.T20" target="_blank" rel="noopener">Tab. 20</a>; <a href="https://arxiv.org/html/2611.33872v1#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2611.33872v1#S5.F4" target="_blank" rel="noopener">Fig. 4</a>; <a href="https://arxiv.org/html/2611.33872v1#S6.SS4" target="_blank" rel="noopener">Sec. 6.4</a>, <a href="https://arxiv.org/html/2611.33872v1#S6.T5" target="_blank" rel="noopener">Tab. 5</a>; <a href="https://arxiv.org/html/2611.33872v1#A2.SS6" target="_blank" rel="noopener">App. B.6</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, LIBERO action selection (50 scenes x 50 candidates, no replanning, 3 runs). NFWM, trained by likelihood, reaches 46.0%, against 23.3% for the joint-embedding LeWM and 32.7% for SMWM (uniform random choice gives 26.04%). The Wan video model, scored by distance in its VAE latent, gets 28%, 22% and 20% at 1, 2 and 4 NFE. LeWM and SMWM predict a 192-dim embedding, while NFWM predicts a 144x192 state. Full-patch versions of LeWM and SMWM matched to that state (one run each) do not consistently improve. NFWM keeps its advantage on LIBERO, and full-patch SMWM matches NFWM on TwoRoom but is worse on Push-T. The paper attributes part of the gap to predicting the endpoint and to finer detail of the gripper and objects. <span class="chip mixed">Mixed</span> CEM planning toward a goal by distance, the same data and planner, 3 runs. The four-task average is 84.5% for NFWM, 82.5% for LeWM and 74.8% for SMWM. NFWM is comparable to LeWM on Push-T, between LeWM and SMWM on Reacher and Cube, and best on TwoRoom.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Planning-Limits" href="https://arxiv.org/abs/2609.39235" title="The Planning Limits of Latent World Models — Ali Alrasheed et al., 30 Sep 2026" target="_blank" rel="noopener">Planning-Limits</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2609.39235v1#S6.SS3" target="_blank" rel="noopener">Sec. 6.3</a>, <a href="https://arxiv.org/html/2609.39235v1#S5.F4" target="_blank" rel="noopener">Fig. 4</a>(b); <a href="https://arxiv.org/html/2609.39235v1#S5.SS4" target="_blank" rel="noopener">Sec. 5.4</a>, <a href="https://arxiv.org/html/2609.39235v1#S5.F3" target="_blank" rel="noopener">Fig. 3</a>(c); <a href="https://arxiv.org/html/2609.39235v1#A6" target="_blank" rel="noopener">App. F</a>, <a href="https://arxiv.org/html/2609.39235v1#A6.T7" target="_blank" rel="noopener">Tab. 7</a>(b)</td><td data-h="What it shows">Simulation, closed-loop MPC with 5-step rollouts on 16 tasks, the same planner and predictor architecture. DINOv2 is best for goal images and for subgoals 20 steps ahead, and V-JEPA 2.1 for subgoals 5 steps ahead. VideoMAEv2, trained by reconstruction, is lowest in all three (figure only). <span class="chip mixed">Mixed</span> offline ranking of expert actions with 20-step rollouts, with no control test (lower is better). V-JEPA 2.1 scores 13.02, V-JEPA 2 20.70, VideoMAEv2 28.90, DINOv2 33.73 and VideoPrism 35.43. With 5-step rollouts DINOv2 is best. The encoders differ in objective, data and feature format.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="PVR-MBRL" href="https://arxiv.org/abs/2411.10175" title="The Surprising Ineffectiveness of Pre-Trained Visual Representations for Model-Based Reinforcement Learning — Moritz Schneider et al., 15 Nov 2024" target="_blank" rel="noopener">PVR-MBRL</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2411.10175v2#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>; <a href="https://arxiv.org/html/2411.10175v2#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2411.10175v2#S4.F3" target="_blank" rel="noopener">Fig. 3</a>; <a href="https://arxiv.org/html/2411.10175v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2411.10175v2#S4.F4" target="_blank" rel="noopener">Fig. 4</a>; <a href="https://arxiv.org/html/2411.10175v2#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/html/2411.10175v2#S4.F6" target="_blank" rel="noopener">Figs. 6</a>-<a href="https://arxiv.org/html/2411.10175v2#S4.F8" target="_blank" rel="noopener">8</a></td><td data-h="What it shows"><span class="chip against">Against</span> simulation, DreamerV3 and TD-MPC2. Frozen semantic or language-supervised encoders (CLIP, OpenCLIP, DINOv2, R3M, VIP) do not beat encoders learned from scratch, in data efficiency in distribution or in OOD return (figures). For DreamerV3 the scratch encoder trains with its observation decoder. The scratch encoders train end to end at lower resolution, and TD-MPC2's has no decoder. <span class="chip mixed">Mixed</span> Pendulum Swingup, 200 trajectories, no control test. The accumulated error of the frozen encoders in predicting dynamics is comparable to that of scratch encoders, and it correlates weakly with OOD return (r = -0.22, p = 0.4). The reward error correlates more strongly (r = -0.66, p = 0.004).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="R3M" href="https://arxiv.org/abs/2203.12601" title="R3M: A Universal Visual Representation for Robot Manipulation — Suraj Nair et al., 23 Mar 2022" target="_blank" rel="noopener">R3M</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2203.12601v3#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/html/2203.12601v3#S4.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2203.12601v3#A2.SS4" target="_blank" rel="noopener">App. B.4</a></td><td data-h="What it shows">Simulation, the same demonstrations. Frozen R3M, trained with time-contrastive and video-language objectives, reaches 53.1% on Franka Kitchen and 65.0% on Adroit. MVP, a masked autoencoder trained on Ego-soup, reaches 27.0% and 51.4%. The pretraining data differ (Ego4D against Ego-soup). The paper describes MVP as ViT-B in Sec. 4.4, but says in App. B.4 that all models use a ResNet50 base.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="RAE-NWM" href="https://arxiv.org/abs/2603.09241" title="RAE-NWM: Navigation World Model in Dense Visual Representation Space — Mingkun Zhang et al., 10 Mar 2026" target="_blank" rel="noopener">RAE-NWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2603.09241v2#S5.SS4" target="_blank" rel="noopener">Sec. 5.4</a>, <a href="https://arxiv.org/html/2603.09241v2#S5.T4.fig1" target="_blank" rel="noopener">Tab. 3</a>; <a href="https://arxiv.org/html/2603.09241v2#S5.SS3" target="_blank" rel="noopener">Sec. 5.3</a>, <a href="https://arxiv.org/html/2603.09241v2#S5.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2603.09241v2#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>, <a href="https://arxiv.org/html/2603.09241v2#S3.F2" target="_blank" rel="noopener">Fig. 2</a>; <a href="https://arxiv.org/html/2603.09241v2#S5.SS5" target="_blank" rel="noopener">Sec. 5.5</a>, <a href="https://arxiv.org/html/2603.09241v2#S6.F10.fig1" target="_blank" rel="noopener">Fig. 9</a>; <a href="https://arxiv.org/html/2603.09241v2#S6" target="_blank" rel="noopener">Sec. 6</a>, <a href="https://arxiv.org/html/2603.09241v2#S6.F10.fig2" target="_blank" rel="noopener">Fig. 10</a></td><td data-h="What it shows">Habitat image-goal navigation in simulation, closed-loop CEM. RAE-NWM (DINOv2) reaches SR 78.95% and SPL 63.58%, against 43.33% and 38.66% for NWM (VAE latent). One-Step WM has the higher SPL (69.10%). <span class="chip mixed">Mixed</span> offline, on real navigation datasets, with no control test. In CEM planning, RAE-NWM (DINOv2) reaches ATE/RPE 2.91/0.70 on SACSoN and 1.14/0.28 on SCAND, against 4.12/0.96 and 1.28/0.33 for NWM (VAE latent). On RECON NWM is better (1.13/0.35 against 1.36/0.37). RAE-NWM has 350M parameters against 1B. A linear probe of the dynamics keeps a higher R2 for DINOv2 patch tokens than for VAE, MAE, SigLIP or ResNet50 features (figure only). With the SD-VAE, <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-lpips" data-doc="glossary" data-frag="g-lpips" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">LPIPS</a> starts lower but degrades more over 16 s rollouts (NWM goes from 0.230 to 0.554, while RAE-NWM ends at 0.472).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Recon-or-Semantics" href="https://arxiv.org/abs/2605.06388" title="Reconstruction or Semantics? What Makes a Latent Space Useful for Robotic World Models — Nilaksh et al., 7 May 2026" target="_blank" rel="noopener">Recon-or-Semantics</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2605.06388v1#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2605.06388v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2605.06388v1#A4.SS2" target="_blank" rel="noopener">App. D.2</a>, <a href="https://arxiv.org/html/2605.06388v1#A4.T10" target="_blank" rel="noopener">Tab. 10</a>; <a href="https://arxiv.org/html/2605.06388v1#A4.SS3" target="_blank" rel="noopener">App. D.3</a>, <a href="https://arxiv.org/html/2605.06388v1#A4.T12" target="_blank" rel="noopener">Tab. 12</a>; <a href="https://arxiv.org/html/2605.06388v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2605.06388v1#S4.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2605.06388v1#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> Bridge V2, with success judged by VLMs inside each world model and no control test. The data, architecture and compute are the same, and the encoder and decoder path differ. At DiT-S, OpenVLA-7B rolled out inside the world model succeeds in 0.169 (VAE), 0.175 (VA-VAE) and 0.244 (Cosmos), against 0.344 (V-JEPA 2.1), 0.325 (SigLIP 2) and 0.212 (Web-DINO). Semantic minus reconstruction is +0.098 [0.025, 0.177], p=0.0129. CEM action recovery and the IDM correlation also favor semantic latents (IDM r 0.476 for VAE against 0.781 for V-JEPA 2.1). At DiT-L the gap closes: Cosmos scores 0.406 (highest), VAE 0.350 and V-JEPA 2.1 0.350. Qualitatively, reconstruction latents hallucinate task objects, and semantic latents lose geometric precision.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="ReL-NWM" href="https://arxiv.org/abs/2511.11011" title="Efficient Image-Goal Navigation with Representative Latent World Model — Zhiwei Zhang et al., 14 Nov 2025" target="_blank" rel="noopener">ReL-NWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2511.11011v2#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2511.11011v2#S4.T3" target="_blank" rel="noopener">Tab. 3</a>; <a href="https://arxiv.org/html/2511.11011v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2511.11011v2#S4.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2511.11011v2#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2511.11011v2#S3.T1" target="_blank" rel="noopener">Tab. 1</a></td><td data-h="What it shows">Habitat Gibson image-goal navigation in simulation. ReL-NWM (DINOv3 latents) reaches SR 60% and SPL 48.5%, against 55.0% / 30.9% for LS-NWM and 20.0% / 20.0% for NWM. The encoders, dynamics models and decoding differ. <span class="chip mixed">Mixed</span> 2 s trajectory prediction on navigation data, no control test. In an ablation on RECON with the same data and architecture, DINOv3 latents reach ATE 1.09 and RPE 0.30, against 2.19 and 0.56 for VAE latents. Against NWM, ReL-NWM is best on RECON and HuRoN, but not on Tartan (5.57/1.27, against 5.63/1.18 for NWM and 5.35/1.13 for LS-NWM).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="REPA-Teachers" href="https://arxiv.org/abs/2611.29483" title="Representation Alignment Is Only as Good as the Teacher&#x27;s Behavioral Structure — Zhengfeiyang Zhang et al., 22 Nov 2026" target="_blank" rel="noopener">REPA-Teachers</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.29483v1#A5.SS1" target="_blank" rel="noopener">App. E.1</a>, <a href="https://arxiv.org/html/2611.29483v1#A4.T7" target="_blank" rel="noopener">Tab. 7</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> simulation, RoboTwin. The authors align pi0.5 patch-to-patch to frozen teachers (30k iterations). Among the off-the-shelf encoders, the teachers trained by masked reconstruction, MAE and VC-1, give the lowest success in randomized scenes (19.13%, 19.63%). V-JEPA 2.1 gives 33.25%, DINOv2 36.38% and SigLIP 36.13%, all below the unaligned pi0.5 (58.13%). Success in clean scenes is 78.13% to 84.25% for all. The data, compute and architecture are the same. The paper explains the outcomes by the teacher's behavioral structure measure (BSM), which is lowest for MAE and VC-1.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="ReWAM" href="https://arxiv.org/abs/2609.38163" title="Rethinking Representations for World-Action Modeling — Haoyi Jiang et al., 29 Sep 2026" target="_blank" rel="noopener">ReWAM</a></th><td class="where" data-h="Location in paper">Sec. 4.5, <a href="https://arxiv.org/html/2609.38163v1#S4.F3.fig2" target="_blank" rel="noopener">Fig. 3</a>; Sec. 4.3, <a href="https://arxiv.org/pdf/2609.38163v1#page=8" target="_blank" rel="noopener">Tabs. 3</a>-<a href="https://arxiv.org/pdf/2609.38163v1#page=8" target="_blank" rel="noopener">4</a>; <a href="https://arxiv.org/html/2609.38163v1#A4" target="_blank" rel="noopener">App. D</a></td><td data-h="What it shows">Real bimanual Piper, three tasks, 20 trials each, the same 600 hours of pre-training and 10k post-training steps. ReWAM, built on DINO, succeeds in 55/60 (91.7%), against 48/60 (80.0%) for Fast-WAM, which uses Video-VAE latents. The whole systems differ. In RoboTwin 2.0 simulation, for one epoch with the same DINO features, a bottleneck pre-trained as an RGB reconstruction codec gives 71.04/70.48 (clean/random). A DINO reconstruction codec gives 85.58/86.08, and a fixed random projection 86.76/85.94. <span class="chip mixed">Mixed</span> without generative video pre-training, raw DINO features (71.00/71.54) beat Video-VAE latents (66.10/62.32). With that pre-training, the Video-VAE model reaches 87.78/86.43, above calibrated DINO at 83.90/83.03.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="See-Force" href="https://arxiv.org/abs/2611.34422" title="Can Visual World Models See Force? — Felix Tristram et al., 25 Nov 2026" target="_blank" rel="noopener">See-Force</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.34422v1#S4.SS4" target="_blank" rel="noopener">Sec. 4.4</a>, <a href="https://arxiv.org/html/2611.34422v1#S4.T2" target="_blank" rel="noopener">Tab. 2</a>; <a href="https://arxiv.org/html/2611.34422v1#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2611.34422v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a>-<a href="https://arxiv.org/html/2611.34422v1#S4.T2" target="_blank" rel="noopener">2</a></td><td data-h="What it shows"><span class="chip mixed">Mixed</span> probes of force on frozen features, with no control test. On RH20T robot data, V-JEPA 2.1, which predicts features, reaches a contact R2 of 0.133, against 0.071 for VideoMAEv2, which reconstructs pixels. Its force-tracking r is 0.203 against 0.192 (within one SE). Generative video world models of up to 14B parameters (Wan, Cosmos, DreamZero) stay below the 1B V-JEPA 2.1 encoder on force tracking and contact R2. On Hoi! they track force no better than single-image encoders. Hyperparameters and extraction locations differ by model family. The paper hypothesizes that predicting in feature space makes unseen variables such as force easier to decode.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Self-Predictive-RL" href="https://arxiv.org/abs/2401.08898" title="Bridging State and History Representations: Understanding Self-Predictive RL — Tianwei Ni et al., 17 Jan 2024" target="_blank" rel="noopener">Self-Predictive-RL</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2401.08898v3#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>, <a href="https://arxiv.org/html/2401.08898v3#S5.F5" target="_blank" rel="noopener">Fig. 5</a></td><td data-h="What it shows">Simulation, distracting MuJoCo: state vectors with 16 to 256 Gaussian distractor dimensions, final return at 1.5M steps, 12 seeds. The encoder that predicts observations (OP) degrades much faster than the self-predictive one (ZP) as distractors are added. All methods degrade severely in Ant with 128 distractors. The architecture and hyperparameters are the same. The paper's hypothesis is that predicting observations must also predict the irrelevant dimensions.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Semantic-WM" href="https://arxiv.org/abs/2510.19818" title="Semantic World Models — Jacob Berg et al., 22 Oct 2025" target="_blank" rel="noopener">Semantic-WM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2510.19818v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>-<a href="https://arxiv.org/html/2510.19818v2#S4.SS3" target="_blank" rel="noopener">4.3</a>, <a href="https://arxiv.org/html/2510.19818v2#S4.F5" target="_blank" rel="noopener">Fig. 5</a>, <a href="https://arxiv.org/html/2510.19818v2#S4.T2" target="_blank" rel="noopener">Tabs. 2</a>, <a href="https://arxiv.org/html/2510.19818v2#S4.T4" target="_blank" rel="noopener">4</a>; <a href="https://arxiv.org/html/2510.19818v2#A1.SS5" target="_blank" rel="noopener">App. A.5</a>, <a href="https://arxiv.org/html/2510.19818v2#A1.T8" target="_blank" rel="noopener">Tab. 8</a>; <a href="https://arxiv.org/html/2510.19818v2#A1.SS2.SSS1" target="_blank" rel="noopener">App. A.2.1</a></td><td data-h="What it shows">Simulation, 50 seeds. SWM is a semantic world model built on a VLM. AVD is an <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-action-conditioning" data-doc="glossary" data-frag="g-action-conditioning" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">action-conditioned</a> pixel video diffusion model with a VQA reward. In distribution, SWM scores 78-86% on LangTable push tasks against 34-62% for AVD, and 62-84% on OGBench stacking against 44-50%. Out of distribution SWM scores 86% / 78% / 72% / 70%, against 66% / 56% / 28% / 50%. On four multi-step LangTable tasks SWM scores 50%, 66%, 54% and 54%, against 8%, 2%, 2% and 4%, with subgoal completion judged by SWM for both. Offline with sparse rewards, Dreamer reaches 1.33% and TD-MPC2 10% on three LangTable tasks. The comparison is not matched: SWM is fine-tuned from a 3B VLM, and AVD is a ViT-B run with few MPPI samples because of its compute cost.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="TD-MPC2" href="https://arxiv.org/abs/2310.16828" title="TD-MPC2: Scalable, Robust World Models for Continuous Control — Nicklas Hansen et al., 25 Oct 2023" target="_blank" rel="noopener">TD-MPC2</a></th><td class="where" data-h="Location in paper">Sec. 4.1, Figs. 4-6; App. D</td><td data-h="What it shows">Simulation, 104 state-based tasks, 3 seeds. The decoder-free TD-MPC2 outperforms DreamerV3, a generative world model, in aggregate in every domain. DreamerV3 has numerical instabilities on Dog and struggles on fine-grained manipulation (figures only). The comparison is not matched. TD-MPC2 has 5M parameters, an update-to-data ratio of 1, and plans with MPPI. DreamerV3 has about 20M parameters and a ratio of 512, and trains a policy in imagination.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="V-JEPA2" href="https://arxiv.org/abs/2506.09985" title="V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning — Mido Assran et al., 11 Jun 2025" target="_blank" rel="noopener">V-JEPA2</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2506.09985v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2506.09985v1#S4.T3" target="_blank" rel="noopener">Tab. 3</a>; <a href="https://arxiv.org/html/2506.09985v1#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>; <a href="https://arxiv.org/html/2506.09985v1#A2.SS4" target="_blank" rel="noopener">App. B.4</a>, <a href="https://arxiv.org/html/2506.09985v1#A2.F16" target="_blank" rel="noopener">Fig. 16</a></td><td data-h="What it shows">Real Franka, Lab 2, CEM. V-JEPA 2-AC is compared with the Cosmos latent-diffusion world model fine-tuned on Droid. The scores are 100 against 80% on reach, 60 against 0% on grasp cup, 20 against 20% on grasp box, and 80 against 0% (cup) and 50 against 0% (box) on pick-and-place. The comparison is not matched. Cosmos uses 80 samples per CEM iteration against 800, takes 4 min per action against 16 s, and differs in size and pretraining. <span class="chip mixed">Mixed</span> the rotation error of the action axis that V-JEPA 2-AC infers is almost a linear function of the camera position, so the authors hand-picked the camera. The paper attributes this to a monocular camera without a visible robot base.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Verify2Act" href="https://arxiv.org/abs/2611.25243" title="Verify2Act: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans — Chrisantus Eze et al., 18 Nov 2026" target="_blank" rel="noopener">Verify2Act</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.25243v1#S4.SS2" target="_blank" rel="noopener">Sec. IV-B</a>, Tabs. I-II; <a href="https://arxiv.org/html/2611.25243v1#S5.SS2" target="_blank" rel="noopener">Sec. V-B</a>, Tabs. III-IV</td><td data-h="What it shows">Real robot, the same VLM, skills and planner. Verifiers built on DINOv2 latents reach 83.3% (Verify2Act) and 61.7% (RLA-WM). The pixel-diffusion verifier Diffusion-WM reaches 46.7%, below the VLM alone (53.3%). <span class="chip mixed">Mixed</span> in simulated cluttered nut assembly, with 100 episodes and 3 seeds, Diffusion-WM (55.0%) beats the DINOv2-latent RLA-WM (43.0%) and DINO-WM (20.0%), but not Verify2Act (58.0%). Diffusion-WM takes 5.1 s per rollout, against 0.08 s for V2A-WM. On CALVIN ABCD to D, SR5 is 75% for Verify2Act, against 66% for Diffusion-WM, 69% for RLA-WM and 66% for DINO-WM. The paper says these differences correspond to a few sequences.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="VIBES" href="https://arxiv.org/abs/2611.34641" title="Distractor-Robust Reinforcement Learning via Variational Bisimulation — Benjamin Freed et al., 25 Nov 2026" target="_blank" rel="noopener">VIBES</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.34641v1#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2611.34641v1#S4.F3" target="_blank" rel="noopener">Fig. 3</a>; <a href="https://arxiv.org/html/2611.34641v1#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2611.34641v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a>; <a href="https://arxiv.org/html/2611.34641v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2611.34641v1#S4.T2" target="_blank" rel="noopener">Tab. 2</a></td><td data-h="What it shows">Simulation, a 100-link swimmer from 401-dim vector states (4 runs, 500K steps). VIBES learns faster and reaches higher returns than its ablation with a reconstruction objective (Recon. Obj.) and than DreamerV3. <span class="chip mixed">Mixed</span> on DCS (simulated control with distractors, 500K steps, 5 seeds), VIBES averages 701, against 417 for Recon. Obj. with the same architecture. But Recon. Obj. is higher on Walker-walk (639 against 574) and close on Cheetah-run (469 against 489), and Recon. Obj. also drops the encoder entropy term. On realistic ManiSkill (a simulated arm, 6 seeds), VIBES scores 561.61 (Lift Cube) and 757.19 (Turn Faucet). This shows no significant difference from DreamerV3-12M (607.22, 851.17), with 3.257M against 10.495M parameters, and beats DreamerV3-1M (434.50, 104.91). Each method makes about 100K learner updates, which is 100K environment interactions for VIBES and 203K for DreamerV3. The paper calls it an open question when reconstruction remains competitive.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Voltron" href="https://arxiv.org/abs/2302.12766" title="Language-Driven Representation Learning for Robotics — Siddharth Karamcheti et al., 24 Feb 2023" target="_blank" rel="noopener">Voltron</a></th><td class="where" data-h="Location in paper">Sec. 5.4, <a href="https://arxiv.org/html/2302.12766v1#S5.F6" target="_blank" rel="noopener">Fig. 6</a>; App. C.3, <a href="https://arxiv.org/html/2302.12766v1#A3.F12" target="_blank" rel="noopener">Fig. 12</a>; Sec. 6, <a href="https://arxiv.org/html/2302.12766v1#S5.F6" target="_blank" rel="noopener">Fig. 6</a>; App. D.2, <a href="https://arxiv.org/html/2302.12766v1#A4.T5" target="_blank" rel="noopener">Tab. 5</a>; Sec. 5.3, <a href="https://arxiv.org/html/2302.12766v1#S5.F5" target="_blank" rel="noopener">Fig. 5</a></td><td data-h="What it shows">Real robot, study desk, 5 tasks x 20 demonstrations. The Voltron models (V-Dual, V-Gen) are best, and the contrastive R-R3M is the best baseline, above the masked autoencoder R-MVP (figure only). In Adroit simulation, V-Gen and R-R3M tend to perform best (curves only). The data and architecture are the same. <span class="chip against">Against</span> on the real robot with five visual distractors, the paper reports that Voltron and R-MVP, which both build on masked reconstruction, are robust. <span class="chip mixed">Mixed</span> on simulated Franka Kitchen at n=10, with ViT-S on the same frames, R-MVP (MAE) scores 26.73 against 14.73 for R-R3M, and the released MVP 33.87 against 22.20 for CLIP. Over n in {5, 10, 25}, the best baseline is R-R3M (RN-50) (curves only).</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="WAM-Visual-Reps" href="https://arxiv.org/abs/2610.13024" title="What Visual Representations Do World Action Models Need? — Kai Liu et al., 9 Oct 2026" target="_blank" rel="noopener">WAM-Visual-Reps</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.13024v1#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a>, <a href="https://arxiv.org/html/2610.13024v1#S4.T2" target="_blank" rel="noopener">Tabs. 2</a>(b)-3; <a href="https://arxiv.org/html/2610.13024v1#A3.SS3" target="_blank" rel="noopener">App. C.3</a>; <a href="https://arxiv.org/html/2610.13024v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2610.13024v1#S4.T1" target="_blank" rel="noopener">Tab. 1</a></td><td data-h="What it shows">The authors add frozen DINOv3, UniTok and V-JEPA 2.1 features, and future targets in those features, to a WAM that works in VAE latents (R2-WAM). In simulation R2-WAM scores 84.7% against 78.8% on RoboCasa GR1 Tabletop, and 92.8% against 90.6% on RoboTwin 2.0. On a real Galbot G1, with 20 trials per task, success is 60.0 against 50.0 on air-fryer, 80.0 against 70.0 on pick-and-place and 75.0 against 65.0% on cup pushing. The mean rate of debris collection when sweeping is 66.7 against 48.3%. The encoders are added to the VAE latents, not substituted for them. <span class="chip mixed">Mixed</span> on LIBERO-Plus in simulation, every added encoder helps the VAE-only WAM (74.7%), including encoders trained by masked reconstruction: DINOv3 84.0%, SigLIP 2 83.1%, V-JEPA 2.1 82.4%, VC-1 82.5% and VideoMAE V2 77.5%.</td></tr>
+</tbody></table></div>
+<a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#rb/tab-counter-evidence-9-evidence-on-whether-joint-embedding-and-semanti" target="_blank" rel="noopener">Open the original table ↗</a>
+</main>
+
+<a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
+<style>
+#site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
+#site-home:hover,#site-home:focus-visible{color:#1d1d1f}
+#site-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #site-home{background:#26282d;color:#9a9fa8}:root:not([data-theme="light"]) #site-home:hover{color:#e8e6e1}}
+:root[data-theme="dark"] #site-home{background:#26282d;color:#9a9fa8}
+:root[data-theme="dark"] #site-home:hover{color:#e8e6e1}
+/* Older kits place the theme button at the top and open its menu downward. */
+#kit-theme-control{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#kit-theme-options{top:auto;bottom:calc(100% + 6px)}
+/* Keep both corners clear of the glossary. On phones save the width for reading. */
+@media (min-width:641px),(orientation:landscape){
+  iframe.kit-overlay,.gloss-sheet .gloss{max-width:calc(100vw - 130px - 2 * env(safe-area-inset-left,0px))}
+}
+@media (max-width:640px) and (orientation:portrait){
+  iframe.kit-overlay,.gloss-sheet .gloss{
+    --edge:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+    max-height:calc(100vh - 130px - 2 * var(--edge));
+    max-height:calc(100dvh - 130px - 2 * var(--edge))
+  }
+}
+@media print{#site-home{display:none}}
+</style>
+</body></html>
