@@ -630,7 +630,7 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -639,15 +639,27 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
 [data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{text-decoration:underline;text-underline-offset:2px}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -661,11 +673,6 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
-/* Keep table details outside clipped and horizontally scrolling cells. */
-.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
-[data-fact]{cursor:pointer;touch-action:manipulation}
-[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -1416,12 +1423,205 @@ try{
 <div class="origin">LeWM · Push-T Pro · Figure 9</div>
 <h1>Four planners by kind of task, with the five LeWMs of the lower learning rate</h1>
 <figure id="fig-play-kinds">
-<div class="panels kinds wide"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 888 262" role="group" aria-label="Tasks solved on Push-T Pro by kind of task, with the five LeWMs trained on the play data at the lower learning rate" data-pitch="25" data-limit="888"><line class="grid" x1="46" x2="882" y1="206.0" y2="206.0"/><text class="tick" x="40" y="210.0" text-anchor="end">0</text><line class="grid" x1="46" x2="882" y1="167.5" y2="167.5"/><text class="tick" x="40" y="171.5" text-anchor="end">5</text><line class="grid" x1="46" x2="882" y1="129.0" y2="129.0"/><text class="tick" x="40" y="133.0" text-anchor="end">10</text><line class="grid" x1="46" x2="882" y1="90.5" y2="90.5"/><text class="tick" x="40" y="94.5" text-anchor="end">15</text><line class="grid" x1="46" x2="882" y1="52.0" y2="52.0"/><text class="tick" x="40" y="56.0" text-anchor="end">20</text><text class="axl" transform="translate(15,129) rotate(-90)" text-anchor="middle">% solved</text><g class="result-set" data-label="How far the block moves · under 100 px" transform="translate(111.0,0)"><g class="section-head" data-span="3"><text class="ptitle" x="116.0" y="16" text-anchor="middle">How far the block moves</text></g><g data-condition="0" data-method="0" data-rate="2.95" data-detail="26 of 880 solved" data-ci="95% CI 2.0–4.3%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, How far the block moves · under 100 px. 26 of 880 solved. 95% CI 2.0–4.3%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="152.9" width="25" height="53.1"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V186.25 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="190.4" y2="172.9"/><text class="bv" x="0" y="167.9" text-anchor="middle">3.0</text></g><g data-condition="0" data-method="1" data-rate="8.30" data-detail="73 of 880 solved" data-ci="95% CI 6.6–10.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block moves · under 100 px. 73 of 880 solved. 95% CI 6.6–10.3%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="106.7" width="25" height="99.3"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V145.12 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="154.8" y2="126.7"/><text class="bv" x="0" y="121.7" text-anchor="middle">8.3</text></g><g data-condition="0" data-method="2" data-rate="4.55" data-detail="40 of 880 solved" data-ci="95% CI 3.4–6.1%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block moves · under 100 px. 40 of 880 solved. 95% CI 3.4–6.1%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="138.8" width="25" height="67.2"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V174.00 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="180.2" y2="158.8"/><text class="bv" x="0" y="153.8" text-anchor="middle">4.5</text></g><g data-condition="0" data-method="3" data-rate="11.70" data-detail="103 of 880 solved" data-ci="95% CI 9.7–14.0%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block moves · under 100 px. 103 of 880 solved. 95% CI 9.7–14.0%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="78.2" width="25" height="127.8"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V118.88 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="131.0" y2="98.2"/><text class="bv" x="0" y="93.2" text-anchor="middle">11.7</text></g><text class="tick" x="0" y="222" text-anchor="middle">under</text><text class="tick" x="0" y="238" text-anchor="middle">100 px</text></g><g class="result-set" data-label="How far the block moves · 100 to 200 px" transform="translate(227.0,0)"><g data-condition="1" data-method="0" data-rate="1.44" data-detail="26 of 1,800 solved" data-ci="95% CI 1.0–2.1%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block moves · 100 to 200 px. 26 of 1,800 solved. 95% CI 1.0–2.1%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V197.88 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="198.4" y2="189.8"/><text class="bv" x="0" y="184.8" text-anchor="middle">1.4</text></g><g data-condition="1" data-method="1" data-rate="7.11" data-detail="128 of 1,800 solved" data-ci="95% CI 6.0–8.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block moves · 100 to 200 px. 128 of 1,800 solved. 95% CI 6.0–8.4%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="121.4" width="25" height="84.6"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V154.24 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="159.7" y2="141.4"/><text class="bv" x="0" y="136.4" text-anchor="middle">7.1</text></g><g data-condition="1" data-method="2" data-rate="6.00" data-detail="108 of 1,800 solved" data-ci="95% CI 5.0–7.2%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block moves · 100 to 200 px. 108 of 1,800 solved. 95% CI 5.0–7.2%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="130.6" width="25" height="75.4"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V162.80 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="167.5" y2="150.6"/><text class="bv" x="0" y="145.6" text-anchor="middle">6.0</text></g><g data-condition="1" data-method="3" data-rate="10.67" data-detail="192 of 1,800 solved" data-ci="95% CI 9.3–12.2%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block moves · 100 to 200 px. 192 of 1,800 solved. 95% CI 9.3–12.2%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="92.2" width="25" height="113.8"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V126.87 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="134.2" y2="112.2"/><text class="bv" x="0" y="107.2" text-anchor="middle">10.7</text></g><text class="tick" x="0" y="222" text-anchor="middle">100 to</text><text class="tick" x="0" y="238" text-anchor="middle">200 px</text></g><g class="result-set" data-label="How far the block moves · 200 px or more" transform="translate(343.0,0)"><g data-condition="2" data-method="0" data-rate="0.39" data-detail="9 of 2,320 solved" data-ci="95% CI 0.2–0.7%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block moves · 200 px or more. 9 of 2,320 solved. 95% CI 0.2–0.7%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V206.00 q0,-2.99 2.99,-2.99 H8.51 q2.99,0 2.99,2.99 V206 Z"/><line class="wh2" x1="0" x2="0" y1="204.4" y2="200.3"/><text class="bv" x="0" y="195.3" text-anchor="middle">0.4</text></g><g data-condition="2" data-method="1" data-rate="5.82" data-detail="135 of 2,320 solved" data-ci="95% CI 4.9–6.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block moves · 200 px or more. 135 of 2,320 solved. 95% CI 4.9–6.8%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="133.3" width="25" height="72.7"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V164.19 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="168.0" y2="153.3"/><text class="bv" x="0" y="148.3" text-anchor="middle">5.8</text></g><g data-condition="2" data-method="2" data-rate="6.42" data-detail="149 of 2,320 solved" data-ci="95% CI 5.5–7.5%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block moves · 200 px or more. 149 of 2,320 solved. 95% CI 5.5–7.5%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="128.3" width="25" height="77.7"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V159.55 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="163.7" y2="148.3"/><text class="bv" x="0" y="143.3" text-anchor="middle">6.4</text></g><g data-condition="2" data-method="3" data-rate="8.97" data-detail="208 of 2,320 solved" data-ci="95% CI 7.9–10.2%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block moves · 200 px or more. 208 of 2,320 solved. 95% CI 7.9–10.2%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="107.5" width="25" height="98.5"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V139.97 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="145.4" y2="127.5"/><text class="bv" x="0" y="122.5" text-anchor="middle">9.0</text></g><text class="tick" x="0" y="222" text-anchor="middle">200 px</text><text class="tick" x="0" y="238" text-anchor="middle">or more</text></g><g class="result-set" data-label="How far the block turns · under 60°" transform="translate(467.0,0)"><g class="section-head" data-span="3"><text class="ptitle" x="116.0" y="16" text-anchor="middle">How far the block turns</text></g><g data-condition="3" data-method="0" data-rate="2.18" data-detail="38 of 1,740 solved" data-ci="95% CI 1.6–3.0%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block turns · under 60°. 38 of 1,740 solved. 95% CI 1.6–3.0%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V192.18 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="193.7" y2="183.0"/><text class="bv" x="0" y="178.0" text-anchor="middle">2.2</text></g><g data-condition="3" data-method="1" data-rate="8.62" data-detail="150 of 1,740 solved" data-ci="95% CI 7.4–10.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block turns · under 60°. 150 of 1,740 solved. 95% CI 7.4–10.0%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="108.8" width="25" height="97.2"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V142.62 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="149.1" y2="128.8"/><text class="bv" x="0" y="123.8" text-anchor="middle">8.6</text></g><g data-condition="3" data-method="2" data-rate="6.38" data-detail="111 of 1,740 solved" data-ci="95% CI 5.3–7.6%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block turns · under 60°. 111 of 1,740 solved. 95% CI 5.3–7.6%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="127.3" width="25" height="78.7"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V159.88 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="165.0" y2="147.3"/><text class="bv" x="0" y="142.3" text-anchor="middle">6.4</text></g><g data-condition="3" data-method="3" data-rate="12.47" data-detail="217 of 1,740 solved" data-ci="95% CI 11.0–14.1%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block turns · under 60°. 217 of 1,740 solved. 95% CI 11.0–14.1%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="77.4" width="25" height="128.6"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V112.97 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="121.3" y2="97.4"/><text class="bv" x="0" y="92.4" text-anchor="middle">12.5</text></g><text class="tick" x="0" y="222" text-anchor="middle">under</text><text class="tick" x="0" y="238" text-anchor="middle">60°</text></g><g class="result-set" data-label="How far the block turns · 60° to 120°" transform="translate(583.0,0)"><g data-condition="4" data-method="0" data-rate="0.92" data-detail="16 of 1,735 solved" data-ci="95% CI 0.6–1.5%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block turns · 60° to 120°. 16 of 1,735 solved. 95% CI 0.6–1.5%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V201.90 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="201.6" y2="194.5"/><text class="bv" x="0" y="189.5" text-anchor="middle">0.9</text></g><g data-condition="4" data-method="1" data-rate="6.34" data-detail="110 of 1,735 solved" data-ci="95% CI 5.3–7.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block turns · 60° to 120°. 110 of 1,735 solved. 95% CI 5.3–7.6%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="127.6" width="25" height="78.4"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V160.18 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="165.3" y2="147.6"/><text class="bv" x="0" y="142.6" text-anchor="middle">6.3</text></g><g data-condition="4" data-method="2" data-rate="6.05" data-detail="105 of 1,735 solved" data-ci="95% CI 5.0–7.3%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block turns · 60° to 120°. 105 of 1,735 solved. 95% CI 5.0–7.3%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="130.0" width="25" height="76.0"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V162.40 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="167.3" y2="150.0"/><text class="bv" x="0" y="145.0" text-anchor="middle">6.1</text></g><g data-condition="4" data-method="3" data-rate="10.03" data-detail="174 of 1,735 solved" data-ci="95% CI 8.7–11.5%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block turns · 60° to 120°. 174 of 1,735 solved. 95% CI 8.7–11.5%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="97.2" width="25" height="108.8"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V131.78 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="139.0" y2="117.2"/><text class="bv" x="0" y="112.2" text-anchor="middle">10.0</text></g><text class="tick" x="0" y="222" text-anchor="middle">60° to</text><text class="tick" x="0" y="238" text-anchor="middle">120°</text></g><g class="result-set" data-label="How far the block turns · 120° or more" transform="translate(699.0,0)"><g data-condition="5" data-method="0" data-rate="0.46" data-detail="7 of 1,525 solved" data-ci="95% CI 0.2–0.9%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block turns · 120° or more. 7 of 1,525 solved. 95% CI 0.2–0.9%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V205.47 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="204.3" y2="198.7"/><text class="bv" x="0" y="193.7" text-anchor="middle">0.5</text></g><g data-condition="5" data-method="1" data-rate="4.98" data-detail="76 of 1,525 solved" data-ci="95% CI 4.0–6.2%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block turns · 120° or more. 76 of 1,525 solved. 95% CI 4.0–6.2%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="138.3" width="25" height="67.7"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V170.63 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="175.2" y2="158.3"/><text class="bv" x="0" y="153.3" text-anchor="middle">5.0</text></g><g data-condition="5" data-method="2" data-rate="5.31" data-detail="81 of 1,525 solved" data-ci="95% CI 4.3–6.6%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block turns · 120° or more. 81 of 1,525 solved. 95% CI 4.3–6.6%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="135.5" width="25" height="70.5"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V168.10 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="172.9" y2="155.5"/><text class="bv" x="0" y="150.5" text-anchor="middle">5.3</text></g><g data-condition="5" data-method="3" data-rate="7.34" data-detail="112 of 1,525 solved" data-ci="95% CI 6.1–8.8%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block turns · 120° or more. 112 of 1,525 solved. 95% CI 6.1–8.8%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="118.5" width="25" height="87.5"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V152.45 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="158.7" y2="138.5"/><text class="bv" x="0" y="133.5" text-anchor="middle">7.3</text></g><text class="tick" x="0" y="222" text-anchor="middle">120°</text><text class="tick" x="0" y="238" text-anchor="middle">or more</text></g><g class="result-set" data-label="Goal near a wall · within 30 px" transform="translate(823.0,0)"><g class="section-head" data-span="1"><text class="ptitle" x="0.0" y="16" text-anchor="middle">Goal near</text><text class="ptitle" x="0.0" y="32" text-anchor="middle">a wall</text></g><g data-condition="6" data-method="0" data-rate="2.24" data-detail="33 of 1,475 solved" data-ci="95% CI 1.6–3.1%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, Goal near a wall · within 30 px. 33 of 1,475 solved. 95% CI 1.6–3.1%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="161.9" width="25" height="44.1"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V191.77 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="193.7" y2="181.9"/><text class="bv" x="0" y="176.9" text-anchor="middle">2.2</text></g><g data-condition="6" data-method="1" data-rate="13.15" data-detail="194 of 1,475 solved" data-ci="95% CI 11.5–15.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Goal near a wall · within 30 px. 194 of 1,475 solved. 95% CI 11.5–15.0%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="70.7" width="25" height="135.3"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V107.73 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="117.3" y2="90.7"/><text class="bv" x="0" y="85.7" text-anchor="middle">13.2</text></g><g data-condition="6" data-method="2" data-rate="12.88" data-detail="190 of 1,475 solved" data-ci="95% CI 11.3–14.7%" role="button" tabindex="-1" aria-label="Graph Anchors, Goal near a wall · within 30 px. 190 of 1,475 solved. 95% CI 11.3–14.7%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="72.9" width="25" height="133.1"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V109.81 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="119.2" y2="92.9"/><text class="bv" x="0" y="87.9" text-anchor="middle">12.9</text></g><g data-condition="6" data-method="3" data-rate="15.25" data-detail="225 of 1,475 solved" data-ci="95% CI 13.5–17.2%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), Goal near a wall · within 30 px. 225 of 1,475 solved. 95% CI 13.5–17.2%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="53.7" width="25" height="152.3"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V91.54 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="102.0" y2="73.7"/><text class="bv" x="0" y="68.7" text-anchor="middle">15.3</text></g><text class="tick" x="0" y="222" text-anchor="middle">within</text><text class="tick" x="0" y="238" text-anchor="middle">30 px</text></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><i class="sw m-anchors"></i>Graph Anchors</span><span class="lg"><i class="sw m-vgd-ns"></i>Value inside the shrinking-horizon planner (the rerun)</span></div>
+<div class="panels kinds wide"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 888 262" role="group" aria-label="Tasks solved on Push-T Pro by kind of task, with the five LeWMs trained on the play data at the lower learning rate" data-pitch="25" data-limit="888"><line class="grid" x1="46" x2="882" y1="206.0" y2="206.0"/><text class="tick" x="40" y="210.0" text-anchor="end">0</text><line class="grid" x1="46" x2="882" y1="167.5" y2="167.5"/><text class="tick" x="40" y="171.5" text-anchor="end">5</text><line class="grid" x1="46" x2="882" y1="129.0" y2="129.0"/><text class="tick" x="40" y="133.0" text-anchor="end">10</text><line class="grid" x1="46" x2="882" y1="90.5" y2="90.5"/><text class="tick" x="40" y="94.5" text-anchor="end">15</text><line class="grid" x1="46" x2="882" y1="52.0" y2="52.0"/><text class="tick" x="40" y="56.0" text-anchor="end">20</text><text class="axl" transform="translate(15,129) rotate(-90)" text-anchor="middle">% solved</text><g class="result-set" data-label="How far the block moves · under 100 px" transform="translate(111.0,0)"><g class="section-head" data-span="3"><text class="ptitle" x="116.0" y="16" text-anchor="middle">How far the block moves</text></g><g data-condition="0" data-method="0" data-rate="2.95" data-detail="26 of 880 solved" data-ci="95% CI 2.0–4.3%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, How far the block moves · under 100 px. 26 of 880 solved. 95% CI 2.0–4.3%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="152.9" width="25" height="53.1"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V186.25 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="190.4" y2="172.9"/><text class="bv" x="0" y="167.9" text-anchor="middle">3.0</text></g><g data-condition="0" data-method="1" data-rate="8.30" data-detail="73 of 880 solved" data-ci="95% CI 6.6–10.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block moves · under 100 px. 73 of 880 solved. 95% CI 6.6–10.3%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="106.7" width="25" height="99.3"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V145.12 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="154.8" y2="126.7"/><text class="bv" x="0" y="121.7" text-anchor="middle">8.3</text></g><g data-condition="0" data-method="2" data-rate="4.55" data-detail="40 of 880 solved" data-ci="95% CI 3.4–6.1%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block moves · under 100 px. 40 of 880 solved. 95% CI 3.4–6.1%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="138.8" width="25" height="67.2"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V174.00 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="180.2" y2="158.8"/><text class="bv" x="0" y="153.8" text-anchor="middle">4.5</text></g><g data-condition="0" data-method="3" data-rate="11.70" data-detail="103 of 880 solved" data-ci="95% CI 9.7–14.0%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block moves · under 100 px. 103 of 880 solved. 95% CI 9.7–14.0%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="78.2" width="25" height="127.8"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V118.88 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="131.0" y2="98.2"/><text class="bv" x="0" y="93.2" text-anchor="middle">11.7</text></g><text class="tick" x="0" y="222" text-anchor="middle">under</text><text class="tick" x="0" y="238" text-anchor="middle">100 px</text></g><g class="result-set" data-label="How far the block moves · 100 to 200 px" transform="translate(227.0,0)"><g data-condition="1" data-method="0" data-rate="1.44" data-detail="26 of 1,800 solved" data-ci="95% CI 1.0–2.1%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block moves · 100 to 200 px. 26 of 1,800 solved. 95% CI 1.0–2.1%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V197.88 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="198.4" y2="189.8"/><text class="bv" x="0" y="184.8" text-anchor="middle">1.4</text></g><g data-condition="1" data-method="1" data-rate="7.11" data-detail="128 of 1,800 solved" data-ci="95% CI 6.0–8.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block moves · 100 to 200 px. 128 of 1,800 solved. 95% CI 6.0–8.4%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="121.4" width="25" height="84.6"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V154.24 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="159.7" y2="141.4"/><text class="bv" x="0" y="136.4" text-anchor="middle">7.1</text></g><g data-condition="1" data-method="2" data-rate="6.00" data-detail="108 of 1,800 solved" data-ci="95% CI 5.0–7.2%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block moves · 100 to 200 px. 108 of 1,800 solved. 95% CI 5.0–7.2%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="130.6" width="25" height="75.4"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V162.80 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="167.5" y2="150.6"/><text class="bv" x="0" y="145.6" text-anchor="middle">6.0</text></g><g data-condition="1" data-method="3" data-rate="10.67" data-detail="192 of 1,800 solved" data-ci="95% CI 9.3–12.2%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block moves · 100 to 200 px. 192 of 1,800 solved. 95% CI 9.3–12.2%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="92.2" width="25" height="113.8"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V126.87 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="134.2" y2="112.2"/><text class="bv" x="0" y="107.2" text-anchor="middle">10.7</text></g><text class="tick" x="0" y="222" text-anchor="middle">100 to</text><text class="tick" x="0" y="238" text-anchor="middle">200 px</text></g><g class="result-set" data-label="How far the block moves · 200 px or more" transform="translate(343.0,0)"><g data-condition="2" data-method="0" data-rate="0.39" data-detail="9 of 2,320 solved" data-ci="95% CI 0.2–0.7%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block moves · 200 px or more. 9 of 2,320 solved. 95% CI 0.2–0.7%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V206.00 q0,-2.99 2.99,-2.99 H8.51 q2.99,0 2.99,2.99 V206 Z"/><line class="wh2" x1="0" x2="0" y1="204.4" y2="200.3"/><text class="bv" x="0" y="195.3" text-anchor="middle">0.4</text></g><g data-condition="2" data-method="1" data-rate="5.82" data-detail="135 of 2,320 solved" data-ci="95% CI 4.9–6.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block moves · 200 px or more. 135 of 2,320 solved. 95% CI 4.9–6.8%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="133.3" width="25" height="72.7"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V164.19 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="168.0" y2="153.3"/><text class="bv" x="0" y="148.3" text-anchor="middle">5.8</text></g><g data-condition="2" data-method="2" data-rate="6.42" data-detail="149 of 2,320 solved" data-ci="95% CI 5.5–7.5%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block moves · 200 px or more. 149 of 2,320 solved. 95% CI 5.5–7.5%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="128.3" width="25" height="77.7"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V159.55 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="163.7" y2="148.3"/><text class="bv" x="0" y="143.3" text-anchor="middle">6.4</text></g><g data-condition="2" data-method="3" data-rate="8.97" data-detail="208 of 2,320 solved" data-ci="95% CI 7.9–10.2%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block moves · 200 px or more. 208 of 2,320 solved. 95% CI 7.9–10.2%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="107.5" width="25" height="98.5"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V139.97 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="145.4" y2="127.5"/><text class="bv" x="0" y="122.5" text-anchor="middle">9.0</text></g><text class="tick" x="0" y="222" text-anchor="middle">200 px</text><text class="tick" x="0" y="238" text-anchor="middle">or more</text></g><g class="result-set" data-label="How far the block turns · under 60°" transform="translate(467.0,0)"><g class="section-head" data-span="3"><text class="ptitle" x="116.0" y="16" text-anchor="middle">How far the block turns</text></g><g data-condition="3" data-method="0" data-rate="2.18" data-detail="38 of 1,740 solved" data-ci="95% CI 1.6–3.0%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block turns · under 60°. 38 of 1,740 solved. 95% CI 1.6–3.0%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V192.18 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="193.7" y2="183.0"/><text class="bv" x="0" y="178.0" text-anchor="middle">2.2</text></g><g data-condition="3" data-method="1" data-rate="8.62" data-detail="150 of 1,740 solved" data-ci="95% CI 7.4–10.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block turns · under 60°. 150 of 1,740 solved. 95% CI 7.4–10.0%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="108.8" width="25" height="97.2"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V142.62 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="149.1" y2="128.8"/><text class="bv" x="0" y="123.8" text-anchor="middle">8.6</text></g><g data-condition="3" data-method="2" data-rate="6.38" data-detail="111 of 1,740 solved" data-ci="95% CI 5.3–7.6%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block turns · under 60°. 111 of 1,740 solved. 95% CI 5.3–7.6%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="127.3" width="25" height="78.7"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V159.88 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="165.0" y2="147.3"/><text class="bv" x="0" y="142.3" text-anchor="middle">6.4</text></g><g data-condition="3" data-method="3" data-rate="12.47" data-detail="217 of 1,740 solved" data-ci="95% CI 11.0–14.1%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block turns · under 60°. 217 of 1,740 solved. 95% CI 11.0–14.1%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="77.4" width="25" height="128.6"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V112.97 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="121.3" y2="97.4"/><text class="bv" x="0" y="92.4" text-anchor="middle">12.5</text></g><text class="tick" x="0" y="222" text-anchor="middle">under</text><text class="tick" x="0" y="238" text-anchor="middle">60°</text></g><g class="result-set" data-label="How far the block turns · 60° to 120°" transform="translate(583.0,0)"><g data-condition="4" data-method="0" data-rate="0.92" data-detail="16 of 1,735 solved" data-ci="95% CI 0.6–1.5%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block turns · 60° to 120°. 16 of 1,735 solved. 95% CI 0.6–1.5%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V201.90 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="201.6" y2="194.5"/><text class="bv" x="0" y="189.5" text-anchor="middle">0.9</text></g><g data-condition="4" data-method="1" data-rate="6.34" data-detail="110 of 1,735 solved" data-ci="95% CI 5.3–7.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block turns · 60° to 120°. 110 of 1,735 solved. 95% CI 5.3–7.6%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="127.6" width="25" height="78.4"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V160.18 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="165.3" y2="147.6"/><text class="bv" x="0" y="142.6" text-anchor="middle">6.3</text></g><g data-condition="4" data-method="2" data-rate="6.05" data-detail="105 of 1,735 solved" data-ci="95% CI 5.0–7.3%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block turns · 60° to 120°. 105 of 1,735 solved. 95% CI 5.0–7.3%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="130.0" width="25" height="76.0"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V162.40 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="167.3" y2="150.0"/><text class="bv" x="0" y="145.0" text-anchor="middle">6.1</text></g><g data-condition="4" data-method="3" data-rate="10.03" data-detail="174 of 1,735 solved" data-ci="95% CI 8.7–11.5%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block turns · 60° to 120°. 174 of 1,735 solved. 95% CI 8.7–11.5%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="97.2" width="25" height="108.8"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V131.78 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="139.0" y2="117.2"/><text class="bv" x="0" y="112.2" text-anchor="middle">10.0</text></g><text class="tick" x="0" y="222" text-anchor="middle">60° to</text><text class="tick" x="0" y="238" text-anchor="middle">120°</text></g><g class="result-set" data-label="How far the block turns · 120° or more" transform="translate(699.0,0)"><g data-condition="5" data-method="0" data-rate="0.46" data-detail="7 of 1,525 solved" data-ci="95% CI 0.2–0.9%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, How far the block turns · 120° or more. 7 of 1,525 solved. 95% CI 0.2–0.9%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="162.0" width="25" height="44.0"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V205.47 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="204.3" y2="198.7"/><text class="bv" x="0" y="193.7" text-anchor="middle">0.5</text></g><g data-condition="5" data-method="1" data-rate="4.98" data-detail="76 of 1,525 solved" data-ci="95% CI 4.0–6.2%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, How far the block turns · 120° or more. 76 of 1,525 solved. 95% CI 4.0–6.2%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="138.3" width="25" height="67.7"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V170.63 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="175.2" y2="158.3"/><text class="bv" x="0" y="153.3" text-anchor="middle">5.0</text></g><g data-condition="5" data-method="2" data-rate="5.31" data-detail="81 of 1,525 solved" data-ci="95% CI 4.3–6.6%" role="button" tabindex="-1" aria-label="Graph Anchors, How far the block turns · 120° or more. 81 of 1,525 solved. 95% CI 4.3–6.6%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="135.5" width="25" height="70.5"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V168.10 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="172.9" y2="155.5"/><text class="bv" x="0" y="150.5" text-anchor="middle">5.3</text></g><g data-condition="5" data-method="3" data-rate="7.34" data-detail="112 of 1,525 solved" data-ci="95% CI 6.1–8.8%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), How far the block turns · 120° or more. 112 of 1,525 solved. 95% CI 6.1–8.8%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="118.5" width="25" height="87.5"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V152.45 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="158.7" y2="138.5"/><text class="bv" x="0" y="133.5" text-anchor="middle">7.3</text></g><text class="tick" x="0" y="222" text-anchor="middle">120°</text><text class="tick" x="0" y="238" text-anchor="middle">or more</text></g><g class="result-set" data-label="Goal near a wall · within 30 px" transform="translate(823.0,0)"><g class="section-head" data-span="1"><text class="ptitle" x="0.0" y="16" text-anchor="middle">Goal near</text><text class="ptitle" x="0.0" y="32" text-anchor="middle">a wall</text></g><g data-condition="6" data-method="0" data-rate="2.24" data-detail="33 of 1,475 solved" data-ci="95% CI 1.6–3.1%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, Goal near a wall · within 30 px. 33 of 1,475 solved. 95% CI 1.6–3.1%" transform="translate(-37.5,0)"><rect class="result-slot" x="-12.5" y="161.9" width="25" height="44.1"/><path class="m-cem bar" data-width="23" d="M-11.5,206 V191.77 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="193.7" y2="181.9"/><text class="bv" x="0" y="176.9" text-anchor="middle">2.2</text></g><g data-condition="6" data-method="1" data-rate="13.15" data-detail="194 of 1,475 solved" data-ci="95% CI 11.5–15.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Goal near a wall · within 30 px. 194 of 1,475 solved. 95% CI 11.5–15.0%" transform="translate(-12.5,0)"><rect class="result-slot" x="-12.5" y="70.7" width="25" height="135.3"/><path class="m-vcem bar" data-width="23" d="M-11.5,206 V107.73 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="117.3" y2="90.7"/><text class="bv" x="0" y="85.7" text-anchor="middle">13.2</text></g><g data-condition="6" data-method="2" data-rate="12.88" data-detail="190 of 1,475 solved" data-ci="95% CI 11.3–14.7%" role="button" tabindex="-1" aria-label="Graph Anchors, Goal near a wall · within 30 px. 190 of 1,475 solved. 95% CI 11.3–14.7%" transform="translate(12.5,0)"><rect class="result-slot" x="-12.5" y="72.9" width="25" height="133.1"/><path class="m-anchors bar" data-width="23" d="M-11.5,206 V109.81 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="119.2" y2="92.9"/><text class="bv" x="0" y="87.9" text-anchor="middle">12.9</text></g><g data-condition="6" data-method="3" data-rate="15.25" data-detail="225 of 1,475 solved" data-ci="95% CI 13.5–17.2%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), Goal near a wall · within 30 px. 225 of 1,475 solved. 95% CI 13.5–17.2%" transform="translate(37.5,0)"><rect class="result-slot" x="-12.5" y="53.7" width="25" height="152.3"/><path class="m-vgd-ns bar" data-width="23" d="M-11.5,206 V91.54 q0,-3.00 3.00,-3.00 H8.50 q3.00,0 3.00,3.00 V206 Z"/><line class="wh2" x1="0" x2="0" y1="102.0" y2="73.7"/><text class="bv" x="0" y="68.7" text-anchor="middle">15.3</text></g><text class="tick" x="0" y="222" text-anchor="middle">within</text><text class="tick" x="0" y="238" text-anchor="middle">30 px</text></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><i class="sw m-anchors"></i>Graph Anchors</span><span class="lg"><i class="sw m-vgd-ns"></i>Value inside the shrinking-horizon planner (the rerun)</span></div>
 <figcaption>Each bar pools the dev and the test tasks of five LeWMs, and the number above it is its rate in percent. The line on a bar is the 95% Wilson interval. The axis ends at 20%.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#pro/fig-play-kinds" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script>
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip} = selected;
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.remove('is-hollow');
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
+      }
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  function bind(root, tip, selector) {
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      ci.textContent = mark.dataset.ci || '';
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      clear();
+      fill(mark);
+      paint(mark);
+      selected = {mark, tip, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
+</script><script data-outline-script>
 /* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
@@ -1430,9 +1630,7 @@ try{
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
   // Reserve a common readout height for plots sharing a row. This keeps their
-  // axes aligned even when only one needs its fixed line.
-  let dismiss;
-  document.addEventListener('result-open', () => dismiss?.());
+  // axes aligned when the fixed lines wrap.
   const reserves = new WeakMap();
   function align(chart, reserve) {
     reserves.set(chart, reserve);
@@ -1453,7 +1651,7 @@ try{
 
   function groupedBars(chart, svg, sets, refresh) {
     const title = svg.querySelector(':scope > .ptitle');
-    const count = sets[0].querySelectorAll('[data-method]').length;
+    const count = sets[0].querySelectorAll(':scope > [data-method]').length;
     const picker = document.createElement('div');
     picker.className = 'result-picker';
     picker.hidden = true;
@@ -1522,7 +1720,7 @@ try{
             line.setAttribute('x2',-step/2);
           }
         }
-        all(set, '[data-method]').forEach((mark, j) => {
+        all(set, ':scope > [data-method]').forEach((mark, j) => {
           mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
           for (const rect of all(mark, 'rect')) {
             const w = rect.matches('.result-slot') ? pitch : barWidth;
@@ -1539,43 +1737,6 @@ try{
     };
   }
 
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
-    const anchor = bounds(mark.querySelector('.bv') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = Math.min(glyph.top, anchor.top);
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
-      }
-    }
-    return best;
-  }
-
   // This report also uses fixed viewBoxes for paired bars, lines and score grids.
   // Apply the 12 px floor in screen units, including in narrow embedded figures.
   function sizeLabels(svg) {
@@ -1590,7 +1751,6 @@ try{
   function attach(chart) {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
-    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
     const scroller = chart.closest('.pl-wrap,.end-scroll');
@@ -1600,9 +1760,8 @@ try{
       scroller.addEventListener('scroll', follow, {passive:true});
       follow();
     }
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
     if (svg.matches('.vp')) {
       const size = svg.viewBox.baseVal.width;
       svg.style.maxWidth = size + 'px';
@@ -1610,104 +1769,12 @@ try{
       if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
-    function hide() {
-      active?.classList.remove('current');
-      active = tapped = null;
-      if (dismiss === hide) dismiss = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
-    }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
-      tip.hidden = false;
-    }
     function layout() {
       width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      if (fit) fit(width);
-      sizeLabels(svg);
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense')) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      align(chart, reserve);
+      if (width && fit) fit(width);
+      if (width) sizeLabels(svg);
+      align(chart, measure());
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      document.dispatchEvent(new Event('result-open'));
-      dismiss = hide;
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
-    }
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
-    });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
-      const mark = target(e);
-      if (!mark) return;
-      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
-      show(mark);
-    });
-    chart.addEventListener('focusout', hide);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
-      const mark = target(e);
-      if (!mark) return;
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
-        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
-        const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
-      e.preventDefault();
-    });
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

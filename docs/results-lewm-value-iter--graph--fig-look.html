@@ -630,7 +630,7 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -639,15 +639,27 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
 [data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{text-decoration:underline;text-underline-offset:2px}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -661,11 +673,6 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
-/* Keep table details outside clipped and horizontally scrolling cells. */
-.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
-[data-fact]{cursor:pointer;touch-action:manipulation}
-[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -1710,9 +1717,7 @@ try{
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
   // Reserve a common readout height for plots sharing a row. This keeps their
-  // axes aligned even when only one needs its fixed line.
-  let dismiss;
-  document.addEventListener('result-open', () => dismiss?.());
+  // axes aligned when the fixed lines wrap.
   const reserves = new WeakMap();
   function align(chart, reserve) {
     reserves.set(chart, reserve);
@@ -1733,7 +1738,7 @@ try{
 
   function groupedBars(chart, svg, sets, refresh) {
     const title = svg.querySelector(':scope > .ptitle');
-    const count = sets[0].querySelectorAll('[data-method]').length;
+    const count = sets[0].querySelectorAll(':scope > [data-method]').length;
     const picker = document.createElement('div');
     picker.className = 'result-picker';
     picker.hidden = true;
@@ -1802,7 +1807,7 @@ try{
             line.setAttribute('x2',-step/2);
           }
         }
-        all(set, '[data-method]').forEach((mark, j) => {
+        all(set, ':scope > [data-method]').forEach((mark, j) => {
           mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
           for (const rect of all(mark, 'rect')) {
             const w = rect.matches('.result-slot') ? pitch : barWidth;
@@ -1819,43 +1824,6 @@ try{
     };
   }
 
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
-    const anchor = bounds(mark.querySelector('.bv') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = Math.min(glyph.top, anchor.top);
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
-      }
-    }
-    return best;
-  }
-
   // This report also uses fixed viewBoxes for paired bars, lines and score grids.
   // Apply the 12 px floor in screen units, including in narrow embedded figures.
   function sizeLabels(svg) {
@@ -1870,7 +1838,6 @@ try{
   function attach(chart) {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
-    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
     const scroller = chart.closest('.pl-wrap,.end-scroll');
@@ -1880,9 +1847,8 @@ try{
       scroller.addEventListener('scroll', follow, {passive:true});
       follow();
     }
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
     if (svg.matches('.vp')) {
       const size = svg.viewBox.baseVal.width;
       svg.style.maxWidth = size + 'px';
@@ -1890,104 +1856,12 @@ try{
       if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
-    function hide() {
-      active?.classList.remove('current');
-      active = tapped = null;
-      if (dismiss === hide) dismiss = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
-    }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
-      tip.hidden = false;
-    }
     function layout() {
       width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      if (fit) fit(width);
-      sizeLabels(svg);
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense')) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      align(chart, reserve);
+      if (width && fit) fit(width);
+      if (width) sizeLabels(svg);
+      align(chart, measure());
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      document.dispatchEvent(new Event('result-open'));
-      dismiss = hide;
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
-    }
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
-    });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
-      const mark = target(e);
-      if (!mark) return;
-      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
-      show(mark);
-    });
-    chart.addEventListener('focusout', hide);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
-      const mark = target(e);
-      if (!mark) return;
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
-        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
-        const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
-      e.preventDefault();
-    });
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

@@ -630,7 +630,7 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -639,15 +639,27 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
 [data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{text-decoration:underline;text-underline-offset:2px}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -661,11 +673,6 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
-/* Keep table details outside clipped and horizontally scrolling cells. */
-.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
-[data-fact]{cursor:pointer;touch-action:manipulation}
-[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -1416,12 +1423,205 @@ try{
 <div class="origin">LeWM · Limits · Figure 6</div>
 <h1>What happens in the failed episodes, expert data</h1>
 <figure id="fig-fail-ends">
-<div class="endp"><div class="end-scroll"><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart" viewBox="0 0 428 322" role="group" aria-label="Goal 100 steps away: how the failed episodes end, per planner"><text class="ptitle" x="6" y="16">Goal 100 steps away</text><line class="grid" x1="162.0" x2="162.0" y1="30" y2="268"/><text class="tick" x="162.0" y="282" text-anchor="middle">0</text><line class="grid" x1="240.7" x2="240.7" y1="30" y2="268"/><text class="tick" x="240.7" y="282" text-anchor="middle">50</text><line class="grid" x1="319.3" x2="319.3" y1="30" y2="268"/><text class="tick" x="319.3" y="282" text-anchor="middle">100</text><line class="grid" x1="398.0" x2="398.0" y1="30" y2="268"/><text class="tick" x="398.0" y="282" text-anchor="middle">150</text><text class="axl" x="280.0" y="302" text-anchor="middle">failed episodes, of 150</text><rect class="m-cem esw" x="150" y="37" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="46" text-anchor="end">LeWM&#x27;s CEM</text><rect data-condition="0" data-method="0" data-detail="60 of 127 failed episodes" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, the pusher left the table at some step. 60 of 127 failed episodes" class="e-off" x="162.0" y="34" width="94.4" height="16"/><text class="ev e-off-t" x="209.2" y="46" text-anchor="middle">60</text><rect data-condition="0" data-method="1" data-detail="2 of 127 failed episodes" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, the block reached its goal pose at some step, and the pusher stayed on the table. 2 of 127 failed episodes" class="e-placed" x="256.4" y="34" width="3.1" height="16"/><rect data-condition="0" data-method="2" data-detail="65 of 127 failed episodes" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, neither. 65 of 127 failed episodes" class="e-none" x="259.5" y="34" width="102.3" height="16"/><text class="ev e-none-t" x="310.7" y="46" text-anchor="middle">65</text><text class="etot" x="365.8" y="46">127</text><rect class="m-ngc esw" x="150" y="71" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="72" text-anchor="end">NGC&#x27;s distance</text><text class="elab" x="145" y="88" text-anchor="end">as CEM&#x27;s cost</text><rect data-condition="1" data-method="0" data-detail="15 of 119 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, the pusher left the table at some step. 15 of 119 failed episodes" class="e-off" x="162.0" y="68" width="23.6" height="16"/><text class="ev e-off-t" x="173.8" y="80" text-anchor="middle">15</text><rect data-condition="1" data-method="1" data-detail="15 of 119 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, the block reached its goal pose at some step, and the pusher stayed on the table. 15 of 119 failed episodes" class="e-placed" x="185.6" y="68" width="23.6" height="16"/><text class="ev e-placed-t" x="197.4" y="80" text-anchor="middle">15</text><rect data-condition="1" data-method="2" data-detail="89 of 119 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, neither. 89 of 119 failed episodes" class="e-none" x="209.2" y="68" width="140.0" height="16"/><text class="ev e-none-t" x="279.2" y="80" text-anchor="middle">89</text><text class="etot" x="353.2" y="80">119</text><rect class="m-vcem esw" x="150" y="105" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="106" text-anchor="end">Value</text><text class="elab" x="145" y="122" text-anchor="end">as CEM&#x27;s cost</text><rect data-condition="2" data-method="0" data-detail="53 of 96 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, the pusher left the table at some step. 53 of 96 failed episodes" class="e-off" x="162.0" y="102" width="83.4" height="16"/><text class="ev e-off-t" x="203.7" y="114" text-anchor="middle">53</text><rect data-condition="2" data-method="1" data-detail="8 of 96 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, the block reached its goal pose at some step, and the pusher stayed on the table. 8 of 96 failed episodes" class="e-placed" x="245.4" y="102" width="12.6" height="16"/><rect data-condition="2" data-method="2" data-detail="35 of 96 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, neither. 35 of 96 failed episodes" class="e-none" x="258.0" y="102" width="55.1" height="16"/><text class="ev e-none-t" x="285.5" y="114" text-anchor="middle">35</text><text class="etot" x="317.0" y="114">96</text><rect class="m-vcem-rec esw" x="150" y="139" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="140" text-anchor="end">Value as CEM&#x27;s cost,</text><text class="elab" x="145" y="156" text-anchor="end">recorded edges</text><rect data-condition="3" data-method="0" data-detail="59 of 119 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, the pusher left the table at some step. 59 of 119 failed episodes" class="e-off" x="162.0" y="136" width="92.8" height="16"/><text class="ev e-off-t" x="208.4" y="148" text-anchor="middle">59</text><rect data-condition="3" data-method="1" data-detail="4 of 119 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, the block reached its goal pose at some step, and the pusher stayed on the table. 4 of 119 failed episodes" class="e-placed" x="254.8" y="136" width="6.3" height="16"/><rect data-condition="3" data-method="2" data-detail="56 of 119 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, neither. 56 of 119 failed episodes" class="e-none" x="261.1" y="136" width="88.1" height="16"/><text class="ev e-none-t" x="305.2" y="148" text-anchor="middle">56</text><text class="etot" x="353.2" y="148">119</text><rect class="m-shrink esw" x="150" y="173" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="174" text-anchor="end">Shrinking-horizon</text><text class="elab" x="145" y="190" text-anchor="end">planner</text><rect data-condition="4" data-method="0" data-detail="34 of 73 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, the pusher left the table at some step. 34 of 73 failed episodes" class="e-off" x="162.0" y="170" width="53.5" height="16"/><text class="ev e-off-t" x="188.7" y="182" text-anchor="middle">34</text><rect data-condition="4" data-method="1" data-detail="4 of 73 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, the block reached its goal pose at some step, and the pusher stayed on the table. 4 of 73 failed episodes" class="e-placed" x="215.5" y="170" width="6.3" height="16"/><rect data-condition="4" data-method="2" data-detail="35 of 73 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, neither. 35 of 73 failed episodes" class="e-none" x="221.8" y="170" width="55.1" height="16"/><text class="ev e-none-t" x="249.3" y="182" text-anchor="middle">35</text><text class="etot" x="280.9" y="182">73</text><rect class="m-vgd-ns esw" x="150" y="207" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="216" text-anchor="end">Value inside it, rerun</text><rect data-condition="5" data-method="0" data-detail="9 of 33 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, the pusher left the table at some step. 9 of 33 failed episodes" class="e-off" x="162.0" y="204" width="14.2" height="16"/><rect data-condition="5" data-method="1" data-detail="9 of 33 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, the block reached its goal pose at some step, and the pusher stayed on the table. 9 of 33 failed episodes" class="e-placed" x="176.2" y="204" width="14.2" height="16"/><rect data-condition="5" data-method="2" data-detail="15 of 33 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, neither. 15 of 33 failed episodes" class="e-none" x="190.3" y="204" width="23.6" height="16"/><text class="ev e-none-t" x="202.1" y="216" text-anchor="middle">15</text><text class="etot" x="217.9" y="216">33</text><rect class="m-anchors esw" x="150" y="241" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="250" text-anchor="end">Graph Anchors</text><rect data-condition="6" data-method="0" data-detail="2 of 26 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, the pusher left the table at some step. 2 of 26 failed episodes" class="e-off" x="162.0" y="238" width="3.1" height="16"/><rect data-condition="6" data-method="1" data-detail="9 of 26 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, the block reached its goal pose at some step, and the pusher stayed on the table. 9 of 26 failed episodes" class="e-placed" x="165.1" y="238" width="14.2" height="16"/><rect data-condition="6" data-method="2" data-detail="15 of 26 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, neither. 15 of 26 failed episodes" class="e-none" x="179.3" y="238" width="23.6" height="16"/><text class="ev e-none-t" x="191.1" y="250" text-anchor="middle">15</text><text class="etot" x="206.9" y="250">26</text></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="end-scroll"><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart" viewBox="0 0 428 322" role="group" aria-label="Goal from another episode: how the failed episodes end, per planner"><text class="ptitle" x="6" y="16">Goal from another episode</text><line class="grid" x1="162.0" x2="162.0" y1="30" y2="268"/><text class="tick" x="162.0" y="282" text-anchor="middle">0</text><line class="grid" x1="240.7" x2="240.7" y1="30" y2="268"/><text class="tick" x="240.7" y="282" text-anchor="middle">50</text><line class="grid" x1="319.3" x2="319.3" y1="30" y2="268"/><text class="tick" x="319.3" y="282" text-anchor="middle">100</text><line class="grid" x1="398.0" x2="398.0" y1="30" y2="268"/><text class="tick" x="398.0" y="282" text-anchor="middle">150</text><text class="axl" x="280.0" y="302" text-anchor="middle">failed episodes, of 150</text><rect class="m-cem esw" x="150" y="37" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="46" text-anchor="end">LeWM&#x27;s CEM</text><rect data-condition="0" data-method="0" data-detail="73 of 141 failed episodes" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, the pusher left the table at some step. 73 of 141 failed episodes" class="e-off" x="162.0" y="34" width="114.9" height="16"/><text class="ev e-off-t" x="219.4" y="46" text-anchor="middle">73</text><rect data-condition="0" data-method="1" data-detail="2 of 141 failed episodes" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, the block reached its goal pose at some step, and the pusher stayed on the table. 2 of 141 failed episodes" class="e-placed" x="276.9" y="34" width="3.1" height="16"/><rect data-condition="0" data-method="2" data-detail="66 of 141 failed episodes" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, neither. 66 of 141 failed episodes" class="e-none" x="280.0" y="34" width="103.8" height="16"/><text class="ev e-none-t" x="331.9" y="46" text-anchor="middle">66</text><text class="etot" x="387.8" y="46">141</text><rect class="m-ngc esw" x="150" y="71" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="72" text-anchor="end">NGC&#x27;s distance</text><text class="elab" x="145" y="88" text-anchor="end">as CEM&#x27;s cost</text><rect data-condition="1" data-method="0" data-detail="27 of 128 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, the pusher left the table at some step. 27 of 128 failed episodes" class="e-off" x="162.0" y="68" width="42.5" height="16"/><text class="ev e-off-t" x="183.2" y="80" text-anchor="middle">27</text><rect data-condition="1" data-method="1" data-detail="10 of 128 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, the block reached its goal pose at some step, and the pusher stayed on the table. 10 of 128 failed episodes" class="e-placed" x="204.5" y="68" width="15.7" height="16"/><text class="ev e-placed-t" x="212.3" y="80" text-anchor="middle">10</text><rect data-condition="1" data-method="2" data-detail="91 of 128 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, neither. 91 of 128 failed episodes" class="e-none" x="220.2" y="68" width="143.2" height="16"/><text class="ev e-none-t" x="291.8" y="80" text-anchor="middle">91</text><text class="etot" x="367.4" y="80">128</text><rect class="m-vcem esw" x="150" y="105" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="106" text-anchor="end">Value</text><text class="elab" x="145" y="122" text-anchor="end">as CEM&#x27;s cost</text><rect data-condition="2" data-method="0" data-detail="51 of 107 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, the pusher left the table at some step. 51 of 107 failed episodes" class="e-off" x="162.0" y="102" width="80.2" height="16"/><text class="ev e-off-t" x="202.1" y="114" text-anchor="middle">51</text><rect data-condition="2" data-method="1" data-detail="11 of 107 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, the block reached its goal pose at some step, and the pusher stayed on the table. 11 of 107 failed episodes" class="e-placed" x="242.2" y="102" width="17.3" height="16"/><text class="ev e-placed-t" x="250.9" y="114" text-anchor="middle">11</text><rect data-condition="2" data-method="2" data-detail="45 of 107 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, neither. 45 of 107 failed episodes" class="e-none" x="259.5" y="102" width="70.8" height="16"/><text class="ev e-none-t" x="294.9" y="114" text-anchor="middle">45</text><text class="etot" x="334.3" y="114">107</text><rect class="m-vcem-rec esw" x="150" y="139" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="140" text-anchor="end">Value as CEM&#x27;s cost,</text><text class="elab" x="145" y="156" text-anchor="end">recorded edges</text><rect data-condition="3" data-method="0" data-detail="68 of 133 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, the pusher left the table at some step. 68 of 133 failed episodes" class="e-off" x="162.0" y="136" width="107.0" height="16"/><text class="ev e-off-t" x="215.5" y="148" text-anchor="middle">68</text><rect data-condition="3" data-method="1" data-detail="9 of 133 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, the block reached its goal pose at some step, and the pusher stayed on the table. 9 of 133 failed episodes" class="e-placed" x="269.0" y="136" width="14.2" height="16"/><rect data-condition="3" data-method="2" data-detail="56 of 133 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, neither. 56 of 133 failed episodes" class="e-none" x="283.1" y="136" width="88.1" height="16"/><text class="ev e-none-t" x="327.2" y="148" text-anchor="middle">56</text><text class="etot" x="375.3" y="148">133</text><rect class="m-shrink esw" x="150" y="173" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="174" text-anchor="end">Shrinking-horizon</text><text class="elab" x="145" y="190" text-anchor="end">planner</text><rect data-condition="4" data-method="0" data-detail="39 of 79 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, the pusher left the table at some step. 39 of 79 failed episodes" class="e-off" x="162.0" y="170" width="61.4" height="16"/><text class="ev e-off-t" x="192.7" y="182" text-anchor="middle">39</text><rect data-condition="4" data-method="1" data-detail="10 of 79 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, the block reached its goal pose at some step, and the pusher stayed on the table. 10 of 79 failed episodes" class="e-placed" x="223.4" y="170" width="15.7" height="16"/><text class="ev e-placed-t" x="231.2" y="182" text-anchor="middle">10</text><rect data-condition="4" data-method="2" data-detail="30 of 79 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, neither. 30 of 79 failed episodes" class="e-none" x="239.1" y="170" width="47.2" height="16"/><text class="ev e-none-t" x="262.7" y="182" text-anchor="middle">30</text><text class="etot" x="290.3" y="182">79</text><rect class="m-vgd-ns esw" x="150" y="207" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="216" text-anchor="end">Value inside it, rerun</text><rect data-condition="5" data-method="0" data-detail="22 of 65 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, the pusher left the table at some step. 22 of 65 failed episodes" class="e-off" x="162.0" y="204" width="34.6" height="16"/><text class="ev e-off-t" x="179.3" y="216" text-anchor="middle">22</text><rect data-condition="5" data-method="1" data-detail="16 of 65 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, the block reached its goal pose at some step, and the pusher stayed on the table. 16 of 65 failed episodes" class="e-placed" x="196.6" y="204" width="25.2" height="16"/><text class="ev e-placed-t" x="209.2" y="216" text-anchor="middle">16</text><rect data-condition="5" data-method="2" data-detail="27 of 65 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, neither. 27 of 65 failed episodes" class="e-none" x="221.8" y="204" width="42.5" height="16"/><text class="ev e-none-t" x="243.0" y="216" text-anchor="middle">27</text><text class="etot" x="268.3" y="216">65</text><rect class="m-anchors esw" x="150" y="241" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="250" text-anchor="end">Graph Anchors</text><rect data-condition="6" data-method="0" data-detail="29 of 88 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, the pusher left the table at some step. 29 of 88 failed episodes" class="e-off" x="162.0" y="238" width="45.6" height="16"/><text class="ev e-off-t" x="184.8" y="250" text-anchor="middle">29</text><rect data-condition="6" data-method="1" data-detail="14 of 88 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, the block reached its goal pose at some step, and the pusher stayed on the table. 14 of 88 failed episodes" class="e-placed" x="207.6" y="238" width="22.0" height="16"/><text class="ev e-placed-t" x="218.6" y="250" text-anchor="middle">14</text><rect data-condition="6" data-method="2" data-detail="45 of 88 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, neither. 45 of 88 failed episodes" class="e-none" x="229.7" y="238" width="70.8" height="16"/><text class="ev e-none-t" x="265.1" y="250" text-anchor="middle">45</text><text class="etot" x="304.5" y="250">88</text></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div></div><div class="legend"><span class="lg"><i class="sw e-off-sw"></i>the pusher left the table at some step</span><span class="lg"><i class="sw e-placed-sw"></i>the block reached its goal pose at some step</span><span class="lg"><i class="sw e-none-sw"></i>neither</span></div>
+<div class="endp"><div class="end-scroll"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 428 322" role="group" aria-label="Goal 100 steps away: how the failed episodes end, per planner"><text class="ptitle" x="6" y="16">Goal 100 steps away</text><line class="grid" x1="162.0" x2="162.0" y1="30" y2="268"/><text class="tick" x="162.0" y="282" text-anchor="middle">0</text><line class="grid" x1="240.7" x2="240.7" y1="30" y2="268"/><text class="tick" x="240.7" y="282" text-anchor="middle">50</text><line class="grid" x1="319.3" x2="319.3" y1="30" y2="268"/><text class="tick" x="319.3" y="282" text-anchor="middle">100</text><line class="grid" x1="398.0" x2="398.0" y1="30" y2="268"/><text class="tick" x="398.0" y="282" text-anchor="middle">150</text><text class="axl" x="280.0" y="302" text-anchor="middle">failed episodes, of 150</text><rect class="m-cem esw" x="150" y="37" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="46" text-anchor="end">LeWM&#x27;s CEM</text><rect data-condition="0" data-method="0" data-detail="60 of 127 failed episodes" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, the pusher left the table at some step. 60 of 127 failed episodes" class="e-off" x="162.0" y="34" width="94.4" height="16"/><text class="ev e-off-t" x="209.2" y="46" text-anchor="middle">60</text><rect data-condition="0" data-method="1" data-detail="2 of 127 failed episodes" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, the block reached its goal pose at some step, and the pusher stayed on the table. 2 of 127 failed episodes" class="e-placed" x="256.4" y="34" width="3.1" height="16"/><rect data-condition="0" data-method="2" data-detail="65 of 127 failed episodes" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, neither. 65 of 127 failed episodes" class="e-none" x="259.5" y="34" width="102.3" height="16"/><text class="ev e-none-t" x="310.7" y="46" text-anchor="middle">65</text><text class="etot" x="365.8" y="46">127</text><rect class="m-ngc esw" x="150" y="71" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="72" text-anchor="end">NGC&#x27;s distance</text><text class="elab" x="145" y="88" text-anchor="end">as CEM&#x27;s cost</text><rect data-condition="1" data-method="0" data-detail="15 of 119 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, the pusher left the table at some step. 15 of 119 failed episodes" class="e-off" x="162.0" y="68" width="23.6" height="16"/><text class="ev e-off-t" x="173.8" y="80" text-anchor="middle">15</text><rect data-condition="1" data-method="1" data-detail="15 of 119 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, the block reached its goal pose at some step, and the pusher stayed on the table. 15 of 119 failed episodes" class="e-placed" x="185.6" y="68" width="23.6" height="16"/><text class="ev e-placed-t" x="197.4" y="80" text-anchor="middle">15</text><rect data-condition="1" data-method="2" data-detail="89 of 119 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, neither. 89 of 119 failed episodes" class="e-none" x="209.2" y="68" width="140.0" height="16"/><text class="ev e-none-t" x="279.2" y="80" text-anchor="middle">89</text><text class="etot" x="353.2" y="80">119</text><rect class="m-vcem esw" x="150" y="105" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="106" text-anchor="end">Value</text><text class="elab" x="145" y="122" text-anchor="end">as CEM&#x27;s cost</text><rect data-condition="2" data-method="0" data-detail="53 of 96 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, the pusher left the table at some step. 53 of 96 failed episodes" class="e-off" x="162.0" y="102" width="83.4" height="16"/><text class="ev e-off-t" x="203.7" y="114" text-anchor="middle">53</text><rect data-condition="2" data-method="1" data-detail="8 of 96 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, the block reached its goal pose at some step, and the pusher stayed on the table. 8 of 96 failed episodes" class="e-placed" x="245.4" y="102" width="12.6" height="16"/><rect data-condition="2" data-method="2" data-detail="35 of 96 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, neither. 35 of 96 failed episodes" class="e-none" x="258.0" y="102" width="55.1" height="16"/><text class="ev e-none-t" x="285.5" y="114" text-anchor="middle">35</text><text class="etot" x="317.0" y="114">96</text><rect class="m-vcem-rec esw" x="150" y="139" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="140" text-anchor="end">Value as CEM&#x27;s cost,</text><text class="elab" x="145" y="156" text-anchor="end">recorded edges</text><rect data-condition="3" data-method="0" data-detail="59 of 119 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, the pusher left the table at some step. 59 of 119 failed episodes" class="e-off" x="162.0" y="136" width="92.8" height="16"/><text class="ev e-off-t" x="208.4" y="148" text-anchor="middle">59</text><rect data-condition="3" data-method="1" data-detail="4 of 119 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, the block reached its goal pose at some step, and the pusher stayed on the table. 4 of 119 failed episodes" class="e-placed" x="254.8" y="136" width="6.3" height="16"/><rect data-condition="3" data-method="2" data-detail="56 of 119 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, neither. 56 of 119 failed episodes" class="e-none" x="261.1" y="136" width="88.1" height="16"/><text class="ev e-none-t" x="305.2" y="148" text-anchor="middle">56</text><text class="etot" x="353.2" y="148">119</text><rect class="m-shrink esw" x="150" y="173" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="174" text-anchor="end">Shrinking-horizon</text><text class="elab" x="145" y="190" text-anchor="end">planner</text><rect data-condition="4" data-method="0" data-detail="34 of 73 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, the pusher left the table at some step. 34 of 73 failed episodes" class="e-off" x="162.0" y="170" width="53.5" height="16"/><text class="ev e-off-t" x="188.7" y="182" text-anchor="middle">34</text><rect data-condition="4" data-method="1" data-detail="4 of 73 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, the block reached its goal pose at some step, and the pusher stayed on the table. 4 of 73 failed episodes" class="e-placed" x="215.5" y="170" width="6.3" height="16"/><rect data-condition="4" data-method="2" data-detail="35 of 73 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, neither. 35 of 73 failed episodes" class="e-none" x="221.8" y="170" width="55.1" height="16"/><text class="ev e-none-t" x="249.3" y="182" text-anchor="middle">35</text><text class="etot" x="280.9" y="182">73</text><rect class="m-vgd-ns esw" x="150" y="207" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="216" text-anchor="end">Value inside it, rerun</text><rect data-condition="5" data-method="0" data-detail="9 of 33 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, the pusher left the table at some step. 9 of 33 failed episodes" class="e-off" x="162.0" y="204" width="14.2" height="16"/><rect data-condition="5" data-method="1" data-detail="9 of 33 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, the block reached its goal pose at some step, and the pusher stayed on the table. 9 of 33 failed episodes" class="e-placed" x="176.2" y="204" width="14.2" height="16"/><rect data-condition="5" data-method="2" data-detail="15 of 33 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, neither. 15 of 33 failed episodes" class="e-none" x="190.3" y="204" width="23.6" height="16"/><text class="ev e-none-t" x="202.1" y="216" text-anchor="middle">15</text><text class="etot" x="217.9" y="216">33</text><rect class="m-anchors esw" x="150" y="241" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="250" text-anchor="end">Graph Anchors</text><rect data-condition="6" data-method="0" data-detail="2 of 26 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, the pusher left the table at some step. 2 of 26 failed episodes" class="e-off" x="162.0" y="238" width="3.1" height="16"/><rect data-condition="6" data-method="1" data-detail="9 of 26 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, the block reached its goal pose at some step, and the pusher stayed on the table. 9 of 26 failed episodes" class="e-placed" x="165.1" y="238" width="14.2" height="16"/><rect data-condition="6" data-method="2" data-detail="15 of 26 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, neither. 15 of 26 failed episodes" class="e-none" x="179.3" y="238" width="23.6" height="16"/><text class="ev e-none-t" x="191.1" y="250" text-anchor="middle">15</text><text class="etot" x="206.9" y="250">26</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="end-scroll"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 428 322" role="group" aria-label="Goal from another episode: how the failed episodes end, per planner"><text class="ptitle" x="6" y="16">Goal from another episode</text><line class="grid" x1="162.0" x2="162.0" y1="30" y2="268"/><text class="tick" x="162.0" y="282" text-anchor="middle">0</text><line class="grid" x1="240.7" x2="240.7" y1="30" y2="268"/><text class="tick" x="240.7" y="282" text-anchor="middle">50</text><line class="grid" x1="319.3" x2="319.3" y1="30" y2="268"/><text class="tick" x="319.3" y="282" text-anchor="middle">100</text><line class="grid" x1="398.0" x2="398.0" y1="30" y2="268"/><text class="tick" x="398.0" y="282" text-anchor="middle">150</text><text class="axl" x="280.0" y="302" text-anchor="middle">failed episodes, of 150</text><rect class="m-cem esw" x="150" y="37" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="46" text-anchor="end">LeWM&#x27;s CEM</text><rect data-condition="0" data-method="0" data-detail="73 of 141 failed episodes" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, the pusher left the table at some step. 73 of 141 failed episodes" class="e-off" x="162.0" y="34" width="114.9" height="16"/><text class="ev e-off-t" x="219.4" y="46" text-anchor="middle">73</text><rect data-condition="0" data-method="1" data-detail="2 of 141 failed episodes" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, the block reached its goal pose at some step, and the pusher stayed on the table. 2 of 141 failed episodes" class="e-placed" x="276.9" y="34" width="3.1" height="16"/><rect data-condition="0" data-method="2" data-detail="66 of 141 failed episodes" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, neither. 66 of 141 failed episodes" class="e-none" x="280.0" y="34" width="103.8" height="16"/><text class="ev e-none-t" x="331.9" y="46" text-anchor="middle">66</text><text class="etot" x="387.8" y="46">141</text><rect class="m-ngc esw" x="150" y="71" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="72" text-anchor="end">NGC&#x27;s distance</text><text class="elab" x="145" y="88" text-anchor="end">as CEM&#x27;s cost</text><rect data-condition="1" data-method="0" data-detail="27 of 128 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, the pusher left the table at some step. 27 of 128 failed episodes" class="e-off" x="162.0" y="68" width="42.5" height="16"/><text class="ev e-off-t" x="183.2" y="80" text-anchor="middle">27</text><rect data-condition="1" data-method="1" data-detail="10 of 128 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, the block reached its goal pose at some step, and the pusher stayed on the table. 10 of 128 failed episodes" class="e-placed" x="204.5" y="68" width="15.7" height="16"/><text class="ev e-placed-t" x="212.3" y="80" text-anchor="middle">10</text><rect data-condition="1" data-method="2" data-detail="91 of 128 failed episodes" role="button" tabindex="-1" aria-label="NGC&#x27;s distance as CEM&#x27;s cost, neither. 91 of 128 failed episodes" class="e-none" x="220.2" y="68" width="143.2" height="16"/><text class="ev e-none-t" x="291.8" y="80" text-anchor="middle">91</text><text class="etot" x="367.4" y="80">128</text><rect class="m-vcem esw" x="150" y="105" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="106" text-anchor="end">Value</text><text class="elab" x="145" y="122" text-anchor="end">as CEM&#x27;s cost</text><rect data-condition="2" data-method="0" data-detail="51 of 107 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, the pusher left the table at some step. 51 of 107 failed episodes" class="e-off" x="162.0" y="102" width="80.2" height="16"/><text class="ev e-off-t" x="202.1" y="114" text-anchor="middle">51</text><rect data-condition="2" data-method="1" data-detail="11 of 107 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, the block reached its goal pose at some step, and the pusher stayed on the table. 11 of 107 failed episodes" class="e-placed" x="242.2" y="102" width="17.3" height="16"/><text class="ev e-placed-t" x="250.9" y="114" text-anchor="middle">11</text><rect data-condition="2" data-method="2" data-detail="45 of 107 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, neither. 45 of 107 failed episodes" class="e-none" x="259.5" y="102" width="70.8" height="16"/><text class="ev e-none-t" x="294.9" y="114" text-anchor="middle">45</text><text class="etot" x="334.3" y="114">107</text><rect class="m-vcem-rec esw" x="150" y="139" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="140" text-anchor="end">Value as CEM&#x27;s cost,</text><text class="elab" x="145" y="156" text-anchor="end">recorded edges</text><rect data-condition="3" data-method="0" data-detail="68 of 133 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, the pusher left the table at some step. 68 of 133 failed episodes" class="e-off" x="162.0" y="136" width="107.0" height="16"/><text class="ev e-off-t" x="215.5" y="148" text-anchor="middle">68</text><rect data-condition="3" data-method="1" data-detail="9 of 133 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, the block reached its goal pose at some step, and the pusher stayed on the table. 9 of 133 failed episodes" class="e-placed" x="269.0" y="136" width="14.2" height="16"/><rect data-condition="3" data-method="2" data-detail="56 of 133 failed episodes" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, neither. 56 of 133 failed episodes" class="e-none" x="283.1" y="136" width="88.1" height="16"/><text class="ev e-none-t" x="327.2" y="148" text-anchor="middle">56</text><text class="etot" x="375.3" y="148">133</text><rect class="m-shrink esw" x="150" y="173" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="174" text-anchor="end">Shrinking-horizon</text><text class="elab" x="145" y="190" text-anchor="end">planner</text><rect data-condition="4" data-method="0" data-detail="39 of 79 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, the pusher left the table at some step. 39 of 79 failed episodes" class="e-off" x="162.0" y="170" width="61.4" height="16"/><text class="ev e-off-t" x="192.7" y="182" text-anchor="middle">39</text><rect data-condition="4" data-method="1" data-detail="10 of 79 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, the block reached its goal pose at some step, and the pusher stayed on the table. 10 of 79 failed episodes" class="e-placed" x="223.4" y="170" width="15.7" height="16"/><text class="ev e-placed-t" x="231.2" y="182" text-anchor="middle">10</text><rect data-condition="4" data-method="2" data-detail="30 of 79 failed episodes" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, neither. 30 of 79 failed episodes" class="e-none" x="239.1" y="170" width="47.2" height="16"/><text class="ev e-none-t" x="262.7" y="182" text-anchor="middle">30</text><text class="etot" x="290.3" y="182">79</text><rect class="m-vgd-ns esw" x="150" y="207" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="216" text-anchor="end">Value inside it, rerun</text><rect data-condition="5" data-method="0" data-detail="22 of 65 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, the pusher left the table at some step. 22 of 65 failed episodes" class="e-off" x="162.0" y="204" width="34.6" height="16"/><text class="ev e-off-t" x="179.3" y="216" text-anchor="middle">22</text><rect data-condition="5" data-method="1" data-detail="16 of 65 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, the block reached its goal pose at some step, and the pusher stayed on the table. 16 of 65 failed episodes" class="e-placed" x="196.6" y="204" width="25.2" height="16"/><text class="ev e-placed-t" x="209.2" y="216" text-anchor="middle">16</text><rect data-condition="5" data-method="2" data-detail="27 of 65 failed episodes" role="button" tabindex="-1" aria-label="Value inside it, rerun, neither. 27 of 65 failed episodes" class="e-none" x="221.8" y="204" width="42.5" height="16"/><text class="ev e-none-t" x="243.0" y="216" text-anchor="middle">27</text><text class="etot" x="268.3" y="216">65</text><rect class="m-anchors esw" x="150" y="241" width="7" height="10" rx="1.5"/><text class="elab" x="145" y="250" text-anchor="end">Graph Anchors</text><rect data-condition="6" data-method="0" data-detail="29 of 88 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, the pusher left the table at some step. 29 of 88 failed episodes" class="e-off" x="162.0" y="238" width="45.6" height="16"/><text class="ev e-off-t" x="184.8" y="250" text-anchor="middle">29</text><rect data-condition="6" data-method="1" data-detail="14 of 88 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, the block reached its goal pose at some step, and the pusher stayed on the table. 14 of 88 failed episodes" class="e-placed" x="207.6" y="238" width="22.0" height="16"/><text class="ev e-placed-t" x="218.6" y="250" text-anchor="middle">14</text><rect data-condition="6" data-method="2" data-detail="45 of 88 failed episodes" role="button" tabindex="-1" aria-label="Graph Anchors, neither. 45 of 88 failed episodes" class="e-none" x="229.7" y="238" width="70.8" height="16"/><text class="ev e-none-t" x="265.1" y="250" text-anchor="middle">45</text><text class="etot" x="304.5" y="250">88</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div></div><div class="legend"><span class="lg"><i class="sw e-off-sw"></i>the pusher left the table at some step</span><span class="lg"><i class="sw e-placed-sw"></i>the block reached its goal pose at some step</span><span class="lg"><i class="sw e-none-sw"></i>neither</span></div>
 <figcaption>Each row is one planner, and its bar counts the failed episodes out of 150 (50 tasks on three seeds). Each failed episode falls in the first group that applies. Red marks episodes where the pusher left the table, with a coordinate below 0 or above 512 at some step. Blue marks episodes where the pusher stayed on the table and the block came within 20 length units and 20° of its goal pose. Gray marks the remaining failures. The number after each bar counts the failed episodes. Hover or tap a segment for its share of all failures.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#limits/fig-fail-ends" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script>
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip} = selected;
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.remove('is-hollow');
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
+      }
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  function bind(root, tip, selector) {
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      ci.textContent = mark.dataset.ci || '';
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      clear();
+      fill(mark);
+      paint(mark);
+      selected = {mark, tip, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
+</script><script data-outline-script>
 /* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
@@ -1430,9 +1630,7 @@ try{
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
   // Reserve a common readout height for plots sharing a row. This keeps their
-  // axes aligned even when only one needs its fixed line.
-  let dismiss;
-  document.addEventListener('result-open', () => dismiss?.());
+  // axes aligned when the fixed lines wrap.
   const reserves = new WeakMap();
   function align(chart, reserve) {
     reserves.set(chart, reserve);
@@ -1453,7 +1651,7 @@ try{
 
   function groupedBars(chart, svg, sets, refresh) {
     const title = svg.querySelector(':scope > .ptitle');
-    const count = sets[0].querySelectorAll('[data-method]').length;
+    const count = sets[0].querySelectorAll(':scope > [data-method]').length;
     const picker = document.createElement('div');
     picker.className = 'result-picker';
     picker.hidden = true;
@@ -1522,7 +1720,7 @@ try{
             line.setAttribute('x2',-step/2);
           }
         }
-        all(set, '[data-method]').forEach((mark, j) => {
+        all(set, ':scope > [data-method]').forEach((mark, j) => {
           mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
           for (const rect of all(mark, 'rect')) {
             const w = rect.matches('.result-slot') ? pitch : barWidth;
@@ -1539,43 +1737,6 @@ try{
     };
   }
 
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
-    const anchor = bounds(mark.querySelector('.bv') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = Math.min(glyph.top, anchor.top);
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
-      }
-    }
-    return best;
-  }
-
   // This report also uses fixed viewBoxes for paired bars, lines and score grids.
   // Apply the 12 px floor in screen units, including in narrow embedded figures.
   function sizeLabels(svg) {
@@ -1590,7 +1751,6 @@ try{
   function attach(chart) {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
-    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
     const scroller = chart.closest('.pl-wrap,.end-scroll');
@@ -1600,9 +1760,8 @@ try{
       scroller.addEventListener('scroll', follow, {passive:true});
       follow();
     }
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
     if (svg.matches('.vp')) {
       const size = svg.viewBox.baseVal.width;
       svg.style.maxWidth = size + 'px';
@@ -1610,104 +1769,12 @@ try{
       if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
-    function hide() {
-      active?.classList.remove('current');
-      active = tapped = null;
-      if (dismiss === hide) dismiss = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
-    }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
-      tip.hidden = false;
-    }
     function layout() {
       width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      if (fit) fit(width);
-      sizeLabels(svg);
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense')) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      align(chart, reserve);
+      if (width && fit) fit(width);
+      if (width) sizeLabels(svg);
+      align(chart, measure());
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      document.dispatchEvent(new Event('result-open'));
-      dismiss = hide;
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
-    }
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
-    });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
-      const mark = target(e);
-      if (!mark) return;
-      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
-      show(mark);
-    });
-    chart.addEventListener('focusout', hide);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
-      const mark = target(e);
-      if (!mark) return;
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
-        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
-        const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
-      e.preventDefault();
-    });
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

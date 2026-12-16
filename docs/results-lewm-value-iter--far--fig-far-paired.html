@@ -630,7 +630,7 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -639,15 +639,27 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
 [data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{text-decoration:underline;text-underline-offset:2px}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -661,11 +673,6 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
-/* Keep table details outside clipped and horizontally scrolling cells. */
-.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
-[data-fact]{cursor:pointer;touch-action:manipulation}
-[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -1416,12 +1423,205 @@ try{
 <div class="origin">LeWM · Far goals · Figure</div>
 <h1>Success with three CEM costs by steps to the goal and by physical distance, expert…</h1>
 <figure id="fig-far-paired">
-<div class="panels"><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart tf up" viewBox="0 0 380 251" role="group" aria-label="By steps from the start to the goal"><text class="ptitle" x="190.0" y="16" text-anchor="middle">By steps from the start to the goal</text><text class="tick" x="101" y="38" text-anchor="end">goal</text><text class="tick" x="378" y="38" text-anchor="end">points against LeWM&#x27;s CEM</text><line class="grid" x1="109.0" x2="109.0" y1="44" y2="207"/><text class="tick" x="109.0" y="222" text-anchor="middle">0</text><line class="grid" x1="158.0" x2="158.0" y1="44" y2="207"/><text class="tick" x="158.0" y="222" text-anchor="middle">25</text><line class="grid" x1="207.0" x2="207.0" y1="44" y2="207"/><text class="tick" x="207.0" y="222" text-anchor="middle">50</text><line class="grid" x1="256.0" x2="256.0" y1="44" y2="207"/><text class="tick" x="256.0" y="222" text-anchor="middle">75</text><line class="grid" x1="305.0" x2="305.0" y1="44" y2="207"/><text class="tick" x="305.0" y="222" text-anchor="middle">100</text><text class="axl" x="207.0" y="241" text-anchor="middle">% solved</text><text class="rl" x="101" y="74.5" text-anchor="end">25 steps</text><g data-condition="0" data-method="0" data-rate="95.33" data-detail="143 of 150 solved" data-ci="95% CI 90.7–97.7%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, goal 25 steps away. 143 of 150 solved. 95% CI 90.7–97.7%"><rect class="result-slot" x="109" y="46" width="186.9" height="15"/><rect class="bar m-cem" x="109" y="48" width="186.9" height="11" rx="2"/><line class="wh2" x1="286.7" x2="300.5" y1="53.5" y2="53.5"/></g><g data-condition="0" data-method="1" data-rate="96.67" data-detail="145 of 150 solved" data-ci="95% CI 92.4–98.6%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 25 steps away. 145 of 150 solved. 95% CI 92.4–98.6%"><rect class="result-slot" x="109" y="61" width="189.5" height="15"/><rect class="bar m-ngc" x="109" y="63" width="189.5" height="11" rx="2"/><line class="wh2" x1="290.2" x2="302.2" y1="68.5" y2="68.5"/></g><text data-condition="0" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −1 to +5 points" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 25 steps away, +1 points. Compared with LeWM&#x27;s CEM. 95% CI −1 to +5 points" class="df" x="308.2" y="73">+1</text><g data-condition="0" data-method="2" data-rate="93.33" data-detail="140 of 150 solved" data-ci="95% CI 88.2–96.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away. 140 of 150 solved. 95% CI 88.2–96.3%"><rect class="result-slot" x="109" y="76" width="182.9" height="15"/><rect class="bar m-vcem" x="109" y="78" width="182.9" height="11" rx="2"/><line class="wh2" x1="281.8" x2="297.8" y1="83.5" y2="83.5"/></g><text data-condition="0" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −6 to +1 points" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away, −2 points. Compared with LeWM&#x27;s CEM. 95% CI −6 to +1 points" class="df" x="303.8" y="88">−2</text><text class="rl" x="101" y="130.5" text-anchor="end">50 steps</text><g data-condition="1" data-method="0" data-rate="59.33" data-detail="89 of 150 solved" data-ci="95% CI 51.3–66.9%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, goal 50 steps away. 89 of 150 solved. 95% CI 51.3–66.9%"><rect class="result-slot" x="109" y="102" width="116.3" height="15"/><rect class="bar m-cem" x="109" y="104" width="116.3" height="11" rx="2"/><line class="wh2" x1="209.6" x2="240.1" y1="109.5" y2="109.5"/></g><g data-condition="1" data-method="1" data-rate="65.33" data-detail="98 of 150 solved" data-ci="95% CI 57.4–72.5%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 50 steps away. 98 of 150 solved. 95% CI 57.4–72.5%"><rect class="result-slot" x="109" y="117" width="128.1" height="15"/><rect class="bar m-ngc" x="109" y="119" width="128.1" height="11" rx="2"/><line class="wh2" x1="221.5" x2="251.1" y1="124.5" y2="124.5"/></g><text data-condition="1" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −3 to +15 points" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 50 steps away, +6 points. Compared with LeWM&#x27;s CEM. 95% CI −3 to +15 points" class="df" x="257.1" y="129">+6</text><g data-condition="1" data-method="2" data-rate="66.67" data-detail="100 of 150 solved" data-ci="95% CI 58.8–73.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away. 100 of 150 solved. 95% CI 58.8–73.7%"><rect class="result-slot" x="109" y="132" width="130.7" height="15"/><rect class="bar m-vcem" x="109" y="134" width="130.7" height="11" rx="2"/><line class="wh2" x1="224.2" x2="253.5" y1="139.5" y2="139.5"/></g><text data-condition="1" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI +1 to +13 points" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away, +7 points. Compared with LeWM&#x27;s CEM. 95% CI +1 to +13 points" class="df sig" x="259.5" y="144">+7</text><text class="rl" x="101" y="186.5" text-anchor="end">100 steps</text><g data-condition="2" data-method="0" data-rate="15.33" data-detail="23 of 150 solved" data-ci="95% CI 10.4–22.0%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, goal 100 steps away. 23 of 150 solved. 95% CI 10.4–22.0%"><rect class="result-slot" x="109" y="158" width="30.1" height="15"/><rect class="bar m-cem" x="109" y="160" width="30.1" height="11" rx="2"/><line class="wh2" x1="129.5" x2="152.0" y1="165.5" y2="165.5"/></g><g data-condition="2" data-method="1" data-rate="20.67" data-detail="31 of 150 solved" data-ci="95% CI 15.0–27.8%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 100 steps away. 31 of 150 solved. 95% CI 15.0–27.8%"><rect class="result-slot" x="109" y="173" width="40.5" height="15"/><rect class="bar m-ngc" x="109" y="175" width="40.5" height="11" rx="2"/><line class="wh2" x1="138.3" x2="163.6" y1="180.5" y2="180.5"/></g><text data-condition="2" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −2 to +13 points" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 100 steps away, +5 points. Compared with LeWM&#x27;s CEM. 95% CI −2 to +13 points" class="df" x="169.6" y="185">+5</text><g data-condition="2" data-method="2" data-rate="36.00" data-detail="54 of 150 solved" data-ci="95% CI 28.8–43.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 54 of 150 solved. 95% CI 28.8–43.9%"><rect class="result-slot" x="109" y="188" width="70.6" height="15"/><rect class="bar m-vcem" x="109" y="190" width="70.6" height="11" rx="2"/><line class="wh2" x1="165.4" x2="195.1" y1="195.5" y2="195.5"/></g><text data-condition="2" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI +10 to +31 points" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away, +21 points. Compared with LeWM&#x27;s CEM. 95% CI +10 to +31 points" class="df sig" x="201.1" y="200">+21</text></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart tf up" viewBox="0 0 380 363" role="group" aria-label="The same 150 tasks by physical distance"><text class="ptitle" x="190.0" y="16" text-anchor="middle">The same 150 tasks by physical distance</text><text class="tick" x="101" y="38" text-anchor="end">distance, units</text><text class="tick" x="378" y="38" text-anchor="end">points against LeWM&#x27;s CEM</text><line class="grid" x1="109.0" x2="109.0" y1="44" y2="319"/><text class="tick" x="109.0" y="334" text-anchor="middle">0</text><line class="grid" x1="158.0" x2="158.0" y1="44" y2="319"/><text class="tick" x="158.0" y="334" text-anchor="middle">25</text><line class="grid" x1="207.0" x2="207.0" y1="44" y2="319"/><text class="tick" x="207.0" y="334" text-anchor="middle">50</text><line class="grid" x1="256.0" x2="256.0" y1="44" y2="319"/><text class="tick" x="256.0" y="334" text-anchor="middle">75</text><line class="grid" x1="305.0" x2="305.0" y1="44" y2="319"/><text class="tick" x="305.0" y="334" text-anchor="middle">100</text><text class="axl" x="207.0" y="353" text-anchor="middle">% solved</text><text class="rl" x="101" y="74.5" text-anchor="end">23–116</text><g data-condition="0" data-method="0" data-rate="93.33" data-detail="84 of 90 solved" data-ci="95% CI 86.2–96.9%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps). 84 of 90 solved. 95% CI 86.2–96.9%"><rect class="result-slot" x="109" y="46" width="182.9" height="15"/><rect class="bar m-cem" x="109" y="48" width="182.9" height="11" rx="2"/><line class="wh2" x1="278.0" x2="298.9" y1="53.5" y2="53.5"/></g><g data-condition="0" data-method="1" data-rate="93.33" data-detail="84 of 90 solved" data-ci="95% CI 86.2–96.9%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps). 84 of 90 solved. 95% CI 86.2–96.9%"><rect class="result-slot" x="109" y="61" width="182.9" height="15"/><rect class="bar m-ngc" x="109" y="63" width="182.9" height="11" rx="2"/><line class="wh2" x1="278.0" x2="298.9" y1="68.5" y2="68.5"/></g><text data-condition="0" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −4 to +6 points" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps), 0 points. Compared with LeWM&#x27;s CEM. 95% CI −4 to +6 points" class="df" x="304.9" y="73">0</text><g data-condition="0" data-method="2" data-rate="91.11" data-detail="82 of 90 solved" data-ci="95% CI 83.4–95.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps). 82 of 90 solved. 95% CI 83.4–95.4%"><rect class="result-slot" x="109" y="76" width="178.6" height="15"/><rect class="bar m-vcem" x="109" y="78" width="178.6" height="11" rx="2"/><line class="wh2" x1="272.5" x2="296.0" y1="83.5" y2="83.5"/></g><text data-condition="0" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −7 to +2 points" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps), −2 points. Compared with LeWM&#x27;s CEM. 95% CI −7 to +2 points" class="df" x="302.0" y="88">−2</text><text class="rl" x="101" y="130.5" text-anchor="end">119–153</text><g data-condition="1" data-method="0" data-rate="80.00" data-detail="72 of 90 solved" data-ci="95% CI 70.6–87.0%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps). 72 of 90 solved. 95% CI 70.6–87.0%"><rect class="result-slot" x="109" y="102" width="156.8" height="15"/><rect class="bar m-cem" x="109" y="104" width="156.8" height="11" rx="2"/><line class="wh2" x1="247.4" x2="279.4" y1="109.5" y2="109.5"/></g><g data-condition="1" data-method="1" data-rate="85.56" data-detail="77 of 90 solved" data-ci="95% CI 76.8–91.4%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps). 77 of 90 solved. 95% CI 76.8–91.4%"><rect class="result-slot" x="109" y="117" width="167.7" height="15"/><rect class="bar m-ngc" x="109" y="119" width="167.7" height="11" rx="2"/><line class="wh2" x1="259.6" x2="288.1" y1="124.5" y2="124.5"/></g><text data-condition="1" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −4 to +17 points" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps), +6 points. Compared with LeWM&#x27;s CEM. 95% CI −4 to +17 points" class="df" x="294.1" y="129">+6</text><g data-condition="1" data-method="2" data-rate="84.44" data-detail="76 of 90 solved" data-ci="95% CI 75.6–90.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps). 76 of 90 solved. 95% CI 75.6–90.5%"><rect class="result-slot" x="109" y="132" width="165.5" height="15"/><rect class="bar m-vcem" x="109" y="134" width="165.5" height="11" rx="2"/><line class="wh2" x1="257.1" x2="286.4" y1="139.5" y2="139.5"/></g><text data-condition="1" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −7 to +16 points" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps), +4 points. Compared with LeWM&#x27;s CEM. 95% CI −7 to +16 points" class="df" x="292.4" y="144">+4</text><text class="rl" x="101" y="186.5" text-anchor="end">153–187</text><g data-condition="2" data-method="0" data-rate="56.67" data-detail="51 of 90 solved" data-ci="95% CI 46.4–66.4%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps). 51 of 90 solved. 95% CI 46.4–66.4%"><rect class="result-slot" x="109" y="158" width="111.1" height="15"/><rect class="bar m-cem" x="109" y="160" width="111.1" height="11" rx="2"/><line class="wh2" x1="199.9" x2="239.2" y1="165.5" y2="165.5"/></g><g data-condition="2" data-method="1" data-rate="58.89" data-detail="53 of 90 solved" data-ci="95% CI 48.6–68.5%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps). 53 of 90 solved. 95% CI 48.6–68.5%"><rect class="result-slot" x="109" y="173" width="115.4" height="15"/><rect class="bar m-ngc" x="109" y="175" width="115.4" height="11" rx="2"/><line class="wh2" x1="204.2" x2="243.2" y1="180.5" y2="180.5"/></g><text data-condition="2" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −4 to +10 points" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps), +2 points. Compared with LeWM&#x27;s CEM. 95% CI −4 to +10 points" class="df" x="249.2" y="185">+2</text><g data-condition="2" data-method="2" data-rate="67.78" data-detail="61 of 90 solved" data-ci="95% CI 57.6–76.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps). 61 of 90 solved. 95% CI 57.6–76.5%"><rect class="result-slot" x="109" y="188" width="132.8" height="15"/><rect class="bar m-vcem" x="109" y="190" width="132.8" height="11" rx="2"/><line class="wh2" x1="221.8" x2="259.0" y1="195.5" y2="195.5"/></g><text data-condition="2" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI 0 to +22 points" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps), +11 points. Compared with LeWM&#x27;s CEM. 95% CI 0 to +22 points" class="df" x="265.0" y="200">+11</text><text class="rl" x="101" y="242.5" text-anchor="end">187–253</text><g data-condition="3" data-method="0" data-rate="41.11" data-detail="37 of 90 solved" data-ci="95% CI 31.5–51.4%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps). 37 of 90 solved. 95% CI 31.5–51.4%"><rect class="result-slot" x="109" y="214" width="80.6" height="15"/><rect class="bar m-cem" x="109" y="216" width="80.6" height="11" rx="2"/><line class="wh2" x1="170.8" x2="209.8" y1="221.5" y2="221.5"/></g><g data-condition="3" data-method="1" data-rate="48.89" data-detail="44 of 90 solved" data-ci="95% CI 38.8–59.0%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps). 44 of 90 solved. 95% CI 38.8–59.0%"><rect class="result-slot" x="109" y="229" width="95.8" height="15"/><rect class="bar m-ngc" x="109" y="231" width="95.8" height="11" rx="2"/><line class="wh2" x1="185.1" x2="224.7" y1="236.5" y2="236.5"/></g><text data-condition="3" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −3 to +20 points" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps), +8 points. Compared with LeWM&#x27;s CEM. 95% CI −3 to +20 points" class="df" x="230.7" y="241">+8</text><g data-condition="3" data-method="2" data-rate="60.00" data-detail="54 of 90 solved" data-ci="95% CI 49.7–69.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps). 54 of 90 solved. 95% CI 49.7–69.5%"><rect class="result-slot" x="109" y="244" width="117.6" height="15"/><rect class="bar m-vcem" x="109" y="246" width="117.6" height="11" rx="2"/><line class="wh2" x1="206.4" x2="245.2" y1="251.5" y2="251.5"/></g><text data-condition="3" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI +9 to +30 points" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps), +19 points. Compared with LeWM&#x27;s CEM. 95% CI +9 to +30 points" class="df sig" x="251.2" y="256">+19</text><text class="rl" x="101" y="298.5" text-anchor="end">253–460</text><g data-condition="4" data-method="0" data-rate="12.22" data-detail="11 of 90 solved" data-ci="95% CI 7.0–20.6%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps). 11 of 90 solved. 95% CI 7.0–20.6%"><rect class="result-slot" x="109" y="270" width="24.0" height="15"/><rect class="bar m-cem" x="109" y="272" width="24.0" height="11" rx="2"/><line class="wh2" x1="122.6" x2="149.3" y1="277.5" y2="277.5"/></g><g data-condition="4" data-method="1" data-rate="17.78" data-detail="16 of 90 solved" data-ci="95% CI 11.2–26.9%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps). 16 of 90 solved. 95% CI 11.2–26.9%"><rect class="result-slot" x="109" y="285" width="34.8" height="15"/><rect class="bar m-ngc" x="109" y="287" width="34.8" height="11" rx="2"/><line class="wh2" x1="131.1" x2="161.8" y1="292.5" y2="292.5"/></g><text data-condition="4" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −3 to +14 points" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps), +6 points. Compared with LeWM&#x27;s CEM. 95% CI −3 to +14 points" class="df" x="167.8" y="297">+6</text><g data-condition="4" data-method="2" data-rate="23.33" data-detail="21 of 90 solved" data-ci="95% CI 15.8–33.1%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps). 21 of 90 solved. 95% CI 15.8–33.1%"><rect class="result-slot" x="109" y="300" width="45.7" height="15"/><rect class="bar m-vcem" x="109" y="302" width="45.7" height="11" rx="2"/><line class="wh2" x1="140.0" x2="173.8" y1="307.5" y2="307.5"/></g><text data-condition="4" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI +1 to +21 points" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps), +11 points. Compared with LeWM&#x27;s CEM. 95% CI +1 to +21 points" class="df sig" x="179.8" y="312">+11</text></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-ngc"></i>NGC&#x27;s graph distance as CEM&#x27;s cost</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><b class="tf-sig">+21</b>&nbsp;mean difference per task to LeWM&#x27;s CEM, in points. Bold when its 95% interval excludes zero</span></div>
+<div class="panels"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 380 251" role="group" aria-label="By steps from the start to the goal"><text class="ptitle" x="190.0" y="16" text-anchor="middle">By steps from the start to the goal</text><text class="tick" x="101" y="38" text-anchor="end">goal</text><text class="tick" x="378" y="38" text-anchor="end">points against LeWM&#x27;s CEM</text><line class="grid" x1="109.0" x2="109.0" y1="44" y2="207"/><text class="tick" x="109.0" y="222" text-anchor="middle">0</text><line class="grid" x1="158.0" x2="158.0" y1="44" y2="207"/><text class="tick" x="158.0" y="222" text-anchor="middle">25</text><line class="grid" x1="207.0" x2="207.0" y1="44" y2="207"/><text class="tick" x="207.0" y="222" text-anchor="middle">50</text><line class="grid" x1="256.0" x2="256.0" y1="44" y2="207"/><text class="tick" x="256.0" y="222" text-anchor="middle">75</text><line class="grid" x1="305.0" x2="305.0" y1="44" y2="207"/><text class="tick" x="305.0" y="222" text-anchor="middle">100</text><text class="axl" x="207.0" y="241" text-anchor="middle">% solved</text><text class="rl" x="101" y="74.5" text-anchor="end">25 steps</text><g data-condition="0" data-method="0" data-rate="95.33" data-detail="143 of 150 solved" data-ci="95% CI 90.7–97.7%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, goal 25 steps away. 143 of 150 solved. 95% CI 90.7–97.7%"><rect class="result-slot" x="109" y="46" width="186.9" height="15"/><rect class="bar m-cem" x="109" y="48" width="186.9" height="11" rx="2"/><line class="wh2" x1="286.7" x2="300.5" y1="53.5" y2="53.5"/></g><g data-condition="0" data-method="1" data-rate="96.67" data-detail="145 of 150 solved" data-ci="95% CI 92.4–98.6%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 25 steps away. 145 of 150 solved. 95% CI 92.4–98.6%"><rect class="result-slot" x="109" y="61" width="189.5" height="15"/><rect class="bar m-ngc" x="109" y="63" width="189.5" height="11" rx="2"/><line class="wh2" x1="290.2" x2="302.2" y1="68.5" y2="68.5"/></g><text data-condition="0" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −1 to +5 points" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 25 steps away, +1 points. Compared with LeWM&#x27;s CEM. 95% CI −1 to +5 points" class="df" x="308.2" y="73">+1</text><g data-condition="0" data-method="2" data-rate="93.33" data-detail="140 of 150 solved" data-ci="95% CI 88.2–96.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away. 140 of 150 solved. 95% CI 88.2–96.3%"><rect class="result-slot" x="109" y="76" width="182.9" height="15"/><rect class="bar m-vcem" x="109" y="78" width="182.9" height="11" rx="2"/><line class="wh2" x1="281.8" x2="297.8" y1="83.5" y2="83.5"/></g><text data-condition="0" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −6 to +1 points" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away, −2 points. Compared with LeWM&#x27;s CEM. 95% CI −6 to +1 points" class="df" x="303.8" y="88">−2</text><text class="rl" x="101" y="130.5" text-anchor="end">50 steps</text><g data-condition="1" data-method="0" data-rate="59.33" data-detail="89 of 150 solved" data-ci="95% CI 51.3–66.9%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, goal 50 steps away. 89 of 150 solved. 95% CI 51.3–66.9%"><rect class="result-slot" x="109" y="102" width="116.3" height="15"/><rect class="bar m-cem" x="109" y="104" width="116.3" height="11" rx="2"/><line class="wh2" x1="209.6" x2="240.1" y1="109.5" y2="109.5"/></g><g data-condition="1" data-method="1" data-rate="65.33" data-detail="98 of 150 solved" data-ci="95% CI 57.4–72.5%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 50 steps away. 98 of 150 solved. 95% CI 57.4–72.5%"><rect class="result-slot" x="109" y="117" width="128.1" height="15"/><rect class="bar m-ngc" x="109" y="119" width="128.1" height="11" rx="2"/><line class="wh2" x1="221.5" x2="251.1" y1="124.5" y2="124.5"/></g><text data-condition="1" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −3 to +15 points" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 50 steps away, +6 points. Compared with LeWM&#x27;s CEM. 95% CI −3 to +15 points" class="df" x="257.1" y="129">+6</text><g data-condition="1" data-method="2" data-rate="66.67" data-detail="100 of 150 solved" data-ci="95% CI 58.8–73.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away. 100 of 150 solved. 95% CI 58.8–73.7%"><rect class="result-slot" x="109" y="132" width="130.7" height="15"/><rect class="bar m-vcem" x="109" y="134" width="130.7" height="11" rx="2"/><line class="wh2" x1="224.2" x2="253.5" y1="139.5" y2="139.5"/></g><text data-condition="1" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI +1 to +13 points" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away, +7 points. Compared with LeWM&#x27;s CEM. 95% CI +1 to +13 points" class="df sig" x="259.5" y="144">+7</text><text class="rl" x="101" y="186.5" text-anchor="end">100 steps</text><g data-condition="2" data-method="0" data-rate="15.33" data-detail="23 of 150 solved" data-ci="95% CI 10.4–22.0%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, goal 100 steps away. 23 of 150 solved. 95% CI 10.4–22.0%"><rect class="result-slot" x="109" y="158" width="30.1" height="15"/><rect class="bar m-cem" x="109" y="160" width="30.1" height="11" rx="2"/><line class="wh2" x1="129.5" x2="152.0" y1="165.5" y2="165.5"/></g><g data-condition="2" data-method="1" data-rate="20.67" data-detail="31 of 150 solved" data-ci="95% CI 15.0–27.8%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 100 steps away. 31 of 150 solved. 95% CI 15.0–27.8%"><rect class="result-slot" x="109" y="173" width="40.5" height="15"/><rect class="bar m-ngc" x="109" y="175" width="40.5" height="11" rx="2"/><line class="wh2" x1="138.3" x2="163.6" y1="180.5" y2="180.5"/></g><text data-condition="2" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −2 to +13 points" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 100 steps away, +5 points. Compared with LeWM&#x27;s CEM. 95% CI −2 to +13 points" class="df" x="169.6" y="185">+5</text><g data-condition="2" data-method="2" data-rate="36.00" data-detail="54 of 150 solved" data-ci="95% CI 28.8–43.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 54 of 150 solved. 95% CI 28.8–43.9%"><rect class="result-slot" x="109" y="188" width="70.6" height="15"/><rect class="bar m-vcem" x="109" y="190" width="70.6" height="11" rx="2"/><line class="wh2" x1="165.4" x2="195.1" y1="195.5" y2="195.5"/></g><text data-condition="2" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI +10 to +31 points" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away, +21 points. Compared with LeWM&#x27;s CEM. 95% CI +10 to +31 points" class="df sig" x="201.1" y="200">+21</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 380 363" role="group" aria-label="The same 150 tasks by physical distance"><text class="ptitle" x="190.0" y="16" text-anchor="middle">The same 150 tasks by physical distance</text><text class="tick" x="101" y="38" text-anchor="end">distance, units</text><text class="tick" x="378" y="38" text-anchor="end">points against LeWM&#x27;s CEM</text><line class="grid" x1="109.0" x2="109.0" y1="44" y2="319"/><text class="tick" x="109.0" y="334" text-anchor="middle">0</text><line class="grid" x1="158.0" x2="158.0" y1="44" y2="319"/><text class="tick" x="158.0" y="334" text-anchor="middle">25</text><line class="grid" x1="207.0" x2="207.0" y1="44" y2="319"/><text class="tick" x="207.0" y="334" text-anchor="middle">50</text><line class="grid" x1="256.0" x2="256.0" y1="44" y2="319"/><text class="tick" x="256.0" y="334" text-anchor="middle">75</text><line class="grid" x1="305.0" x2="305.0" y1="44" y2="319"/><text class="tick" x="305.0" y="334" text-anchor="middle">100</text><text class="axl" x="207.0" y="353" text-anchor="middle">% solved</text><text class="rl" x="101" y="74.5" text-anchor="end">23–116</text><g data-condition="0" data-method="0" data-rate="93.33" data-detail="84 of 90 solved" data-ci="95% CI 86.2–96.9%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps). 84 of 90 solved. 95% CI 86.2–96.9%"><rect class="result-slot" x="109" y="46" width="182.9" height="15"/><rect class="bar m-cem" x="109" y="48" width="182.9" height="11" rx="2"/><line class="wh2" x1="278.0" x2="298.9" y1="53.5" y2="53.5"/></g><g data-condition="0" data-method="1" data-rate="93.33" data-detail="84 of 90 solved" data-ci="95% CI 86.2–96.9%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps). 84 of 90 solved. 95% CI 86.2–96.9%"><rect class="result-slot" x="109" y="61" width="182.9" height="15"/><rect class="bar m-ngc" x="109" y="63" width="182.9" height="11" rx="2"/><line class="wh2" x1="278.0" x2="298.9" y1="68.5" y2="68.5"/></g><text data-condition="0" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −4 to +6 points" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps), 0 points. Compared with LeWM&#x27;s CEM. 95% CI −4 to +6 points" class="df" x="304.9" y="73">0</text><g data-condition="0" data-method="2" data-rate="91.11" data-detail="82 of 90 solved" data-ci="95% CI 83.4–95.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps). 82 of 90 solved. 95% CI 83.4–95.4%"><rect class="result-slot" x="109" y="76" width="178.6" height="15"/><rect class="bar m-vcem" x="109" y="78" width="178.6" height="11" rx="2"/><line class="wh2" x1="272.5" x2="296.0" y1="83.5" y2="83.5"/></g><text data-condition="0" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −7 to +2 points" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 23 to 116 units, 30 tasks (17 at 25 steps, 11 at 50 steps, 2 at 100 steps), −2 points. Compared with LeWM&#x27;s CEM. 95% CI −7 to +2 points" class="df" x="302.0" y="88">−2</text><text class="rl" x="101" y="130.5" text-anchor="end">119–153</text><g data-condition="1" data-method="0" data-rate="80.00" data-detail="72 of 90 solved" data-ci="95% CI 70.6–87.0%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps). 72 of 90 solved. 95% CI 70.6–87.0%"><rect class="result-slot" x="109" y="102" width="156.8" height="15"/><rect class="bar m-cem" x="109" y="104" width="156.8" height="11" rx="2"/><line class="wh2" x1="247.4" x2="279.4" y1="109.5" y2="109.5"/></g><g data-condition="1" data-method="1" data-rate="85.56" data-detail="77 of 90 solved" data-ci="95% CI 76.8–91.4%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps). 77 of 90 solved. 95% CI 76.8–91.4%"><rect class="result-slot" x="109" y="117" width="167.7" height="15"/><rect class="bar m-ngc" x="109" y="119" width="167.7" height="11" rx="2"/><line class="wh2" x1="259.6" x2="288.1" y1="124.5" y2="124.5"/></g><text data-condition="1" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −4 to +17 points" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps), +6 points. Compared with LeWM&#x27;s CEM. 95% CI −4 to +17 points" class="df" x="294.1" y="129">+6</text><g data-condition="1" data-method="2" data-rate="84.44" data-detail="76 of 90 solved" data-ci="95% CI 75.6–90.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps). 76 of 90 solved. 95% CI 75.6–90.5%"><rect class="result-slot" x="109" y="132" width="165.5" height="15"/><rect class="bar m-vcem" x="109" y="134" width="165.5" height="11" rx="2"/><line class="wh2" x1="257.1" x2="286.4" y1="139.5" y2="139.5"/></g><text data-condition="1" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −7 to +16 points" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 119 to 153 units, 30 tasks (16 at 25 steps, 9 at 50 steps, 5 at 100 steps), +4 points. Compared with LeWM&#x27;s CEM. 95% CI −7 to +16 points" class="df" x="292.4" y="144">+4</text><text class="rl" x="101" y="186.5" text-anchor="end">153–187</text><g data-condition="2" data-method="0" data-rate="56.67" data-detail="51 of 90 solved" data-ci="95% CI 46.4–66.4%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps). 51 of 90 solved. 95% CI 46.4–66.4%"><rect class="result-slot" x="109" y="158" width="111.1" height="15"/><rect class="bar m-cem" x="109" y="160" width="111.1" height="11" rx="2"/><line class="wh2" x1="199.9" x2="239.2" y1="165.5" y2="165.5"/></g><g data-condition="2" data-method="1" data-rate="58.89" data-detail="53 of 90 solved" data-ci="95% CI 48.6–68.5%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps). 53 of 90 solved. 95% CI 48.6–68.5%"><rect class="result-slot" x="109" y="173" width="115.4" height="15"/><rect class="bar m-ngc" x="109" y="175" width="115.4" height="11" rx="2"/><line class="wh2" x1="204.2" x2="243.2" y1="180.5" y2="180.5"/></g><text data-condition="2" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −4 to +10 points" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps), +2 points. Compared with LeWM&#x27;s CEM. 95% CI −4 to +10 points" class="df" x="249.2" y="185">+2</text><g data-condition="2" data-method="2" data-rate="67.78" data-detail="61 of 90 solved" data-ci="95% CI 57.6–76.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps). 61 of 90 solved. 95% CI 57.6–76.5%"><rect class="result-slot" x="109" y="188" width="132.8" height="15"/><rect class="bar m-vcem" x="109" y="190" width="132.8" height="11" rx="2"/><line class="wh2" x1="221.8" x2="259.0" y1="195.5" y2="195.5"/></g><text data-condition="2" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI 0 to +22 points" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 153 to 187 units, 30 tasks (10 at 25 steps, 10 at 50 steps, 10 at 100 steps), +11 points. Compared with LeWM&#x27;s CEM. 95% CI 0 to +22 points" class="df" x="265.0" y="200">+11</text><text class="rl" x="101" y="242.5" text-anchor="end">187–253</text><g data-condition="3" data-method="0" data-rate="41.11" data-detail="37 of 90 solved" data-ci="95% CI 31.5–51.4%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps). 37 of 90 solved. 95% CI 31.5–51.4%"><rect class="result-slot" x="109" y="214" width="80.6" height="15"/><rect class="bar m-cem" x="109" y="216" width="80.6" height="11" rx="2"/><line class="wh2" x1="170.8" x2="209.8" y1="221.5" y2="221.5"/></g><g data-condition="3" data-method="1" data-rate="48.89" data-detail="44 of 90 solved" data-ci="95% CI 38.8–59.0%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps). 44 of 90 solved. 95% CI 38.8–59.0%"><rect class="result-slot" x="109" y="229" width="95.8" height="15"/><rect class="bar m-ngc" x="109" y="231" width="95.8" height="11" rx="2"/><line class="wh2" x1="185.1" x2="224.7" y1="236.5" y2="236.5"/></g><text data-condition="3" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −3 to +20 points" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps), +8 points. Compared with LeWM&#x27;s CEM. 95% CI −3 to +20 points" class="df" x="230.7" y="241">+8</text><g data-condition="3" data-method="2" data-rate="60.00" data-detail="54 of 90 solved" data-ci="95% CI 49.7–69.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps). 54 of 90 solved. 95% CI 49.7–69.5%"><rect class="result-slot" x="109" y="244" width="117.6" height="15"/><rect class="bar m-vcem" x="109" y="246" width="117.6" height="11" rx="2"/><line class="wh2" x1="206.4" x2="245.2" y1="251.5" y2="251.5"/></g><text data-condition="3" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI +9 to +30 points" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 187 to 253 units, 30 tasks (6 at 25 steps, 12 at 50 steps, 12 at 100 steps), +19 points. Compared with LeWM&#x27;s CEM. 95% CI +9 to +30 points" class="df sig" x="251.2" y="256">+19</text><text class="rl" x="101" y="298.5" text-anchor="end">253–460</text><g data-condition="4" data-method="0" data-rate="12.22" data-detail="11 of 90 solved" data-ci="95% CI 7.0–20.6%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps). 11 of 90 solved. 95% CI 7.0–20.6%"><rect class="result-slot" x="109" y="270" width="24.0" height="15"/><rect class="bar m-cem" x="109" y="272" width="24.0" height="11" rx="2"/><line class="wh2" x1="122.6" x2="149.3" y1="277.5" y2="277.5"/></g><g data-condition="4" data-method="1" data-rate="17.78" data-detail="16 of 90 solved" data-ci="95% CI 11.2–26.9%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps). 16 of 90 solved. 95% CI 11.2–26.9%"><rect class="result-slot" x="109" y="285" width="34.8" height="15"/><rect class="bar m-ngc" x="109" y="287" width="34.8" height="11" rx="2"/><line class="wh2" x1="131.1" x2="161.8" y1="292.5" y2="292.5"/></g><text data-condition="4" data-method="4" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI −3 to +14 points" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps), +6 points. Compared with LeWM&#x27;s CEM. 95% CI −3 to +14 points" class="df" x="167.8" y="297">+6</text><g data-condition="4" data-method="2" data-rate="23.33" data-detail="21 of 90 solved" data-ci="95% CI 15.8–33.1%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps). 21 of 90 solved. 95% CI 15.8–33.1%"><rect class="result-slot" x="109" y="300" width="45.7" height="15"/><rect class="bar m-vcem" x="109" y="302" width="45.7" height="11" rx="2"/><line class="wh2" x1="140.0" x2="173.8" y1="307.5" y2="307.5"/></g><text data-condition="4" data-method="5" data-detail="Compared with LeWM&#x27;s CEM" data-ci="95% CI +1 to +21 points" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, physical distance 253 to 460 units, 30 tasks (1 at 25 steps, 8 at 50 steps, 21 at 100 steps), +11 points. Compared with LeWM&#x27;s CEM. 95% CI +1 to +21 points" class="df sig" x="179.8" y="312">+11</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-ngc"></i>NGC&#x27;s graph distance as CEM&#x27;s cost</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><b class="tf-sig">+21</b>&nbsp;mean difference per task to LeWM&#x27;s CEM, in points. Bold when its 95% interval excludes zero</span></div>
 <figcaption><b class="fn">Figure 2. Success with three CEM costs by steps to the goal and by physical distance, expert data.</b> The first panel shows goals 25, 50 and 100 steps away. Each bar pools 50 tasks on three seeds. The second panel groups the 150 tasks from those three conditions by physical distance from start to goal. Each fifth contains 30 tasks, so each bar pools 90 runs. The whisker is the 95% Wilson interval. The number beside a bar is the mean difference per task to LeWM's CEM, in percentage points. It is bold when its 95% interval, a bootstrap over tasks, excludes zero. Hover over a bar to see its counts.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#far/fig-far-paired" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script>
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip} = selected;
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.remove('is-hollow');
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
+      }
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  function bind(root, tip, selector) {
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      ci.textContent = mark.dataset.ci || '';
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      clear();
+      fill(mark);
+      paint(mark);
+      selected = {mark, tip, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
+</script><script data-outline-script>
 /* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
@@ -1430,9 +1630,7 @@ try{
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
   // Reserve a common readout height for plots sharing a row. This keeps their
-  // axes aligned even when only one needs its fixed line.
-  let dismiss;
-  document.addEventListener('result-open', () => dismiss?.());
+  // axes aligned when the fixed lines wrap.
   const reserves = new WeakMap();
   function align(chart, reserve) {
     reserves.set(chart, reserve);
@@ -1453,7 +1651,7 @@ try{
 
   function groupedBars(chart, svg, sets, refresh) {
     const title = svg.querySelector(':scope > .ptitle');
-    const count = sets[0].querySelectorAll('[data-method]').length;
+    const count = sets[0].querySelectorAll(':scope > [data-method]').length;
     const picker = document.createElement('div');
     picker.className = 'result-picker';
     picker.hidden = true;
@@ -1522,7 +1720,7 @@ try{
             line.setAttribute('x2',-step/2);
           }
         }
-        all(set, '[data-method]').forEach((mark, j) => {
+        all(set, ':scope > [data-method]').forEach((mark, j) => {
           mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
           for (const rect of all(mark, 'rect')) {
             const w = rect.matches('.result-slot') ? pitch : barWidth;
@@ -1539,43 +1737,6 @@ try{
     };
   }
 
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
-    const anchor = bounds(mark.querySelector('.bv') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = Math.min(glyph.top, anchor.top);
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
-      }
-    }
-    return best;
-  }
-
   // This report also uses fixed viewBoxes for paired bars, lines and score grids.
   // Apply the 12 px floor in screen units, including in narrow embedded figures.
   function sizeLabels(svg) {
@@ -1590,7 +1751,6 @@ try{
   function attach(chart) {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
-    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
     const scroller = chart.closest('.pl-wrap,.end-scroll');
@@ -1600,9 +1760,8 @@ try{
       scroller.addEventListener('scroll', follow, {passive:true});
       follow();
     }
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
     if (svg.matches('.vp')) {
       const size = svg.viewBox.baseVal.width;
       svg.style.maxWidth = size + 'px';
@@ -1610,104 +1769,12 @@ try{
       if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
-    function hide() {
-      active?.classList.remove('current');
-      active = tapped = null;
-      if (dismiss === hide) dismiss = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
-    }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
-      tip.hidden = false;
-    }
     function layout() {
       width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      if (fit) fit(width);
-      sizeLabels(svg);
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense')) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      align(chart, reserve);
+      if (width && fit) fit(width);
+      if (width) sizeLabels(svg);
+      align(chart, measure());
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      document.dispatchEvent(new Event('result-open'));
-      dismiss = hide;
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
-    }
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
-    });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
-      const mark = target(e);
-      if (!mark) return;
-      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
-      show(mark);
-    });
-    chart.addEventListener('focusout', hide);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
-      const mark = target(e);
-      if (!mark) return;
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
-        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
-        const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
-      e.preventDefault();
-    });
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

@@ -630,7 +630,7 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -639,15 +639,27 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
 [data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{text-decoration:underline;text-underline-offset:2px}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -661,11 +673,6 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
-/* Keep table details outside clipped and horizontally scrolling cells. */
-.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
-[data-fact]{cursor:pointer;touch-action:manipulation}
-[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -1417,7 +1424,7 @@ try{
 <div class="origin">LeWM · The graph · Figure 12</div>
 <h1>Three scores against the recorded number of steps to the goal, random-walk data</h1>
 <figure id="fig-cost-steps-random">
-<div class="costp"><div class="cost-panel"><div class="cost-title"><b>LeWM's latent distance</b><span>\(\rho = 0.49\)</span></div><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart cost m-cem" viewBox="0 14 280 218" role="group" aria-label="LeWM's latent distance against recorded steps to the goal: the median and the band from the 10th to the 90th percentile"><line class="grid" x1="44" x2="266" y1="190.0" y2="190.0"/><text class="tick" x="39" y="194.0" text-anchor="end">0</text><line class="grid" x1="44" x2="266" y1="126.0" y2="126.0"/><text class="tick" x="39" y="130.0" text-anchor="end">10</text><line class="grid" x1="44" x2="266" y1="62.0" y2="62.0"/><text class="tick" x="39" y="66.0" text-anchor="end">20</text><text class="tick" x="44.0" y="204" text-anchor="middle">0</text><text class="tick" x="118.0" y="204" text-anchor="middle">50</text><text class="tick" x="192.0" y="204" text-anchor="middle">100</text><text class="tick" x="266.0" y="204" text-anchor="middle">150</text><line class="ax" x1="44" x2="266" y1="190" y2="190"/><text class="axl" x="155.0" y="220" text-anchor="middle">recorded steps to the goal</text><text class="axl" transform="translate(11,110) rotate(-90)" text-anchor="middle">latent distance</text><line class="guide" x1="81.0" x2="81.0" y1="30" y2="190"/><line class="guide" x1="118.0" x2="118.0" y1="30" y2="190"/><line class="guide" x1="192.0" x2="192.0" y1="30" y2="190"/><polygon class="band" points="49.2,111.2 56.6,78.6 64.0,68.9 71.4,63.8 78.8,61.0 86.2,59.0 93.6,58.6 101.0,57.0 108.4,56.8 115.8,55.2 123.2,54.5 130.6,54.7 138.0,54.3 145.4,53.4 152.8,54.0 160.2,53.0 167.6,53.3 175.0,53.1 182.4,52.5 189.8,52.0 197.2,52.8 204.6,52.5 212.0,52.4 219.4,52.3 226.8,52.5 234.2,52.6 241.6,51.7 249.0,51.0 256.4,51.6 263.8,50.6 263.8,77.0 256.4,79.0 249.0,78.1 241.6,78.8 234.2,77.8 226.8,78.7 219.4,81.3 212.0,82.4 204.6,82.3 197.2,81.8 189.8,82.0 182.4,84.0 175.0,84.5 167.6,88.2 160.2,91.3 152.8,102.2 145.4,108.8 138.0,109.6 130.6,113.7 123.2,118.9 115.8,117.9 108.4,129.0 101.0,132.2 93.6,138.4 86.2,146.3 78.8,148.6 71.4,155.2 64.0,165.1 56.6,172.5 49.2,182.2"/><polyline class="ln med" points="49.2,153.8 56.6,128.0 64.0,106.5 71.4,95.6 78.8,83.9 86.2,78.2 93.6,76.7 101.0,74.1 108.4,72.7 115.8,71.4 123.2,70.7 130.6,69.8 138.0,68.5 145.4,67.6 152.8,67.3 160.2,67.3 167.6,66.6 175.0,65.7 182.4,65.9 189.8,65.4 197.2,64.8 204.6,65.0 212.0,64.9 219.4,65.0 226.8,65.5 234.2,65.0 241.6,64.2 249.0,63.8 256.4,64.1 263.8,64.3"/><circle data-condition="0" data-method="0" data-detail="1–6 · median 5.66" role="button" tabindex="0" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 1–6 · median 5.66" class="hit" cx="49.2" cy="153.8" r="5"/><circle data-condition="1" data-method="0" data-detail="6–11 · median 9.69" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 6–11 · median 9.69" class="hit" cx="56.6" cy="128.0" r="5"/><circle data-condition="2" data-method="0" data-detail="11–16 · median 13" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 11–16 · median 13" class="hit" cx="64.0" cy="106.5" r="5"/><circle data-condition="3" data-method="0" data-detail="16–21 · median 14.8" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 16–21 · median 14.8" class="hit" cx="71.4" cy="95.6" r="5"/><circle data-condition="4" data-method="0" data-detail="21–26 · median 16.6" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 21–26 · median 16.6" class="hit" cx="78.8" cy="83.9" r="5"/><circle data-condition="5" data-method="0" data-detail="26–31 · median 17.5" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 26–31 · median 17.5" class="hit" cx="86.2" cy="78.2" r="5"/><circle data-condition="6" data-method="0" data-detail="31–36 · median 17.7" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 31–36 · median 17.7" class="hit" cx="93.6" cy="76.7" r="5"/><circle data-condition="7" data-method="0" data-detail="36–41 · median 18.1" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 36–41 · median 18.1" class="hit" cx="101.0" cy="74.1" r="5"/><circle data-condition="8" data-method="0" data-detail="41–46 · median 18.3" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 41–46 · median 18.3" class="hit" cx="108.4" cy="72.7" r="5"/><circle data-condition="9" data-method="0" data-detail="46–51 · median 18.5" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 46–51 · median 18.5" class="hit" cx="115.8" cy="71.4" r="5"/><circle data-condition="10" data-method="0" data-detail="51–56 · median 18.6" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 51–56 · median 18.6" class="hit" cx="123.2" cy="70.7" r="5"/><circle data-condition="11" data-method="0" data-detail="56–61 · median 18.8" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 56–61 · median 18.8" class="hit" cx="130.6" cy="69.8" r="5"/><circle data-condition="12" data-method="0" data-detail="61–66 · median 19" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 61–66 · median 19" class="hit" cx="138.0" cy="68.5" r="5"/><circle data-condition="13" data-method="0" data-detail="66–71 · median 19.1" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 66–71 · median 19.1" class="hit" cx="145.4" cy="67.6" r="5"/><circle data-condition="14" data-method="0" data-detail="71–76 · median 19.2" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 71–76 · median 19.2" class="hit" cx="152.8" cy="67.3" r="5"/><circle data-condition="15" data-method="0" data-detail="76–81 · median 19.2" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 76–81 · median 19.2" class="hit" cx="160.2" cy="67.3" r="5"/><circle data-condition="16" data-method="0" data-detail="81–86 · median 19.3" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 81–86 · median 19.3" class="hit" cx="167.6" cy="66.6" r="5"/><circle data-condition="17" data-method="0" data-detail="86–91 · median 19.4" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 86–91 · median 19.4" class="hit" cx="175.0" cy="65.7" r="5"/><circle data-condition="18" data-method="0" data-detail="91–96 · median 19.4" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 91–96 · median 19.4" class="hit" cx="182.4" cy="65.9" r="5"/><circle data-condition="19" data-method="0" data-detail="96–101 · median 19.5" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 96–101 · median 19.5" class="hit" cx="189.8" cy="65.4" r="5"/><circle data-condition="20" data-method="0" data-detail="101–106 · median 19.6" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 101–106 · median 19.6" class="hit" cx="197.2" cy="64.8" r="5"/><circle data-condition="21" data-method="0" data-detail="106–111 · median 19.5" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 106–111 · median 19.5" class="hit" cx="204.6" cy="65.0" r="5"/><circle data-condition="22" data-method="0" data-detail="111–116 · median 19.5" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 111–116 · median 19.5" class="hit" cx="212.0" cy="64.9" r="5"/><circle data-condition="23" data-method="0" data-detail="116–121 · median 19.5" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 116–121 · median 19.5" class="hit" cx="219.4" cy="65.0" r="5"/><circle data-condition="24" data-method="0" data-detail="121–126 · median 19.5" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 121–126 · median 19.5" class="hit" cx="226.8" cy="65.5" r="5"/><circle data-condition="25" data-method="0" data-detail="126–131 · median 19.5" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 126–131 · median 19.5" class="hit" cx="234.2" cy="65.0" r="5"/><circle data-condition="26" data-method="0" data-detail="131–136 · median 19.7" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 131–136 · median 19.7" class="hit" cx="241.6" cy="64.2" r="5"/><circle data-condition="27" data-method="0" data-detail="136–141 · median 19.7" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 136–141 · median 19.7" class="hit" cx="249.0" cy="63.8" r="5"/><circle data-condition="28" data-method="0" data-detail="141–146 · median 19.7" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 141–146 · median 19.7" class="hit" cx="256.4" cy="64.1" r="5"/><circle data-condition="29" data-method="0" data-detail="146–151 · median 19.6" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 146–151 · median 19.6" class="hit" cx="263.8" cy="64.3" r="5"/></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="cost-panel"><div class="cost-title"><b>Value, predictor's edges</b><span>\(\rho = 0.52\)</span></div><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart cost m-vcem" viewBox="0 14 280 218" role="group" aria-label="the value with edges from the predictor against recorded steps to the goal: the median and the band from the 10th to the 90th percentile"><line class="grid" x1="44" x2="266" y1="190.0" y2="190.0"/><text class="tick" x="39" y="194.0" text-anchor="end">0</text><line class="grid" x1="44" x2="266" y1="136.7" y2="136.7"/><text class="tick" x="39" y="140.7" text-anchor="end">50</text><line class="grid" x1="44" x2="266" y1="83.3" y2="83.3"/><text class="tick" x="39" y="87.3" text-anchor="end">100</text><line class="grid" x1="44" x2="266" y1="30.0" y2="30.0"/><text class="tick" x="39" y="34.0" text-anchor="end">150</text><text class="tick" x="44.0" y="204" text-anchor="middle">0</text><text class="tick" x="118.0" y="204" text-anchor="middle">50</text><text class="tick" x="192.0" y="204" text-anchor="middle">100</text><text class="tick" x="266.0" y="204" text-anchor="middle">150</text><line class="ax" x1="44" x2="266" y1="190" y2="190"/><text class="axl" x="155.0" y="220" text-anchor="middle">recorded steps to the goal</text><text class="axl" transform="translate(11,110) rotate(-90)" text-anchor="middle">steps, from the value</text><line class="guide" x1="81.0" x2="81.0" y1="30" y2="190"/><line class="guide" x1="118.0" x2="118.0" y1="30" y2="190"/><line class="guide" x1="192.0" x2="192.0" y1="30" y2="190"/><polygon class="band" points="49.2,138.9 56.6,132.1 64.0,126.4 71.4,121.1 78.8,117.8 86.2,113.1 93.6,110.6 101.0,107.8 108.4,105.1 115.8,103.4 123.2,99.6 130.6,97.3 138.0,94.5 145.4,91.7 152.8,90.9 160.2,90.2 167.6,89.8 175.0,87.4 182.4,85.1 189.8,84.6 197.2,80.4 204.6,79.2 212.0,78.8 219.4,76.2 226.8,76.5 234.2,77.1 241.6,76.4 249.0,67.7 256.4,76.4 263.8,72.4 263.8,141.4 256.4,142.7 249.0,144.4 241.6,145.5 234.2,145.5 226.8,146.2 219.4,145.7 212.0,147.6 204.6,149.0 197.2,148.3 189.8,149.0 182.4,149.9 175.0,151.9 167.6,154.2 160.2,155.2 152.8,156.5 145.4,157.2 138.0,157.9 130.6,161.2 123.2,163.6 115.8,164.1 108.4,167.4 101.0,166.7 93.6,169.3 86.2,169.7 78.8,172.7 71.4,176.5 64.0,184.7 56.6,190.0 49.2,190.0"/><polyline class="ln med" points="49.2,166.5 56.6,158.3 64.0,153.9 71.4,150.0 78.8,146.1 86.2,143.7 93.6,140.8 101.0,138.4 108.4,136.9 115.8,134.1 123.2,131.7 130.6,129.6 138.0,127.7 145.4,127.0 152.8,125.4 160.2,124.6 167.6,123.5 175.0,122.5 182.4,121.6 189.8,120.7 197.2,119.3 204.6,117.6 212.0,117.0 219.4,116.0 226.8,114.5 234.2,115.2 241.6,113.7 249.0,112.7 256.4,113.6 263.8,112.1"/><circle data-condition="0" data-method="0" data-detail="1–6 · median 22" role="button" tabindex="0" aria-label="the value with edges from the predictor, recorded steps to the goal. 1–6 · median 22" class="hit" cx="49.2" cy="166.5" r="5"/><circle data-condition="1" data-method="0" data-detail="6–11 · median 29.7" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 6–11 · median 29.7" class="hit" cx="56.6" cy="158.3" r="5"/><circle data-condition="2" data-method="0" data-detail="11–16 · median 33.8" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 11–16 · median 33.8" class="hit" cx="64.0" cy="153.9" r="5"/><circle data-condition="3" data-method="0" data-detail="16–21 · median 37.5" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 16–21 · median 37.5" class="hit" cx="71.4" cy="150.0" r="5"/><circle data-condition="4" data-method="0" data-detail="21–26 · median 41.2" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 21–26 · median 41.2" class="hit" cx="78.8" cy="146.1" r="5"/><circle data-condition="5" data-method="0" data-detail="26–31 · median 43.4" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 26–31 · median 43.4" class="hit" cx="86.2" cy="143.7" r="5"/><circle data-condition="6" data-method="0" data-detail="31–36 · median 46.1" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 31–36 · median 46.1" class="hit" cx="93.6" cy="140.8" r="5"/><circle data-condition="7" data-method="0" data-detail="36–41 · median 48.4" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 36–41 · median 48.4" class="hit" cx="101.0" cy="138.4" r="5"/><circle data-condition="8" data-method="0" data-detail="41–46 · median 49.8" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 41–46 · median 49.8" class="hit" cx="108.4" cy="136.9" r="5"/><circle data-condition="9" data-method="0" data-detail="46–51 · median 52.4" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 46–51 · median 52.4" class="hit" cx="115.8" cy="134.1" r="5"/><circle data-condition="10" data-method="0" data-detail="51–56 · median 54.6" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 51–56 · median 54.6" class="hit" cx="123.2" cy="131.7" r="5"/><circle data-condition="11" data-method="0" data-detail="56–61 · median 56.7" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 56–61 · median 56.7" class="hit" cx="130.6" cy="129.6" r="5"/><circle data-condition="12" data-method="0" data-detail="61–66 · median 58.4" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 61–66 · median 58.4" class="hit" cx="138.0" cy="127.7" r="5"/><circle data-condition="13" data-method="0" data-detail="66–71 · median 59.1" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 66–71 · median 59.1" class="hit" cx="145.4" cy="127.0" r="5"/><circle data-condition="14" data-method="0" data-detail="71–76 · median 60.5" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 71–76 · median 60.5" class="hit" cx="152.8" cy="125.4" r="5"/><circle data-condition="15" data-method="0" data-detail="76–81 · median 61.3" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 76–81 · median 61.3" class="hit" cx="160.2" cy="124.6" r="5"/><circle data-condition="16" data-method="0" data-detail="81–86 · median 62.4" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 81–86 · median 62.4" class="hit" cx="167.6" cy="123.5" r="5"/><circle data-condition="17" data-method="0" data-detail="86–91 · median 63.2" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 86–91 · median 63.2" class="hit" cx="175.0" cy="122.5" r="5"/><circle data-condition="18" data-method="0" data-detail="91–96 · median 64.1" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 91–96 · median 64.1" class="hit" cx="182.4" cy="121.6" r="5"/><circle data-condition="19" data-method="0" data-detail="96–101 · median 64.9" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 96–101 · median 64.9" class="hit" cx="189.8" cy="120.7" r="5"/><circle data-condition="20" data-method="0" data-detail="101–106 · median 66.3" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 101–106 · median 66.3" class="hit" cx="197.2" cy="119.3" r="5"/><circle data-condition="21" data-method="0" data-detail="106–111 · median 67.9" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 106–111 · median 67.9" class="hit" cx="204.6" cy="117.6" r="5"/><circle data-condition="22" data-method="0" data-detail="111–116 · median 68.4" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 111–116 · median 68.4" class="hit" cx="212.0" cy="117.0" r="5"/><circle data-condition="23" data-method="0" data-detail="116–121 · median 69.4" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 116–121 · median 69.4" class="hit" cx="219.4" cy="116.0" r="5"/><circle data-condition="24" data-method="0" data-detail="121–126 · median 70.8" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 121–126 · median 70.8" class="hit" cx="226.8" cy="114.5" r="5"/><circle data-condition="25" data-method="0" data-detail="126–131 · median 70.1" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 126–131 · median 70.1" class="hit" cx="234.2" cy="115.2" r="5"/><circle data-condition="26" data-method="0" data-detail="131–136 · median 71.6" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 131–136 · median 71.6" class="hit" cx="241.6" cy="113.7" r="5"/><circle data-condition="27" data-method="0" data-detail="136–141 · median 72.5" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 136–141 · median 72.5" class="hit" cx="249.0" cy="112.7" r="5"/><circle data-condition="28" data-method="0" data-detail="141–146 · median 71.6" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 141–146 · median 71.6" class="hit" cx="256.4" cy="113.6" r="5"/><circle data-condition="29" data-method="0" data-detail="146–151 · median 73.1" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 146–151 · median 73.1" class="hit" cx="263.8" cy="112.1" r="5"/><line class="diag" x1="44.0" y1="190.0" x2="266.0" y2="30.0"><title>Where the cost would equal the recorded number of steps</title></line></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="cost-panel"><div class="cost-title"><b>Value, recorded edges</b><span>\(\rho = 0.62\)</span></div><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart cost m-vcem-rec" viewBox="0 14 280 218" role="group" aria-label="the value with edges from the recorded data against recorded steps to the goal: the median and the band from the 10th to the 90th percentile"><line class="grid" x1="44" x2="266" y1="190.0" y2="190.0"/><text class="tick" x="39" y="194.0" text-anchor="end">0</text><line class="grid" x1="44" x2="266" y1="136.7" y2="136.7"/><text class="tick" x="39" y="140.7" text-anchor="end">20</text><line class="grid" x1="44" x2="266" y1="83.3" y2="83.3"/><text class="tick" x="39" y="87.3" text-anchor="end">40</text><line class="grid" x1="44" x2="266" y1="30.0" y2="30.0"/><text class="tick" x="39" y="34.0" text-anchor="end">60</text><text class="tick" x="44.0" y="204" text-anchor="middle">0</text><text class="tick" x="118.0" y="204" text-anchor="middle">50</text><text class="tick" x="192.0" y="204" text-anchor="middle">100</text><text class="tick" x="266.0" y="204" text-anchor="middle">150</text><line class="ax" x1="44" x2="266" y1="190" y2="190"/><text class="axl" x="155.0" y="220" text-anchor="middle">recorded steps to the goal</text><text class="axl" transform="translate(11,110) rotate(-90)" text-anchor="middle">steps, from the value</text><line class="guide" x1="81.0" x2="81.0" y1="30" y2="190"/><line class="guide" x1="118.0" x2="118.0" y1="30" y2="190"/><line class="guide" x1="192.0" x2="192.0" y1="30" y2="190"/><polygon class="band" points="49.2,142.9 56.6,136.7 64.0,129.9 71.4,123.1 78.8,117.3 86.2,113.0 93.6,108.6 101.0,104.6 108.4,99.3 115.8,94.8 123.2,91.2 130.6,87.3 138.0,84.8 145.4,80.3 152.8,78.0 160.2,75.3 167.6,74.7 175.0,71.3 182.4,71.2 189.8,70.8 197.2,70.1 204.6,66.5 212.0,65.3 219.4,63.4 226.8,64.9 234.2,63.6 241.6,63.3 249.0,63.7 256.4,62.9 263.8,58.8 263.8,130.7 256.4,131.9 249.0,130.9 241.6,134.5 234.2,134.5 226.8,135.8 219.4,136.1 212.0,138.7 204.6,137.5 197.2,138.3 189.8,139.2 182.4,143.4 175.0,144.8 167.6,145.6 160.2,147.0 152.8,150.0 145.4,150.0 138.0,150.3 130.6,152.2 123.2,154.7 115.8,157.5 108.4,163.3 101.0,163.3 93.6,163.3 86.2,164.0 78.8,170.1 71.4,176.7 64.0,176.7 56.6,190.0 49.2,190.0"/><polyline class="ln med" points="49.2,163.7 56.6,156.0 64.0,150.8 71.4,147.6 78.8,143.4 86.2,139.1 93.6,136.8 101.0,135.5 108.4,132.1 115.8,128.0 123.2,127.1 130.6,123.4 138.0,121.0 145.4,119.8 152.8,117.0 160.2,116.3 167.6,116.1 175.0,113.7 182.4,111.9 189.8,111.1 197.2,110.0 204.6,108.2 212.0,107.0 219.4,106.2 226.8,104.5 234.2,103.6 241.6,102.7 249.0,101.5 256.4,101.4 263.8,100.4"/><circle data-condition="0" data-method="0" data-detail="1–6 · median 9.87" role="button" tabindex="0" aria-label="the value with edges from the recorded data, recorded steps to the goal. 1–6 · median 9.87" class="hit" cx="49.2" cy="163.7" r="5"/><circle data-condition="1" data-method="0" data-detail="6–11 · median 12.7" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 6–11 · median 12.7" class="hit" cx="56.6" cy="156.0" r="5"/><circle data-condition="2" data-method="0" data-detail="11–16 · median 14.7" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 11–16 · median 14.7" class="hit" cx="64.0" cy="150.8" r="5"/><circle data-condition="3" data-method="0" data-detail="16–21 · median 15.9" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 16–21 · median 15.9" class="hit" cx="71.4" cy="147.6" r="5"/><circle data-condition="4" data-method="0" data-detail="21–26 · median 17.5" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 21–26 · median 17.5" class="hit" cx="78.8" cy="143.4" r="5"/><circle data-condition="5" data-method="0" data-detail="26–31 · median 19.1" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 26–31 · median 19.1" class="hit" cx="86.2" cy="139.1" r="5"/><circle data-condition="6" data-method="0" data-detail="31–36 · median 20" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 31–36 · median 20" class="hit" cx="93.6" cy="136.8" r="5"/><circle data-condition="7" data-method="0" data-detail="36–41 · median 20.4" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 36–41 · median 20.4" class="hit" cx="101.0" cy="135.5" r="5"/><circle data-condition="8" data-method="0" data-detail="41–46 · median 21.7" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 41–46 · median 21.7" class="hit" cx="108.4" cy="132.1" r="5"/><circle data-condition="9" data-method="0" data-detail="46–51 · median 23.2" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 46–51 · median 23.2" class="hit" cx="115.8" cy="128.0" r="5"/><circle data-condition="10" data-method="0" data-detail="51–56 · median 23.6" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 51–56 · median 23.6" class="hit" cx="123.2" cy="127.1" r="5"/><circle data-condition="11" data-method="0" data-detail="56–61 · median 25" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 56–61 · median 25" class="hit" cx="130.6" cy="123.4" r="5"/><circle data-condition="12" data-method="0" data-detail="61–66 · median 25.9" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 61–66 · median 25.9" class="hit" cx="138.0" cy="121.0" r="5"/><circle data-condition="13" data-method="0" data-detail="66–71 · median 26.3" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 66–71 · median 26.3" class="hit" cx="145.4" cy="119.8" r="5"/><circle data-condition="14" data-method="0" data-detail="71–76 · median 27.4" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 71–76 · median 27.4" class="hit" cx="152.8" cy="117.0" r="5"/><circle data-condition="15" data-method="0" data-detail="76–81 · median 27.6" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 76–81 · median 27.6" class="hit" cx="160.2" cy="116.3" r="5"/><circle data-condition="16" data-method="0" data-detail="81–86 · median 27.7" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 81–86 · median 27.7" class="hit" cx="167.6" cy="116.1" r="5"/><circle data-condition="17" data-method="0" data-detail="86–91 · median 28.6" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 86–91 · median 28.6" class="hit" cx="175.0" cy="113.7" r="5"/><circle data-condition="18" data-method="0" data-detail="91–96 · median 29.3" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 91–96 · median 29.3" class="hit" cx="182.4" cy="111.9" r="5"/><circle data-condition="19" data-method="0" data-detail="96–101 · median 29.6" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 96–101 · median 29.6" class="hit" cx="189.8" cy="111.1" r="5"/><circle data-condition="20" data-method="0" data-detail="101–106 · median 30" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 101–106 · median 30" class="hit" cx="197.2" cy="110.0" r="5"/><circle data-condition="21" data-method="0" data-detail="106–111 · median 30.7" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 106–111 · median 30.7" class="hit" cx="204.6" cy="108.2" r="5"/><circle data-condition="22" data-method="0" data-detail="111–116 · median 31.1" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 111–116 · median 31.1" class="hit" cx="212.0" cy="107.0" r="5"/><circle data-condition="23" data-method="0" data-detail="116–121 · median 31.4" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 116–121 · median 31.4" class="hit" cx="219.4" cy="106.2" r="5"/><circle data-condition="24" data-method="0" data-detail="121–126 · median 32" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 121–126 · median 32" class="hit" cx="226.8" cy="104.5" r="5"/><circle data-condition="25" data-method="0" data-detail="126–131 · median 32.4" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 126–131 · median 32.4" class="hit" cx="234.2" cy="103.6" r="5"/><circle data-condition="26" data-method="0" data-detail="131–136 · median 32.8" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 131–136 · median 32.8" class="hit" cx="241.6" cy="102.7" r="5"/><circle data-condition="27" data-method="0" data-detail="136–141 · median 33.2" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 136–141 · median 33.2" class="hit" cx="249.0" cy="101.5" r="5"/><circle data-condition="28" data-method="0" data-detail="141–146 · median 33.2" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 141–146 · median 33.2" class="hit" cx="256.4" cy="101.4" r="5"/><circle data-condition="29" data-method="0" data-detail="146–151 · median 33.6" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 146–151 · median 33.6" class="hit" cx="263.8" cy="100.4" r="5"/><line class="diag" x1="44.0" y1="190.0" x2="132.8" y2="30.0"><title>Where the cost would equal the recorded number of steps</title></line></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div></div>
+<div class="costp"><div class="cost-panel"><div class="cost-title"><b>LeWM's latent distance</b><span>\(\rho = 0.49\)</span></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart cost m-cem" viewBox="0 14 280 218" role="group" aria-label="LeWM's latent distance against recorded steps to the goal: the median and the band from the 10th to the 90th percentile"><line class="grid" x1="44" x2="266" y1="190.0" y2="190.0"/><text class="tick" x="39" y="194.0" text-anchor="end">0</text><line class="grid" x1="44" x2="266" y1="126.0" y2="126.0"/><text class="tick" x="39" y="130.0" text-anchor="end">10</text><line class="grid" x1="44" x2="266" y1="62.0" y2="62.0"/><text class="tick" x="39" y="66.0" text-anchor="end">20</text><text class="tick" x="44.0" y="204" text-anchor="middle">0</text><text class="tick" x="118.0" y="204" text-anchor="middle">50</text><text class="tick" x="192.0" y="204" text-anchor="middle">100</text><text class="tick" x="266.0" y="204" text-anchor="middle">150</text><line class="ax" x1="44" x2="266" y1="190" y2="190"/><text class="axl" x="155.0" y="220" text-anchor="middle">recorded steps to the goal</text><text class="axl" transform="translate(11,110) rotate(-90)" text-anchor="middle">latent distance</text><line class="guide" x1="81.0" x2="81.0" y1="30" y2="190"/><line class="guide" x1="118.0" x2="118.0" y1="30" y2="190"/><line class="guide" x1="192.0" x2="192.0" y1="30" y2="190"/><polygon class="band" points="49.2,111.2 56.6,78.6 64.0,68.9 71.4,63.8 78.8,61.0 86.2,59.0 93.6,58.6 101.0,57.0 108.4,56.8 115.8,55.2 123.2,54.5 130.6,54.7 138.0,54.3 145.4,53.4 152.8,54.0 160.2,53.0 167.6,53.3 175.0,53.1 182.4,52.5 189.8,52.0 197.2,52.8 204.6,52.5 212.0,52.4 219.4,52.3 226.8,52.5 234.2,52.6 241.6,51.7 249.0,51.0 256.4,51.6 263.8,50.6 263.8,77.0 256.4,79.0 249.0,78.1 241.6,78.8 234.2,77.8 226.8,78.7 219.4,81.3 212.0,82.4 204.6,82.3 197.2,81.8 189.8,82.0 182.4,84.0 175.0,84.5 167.6,88.2 160.2,91.3 152.8,102.2 145.4,108.8 138.0,109.6 130.6,113.7 123.2,118.9 115.8,117.9 108.4,129.0 101.0,132.2 93.6,138.4 86.2,146.3 78.8,148.6 71.4,155.2 64.0,165.1 56.6,172.5 49.2,182.2"/><polyline class="ln med" points="49.2,153.8 56.6,128.0 64.0,106.5 71.4,95.6 78.8,83.9 86.2,78.2 93.6,76.7 101.0,74.1 108.4,72.7 115.8,71.4 123.2,70.7 130.6,69.8 138.0,68.5 145.4,67.6 152.8,67.3 160.2,67.3 167.6,66.6 175.0,65.7 182.4,65.9 189.8,65.4 197.2,64.8 204.6,65.0 212.0,64.9 219.4,65.0 226.8,65.5 234.2,65.0 241.6,64.2 249.0,63.8 256.4,64.1 263.8,64.3"/><circle data-condition="0" data-method="0" data-detail="1–6 · median 5.66" data-swatch="var(--c)" role="button" tabindex="0" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 1–6 · median 5.66" class="hit" cx="49.2" cy="153.8" r="5"/><circle data-condition="1" data-method="0" data-detail="6–11 · median 9.69" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 6–11 · median 9.69" class="hit" cx="56.6" cy="128.0" r="5"/><circle data-condition="2" data-method="0" data-detail="11–16 · median 13" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 11–16 · median 13" class="hit" cx="64.0" cy="106.5" r="5"/><circle data-condition="3" data-method="0" data-detail="16–21 · median 14.8" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 16–21 · median 14.8" class="hit" cx="71.4" cy="95.6" r="5"/><circle data-condition="4" data-method="0" data-detail="21–26 · median 16.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 21–26 · median 16.6" class="hit" cx="78.8" cy="83.9" r="5"/><circle data-condition="5" data-method="0" data-detail="26–31 · median 17.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 26–31 · median 17.5" class="hit" cx="86.2" cy="78.2" r="5"/><circle data-condition="6" data-method="0" data-detail="31–36 · median 17.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 31–36 · median 17.7" class="hit" cx="93.6" cy="76.7" r="5"/><circle data-condition="7" data-method="0" data-detail="36–41 · median 18.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 36–41 · median 18.1" class="hit" cx="101.0" cy="74.1" r="5"/><circle data-condition="8" data-method="0" data-detail="41–46 · median 18.3" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 41–46 · median 18.3" class="hit" cx="108.4" cy="72.7" r="5"/><circle data-condition="9" data-method="0" data-detail="46–51 · median 18.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 46–51 · median 18.5" class="hit" cx="115.8" cy="71.4" r="5"/><circle data-condition="10" data-method="0" data-detail="51–56 · median 18.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 51–56 · median 18.6" class="hit" cx="123.2" cy="70.7" r="5"/><circle data-condition="11" data-method="0" data-detail="56–61 · median 18.8" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 56–61 · median 18.8" class="hit" cx="130.6" cy="69.8" r="5"/><circle data-condition="12" data-method="0" data-detail="61–66 · median 19" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 61–66 · median 19" class="hit" cx="138.0" cy="68.5" r="5"/><circle data-condition="13" data-method="0" data-detail="66–71 · median 19.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 66–71 · median 19.1" class="hit" cx="145.4" cy="67.6" r="5"/><circle data-condition="14" data-method="0" data-detail="71–76 · median 19.2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 71–76 · median 19.2" class="hit" cx="152.8" cy="67.3" r="5"/><circle data-condition="15" data-method="0" data-detail="76–81 · median 19.2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 76–81 · median 19.2" class="hit" cx="160.2" cy="67.3" r="5"/><circle data-condition="16" data-method="0" data-detail="81–86 · median 19.3" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 81–86 · median 19.3" class="hit" cx="167.6" cy="66.6" r="5"/><circle data-condition="17" data-method="0" data-detail="86–91 · median 19.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 86–91 · median 19.4" class="hit" cx="175.0" cy="65.7" r="5"/><circle data-condition="18" data-method="0" data-detail="91–96 · median 19.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 91–96 · median 19.4" class="hit" cx="182.4" cy="65.9" r="5"/><circle data-condition="19" data-method="0" data-detail="96–101 · median 19.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 96–101 · median 19.5" class="hit" cx="189.8" cy="65.4" r="5"/><circle data-condition="20" data-method="0" data-detail="101–106 · median 19.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 101–106 · median 19.6" class="hit" cx="197.2" cy="64.8" r="5"/><circle data-condition="21" data-method="0" data-detail="106–111 · median 19.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 106–111 · median 19.5" class="hit" cx="204.6" cy="65.0" r="5"/><circle data-condition="22" data-method="0" data-detail="111–116 · median 19.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 111–116 · median 19.5" class="hit" cx="212.0" cy="64.9" r="5"/><circle data-condition="23" data-method="0" data-detail="116–121 · median 19.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 116–121 · median 19.5" class="hit" cx="219.4" cy="65.0" r="5"/><circle data-condition="24" data-method="0" data-detail="121–126 · median 19.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 121–126 · median 19.5" class="hit" cx="226.8" cy="65.5" r="5"/><circle data-condition="25" data-method="0" data-detail="126–131 · median 19.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 126–131 · median 19.5" class="hit" cx="234.2" cy="65.0" r="5"/><circle data-condition="26" data-method="0" data-detail="131–136 · median 19.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 131–136 · median 19.7" class="hit" cx="241.6" cy="64.2" r="5"/><circle data-condition="27" data-method="0" data-detail="136–141 · median 19.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 136–141 · median 19.7" class="hit" cx="249.0" cy="63.8" r="5"/><circle data-condition="28" data-method="0" data-detail="141–146 · median 19.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 141–146 · median 19.7" class="hit" cx="256.4" cy="64.1" r="5"/><circle data-condition="29" data-method="0" data-detail="146–151 · median 19.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM&#x27;s latent distance, recorded steps to the goal. 146–151 · median 19.6" class="hit" cx="263.8" cy="64.3" r="5"/></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="cost-panel"><div class="cost-title"><b>Value, predictor's edges</b><span>\(\rho = 0.52\)</span></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart cost m-vcem" viewBox="0 14 280 218" role="group" aria-label="the value with edges from the predictor against recorded steps to the goal: the median and the band from the 10th to the 90th percentile"><line class="grid" x1="44" x2="266" y1="190.0" y2="190.0"/><text class="tick" x="39" y="194.0" text-anchor="end">0</text><line class="grid" x1="44" x2="266" y1="136.7" y2="136.7"/><text class="tick" x="39" y="140.7" text-anchor="end">50</text><line class="grid" x1="44" x2="266" y1="83.3" y2="83.3"/><text class="tick" x="39" y="87.3" text-anchor="end">100</text><line class="grid" x1="44" x2="266" y1="30.0" y2="30.0"/><text class="tick" x="39" y="34.0" text-anchor="end">150</text><text class="tick" x="44.0" y="204" text-anchor="middle">0</text><text class="tick" x="118.0" y="204" text-anchor="middle">50</text><text class="tick" x="192.0" y="204" text-anchor="middle">100</text><text class="tick" x="266.0" y="204" text-anchor="middle">150</text><line class="ax" x1="44" x2="266" y1="190" y2="190"/><text class="axl" x="155.0" y="220" text-anchor="middle">recorded steps to the goal</text><text class="axl" transform="translate(11,110) rotate(-90)" text-anchor="middle">steps, from the value</text><line class="guide" x1="81.0" x2="81.0" y1="30" y2="190"/><line class="guide" x1="118.0" x2="118.0" y1="30" y2="190"/><line class="guide" x1="192.0" x2="192.0" y1="30" y2="190"/><polygon class="band" points="49.2,138.9 56.6,132.1 64.0,126.4 71.4,121.1 78.8,117.8 86.2,113.1 93.6,110.6 101.0,107.8 108.4,105.1 115.8,103.4 123.2,99.6 130.6,97.3 138.0,94.5 145.4,91.7 152.8,90.9 160.2,90.2 167.6,89.8 175.0,87.4 182.4,85.1 189.8,84.6 197.2,80.4 204.6,79.2 212.0,78.8 219.4,76.2 226.8,76.5 234.2,77.1 241.6,76.4 249.0,67.7 256.4,76.4 263.8,72.4 263.8,141.4 256.4,142.7 249.0,144.4 241.6,145.5 234.2,145.5 226.8,146.2 219.4,145.7 212.0,147.6 204.6,149.0 197.2,148.3 189.8,149.0 182.4,149.9 175.0,151.9 167.6,154.2 160.2,155.2 152.8,156.5 145.4,157.2 138.0,157.9 130.6,161.2 123.2,163.6 115.8,164.1 108.4,167.4 101.0,166.7 93.6,169.3 86.2,169.7 78.8,172.7 71.4,176.5 64.0,184.7 56.6,190.0 49.2,190.0"/><polyline class="ln med" points="49.2,166.5 56.6,158.3 64.0,153.9 71.4,150.0 78.8,146.1 86.2,143.7 93.6,140.8 101.0,138.4 108.4,136.9 115.8,134.1 123.2,131.7 130.6,129.6 138.0,127.7 145.4,127.0 152.8,125.4 160.2,124.6 167.6,123.5 175.0,122.5 182.4,121.6 189.8,120.7 197.2,119.3 204.6,117.6 212.0,117.0 219.4,116.0 226.8,114.5 234.2,115.2 241.6,113.7 249.0,112.7 256.4,113.6 263.8,112.1"/><circle data-condition="0" data-method="0" data-detail="1–6 · median 22" data-swatch="var(--c)" role="button" tabindex="0" aria-label="the value with edges from the predictor, recorded steps to the goal. 1–6 · median 22" class="hit" cx="49.2" cy="166.5" r="5"/><circle data-condition="1" data-method="0" data-detail="6–11 · median 29.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 6–11 · median 29.7" class="hit" cx="56.6" cy="158.3" r="5"/><circle data-condition="2" data-method="0" data-detail="11–16 · median 33.8" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 11–16 · median 33.8" class="hit" cx="64.0" cy="153.9" r="5"/><circle data-condition="3" data-method="0" data-detail="16–21 · median 37.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 16–21 · median 37.5" class="hit" cx="71.4" cy="150.0" r="5"/><circle data-condition="4" data-method="0" data-detail="21–26 · median 41.2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 21–26 · median 41.2" class="hit" cx="78.8" cy="146.1" r="5"/><circle data-condition="5" data-method="0" data-detail="26–31 · median 43.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 26–31 · median 43.4" class="hit" cx="86.2" cy="143.7" r="5"/><circle data-condition="6" data-method="0" data-detail="31–36 · median 46.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 31–36 · median 46.1" class="hit" cx="93.6" cy="140.8" r="5"/><circle data-condition="7" data-method="0" data-detail="36–41 · median 48.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 36–41 · median 48.4" class="hit" cx="101.0" cy="138.4" r="5"/><circle data-condition="8" data-method="0" data-detail="41–46 · median 49.8" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 41–46 · median 49.8" class="hit" cx="108.4" cy="136.9" r="5"/><circle data-condition="9" data-method="0" data-detail="46–51 · median 52.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 46–51 · median 52.4" class="hit" cx="115.8" cy="134.1" r="5"/><circle data-condition="10" data-method="0" data-detail="51–56 · median 54.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 51–56 · median 54.6" class="hit" cx="123.2" cy="131.7" r="5"/><circle data-condition="11" data-method="0" data-detail="56–61 · median 56.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 56–61 · median 56.7" class="hit" cx="130.6" cy="129.6" r="5"/><circle data-condition="12" data-method="0" data-detail="61–66 · median 58.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 61–66 · median 58.4" class="hit" cx="138.0" cy="127.7" r="5"/><circle data-condition="13" data-method="0" data-detail="66–71 · median 59.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 66–71 · median 59.1" class="hit" cx="145.4" cy="127.0" r="5"/><circle data-condition="14" data-method="0" data-detail="71–76 · median 60.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 71–76 · median 60.5" class="hit" cx="152.8" cy="125.4" r="5"/><circle data-condition="15" data-method="0" data-detail="76–81 · median 61.3" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 76–81 · median 61.3" class="hit" cx="160.2" cy="124.6" r="5"/><circle data-condition="16" data-method="0" data-detail="81–86 · median 62.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 81–86 · median 62.4" class="hit" cx="167.6" cy="123.5" r="5"/><circle data-condition="17" data-method="0" data-detail="86–91 · median 63.2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 86–91 · median 63.2" class="hit" cx="175.0" cy="122.5" r="5"/><circle data-condition="18" data-method="0" data-detail="91–96 · median 64.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 91–96 · median 64.1" class="hit" cx="182.4" cy="121.6" r="5"/><circle data-condition="19" data-method="0" data-detail="96–101 · median 64.9" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 96–101 · median 64.9" class="hit" cx="189.8" cy="120.7" r="5"/><circle data-condition="20" data-method="0" data-detail="101–106 · median 66.3" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 101–106 · median 66.3" class="hit" cx="197.2" cy="119.3" r="5"/><circle data-condition="21" data-method="0" data-detail="106–111 · median 67.9" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 106–111 · median 67.9" class="hit" cx="204.6" cy="117.6" r="5"/><circle data-condition="22" data-method="0" data-detail="111–116 · median 68.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 111–116 · median 68.4" class="hit" cx="212.0" cy="117.0" r="5"/><circle data-condition="23" data-method="0" data-detail="116–121 · median 69.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 116–121 · median 69.4" class="hit" cx="219.4" cy="116.0" r="5"/><circle data-condition="24" data-method="0" data-detail="121–126 · median 70.8" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 121–126 · median 70.8" class="hit" cx="226.8" cy="114.5" r="5"/><circle data-condition="25" data-method="0" data-detail="126–131 · median 70.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 126–131 · median 70.1" class="hit" cx="234.2" cy="115.2" r="5"/><circle data-condition="26" data-method="0" data-detail="131–136 · median 71.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 131–136 · median 71.6" class="hit" cx="241.6" cy="113.7" r="5"/><circle data-condition="27" data-method="0" data-detail="136–141 · median 72.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 136–141 · median 72.5" class="hit" cx="249.0" cy="112.7" r="5"/><circle data-condition="28" data-method="0" data-detail="141–146 · median 71.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 141–146 · median 71.6" class="hit" cx="256.4" cy="113.6" r="5"/><circle data-condition="29" data-method="0" data-detail="146–151 · median 73.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the predictor, recorded steps to the goal. 146–151 · median 73.1" class="hit" cx="263.8" cy="112.1" r="5"/><line class="diag" x1="44.0" y1="190.0" x2="266.0" y2="30.0"><title>Where the cost would equal the recorded number of steps</title></line></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="cost-panel"><div class="cost-title"><b>Value, recorded edges</b><span>\(\rho = 0.62\)</span></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart cost m-vcem-rec" viewBox="0 14 280 218" role="group" aria-label="the value with edges from the recorded data against recorded steps to the goal: the median and the band from the 10th to the 90th percentile"><line class="grid" x1="44" x2="266" y1="190.0" y2="190.0"/><text class="tick" x="39" y="194.0" text-anchor="end">0</text><line class="grid" x1="44" x2="266" y1="136.7" y2="136.7"/><text class="tick" x="39" y="140.7" text-anchor="end">20</text><line class="grid" x1="44" x2="266" y1="83.3" y2="83.3"/><text class="tick" x="39" y="87.3" text-anchor="end">40</text><line class="grid" x1="44" x2="266" y1="30.0" y2="30.0"/><text class="tick" x="39" y="34.0" text-anchor="end">60</text><text class="tick" x="44.0" y="204" text-anchor="middle">0</text><text class="tick" x="118.0" y="204" text-anchor="middle">50</text><text class="tick" x="192.0" y="204" text-anchor="middle">100</text><text class="tick" x="266.0" y="204" text-anchor="middle">150</text><line class="ax" x1="44" x2="266" y1="190" y2="190"/><text class="axl" x="155.0" y="220" text-anchor="middle">recorded steps to the goal</text><text class="axl" transform="translate(11,110) rotate(-90)" text-anchor="middle">steps, from the value</text><line class="guide" x1="81.0" x2="81.0" y1="30" y2="190"/><line class="guide" x1="118.0" x2="118.0" y1="30" y2="190"/><line class="guide" x1="192.0" x2="192.0" y1="30" y2="190"/><polygon class="band" points="49.2,142.9 56.6,136.7 64.0,129.9 71.4,123.1 78.8,117.3 86.2,113.0 93.6,108.6 101.0,104.6 108.4,99.3 115.8,94.8 123.2,91.2 130.6,87.3 138.0,84.8 145.4,80.3 152.8,78.0 160.2,75.3 167.6,74.7 175.0,71.3 182.4,71.2 189.8,70.8 197.2,70.1 204.6,66.5 212.0,65.3 219.4,63.4 226.8,64.9 234.2,63.6 241.6,63.3 249.0,63.7 256.4,62.9 263.8,58.8 263.8,130.7 256.4,131.9 249.0,130.9 241.6,134.5 234.2,134.5 226.8,135.8 219.4,136.1 212.0,138.7 204.6,137.5 197.2,138.3 189.8,139.2 182.4,143.4 175.0,144.8 167.6,145.6 160.2,147.0 152.8,150.0 145.4,150.0 138.0,150.3 130.6,152.2 123.2,154.7 115.8,157.5 108.4,163.3 101.0,163.3 93.6,163.3 86.2,164.0 78.8,170.1 71.4,176.7 64.0,176.7 56.6,190.0 49.2,190.0"/><polyline class="ln med" points="49.2,163.7 56.6,156.0 64.0,150.8 71.4,147.6 78.8,143.4 86.2,139.1 93.6,136.8 101.0,135.5 108.4,132.1 115.8,128.0 123.2,127.1 130.6,123.4 138.0,121.0 145.4,119.8 152.8,117.0 160.2,116.3 167.6,116.1 175.0,113.7 182.4,111.9 189.8,111.1 197.2,110.0 204.6,108.2 212.0,107.0 219.4,106.2 226.8,104.5 234.2,103.6 241.6,102.7 249.0,101.5 256.4,101.4 263.8,100.4"/><circle data-condition="0" data-method="0" data-detail="1–6 · median 9.87" data-swatch="var(--c)" role="button" tabindex="0" aria-label="the value with edges from the recorded data, recorded steps to the goal. 1–6 · median 9.87" class="hit" cx="49.2" cy="163.7" r="5"/><circle data-condition="1" data-method="0" data-detail="6–11 · median 12.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 6–11 · median 12.7" class="hit" cx="56.6" cy="156.0" r="5"/><circle data-condition="2" data-method="0" data-detail="11–16 · median 14.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 11–16 · median 14.7" class="hit" cx="64.0" cy="150.8" r="5"/><circle data-condition="3" data-method="0" data-detail="16–21 · median 15.9" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 16–21 · median 15.9" class="hit" cx="71.4" cy="147.6" r="5"/><circle data-condition="4" data-method="0" data-detail="21–26 · median 17.5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 21–26 · median 17.5" class="hit" cx="78.8" cy="143.4" r="5"/><circle data-condition="5" data-method="0" data-detail="26–31 · median 19.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 26–31 · median 19.1" class="hit" cx="86.2" cy="139.1" r="5"/><circle data-condition="6" data-method="0" data-detail="31–36 · median 20" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 31–36 · median 20" class="hit" cx="93.6" cy="136.8" r="5"/><circle data-condition="7" data-method="0" data-detail="36–41 · median 20.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 36–41 · median 20.4" class="hit" cx="101.0" cy="135.5" r="5"/><circle data-condition="8" data-method="0" data-detail="41–46 · median 21.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 41–46 · median 21.7" class="hit" cx="108.4" cy="132.1" r="5"/><circle data-condition="9" data-method="0" data-detail="46–51 · median 23.2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 46–51 · median 23.2" class="hit" cx="115.8" cy="128.0" r="5"/><circle data-condition="10" data-method="0" data-detail="51–56 · median 23.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 51–56 · median 23.6" class="hit" cx="123.2" cy="127.1" r="5"/><circle data-condition="11" data-method="0" data-detail="56–61 · median 25" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 56–61 · median 25" class="hit" cx="130.6" cy="123.4" r="5"/><circle data-condition="12" data-method="0" data-detail="61–66 · median 25.9" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 61–66 · median 25.9" class="hit" cx="138.0" cy="121.0" r="5"/><circle data-condition="13" data-method="0" data-detail="66–71 · median 26.3" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 66–71 · median 26.3" class="hit" cx="145.4" cy="119.8" r="5"/><circle data-condition="14" data-method="0" data-detail="71–76 · median 27.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 71–76 · median 27.4" class="hit" cx="152.8" cy="117.0" r="5"/><circle data-condition="15" data-method="0" data-detail="76–81 · median 27.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 76–81 · median 27.6" class="hit" cx="160.2" cy="116.3" r="5"/><circle data-condition="16" data-method="0" data-detail="81–86 · median 27.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 81–86 · median 27.7" class="hit" cx="167.6" cy="116.1" r="5"/><circle data-condition="17" data-method="0" data-detail="86–91 · median 28.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 86–91 · median 28.6" class="hit" cx="175.0" cy="113.7" r="5"/><circle data-condition="18" data-method="0" data-detail="91–96 · median 29.3" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 91–96 · median 29.3" class="hit" cx="182.4" cy="111.9" r="5"/><circle data-condition="19" data-method="0" data-detail="96–101 · median 29.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 96–101 · median 29.6" class="hit" cx="189.8" cy="111.1" r="5"/><circle data-condition="20" data-method="0" data-detail="101–106 · median 30" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 101–106 · median 30" class="hit" cx="197.2" cy="110.0" r="5"/><circle data-condition="21" data-method="0" data-detail="106–111 · median 30.7" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 106–111 · median 30.7" class="hit" cx="204.6" cy="108.2" r="5"/><circle data-condition="22" data-method="0" data-detail="111–116 · median 31.1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 111–116 · median 31.1" class="hit" cx="212.0" cy="107.0" r="5"/><circle data-condition="23" data-method="0" data-detail="116–121 · median 31.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 116–121 · median 31.4" class="hit" cx="219.4" cy="106.2" r="5"/><circle data-condition="24" data-method="0" data-detail="121–126 · median 32" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 121–126 · median 32" class="hit" cx="226.8" cy="104.5" r="5"/><circle data-condition="25" data-method="0" data-detail="126–131 · median 32.4" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 126–131 · median 32.4" class="hit" cx="234.2" cy="103.6" r="5"/><circle data-condition="26" data-method="0" data-detail="131–136 · median 32.8" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 131–136 · median 32.8" class="hit" cx="241.6" cy="102.7" r="5"/><circle data-condition="27" data-method="0" data-detail="136–141 · median 33.2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 136–141 · median 33.2" class="hit" cx="249.0" cy="101.5" r="5"/><circle data-condition="28" data-method="0" data-detail="141–146 · median 33.2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 141–146 · median 33.2" class="hit" cx="256.4" cy="101.4" r="5"/><circle data-condition="29" data-method="0" data-detail="146–151 · median 33.6" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="the value with edges from the recorded data, recorded steps to the goal. 146–151 · median 33.6" class="hit" cx="263.8" cy="100.4" r="5"/><line class="diag" x1="44.0" y1="190.0" x2="132.8" y2="30.0"><title>Where the cost would equal the recorded number of steps</title></line></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div></div>
 <figcaption>We repeated the measurement of Figure 5 for three scores with the first random-walk seed and its graph. The <span class="cn" data-n="cost random A pairs">68,274</span> points come from <span class="cn" data-n="cost random A episodes">500</span> held-out random-walk episodes. The line is the median in bins of 5 steps, the band holds the middle 80% of the points, and the dashed diagonal marks where a score in steps would equal the recorded number.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#graph/fig-cost-steps-random" target="_blank" rel="noopener">Open the original figure ↗</a>
@@ -1652,6 +1659,199 @@ try{
     ignoredClasses: ['nomath']
   });
 })();
+</script><script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip} = selected;
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.remove('is-hollow');
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
+      }
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  function bind(root, tip, selector) {
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      ci.textContent = mark.dataset.ci || '';
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      clear();
+      fill(mark);
+      paint(mark);
+      selected = {mark, tip, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
 </script><script data-outline-script>
 /* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
@@ -1661,9 +1861,7 @@ try{
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
   // Reserve a common readout height for plots sharing a row. This keeps their
-  // axes aligned even when only one needs its fixed line.
-  let dismiss;
-  document.addEventListener('result-open', () => dismiss?.());
+  // axes aligned when the fixed lines wrap.
   const reserves = new WeakMap();
   function align(chart, reserve) {
     reserves.set(chart, reserve);
@@ -1684,7 +1882,7 @@ try{
 
   function groupedBars(chart, svg, sets, refresh) {
     const title = svg.querySelector(':scope > .ptitle');
-    const count = sets[0].querySelectorAll('[data-method]').length;
+    const count = sets[0].querySelectorAll(':scope > [data-method]').length;
     const picker = document.createElement('div');
     picker.className = 'result-picker';
     picker.hidden = true;
@@ -1753,7 +1951,7 @@ try{
             line.setAttribute('x2',-step/2);
           }
         }
-        all(set, '[data-method]').forEach((mark, j) => {
+        all(set, ':scope > [data-method]').forEach((mark, j) => {
           mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
           for (const rect of all(mark, 'rect')) {
             const w = rect.matches('.result-slot') ? pitch : barWidth;
@@ -1770,43 +1968,6 @@ try{
     };
   }
 
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
-    const anchor = bounds(mark.querySelector('.bv') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = Math.min(glyph.top, anchor.top);
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
-      }
-    }
-    return best;
-  }
-
   // This report also uses fixed viewBoxes for paired bars, lines and score grids.
   // Apply the 12 px floor in screen units, including in narrow embedded figures.
   function sizeLabels(svg) {
@@ -1821,7 +1982,6 @@ try{
   function attach(chart) {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
-    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
     const scroller = chart.closest('.pl-wrap,.end-scroll');
@@ -1831,9 +1991,8 @@ try{
       scroller.addEventListener('scroll', follow, {passive:true});
       follow();
     }
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
     if (svg.matches('.vp')) {
       const size = svg.viewBox.baseVal.width;
       svg.style.maxWidth = size + 'px';
@@ -1841,104 +2000,12 @@ try{
       if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
-    function hide() {
-      active?.classList.remove('current');
-      active = tapped = null;
-      if (dismiss === hide) dismiss = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
-    }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
-      tip.hidden = false;
-    }
     function layout() {
       width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      if (fit) fit(width);
-      sizeLabels(svg);
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense')) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      align(chart, reserve);
+      if (width && fit) fit(width);
+      if (width) sizeLabels(svg);
+      align(chart, measure());
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      document.dispatchEvent(new Event('result-open'));
-      dismiss = hide;
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
-    }
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
-    });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
-      const mark = target(e);
-      if (!mark) return;
-      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
-      show(mark);
-    });
-    chart.addEventListener('focusout', hide);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
-      const mark = target(e);
-      if (!mark) return;
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
-        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
-        const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
-      e.preventDefault();
-    });
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

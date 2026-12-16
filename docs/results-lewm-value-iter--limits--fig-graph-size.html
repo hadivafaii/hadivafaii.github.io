@@ -630,7 +630,7 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -639,15 +639,27 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
 [data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{text-decoration:underline;text-underline-offset:2px}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -661,11 +673,6 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
-/* Keep table details outside clipped and horizontally scrolling cells. */
-.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
-[data-fact]{cursor:pointer;touch-action:manipulation}
-[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -1416,12 +1423,205 @@ try{
 <div class="origin">LeWM · Limits · Figure 11</div>
 <h1>Success against the size of the graph, expert data</h1>
 <figure id="fig-graph-size">
-<div class="panels"><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 322" role="group" aria-label="Value as CEM&#x27;s cost: nodes"><text class="ptitle" x="200.0" y="15" text-anchor="middle">Value as CEM&#x27;s cost: nodes</text><line class="grid" x1="52" x2="388" y1="258.0" y2="258.0"/><text class="tick" x="46" y="262.0" text-anchor="end">0</text><line class="grid" x1="52" x2="388" y1="207.5" y2="207.5"/><text class="tick" x="46" y="211.5" text-anchor="end">25</text><line class="grid" x1="52" x2="388" y1="157.0" y2="157.0"/><text class="tick" x="46" y="161.0" text-anchor="end">50</text><line class="grid" x1="52" x2="388" y1="106.5" y2="106.5"/><text class="tick" x="46" y="110.5" text-anchor="end">75</text><line class="grid" x1="52" x2="388" y1="56.0" y2="56.0"/><text class="tick" x="46" y="60.0" text-anchor="end">100</text><text class="axl" transform="translate(21,157) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="76.0" y="274" text-anchor="middle">1,000</text><text class="tick" x="148.0" y="274" text-anchor="middle">2,000</text><text class="tick" x="220.0" y="274" text-anchor="middle">4,000</text><text class="tick" x="220.0" y="291" text-anchor="middle">default</text><text class="tick" x="292.0" y="274" text-anchor="middle">8,000</text><text class="tick" x="364.0" y="274" text-anchor="middle">16,000</text><text class="axl" x="220.0" y="308" text-anchor="middle">nodes of the graph (32 action codes)</text><g class="c-g25"><path class="ln" d="M66.0,68.1 L138.0,70.8 L210.0,69.5 L282.0,78.9 L354.0,76.2"/><line class="whc" x1="66.0" x2="66.0" y1="78.2" y2="62.4"/><g data-condition="0" data-method="0" data-rate="94.00" data-detail="141 of 150 solved" data-ci="95% CI 89.0–96.8%" role="button" tabindex="0" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal 25 steps away. 141 of 150 solved. 95% CI 89.0–96.8%"><circle class="dot ring" cx="66.0" cy="68.1" r="4.5"/><circle cx="66.0" cy="68.1" r="6" fill="transparent"/></g><line class="whc" x1="138.0" x2="138.0" y1="81.6" y2="64.4"/><g data-condition="1" data-method="0" data-rate="92.67" data-detail="139 of 150 solved" data-ci="95% CI 87.3–95.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal 25 steps away. 139 of 150 solved. 95% CI 87.3–95.9%"><circle class="dot ring" cx="138.0" cy="70.8" r="4.5"/><circle cx="138.0" cy="70.8" r="6" fill="transparent"/></g><line class="whc" x1="210.0" x2="210.0" y1="79.9" y2="63.4"/><g data-condition="2" data-method="0" data-rate="93.33" data-detail="140 of 150 solved" data-ci="95% CI 88.2–96.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away. 140 of 150 solved. 95% CI 88.2–96.3%"><circle class="dot ring" cx="210.0" cy="69.5" r="4.5"/><circle cx="210.0" cy="69.5" r="6" fill="transparent"/></g><line class="whc" x1="282.0" x2="282.0" y1="91.1" y2="70.5"/><g data-condition="3" data-method="0" data-rate="88.67" data-detail="133 of 150 solved" data-ci="95% CI 82.6–92.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal 25 steps away. 133 of 150 solved. 95% CI 82.6–92.8%"><circle class="dot ring" cx="282.0" cy="78.9" r="4.5"/><circle cx="282.0" cy="78.9" r="6" fill="transparent"/></g><line class="whc" x1="354.0" x2="354.0" y1="88.0" y2="68.4"/><g data-condition="4" data-method="0" data-rate="90.00" data-detail="135 of 150 solved" data-ci="95% CI 84.2–93.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal 25 steps away. 135 of 150 solved. 95% CI 84.2–93.8%"><circle class="dot ring" cx="354.0" cy="76.2" r="4.5"/><circle cx="354.0" cy="76.2" r="6" fill="transparent"/></g></g><g class="c-g50"><path class="ln" d="M71.0,132.8 L143.0,128.7 L215.0,123.3 L287.0,108.5 L359.0,113.9"/><line class="whc" x1="71.0" x2="71.0" y1="148.9" y2="117.9"/><g data-condition="0" data-method="1" data-rate="62.00" data-detail="93 of 150 solved" data-ci="95% CI 54.0–69.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal 50 steps away. 93 of 150 solved. 95% CI 54.0–69.4%"><circle class="dot ring" cx="71.0" cy="132.8" r="4.5"/><circle cx="71.0" cy="132.8" r="6" fill="transparent"/></g><line class="whc" x1="143.0" x2="143.0" y1="144.8" y2="114.1"/><g data-condition="1" data-method="1" data-rate="64.00" data-detail="96 of 150 solved" data-ci="95% CI 56.1–71.2%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal 50 steps away. 96 of 150 solved. 95% CI 56.1–71.2%"><circle class="dot ring" cx="143.0" cy="128.7" r="4.5"/><circle cx="143.0" cy="128.7" r="6" fill="transparent"/></g><line class="whc" x1="215.0" x2="215.0" y1="139.2" y2="109.1"/><g data-condition="2" data-method="1" data-rate="66.67" data-detail="100 of 150 solved" data-ci="95% CI 58.8–73.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away. 100 of 150 solved. 95% CI 58.8–73.7%"><circle class="dot ring" cx="215.0" cy="123.3" r="4.5"/><circle cx="215.0" cy="123.3" r="6" fill="transparent"/></g><line class="whc" x1="287.0" x2="287.0" y1="123.8" y2="95.7"/><g data-condition="3" data-method="1" data-rate="74.00" data-detail="111 of 150 solved" data-ci="95% CI 66.4–80.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal 50 steps away. 111 of 150 solved. 95% CI 66.4–80.4%"><circle class="dot ring" cx="287.0" cy="108.5" r="4.5"/><circle cx="287.0" cy="108.5" r="6" fill="transparent"/></g><line class="whc" x1="359.0" x2="359.0" y1="129.5" y2="100.5"/><g data-condition="4" data-method="1" data-rate="71.33" data-detail="107 of 150 solved" data-ci="95% CI 63.6–78.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal 50 steps away. 107 of 150 solved. 95% CI 63.6–78.0%"><circle class="dot ring" cx="359.0" cy="113.9" r="4.5"/><circle cx="359.0" cy="113.9" r="6" fill="transparent"/></g></g><g class="c-g100"><path class="ln" d="M76.0,200.1 L148.0,183.9 L220.0,185.3 L292.0,175.9 L364.0,167.8"/><line class="whc" x1="76.0" x2="76.0" y1="213.5" y2="184.5"/><g data-condition="0" data-method="2" data-rate="28.67" data-detail="43 of 150 solved" data-ci="95% CI 22.0–36.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal 100 steps away. 43 of 150 solved. 95% CI 22.0–36.4%"><circle class="dot ring" cx="76.0" cy="200.1" r="4.5"/><circle cx="76.0" cy="200.1" r="6" fill="transparent"/></g><line class="whc" x1="148.0" x2="148.0" y1="198.7" y2="167.9"/><g data-condition="1" data-method="2" data-rate="36.67" data-detail="55 of 150 solved" data-ci="95% CI 29.4–44.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal 100 steps away. 55 of 150 solved. 95% CI 29.4–44.6%"><circle class="dot ring" cx="148.0" cy="183.9" r="4.5"/><circle cx="148.0" cy="183.9" r="6" fill="transparent"/></g><line class="whc" x1="220.0" x2="220.0" y1="199.9" y2="169.2"/><g data-condition="2" data-method="2" data-rate="36.00" data-detail="54 of 150 solved" data-ci="95% CI 28.8–43.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 54 of 150 solved. 95% CI 28.8–43.9%"><circle class="dot ring" cx="220.0" cy="185.3" r="4.5"/><circle cx="220.0" cy="185.3" r="6" fill="transparent"/></g><line class="whc" x1="292.0" x2="292.0" y1="191.1" y2="159.7"/><g data-condition="3" data-method="2" data-rate="40.67" data-detail="61 of 150 solved" data-ci="95% CI 33.1–48.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal 100 steps away. 61 of 150 solved. 95% CI 33.1–48.7%"><circle class="dot ring" cx="292.0" cy="175.9" r="4.5"/><circle cx="292.0" cy="175.9" r="6" fill="transparent"/></g><line class="whc" x1="364.0" x2="364.0" y1="183.4" y2="151.6"/><g data-condition="4" data-method="2" data-rate="44.67" data-detail="67 of 150 solved" data-ci="95% CI 36.9–52.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal 100 steps away. 67 of 150 solved. 95% CI 36.9–52.7%"><circle class="dot ring" cx="364.0" cy="167.8" r="4.5"/><circle cx="364.0" cy="167.8" r="6" fill="transparent"/></g></g><g class="c-g150"><path class="ln" d="M81.0,204.1 L153.0,169.1 L225.0,174.5 L297.0,161.0 L369.0,167.8"/><line class="whc" x1="81.0" x2="81.0" y1="217.1" y2="188.8"/><g data-condition="0" data-method="3" data-rate="26.67" data-detail="40 of 150 solved" data-ci="95% CI 20.2–34.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal 150 steps away. 40 of 150 solved. 95% CI 20.2–34.3%"><circle class="dot ring" cx="81.0" cy="204.1" r="4.5"/><circle cx="81.0" cy="204.1" r="6" fill="transparent"/></g><line class="whc" x1="153.0" x2="153.0" y1="184.7" y2="153.0"/><g data-condition="1" data-method="3" data-rate="44.00" data-detail="66 of 150 solved" data-ci="95% CI 36.3–52.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal 150 steps away. 66 of 150 solved. 95% CI 36.3–52.0%"><circle class="dot ring" cx="153.0" cy="169.1" r="4.5"/><circle cx="153.0" cy="169.1" r="6" fill="transparent"/></g><line class="whc" x1="225.0" x2="225.0" y1="189.8" y2="158.3"/><g data-condition="2" data-method="3" data-rate="41.33" data-detail="62 of 150 solved" data-ci="95% CI 33.8–49.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 150 steps away. 62 of 150 solved. 95% CI 33.8–49.3%"><circle class="dot ring" cx="225.0" cy="174.5" r="4.5"/><circle cx="225.0" cy="174.5" r="6" fill="transparent"/></g><line class="whc" x1="297.0" x2="297.0" y1="176.9" y2="145.0"/><g data-condition="3" data-method="3" data-rate="48.00" data-detail="72 of 150 solved" data-ci="95% CI 40.2–55.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal 150 steps away. 72 of 150 solved. 95% CI 40.2–55.9%"><circle class="dot ring" cx="297.0" cy="161.0" r="4.5"/><circle cx="297.0" cy="161.0" r="6" fill="transparent"/></g><line class="whc" x1="369.0" x2="369.0" y1="183.4" y2="151.6"/><g data-condition="4" data-method="3" data-rate="44.67" data-detail="67 of 150 solved" data-ci="95% CI 36.9–52.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal 150 steps away. 67 of 150 solved. 95% CI 36.9–52.7%"><circle class="dot ring" cx="369.0" cy="167.8" r="4.5"/><circle cx="369.0" cy="167.8" r="6" fill="transparent"/></g></g><g class="c-other"><path class="ln" d="M86.0,216.3 L158.0,209.5 L230.0,200.1 L302.0,196.1 L374.0,188.0"/><line class="whc" x1="86.0" x2="86.0" y1="227.8" y2="201.8"/><g data-condition="0" data-method="4" data-rate="20.67" data-detail="31 of 150 solved" data-ci="95% CI 15.0–27.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal from another episode. 31 of 150 solved. 95% CI 15.0–27.8%"><circle class="dot ring" cx="86.0" cy="216.3" r="4.5"/><circle cx="86.0" cy="216.3" r="6" fill="transparent"/></g><line class="whc" x1="158.0" x2="158.0" y1="221.9" y2="194.5"/><g data-condition="1" data-method="4" data-rate="24.00" data-detail="36 of 150 solved" data-ci="95% CI 17.9–31.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal from another episode. 36 of 150 solved. 95% CI 17.9–31.4%"><circle class="dot ring" cx="158.0" cy="209.5" r="4.5"/><circle cx="158.0" cy="209.5" r="6" fill="transparent"/></g><line class="whc" x1="230.0" x2="230.0" y1="213.5" y2="184.5"/><g data-condition="2" data-method="4" data-rate="28.67" data-detail="43 of 150 solved" data-ci="95% CI 22.0–36.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal from another episode. 43 of 150 solved. 95% CI 22.0–36.4%"><circle class="dot ring" cx="230.0" cy="200.1" r="4.5"/><circle cx="230.0" cy="200.1" r="6" fill="transparent"/></g><line class="whc" x1="302.0" x2="302.0" y1="209.8" y2="180.3"/><g data-condition="3" data-method="4" data-rate="30.67" data-detail="46 of 150 solved" data-ci="95% CI 23.8–38.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal from another episode. 46 of 150 solved. 95% CI 23.8–38.5%"><circle class="dot ring" cx="302.0" cy="196.1" r="4.5"/><circle cx="302.0" cy="196.1" r="6" fill="transparent"/></g><line class="whc" x1="374.0" x2="374.0" y1="202.4" y2="172.0"/><g data-condition="4" data-method="4" data-rate="34.67" data-detail="52 of 150 solved" data-ci="95% CI 27.5–42.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal from another episode. 52 of 150 solved. 95% CI 27.5–42.6%"><circle class="dot ring" cx="374.0" cy="188.0" r="4.5"/><circle cx="374.0" cy="188.0" r="6" fill="transparent"/></g></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 322" role="group" aria-label="Value as CEM&#x27;s cost: action codes"><text class="ptitle" x="200.0" y="15" text-anchor="middle">Value as CEM&#x27;s cost: action codes</text><line class="grid" x1="52" x2="388" y1="258.0" y2="258.0"/><text class="tick" x="46" y="262.0" text-anchor="end">0</text><line class="grid" x1="52" x2="388" y1="207.5" y2="207.5"/><text class="tick" x="46" y="211.5" text-anchor="end">25</text><line class="grid" x1="52" x2="388" y1="157.0" y2="157.0"/><text class="tick" x="46" y="161.0" text-anchor="end">50</text><line class="grid" x1="52" x2="388" y1="106.5" y2="106.5"/><text class="tick" x="46" y="110.5" text-anchor="end">75</text><line class="grid" x1="52" x2="388" y1="56.0" y2="56.0"/><text class="tick" x="46" y="60.0" text-anchor="end">100</text><text class="axl" transform="translate(21,157) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="76.0" y="274" text-anchor="middle">16</text><text class="tick" x="220.0" y="274" text-anchor="middle">32</text><text class="tick" x="220.0" y="291" text-anchor="middle">default</text><text class="tick" x="364.0" y="274" text-anchor="middle">64</text><text class="axl" x="220.0" y="308" text-anchor="middle">action codes (4,000 nodes)</text><g class="c-g25"><path class="ln" d="M66.0,74.9 L210.0,69.5 L354.0,72.2"/><line class="whc" x1="66.0" x2="66.0" y1="86.4" y2="67.4"/><g data-condition="0" data-method="0" data-rate="90.67" data-detail="136 of 150 solved" data-ci="95% CI 84.9–94.4%" role="button" tabindex="0" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal 25 steps away. 136 of 150 solved. 95% CI 84.9–94.4%"><circle class="dot ring" cx="66.0" cy="74.9" r="4.5"/><circle cx="66.0" cy="74.9" r="6" fill="transparent"/></g><line class="whc" x1="210.0" x2="210.0" y1="79.9" y2="63.4"/><g data-condition="1" data-method="0" data-rate="93.33" data-detail="140 of 150 solved" data-ci="95% CI 88.2–96.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away. 140 of 150 solved. 95% CI 88.2–96.3%"><circle class="dot ring" cx="210.0" cy="69.5" r="4.5"/><circle cx="210.0" cy="69.5" r="6" fill="transparent"/></g><line class="whc" x1="354.0" x2="354.0" y1="83.2" y2="65.4"/><g data-condition="2" data-method="0" data-rate="92.00" data-detail="138 of 150 solved" data-ci="95% CI 86.5–95.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal 25 steps away. 138 of 150 solved. 95% CI 86.5–95.4%"><circle class="dot ring" cx="354.0" cy="72.2" r="4.5"/><circle cx="354.0" cy="72.2" r="6" fill="transparent"/></g></g><g class="c-g50"><path class="ln" d="M71.0,126.0 L215.0,123.3 L359.0,128.7"/><line class="whc" x1="71.0" x2="71.0" y1="142.0" y2="111.6"/><g data-condition="0" data-method="1" data-rate="65.33" data-detail="98 of 150 solved" data-ci="95% CI 57.4–72.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal 50 steps away. 98 of 150 solved. 95% CI 57.4–72.5%"><circle class="dot ring" cx="71.0" cy="126.0" r="4.5"/><circle cx="71.0" cy="126.0" r="6" fill="transparent"/></g><line class="whc" x1="215.0" x2="215.0" y1="139.2" y2="109.1"/><g data-condition="1" data-method="1" data-rate="66.67" data-detail="100 of 150 solved" data-ci="95% CI 58.8–73.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away. 100 of 150 solved. 95% CI 58.8–73.7%"><circle class="dot ring" cx="215.0" cy="123.3" r="4.5"/><circle cx="215.0" cy="123.3" r="6" fill="transparent"/></g><line class="whc" x1="359.0" x2="359.0" y1="144.8" y2="114.1"/><g data-condition="2" data-method="1" data-rate="64.00" data-detail="96 of 150 solved" data-ci="95% CI 56.1–71.2%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal 50 steps away. 96 of 150 solved. 95% CI 56.1–71.2%"><circle class="dot ring" cx="359.0" cy="128.7" r="4.5"/><circle cx="359.0" cy="128.7" r="6" fill="transparent"/></g></g><g class="c-g100"><path class="ln" d="M76.0,177.2 L220.0,185.3 L364.0,198.7"/><line class="whc" x1="76.0" x2="76.0" y1="192.3" y2="161.0"/><g data-condition="0" data-method="2" data-rate="40.00" data-detail="60 of 150 solved" data-ci="95% CI 32.5–48.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal 100 steps away. 60 of 150 solved. 95% CI 32.5–48.0%"><circle class="dot ring" cx="76.0" cy="177.2" r="4.5"/><circle cx="76.0" cy="177.2" r="6" fill="transparent"/></g><line class="whc" x1="220.0" x2="220.0" y1="199.9" y2="169.2"/><g data-condition="1" data-method="2" data-rate="36.00" data-detail="54 of 150 solved" data-ci="95% CI 28.8–43.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 54 of 150 solved. 95% CI 28.8–43.9%"><circle class="dot ring" cx="220.0" cy="185.3" r="4.5"/><circle cx="220.0" cy="185.3" r="6" fill="transparent"/></g><line class="whc" x1="364.0" x2="364.0" y1="212.3" y2="183.1"/><g data-condition="2" data-method="2" data-rate="29.33" data-detail="44 of 150 solved" data-ci="95% CI 22.6–37.1%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal 100 steps away. 44 of 150 solved. 95% CI 22.6–37.1%"><circle class="dot ring" cx="364.0" cy="198.7" r="4.5"/><circle cx="364.0" cy="198.7" r="6" fill="transparent"/></g></g><g class="c-g150"><path class="ln" d="M81.0,166.4 L225.0,174.5 L369.0,159.7"/><line class="whc" x1="81.0" x2="81.0" y1="182.1" y2="150.3"/><g data-condition="0" data-method="3" data-rate="45.33" data-detail="68 of 150 solved" data-ci="95% CI 37.6–53.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal 150 steps away. 68 of 150 solved. 95% CI 37.6–53.3%"><circle class="dot ring" cx="81.0" cy="166.4" r="4.5"/><circle cx="81.0" cy="166.4" r="6" fill="transparent"/></g><line class="whc" x1="225.0" x2="225.0" y1="189.8" y2="158.3"/><g data-condition="1" data-method="3" data-rate="41.33" data-detail="62 of 150 solved" data-ci="95% CI 33.8–49.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 150 steps away. 62 of 150 solved. 95% CI 33.8–49.3%"><circle class="dot ring" cx="225.0" cy="174.5" r="4.5"/><circle cx="225.0" cy="174.5" r="6" fill="transparent"/></g><line class="whc" x1="369.0" x2="369.0" y1="175.6" y2="143.7"/><g data-condition="2" data-method="3" data-rate="48.67" data-detail="73 of 150 solved" data-ci="95% CI 40.8–56.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal 150 steps away. 73 of 150 solved. 95% CI 40.8–56.6%"><circle class="dot ring" cx="369.0" cy="159.7" r="4.5"/><circle cx="369.0" cy="159.7" r="6" fill="transparent"/></g></g><g class="c-other"><path class="ln" d="M86.0,198.7 L230.0,200.1 L374.0,209.5"/><line class="whc" x1="86.0" x2="86.0" y1="212.3" y2="183.1"/><g data-condition="0" data-method="4" data-rate="29.33" data-detail="44 of 150 solved" data-ci="95% CI 22.6–37.1%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal from another episode. 44 of 150 solved. 95% CI 22.6–37.1%"><circle class="dot ring" cx="86.0" cy="198.7" r="4.5"/><circle cx="86.0" cy="198.7" r="6" fill="transparent"/></g><line class="whc" x1="230.0" x2="230.0" y1="213.5" y2="184.5"/><g data-condition="1" data-method="4" data-rate="28.67" data-detail="43 of 150 solved" data-ci="95% CI 22.0–36.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal from another episode. 43 of 150 solved. 95% CI 22.0–36.4%"><circle class="dot ring" cx="230.0" cy="200.1" r="4.5"/><circle cx="230.0" cy="200.1" r="6" fill="transparent"/></g><line class="whc" x1="374.0" x2="374.0" y1="221.9" y2="194.5"/><g data-condition="2" data-method="4" data-rate="24.00" data-detail="36 of 150 solved" data-ci="95% CI 17.9–31.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal from another episode. 36 of 150 solved. 95% CI 17.9–31.4%"><circle class="dot ring" cx="374.0" cy="209.5" r="4.5"/><circle cx="374.0" cy="209.5" r="6" fill="transparent"/></g></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 322" role="group" aria-label="Shrinking horizon (rerun): nodes"><text class="ptitle" x="200.0" y="15" text-anchor="middle">Shrinking horizon (rerun): nodes</text><line class="grid" x1="52" x2="388" y1="258.0" y2="258.0"/><text class="tick" x="46" y="262.0" text-anchor="end">0</text><line class="grid" x1="52" x2="388" y1="207.5" y2="207.5"/><text class="tick" x="46" y="211.5" text-anchor="end">25</text><line class="grid" x1="52" x2="388" y1="157.0" y2="157.0"/><text class="tick" x="46" y="161.0" text-anchor="end">50</text><line class="grid" x1="52" x2="388" y1="106.5" y2="106.5"/><text class="tick" x="46" y="110.5" text-anchor="end">75</text><line class="grid" x1="52" x2="388" y1="56.0" y2="56.0"/><text class="tick" x="46" y="60.0" text-anchor="end">100</text><text class="axl" transform="translate(21,157) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="76.0" y="274" text-anchor="middle">1,000</text><text class="tick" x="148.0" y="274" text-anchor="middle">2,000</text><text class="tick" x="220.0" y="274" text-anchor="middle">4,000</text><text class="tick" x="220.0" y="291" text-anchor="middle">default</text><text class="tick" x="292.0" y="274" text-anchor="middle">8,000</text><text class="tick" x="364.0" y="274" text-anchor="middle">16,000</text><text class="axl" x="220.0" y="308" text-anchor="middle">nodes of the graph (32 action codes)</text><g class="c-g50"><path class="ln" d="M73.5,104.5 L145.5,93.7 L217.5,100.4 L289.5,101.8 L361.5,97.7"/><line class="whc" x1="73.5" x2="73.5" y1="119.5" y2="92.1"/><g data-condition="0" data-method="0" data-rate="76.00" data-detail="114 of 150 solved" data-ci="95% CI 68.6–82.1%" role="button" tabindex="0" aria-label="Rerun, graph of 1,000 nodes and 32 codes, goal 50 steps away. 114 of 150 solved. 95% CI 68.6–82.1%"><circle class="dot ring" cx="73.5" cy="104.5" r="4.5"/><circle cx="73.5" cy="104.5" r="6" fill="transparent"/></g><line class="whc" x1="145.5" x2="145.5" y1="107.8" y2="82.7"/><g data-condition="1" data-method="0" data-rate="81.33" data-detail="122 of 150 solved" data-ci="95% CI 74.3–86.8%" role="button" tabindex="-1" aria-label="Rerun, graph of 2,000 nodes and 32 codes, goal 50 steps away. 122 of 150 solved. 95% CI 74.3–86.8%"><circle class="dot ring" cx="145.5" cy="93.7" r="4.5"/><circle cx="145.5" cy="93.7" r="6" fill="transparent"/></g><line class="whc" x1="217.5" x2="217.5" y1="115.2" y2="88.6"/><g data-condition="2" data-method="0" data-rate="78.00" data-detail="117 of 150 solved" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 50 steps away. 117 of 150 solved. 95% CI 70.7–83.9%"><circle class="dot ring" cx="217.5" cy="100.4" r="4.5"/><circle cx="217.5" cy="100.4" r="6" fill="transparent"/></g><line class="whc" x1="289.5" x2="289.5" y1="116.6" y2="89.7"/><g data-condition="3" data-method="0" data-rate="77.33" data-detail="116 of 150 solved" data-ci="95% CI 70.0–83.3%" role="button" tabindex="-1" aria-label="Rerun, graph of 8,000 nodes and 32 codes, goal 50 steps away. 116 of 150 solved. 95% CI 70.0–83.3%"><circle class="dot ring" cx="289.5" cy="101.8" r="4.5"/><circle cx="289.5" cy="101.8" r="6" fill="transparent"/></g><line class="whc" x1="361.5" x2="361.5" y1="112.2" y2="86.2"/><g data-condition="4" data-method="0" data-rate="79.33" data-detail="119 of 150 solved" data-ci="95% CI 72.2–85.0%" role="button" tabindex="-1" aria-label="Rerun, graph of 16,000 nodes and 32 codes, goal 50 steps away. 119 of 150 solved. 95% CI 72.2–85.0%"><circle class="dot ring" cx="361.5" cy="97.7" r="4.5"/><circle cx="361.5" cy="97.7" r="6" fill="transparent"/></g></g><g class="c-g100"><path class="ln" d="M78.5,113.9 L150.5,116.6 L222.5,100.4 L294.5,116.6 L366.5,105.8"/><line class="whc" x1="78.5" x2="78.5" y1="129.5" y2="100.5"/><g data-condition="0" data-method="1" data-rate="71.33" data-detail="107 of 150 solved" data-ci="95% CI 63.6–78.0%" role="button" tabindex="-1" aria-label="Rerun, graph of 1,000 nodes and 32 codes, goal 100 steps away. 107 of 150 solved. 95% CI 63.6–78.0%"><circle class="dot ring" cx="78.5" cy="113.9" r="4.5"/><circle cx="78.5" cy="113.9" r="6" fill="transparent"/></g><line class="whc" x1="150.5" x2="150.5" y1="132.3" y2="102.9"/><g data-condition="1" data-method="1" data-rate="70.00" data-detail="105 of 150 solved" data-ci="95% CI 62.2–76.8%" role="button" tabindex="-1" aria-label="Rerun, graph of 2,000 nodes and 32 codes, goal 100 steps away. 105 of 150 solved. 95% CI 62.2–76.8%"><circle class="dot ring" cx="150.5" cy="116.6" r="4.5"/><circle cx="150.5" cy="116.6" r="6" fill="transparent"/></g><line class="whc" x1="222.5" x2="222.5" y1="115.2" y2="88.6"/><g data-condition="2" data-method="1" data-rate="78.00" data-detail="117 of 150 solved" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 100 steps away. 117 of 150 solved. 95% CI 70.7–83.9%"><circle class="dot ring" cx="222.5" cy="100.4" r="4.5"/><circle cx="222.5" cy="100.4" r="6" fill="transparent"/></g><line class="whc" x1="294.5" x2="294.5" y1="132.3" y2="102.9"/><g data-condition="3" data-method="1" data-rate="70.00" data-detail="105 of 150 solved" data-ci="95% CI 62.2–76.8%" role="button" tabindex="-1" aria-label="Rerun, graph of 8,000 nodes and 32 codes, goal 100 steps away. 105 of 150 solved. 95% CI 62.2–76.8%"><circle class="dot ring" cx="294.5" cy="116.6" r="4.5"/><circle cx="294.5" cy="116.6" r="6" fill="transparent"/></g><line class="whc" x1="366.5" x2="366.5" y1="120.9" y2="93.3"/><g data-condition="4" data-method="1" data-rate="75.33" data-detail="113 of 150 solved" data-ci="95% CI 67.9–81.5%" role="button" tabindex="-1" aria-label="Rerun, graph of 16,000 nodes and 32 codes, goal 100 steps away. 113 of 150 solved. 95% CI 67.9–81.5%"><circle class="dot ring" cx="366.5" cy="105.8" r="4.5"/><circle cx="366.5" cy="105.8" r="6" fill="transparent"/></g></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 322" role="group" aria-label="Shrinking horizon (rerun): action codes"><text class="ptitle" x="200.0" y="15" text-anchor="middle">Shrinking horizon (rerun): action codes</text><line class="grid" x1="52" x2="388" y1="258.0" y2="258.0"/><text class="tick" x="46" y="262.0" text-anchor="end">0</text><line class="grid" x1="52" x2="388" y1="207.5" y2="207.5"/><text class="tick" x="46" y="211.5" text-anchor="end">25</text><line class="grid" x1="52" x2="388" y1="157.0" y2="157.0"/><text class="tick" x="46" y="161.0" text-anchor="end">50</text><line class="grid" x1="52" x2="388" y1="106.5" y2="106.5"/><text class="tick" x="46" y="110.5" text-anchor="end">75</text><line class="grid" x1="52" x2="388" y1="56.0" y2="56.0"/><text class="tick" x="46" y="60.0" text-anchor="end">100</text><text class="axl" transform="translate(21,157) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="76.0" y="274" text-anchor="middle">16</text><text class="tick" x="220.0" y="274" text-anchor="middle">32</text><text class="tick" x="220.0" y="291" text-anchor="middle">default</text><text class="tick" x="364.0" y="274" text-anchor="middle">64</text><text class="axl" x="220.0" y="308" text-anchor="middle">action codes (4,000 nodes)</text><g class="c-g50"><path class="ln" d="M73.5,85.6 L217.5,100.4 L361.5,82.9"/><line class="whc" x1="73.5" x2="73.5" y1="98.8" y2="76.0"/><g data-condition="0" data-method="0" data-rate="85.33" data-detail="128 of 150 solved" data-ci="95% CI 78.8–90.1%" role="button" tabindex="0" aria-label="Rerun, graph of 4,000 nodes and 16 codes, goal 50 steps away. 128 of 150 solved. 95% CI 78.8–90.1%"><circle class="dot ring" cx="73.5" cy="85.6" r="4.5"/><circle cx="73.5" cy="85.6" r="6" fill="transparent"/></g><line class="whc" x1="217.5" x2="217.5" y1="115.2" y2="88.6"/><g data-condition="1" data-method="0" data-rate="78.00" data-detail="117 of 150 solved" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 50 steps away. 117 of 150 solved. 95% CI 70.7–83.9%"><circle class="dot ring" cx="217.5" cy="100.4" r="4.5"/><circle cx="217.5" cy="100.4" r="6" fill="transparent"/></g><line class="whc" x1="361.5" x2="361.5" y1="95.8" y2="73.8"/><g data-condition="2" data-method="0" data-rate="86.67" data-detail="130 of 150 solved" data-ci="95% CI 80.3–91.2%" role="button" tabindex="-1" aria-label="Rerun, graph of 4,000 nodes and 64 codes, goal 50 steps away. 130 of 150 solved. 95% CI 80.3–91.2%"><circle class="dot ring" cx="361.5" cy="82.9" r="4.5"/><circle cx="361.5" cy="82.9" r="6" fill="transparent"/></g></g><g class="c-g100"><path class="ln" d="M78.5,108.5 L222.5,100.4 L366.5,105.8"/><line class="whc" x1="78.5" x2="78.5" y1="123.8" y2="95.7"/><g data-condition="0" data-method="1" data-rate="74.00" data-detail="111 of 150 solved" data-ci="95% CI 66.4–80.4%" role="button" tabindex="-1" aria-label="Rerun, graph of 4,000 nodes and 16 codes, goal 100 steps away. 111 of 150 solved. 95% CI 66.4–80.4%"><circle class="dot ring" cx="78.5" cy="108.5" r="4.5"/><circle cx="78.5" cy="108.5" r="6" fill="transparent"/></g><line class="whc" x1="222.5" x2="222.5" y1="115.2" y2="88.6"/><g data-condition="1" data-method="1" data-rate="78.00" data-detail="117 of 150 solved" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 100 steps away. 117 of 150 solved. 95% CI 70.7–83.9%"><circle class="dot ring" cx="222.5" cy="100.4" r="4.5"/><circle cx="222.5" cy="100.4" r="6" fill="transparent"/></g><line class="whc" x1="366.5" x2="366.5" y1="120.9" y2="93.3"/><g data-condition="2" data-method="1" data-rate="75.33" data-detail="113 of 150 solved" data-ci="95% CI 67.9–81.5%" role="button" tabindex="-1" aria-label="Rerun, graph of 4,000 nodes and 64 codes, goal 100 steps away. 113 of 150 solved. 95% CI 67.9–81.5%"><circle class="dot ring" cx="366.5" cy="105.8" r="4.5"/><circle cx="366.5" cy="105.8" r="6" fill="transparent"/></g></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw c-g25"></i>goal 25 steps away</span><span class="lg"><i class="sw c-g50"></i>goal 50 steps away</span><span class="lg"><i class="sw c-g100"></i>goal 100 steps away</span><span class="lg"><i class="sw c-g150"></i>goal 150 steps away</span><span class="lg"><i class="sw c-other"></i>goal from another episode</span></div>
+<div class="panels"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 322" role="group" aria-label="Value as CEM&#x27;s cost: nodes"><text class="ptitle" x="200.0" y="15" text-anchor="middle">Value as CEM&#x27;s cost: nodes</text><line class="grid" x1="52" x2="388" y1="258.0" y2="258.0"/><text class="tick" x="46" y="262.0" text-anchor="end">0</text><line class="grid" x1="52" x2="388" y1="207.5" y2="207.5"/><text class="tick" x="46" y="211.5" text-anchor="end">25</text><line class="grid" x1="52" x2="388" y1="157.0" y2="157.0"/><text class="tick" x="46" y="161.0" text-anchor="end">50</text><line class="grid" x1="52" x2="388" y1="106.5" y2="106.5"/><text class="tick" x="46" y="110.5" text-anchor="end">75</text><line class="grid" x1="52" x2="388" y1="56.0" y2="56.0"/><text class="tick" x="46" y="60.0" text-anchor="end">100</text><text class="axl" transform="translate(21,157) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="76.0" y="274" text-anchor="middle">1,000</text><text class="tick" x="148.0" y="274" text-anchor="middle">2,000</text><text class="tick" x="220.0" y="274" text-anchor="middle">4,000</text><text class="tick" x="220.0" y="291" text-anchor="middle">default</text><text class="tick" x="292.0" y="274" text-anchor="middle">8,000</text><text class="tick" x="364.0" y="274" text-anchor="middle">16,000</text><text class="axl" x="220.0" y="308" text-anchor="middle">nodes of the graph (32 action codes)</text><g class="c-g25"><path class="ln" d="M66.0,68.1 L138.0,70.8 L210.0,69.5 L282.0,78.9 L354.0,76.2"/><line class="whc" x1="66.0" x2="66.0" y1="78.2" y2="62.4"/><g data-condition="0" data-method="0" data-rate="94.00" data-detail="141 of 150 solved" data-ci="95% CI 89.0–96.8%" role="button" tabindex="0" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal 25 steps away. 141 of 150 solved. 95% CI 89.0–96.8%"><circle class="dot ring" cx="66.0" cy="68.1" r="4.5"/><circle cx="66.0" cy="68.1" r="6" fill="transparent"/></g><line class="whc" x1="138.0" x2="138.0" y1="81.6" y2="64.4"/><g data-condition="1" data-method="0" data-rate="92.67" data-detail="139 of 150 solved" data-ci="95% CI 87.3–95.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal 25 steps away. 139 of 150 solved. 95% CI 87.3–95.9%"><circle class="dot ring" cx="138.0" cy="70.8" r="4.5"/><circle cx="138.0" cy="70.8" r="6" fill="transparent"/></g><line class="whc" x1="210.0" x2="210.0" y1="79.9" y2="63.4"/><g data-condition="2" data-method="0" data-rate="93.33" data-detail="140 of 150 solved" data-ci="95% CI 88.2–96.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away. 140 of 150 solved. 95% CI 88.2–96.3%"><circle class="dot ring" cx="210.0" cy="69.5" r="4.5"/><circle cx="210.0" cy="69.5" r="6" fill="transparent"/></g><line class="whc" x1="282.0" x2="282.0" y1="91.1" y2="70.5"/><g data-condition="3" data-method="0" data-rate="88.67" data-detail="133 of 150 solved" data-ci="95% CI 82.6–92.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal 25 steps away. 133 of 150 solved. 95% CI 82.6–92.8%"><circle class="dot ring" cx="282.0" cy="78.9" r="4.5"/><circle cx="282.0" cy="78.9" r="6" fill="transparent"/></g><line class="whc" x1="354.0" x2="354.0" y1="88.0" y2="68.4"/><g data-condition="4" data-method="0" data-rate="90.00" data-detail="135 of 150 solved" data-ci="95% CI 84.2–93.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal 25 steps away. 135 of 150 solved. 95% CI 84.2–93.8%"><circle class="dot ring" cx="354.0" cy="76.2" r="4.5"/><circle cx="354.0" cy="76.2" r="6" fill="transparent"/></g></g><g class="c-g50"><path class="ln" d="M71.0,132.8 L143.0,128.7 L215.0,123.3 L287.0,108.5 L359.0,113.9"/><line class="whc" x1="71.0" x2="71.0" y1="148.9" y2="117.9"/><g data-condition="0" data-method="1" data-rate="62.00" data-detail="93 of 150 solved" data-ci="95% CI 54.0–69.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal 50 steps away. 93 of 150 solved. 95% CI 54.0–69.4%"><circle class="dot ring" cx="71.0" cy="132.8" r="4.5"/><circle cx="71.0" cy="132.8" r="6" fill="transparent"/></g><line class="whc" x1="143.0" x2="143.0" y1="144.8" y2="114.1"/><g data-condition="1" data-method="1" data-rate="64.00" data-detail="96 of 150 solved" data-ci="95% CI 56.1–71.2%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal 50 steps away. 96 of 150 solved. 95% CI 56.1–71.2%"><circle class="dot ring" cx="143.0" cy="128.7" r="4.5"/><circle cx="143.0" cy="128.7" r="6" fill="transparent"/></g><line class="whc" x1="215.0" x2="215.0" y1="139.2" y2="109.1"/><g data-condition="2" data-method="1" data-rate="66.67" data-detail="100 of 150 solved" data-ci="95% CI 58.8–73.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away. 100 of 150 solved. 95% CI 58.8–73.7%"><circle class="dot ring" cx="215.0" cy="123.3" r="4.5"/><circle cx="215.0" cy="123.3" r="6" fill="transparent"/></g><line class="whc" x1="287.0" x2="287.0" y1="123.8" y2="95.7"/><g data-condition="3" data-method="1" data-rate="74.00" data-detail="111 of 150 solved" data-ci="95% CI 66.4–80.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal 50 steps away. 111 of 150 solved. 95% CI 66.4–80.4%"><circle class="dot ring" cx="287.0" cy="108.5" r="4.5"/><circle cx="287.0" cy="108.5" r="6" fill="transparent"/></g><line class="whc" x1="359.0" x2="359.0" y1="129.5" y2="100.5"/><g data-condition="4" data-method="1" data-rate="71.33" data-detail="107 of 150 solved" data-ci="95% CI 63.6–78.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal 50 steps away. 107 of 150 solved. 95% CI 63.6–78.0%"><circle class="dot ring" cx="359.0" cy="113.9" r="4.5"/><circle cx="359.0" cy="113.9" r="6" fill="transparent"/></g></g><g class="c-g100"><path class="ln" d="M76.0,200.1 L148.0,183.9 L220.0,185.3 L292.0,175.9 L364.0,167.8"/><line class="whc" x1="76.0" x2="76.0" y1="213.5" y2="184.5"/><g data-condition="0" data-method="2" data-rate="28.67" data-detail="43 of 150 solved" data-ci="95% CI 22.0–36.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal 100 steps away. 43 of 150 solved. 95% CI 22.0–36.4%"><circle class="dot ring" cx="76.0" cy="200.1" r="4.5"/><circle cx="76.0" cy="200.1" r="6" fill="transparent"/></g><line class="whc" x1="148.0" x2="148.0" y1="198.7" y2="167.9"/><g data-condition="1" data-method="2" data-rate="36.67" data-detail="55 of 150 solved" data-ci="95% CI 29.4–44.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal 100 steps away. 55 of 150 solved. 95% CI 29.4–44.6%"><circle class="dot ring" cx="148.0" cy="183.9" r="4.5"/><circle cx="148.0" cy="183.9" r="6" fill="transparent"/></g><line class="whc" x1="220.0" x2="220.0" y1="199.9" y2="169.2"/><g data-condition="2" data-method="2" data-rate="36.00" data-detail="54 of 150 solved" data-ci="95% CI 28.8–43.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 54 of 150 solved. 95% CI 28.8–43.9%"><circle class="dot ring" cx="220.0" cy="185.3" r="4.5"/><circle cx="220.0" cy="185.3" r="6" fill="transparent"/></g><line class="whc" x1="292.0" x2="292.0" y1="191.1" y2="159.7"/><g data-condition="3" data-method="2" data-rate="40.67" data-detail="61 of 150 solved" data-ci="95% CI 33.1–48.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal 100 steps away. 61 of 150 solved. 95% CI 33.1–48.7%"><circle class="dot ring" cx="292.0" cy="175.9" r="4.5"/><circle cx="292.0" cy="175.9" r="6" fill="transparent"/></g><line class="whc" x1="364.0" x2="364.0" y1="183.4" y2="151.6"/><g data-condition="4" data-method="2" data-rate="44.67" data-detail="67 of 150 solved" data-ci="95% CI 36.9–52.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal 100 steps away. 67 of 150 solved. 95% CI 36.9–52.7%"><circle class="dot ring" cx="364.0" cy="167.8" r="4.5"/><circle cx="364.0" cy="167.8" r="6" fill="transparent"/></g></g><g class="c-g150"><path class="ln" d="M81.0,204.1 L153.0,169.1 L225.0,174.5 L297.0,161.0 L369.0,167.8"/><line class="whc" x1="81.0" x2="81.0" y1="217.1" y2="188.8"/><g data-condition="0" data-method="3" data-rate="26.67" data-detail="40 of 150 solved" data-ci="95% CI 20.2–34.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal 150 steps away. 40 of 150 solved. 95% CI 20.2–34.3%"><circle class="dot ring" cx="81.0" cy="204.1" r="4.5"/><circle cx="81.0" cy="204.1" r="6" fill="transparent"/></g><line class="whc" x1="153.0" x2="153.0" y1="184.7" y2="153.0"/><g data-condition="1" data-method="3" data-rate="44.00" data-detail="66 of 150 solved" data-ci="95% CI 36.3–52.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal 150 steps away. 66 of 150 solved. 95% CI 36.3–52.0%"><circle class="dot ring" cx="153.0" cy="169.1" r="4.5"/><circle cx="153.0" cy="169.1" r="6" fill="transparent"/></g><line class="whc" x1="225.0" x2="225.0" y1="189.8" y2="158.3"/><g data-condition="2" data-method="3" data-rate="41.33" data-detail="62 of 150 solved" data-ci="95% CI 33.8–49.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 150 steps away. 62 of 150 solved. 95% CI 33.8–49.3%"><circle class="dot ring" cx="225.0" cy="174.5" r="4.5"/><circle cx="225.0" cy="174.5" r="6" fill="transparent"/></g><line class="whc" x1="297.0" x2="297.0" y1="176.9" y2="145.0"/><g data-condition="3" data-method="3" data-rate="48.00" data-detail="72 of 150 solved" data-ci="95% CI 40.2–55.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal 150 steps away. 72 of 150 solved. 95% CI 40.2–55.9%"><circle class="dot ring" cx="297.0" cy="161.0" r="4.5"/><circle cx="297.0" cy="161.0" r="6" fill="transparent"/></g><line class="whc" x1="369.0" x2="369.0" y1="183.4" y2="151.6"/><g data-condition="4" data-method="3" data-rate="44.67" data-detail="67 of 150 solved" data-ci="95% CI 36.9–52.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal 150 steps away. 67 of 150 solved. 95% CI 36.9–52.7%"><circle class="dot ring" cx="369.0" cy="167.8" r="4.5"/><circle cx="369.0" cy="167.8" r="6" fill="transparent"/></g></g><g class="c-other"><path class="ln" d="M86.0,216.3 L158.0,209.5 L230.0,200.1 L302.0,196.1 L374.0,188.0"/><line class="whc" x1="86.0" x2="86.0" y1="227.8" y2="201.8"/><g data-condition="0" data-method="4" data-rate="20.67" data-detail="31 of 150 solved" data-ci="95% CI 15.0–27.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 1,000 nodes and 32 codes, goal from another episode. 31 of 150 solved. 95% CI 15.0–27.8%"><circle class="dot ring" cx="86.0" cy="216.3" r="4.5"/><circle cx="86.0" cy="216.3" r="6" fill="transparent"/></g><line class="whc" x1="158.0" x2="158.0" y1="221.9" y2="194.5"/><g data-condition="1" data-method="4" data-rate="24.00" data-detail="36 of 150 solved" data-ci="95% CI 17.9–31.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 2,000 nodes and 32 codes, goal from another episode. 36 of 150 solved. 95% CI 17.9–31.4%"><circle class="dot ring" cx="158.0" cy="209.5" r="4.5"/><circle cx="158.0" cy="209.5" r="6" fill="transparent"/></g><line class="whc" x1="230.0" x2="230.0" y1="213.5" y2="184.5"/><g data-condition="2" data-method="4" data-rate="28.67" data-detail="43 of 150 solved" data-ci="95% CI 22.0–36.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal from another episode. 43 of 150 solved. 95% CI 22.0–36.4%"><circle class="dot ring" cx="230.0" cy="200.1" r="4.5"/><circle cx="230.0" cy="200.1" r="6" fill="transparent"/></g><line class="whc" x1="302.0" x2="302.0" y1="209.8" y2="180.3"/><g data-condition="3" data-method="4" data-rate="30.67" data-detail="46 of 150 solved" data-ci="95% CI 23.8–38.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 8,000 nodes and 32 codes, goal from another episode. 46 of 150 solved. 95% CI 23.8–38.5%"><circle class="dot ring" cx="302.0" cy="196.1" r="4.5"/><circle cx="302.0" cy="196.1" r="6" fill="transparent"/></g><line class="whc" x1="374.0" x2="374.0" y1="202.4" y2="172.0"/><g data-condition="4" data-method="4" data-rate="34.67" data-detail="52 of 150 solved" data-ci="95% CI 27.5–42.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 16,000 nodes and 32 codes, goal from another episode. 52 of 150 solved. 95% CI 27.5–42.6%"><circle class="dot ring" cx="374.0" cy="188.0" r="4.5"/><circle cx="374.0" cy="188.0" r="6" fill="transparent"/></g></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 322" role="group" aria-label="Value as CEM&#x27;s cost: action codes"><text class="ptitle" x="200.0" y="15" text-anchor="middle">Value as CEM&#x27;s cost: action codes</text><line class="grid" x1="52" x2="388" y1="258.0" y2="258.0"/><text class="tick" x="46" y="262.0" text-anchor="end">0</text><line class="grid" x1="52" x2="388" y1="207.5" y2="207.5"/><text class="tick" x="46" y="211.5" text-anchor="end">25</text><line class="grid" x1="52" x2="388" y1="157.0" y2="157.0"/><text class="tick" x="46" y="161.0" text-anchor="end">50</text><line class="grid" x1="52" x2="388" y1="106.5" y2="106.5"/><text class="tick" x="46" y="110.5" text-anchor="end">75</text><line class="grid" x1="52" x2="388" y1="56.0" y2="56.0"/><text class="tick" x="46" y="60.0" text-anchor="end">100</text><text class="axl" transform="translate(21,157) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="76.0" y="274" text-anchor="middle">16</text><text class="tick" x="220.0" y="274" text-anchor="middle">32</text><text class="tick" x="220.0" y="291" text-anchor="middle">default</text><text class="tick" x="364.0" y="274" text-anchor="middle">64</text><text class="axl" x="220.0" y="308" text-anchor="middle">action codes (4,000 nodes)</text><g class="c-g25"><path class="ln" d="M66.0,74.9 L210.0,69.5 L354.0,72.2"/><line class="whc" x1="66.0" x2="66.0" y1="86.4" y2="67.4"/><g data-condition="0" data-method="0" data-rate="90.67" data-detail="136 of 150 solved" data-ci="95% CI 84.9–94.4%" role="button" tabindex="0" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal 25 steps away. 136 of 150 solved. 95% CI 84.9–94.4%"><circle class="dot ring" cx="66.0" cy="74.9" r="4.5"/><circle cx="66.0" cy="74.9" r="6" fill="transparent"/></g><line class="whc" x1="210.0" x2="210.0" y1="79.9" y2="63.4"/><g data-condition="1" data-method="0" data-rate="93.33" data-detail="140 of 150 solved" data-ci="95% CI 88.2–96.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away. 140 of 150 solved. 95% CI 88.2–96.3%"><circle class="dot ring" cx="210.0" cy="69.5" r="4.5"/><circle cx="210.0" cy="69.5" r="6" fill="transparent"/></g><line class="whc" x1="354.0" x2="354.0" y1="83.2" y2="65.4"/><g data-condition="2" data-method="0" data-rate="92.00" data-detail="138 of 150 solved" data-ci="95% CI 86.5–95.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal 25 steps away. 138 of 150 solved. 95% CI 86.5–95.4%"><circle class="dot ring" cx="354.0" cy="72.2" r="4.5"/><circle cx="354.0" cy="72.2" r="6" fill="transparent"/></g></g><g class="c-g50"><path class="ln" d="M71.0,126.0 L215.0,123.3 L359.0,128.7"/><line class="whc" x1="71.0" x2="71.0" y1="142.0" y2="111.6"/><g data-condition="0" data-method="1" data-rate="65.33" data-detail="98 of 150 solved" data-ci="95% CI 57.4–72.5%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal 50 steps away. 98 of 150 solved. 95% CI 57.4–72.5%"><circle class="dot ring" cx="71.0" cy="126.0" r="4.5"/><circle cx="71.0" cy="126.0" r="6" fill="transparent"/></g><line class="whc" x1="215.0" x2="215.0" y1="139.2" y2="109.1"/><g data-condition="1" data-method="1" data-rate="66.67" data-detail="100 of 150 solved" data-ci="95% CI 58.8–73.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away. 100 of 150 solved. 95% CI 58.8–73.7%"><circle class="dot ring" cx="215.0" cy="123.3" r="4.5"/><circle cx="215.0" cy="123.3" r="6" fill="transparent"/></g><line class="whc" x1="359.0" x2="359.0" y1="144.8" y2="114.1"/><g data-condition="2" data-method="1" data-rate="64.00" data-detail="96 of 150 solved" data-ci="95% CI 56.1–71.2%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal 50 steps away. 96 of 150 solved. 95% CI 56.1–71.2%"><circle class="dot ring" cx="359.0" cy="128.7" r="4.5"/><circle cx="359.0" cy="128.7" r="6" fill="transparent"/></g></g><g class="c-g100"><path class="ln" d="M76.0,177.2 L220.0,185.3 L364.0,198.7"/><line class="whc" x1="76.0" x2="76.0" y1="192.3" y2="161.0"/><g data-condition="0" data-method="2" data-rate="40.00" data-detail="60 of 150 solved" data-ci="95% CI 32.5–48.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal 100 steps away. 60 of 150 solved. 95% CI 32.5–48.0%"><circle class="dot ring" cx="76.0" cy="177.2" r="4.5"/><circle cx="76.0" cy="177.2" r="6" fill="transparent"/></g><line class="whc" x1="220.0" x2="220.0" y1="199.9" y2="169.2"/><g data-condition="1" data-method="2" data-rate="36.00" data-detail="54 of 150 solved" data-ci="95% CI 28.8–43.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 54 of 150 solved. 95% CI 28.8–43.9%"><circle class="dot ring" cx="220.0" cy="185.3" r="4.5"/><circle cx="220.0" cy="185.3" r="6" fill="transparent"/></g><line class="whc" x1="364.0" x2="364.0" y1="212.3" y2="183.1"/><g data-condition="2" data-method="2" data-rate="29.33" data-detail="44 of 150 solved" data-ci="95% CI 22.6–37.1%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal 100 steps away. 44 of 150 solved. 95% CI 22.6–37.1%"><circle class="dot ring" cx="364.0" cy="198.7" r="4.5"/><circle cx="364.0" cy="198.7" r="6" fill="transparent"/></g></g><g class="c-g150"><path class="ln" d="M81.0,166.4 L225.0,174.5 L369.0,159.7"/><line class="whc" x1="81.0" x2="81.0" y1="182.1" y2="150.3"/><g data-condition="0" data-method="3" data-rate="45.33" data-detail="68 of 150 solved" data-ci="95% CI 37.6–53.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal 150 steps away. 68 of 150 solved. 95% CI 37.6–53.3%"><circle class="dot ring" cx="81.0" cy="166.4" r="4.5"/><circle cx="81.0" cy="166.4" r="6" fill="transparent"/></g><line class="whc" x1="225.0" x2="225.0" y1="189.8" y2="158.3"/><g data-condition="1" data-method="3" data-rate="41.33" data-detail="62 of 150 solved" data-ci="95% CI 33.8–49.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 150 steps away. 62 of 150 solved. 95% CI 33.8–49.3%"><circle class="dot ring" cx="225.0" cy="174.5" r="4.5"/><circle cx="225.0" cy="174.5" r="6" fill="transparent"/></g><line class="whc" x1="369.0" x2="369.0" y1="175.6" y2="143.7"/><g data-condition="2" data-method="3" data-rate="48.67" data-detail="73 of 150 solved" data-ci="95% CI 40.8–56.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal 150 steps away. 73 of 150 solved. 95% CI 40.8–56.6%"><circle class="dot ring" cx="369.0" cy="159.7" r="4.5"/><circle cx="369.0" cy="159.7" r="6" fill="transparent"/></g></g><g class="c-other"><path class="ln" d="M86.0,198.7 L230.0,200.1 L374.0,209.5"/><line class="whc" x1="86.0" x2="86.0" y1="212.3" y2="183.1"/><g data-condition="0" data-method="4" data-rate="29.33" data-detail="44 of 150 solved" data-ci="95% CI 22.6–37.1%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 16 codes, goal from another episode. 44 of 150 solved. 95% CI 22.6–37.1%"><circle class="dot ring" cx="86.0" cy="198.7" r="4.5"/><circle cx="86.0" cy="198.7" r="6" fill="transparent"/></g><line class="whc" x1="230.0" x2="230.0" y1="213.5" y2="184.5"/><g data-condition="1" data-method="4" data-rate="28.67" data-detail="43 of 150 solved" data-ci="95% CI 22.0–36.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal from another episode. 43 of 150 solved. 95% CI 22.0–36.4%"><circle class="dot ring" cx="230.0" cy="200.1" r="4.5"/><circle cx="230.0" cy="200.1" r="6" fill="transparent"/></g><line class="whc" x1="374.0" x2="374.0" y1="221.9" y2="194.5"/><g data-condition="2" data-method="4" data-rate="24.00" data-detail="36 of 150 solved" data-ci="95% CI 17.9–31.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, graph of 4,000 nodes and 64 codes, goal from another episode. 36 of 150 solved. 95% CI 17.9–31.4%"><circle class="dot ring" cx="374.0" cy="209.5" r="4.5"/><circle cx="374.0" cy="209.5" r="6" fill="transparent"/></g></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 322" role="group" aria-label="Shrinking horizon (rerun): nodes"><text class="ptitle" x="200.0" y="15" text-anchor="middle">Shrinking horizon (rerun): nodes</text><line class="grid" x1="52" x2="388" y1="258.0" y2="258.0"/><text class="tick" x="46" y="262.0" text-anchor="end">0</text><line class="grid" x1="52" x2="388" y1="207.5" y2="207.5"/><text class="tick" x="46" y="211.5" text-anchor="end">25</text><line class="grid" x1="52" x2="388" y1="157.0" y2="157.0"/><text class="tick" x="46" y="161.0" text-anchor="end">50</text><line class="grid" x1="52" x2="388" y1="106.5" y2="106.5"/><text class="tick" x="46" y="110.5" text-anchor="end">75</text><line class="grid" x1="52" x2="388" y1="56.0" y2="56.0"/><text class="tick" x="46" y="60.0" text-anchor="end">100</text><text class="axl" transform="translate(21,157) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="76.0" y="274" text-anchor="middle">1,000</text><text class="tick" x="148.0" y="274" text-anchor="middle">2,000</text><text class="tick" x="220.0" y="274" text-anchor="middle">4,000</text><text class="tick" x="220.0" y="291" text-anchor="middle">default</text><text class="tick" x="292.0" y="274" text-anchor="middle">8,000</text><text class="tick" x="364.0" y="274" text-anchor="middle">16,000</text><text class="axl" x="220.0" y="308" text-anchor="middle">nodes of the graph (32 action codes)</text><g class="c-g50"><path class="ln" d="M73.5,104.5 L145.5,93.7 L217.5,100.4 L289.5,101.8 L361.5,97.7"/><line class="whc" x1="73.5" x2="73.5" y1="119.5" y2="92.1"/><g data-condition="0" data-method="0" data-rate="76.00" data-detail="114 of 150 solved" data-ci="95% CI 68.6–82.1%" role="button" tabindex="0" aria-label="Rerun, graph of 1,000 nodes and 32 codes, goal 50 steps away. 114 of 150 solved. 95% CI 68.6–82.1%"><circle class="dot ring" cx="73.5" cy="104.5" r="4.5"/><circle cx="73.5" cy="104.5" r="6" fill="transparent"/></g><line class="whc" x1="145.5" x2="145.5" y1="107.8" y2="82.7"/><g data-condition="1" data-method="0" data-rate="81.33" data-detail="122 of 150 solved" data-ci="95% CI 74.3–86.8%" role="button" tabindex="-1" aria-label="Rerun, graph of 2,000 nodes and 32 codes, goal 50 steps away. 122 of 150 solved. 95% CI 74.3–86.8%"><circle class="dot ring" cx="145.5" cy="93.7" r="4.5"/><circle cx="145.5" cy="93.7" r="6" fill="transparent"/></g><line class="whc" x1="217.5" x2="217.5" y1="115.2" y2="88.6"/><g data-condition="2" data-method="0" data-rate="78.00" data-detail="117 of 150 solved" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 50 steps away. 117 of 150 solved. 95% CI 70.7–83.9%"><circle class="dot ring" cx="217.5" cy="100.4" r="4.5"/><circle cx="217.5" cy="100.4" r="6" fill="transparent"/></g><line class="whc" x1="289.5" x2="289.5" y1="116.6" y2="89.7"/><g data-condition="3" data-method="0" data-rate="77.33" data-detail="116 of 150 solved" data-ci="95% CI 70.0–83.3%" role="button" tabindex="-1" aria-label="Rerun, graph of 8,000 nodes and 32 codes, goal 50 steps away. 116 of 150 solved. 95% CI 70.0–83.3%"><circle class="dot ring" cx="289.5" cy="101.8" r="4.5"/><circle cx="289.5" cy="101.8" r="6" fill="transparent"/></g><line class="whc" x1="361.5" x2="361.5" y1="112.2" y2="86.2"/><g data-condition="4" data-method="0" data-rate="79.33" data-detail="119 of 150 solved" data-ci="95% CI 72.2–85.0%" role="button" tabindex="-1" aria-label="Rerun, graph of 16,000 nodes and 32 codes, goal 50 steps away. 119 of 150 solved. 95% CI 72.2–85.0%"><circle class="dot ring" cx="361.5" cy="97.7" r="4.5"/><circle cx="361.5" cy="97.7" r="6" fill="transparent"/></g></g><g class="c-g100"><path class="ln" d="M78.5,113.9 L150.5,116.6 L222.5,100.4 L294.5,116.6 L366.5,105.8"/><line class="whc" x1="78.5" x2="78.5" y1="129.5" y2="100.5"/><g data-condition="0" data-method="1" data-rate="71.33" data-detail="107 of 150 solved" data-ci="95% CI 63.6–78.0%" role="button" tabindex="-1" aria-label="Rerun, graph of 1,000 nodes and 32 codes, goal 100 steps away. 107 of 150 solved. 95% CI 63.6–78.0%"><circle class="dot ring" cx="78.5" cy="113.9" r="4.5"/><circle cx="78.5" cy="113.9" r="6" fill="transparent"/></g><line class="whc" x1="150.5" x2="150.5" y1="132.3" y2="102.9"/><g data-condition="1" data-method="1" data-rate="70.00" data-detail="105 of 150 solved" data-ci="95% CI 62.2–76.8%" role="button" tabindex="-1" aria-label="Rerun, graph of 2,000 nodes and 32 codes, goal 100 steps away. 105 of 150 solved. 95% CI 62.2–76.8%"><circle class="dot ring" cx="150.5" cy="116.6" r="4.5"/><circle cx="150.5" cy="116.6" r="6" fill="transparent"/></g><line class="whc" x1="222.5" x2="222.5" y1="115.2" y2="88.6"/><g data-condition="2" data-method="1" data-rate="78.00" data-detail="117 of 150 solved" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 100 steps away. 117 of 150 solved. 95% CI 70.7–83.9%"><circle class="dot ring" cx="222.5" cy="100.4" r="4.5"/><circle cx="222.5" cy="100.4" r="6" fill="transparent"/></g><line class="whc" x1="294.5" x2="294.5" y1="132.3" y2="102.9"/><g data-condition="3" data-method="1" data-rate="70.00" data-detail="105 of 150 solved" data-ci="95% CI 62.2–76.8%" role="button" tabindex="-1" aria-label="Rerun, graph of 8,000 nodes and 32 codes, goal 100 steps away. 105 of 150 solved. 95% CI 62.2–76.8%"><circle class="dot ring" cx="294.5" cy="116.6" r="4.5"/><circle cx="294.5" cy="116.6" r="6" fill="transparent"/></g><line class="whc" x1="366.5" x2="366.5" y1="120.9" y2="93.3"/><g data-condition="4" data-method="1" data-rate="75.33" data-detail="113 of 150 solved" data-ci="95% CI 67.9–81.5%" role="button" tabindex="-1" aria-label="Rerun, graph of 16,000 nodes and 32 codes, goal 100 steps away. 113 of 150 solved. 95% CI 67.9–81.5%"><circle class="dot ring" cx="366.5" cy="105.8" r="4.5"/><circle cx="366.5" cy="105.8" r="6" fill="transparent"/></g></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 322" role="group" aria-label="Shrinking horizon (rerun): action codes"><text class="ptitle" x="200.0" y="15" text-anchor="middle">Shrinking horizon (rerun): action codes</text><line class="grid" x1="52" x2="388" y1="258.0" y2="258.0"/><text class="tick" x="46" y="262.0" text-anchor="end">0</text><line class="grid" x1="52" x2="388" y1="207.5" y2="207.5"/><text class="tick" x="46" y="211.5" text-anchor="end">25</text><line class="grid" x1="52" x2="388" y1="157.0" y2="157.0"/><text class="tick" x="46" y="161.0" text-anchor="end">50</text><line class="grid" x1="52" x2="388" y1="106.5" y2="106.5"/><text class="tick" x="46" y="110.5" text-anchor="end">75</text><line class="grid" x1="52" x2="388" y1="56.0" y2="56.0"/><text class="tick" x="46" y="60.0" text-anchor="end">100</text><text class="axl" transform="translate(21,157) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="76.0" y="274" text-anchor="middle">16</text><text class="tick" x="220.0" y="274" text-anchor="middle">32</text><text class="tick" x="220.0" y="291" text-anchor="middle">default</text><text class="tick" x="364.0" y="274" text-anchor="middle">64</text><text class="axl" x="220.0" y="308" text-anchor="middle">action codes (4,000 nodes)</text><g class="c-g50"><path class="ln" d="M73.5,85.6 L217.5,100.4 L361.5,82.9"/><line class="whc" x1="73.5" x2="73.5" y1="98.8" y2="76.0"/><g data-condition="0" data-method="0" data-rate="85.33" data-detail="128 of 150 solved" data-ci="95% CI 78.8–90.1%" role="button" tabindex="0" aria-label="Rerun, graph of 4,000 nodes and 16 codes, goal 50 steps away. 128 of 150 solved. 95% CI 78.8–90.1%"><circle class="dot ring" cx="73.5" cy="85.6" r="4.5"/><circle cx="73.5" cy="85.6" r="6" fill="transparent"/></g><line class="whc" x1="217.5" x2="217.5" y1="115.2" y2="88.6"/><g data-condition="1" data-method="0" data-rate="78.00" data-detail="117 of 150 solved" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 50 steps away. 117 of 150 solved. 95% CI 70.7–83.9%"><circle class="dot ring" cx="217.5" cy="100.4" r="4.5"/><circle cx="217.5" cy="100.4" r="6" fill="transparent"/></g><line class="whc" x1="361.5" x2="361.5" y1="95.8" y2="73.8"/><g data-condition="2" data-method="0" data-rate="86.67" data-detail="130 of 150 solved" data-ci="95% CI 80.3–91.2%" role="button" tabindex="-1" aria-label="Rerun, graph of 4,000 nodes and 64 codes, goal 50 steps away. 130 of 150 solved. 95% CI 80.3–91.2%"><circle class="dot ring" cx="361.5" cy="82.9" r="4.5"/><circle cx="361.5" cy="82.9" r="6" fill="transparent"/></g></g><g class="c-g100"><path class="ln" d="M78.5,108.5 L222.5,100.4 L366.5,105.8"/><line class="whc" x1="78.5" x2="78.5" y1="123.8" y2="95.7"/><g data-condition="0" data-method="1" data-rate="74.00" data-detail="111 of 150 solved" data-ci="95% CI 66.4–80.4%" role="button" tabindex="-1" aria-label="Rerun, graph of 4,000 nodes and 16 codes, goal 100 steps away. 111 of 150 solved. 95% CI 66.4–80.4%"><circle class="dot ring" cx="78.5" cy="108.5" r="4.5"/><circle cx="78.5" cy="108.5" r="6" fill="transparent"/></g><line class="whc" x1="222.5" x2="222.5" y1="115.2" y2="88.6"/><g data-condition="1" data-method="1" data-rate="78.00" data-detail="117 of 150 solved" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 100 steps away. 117 of 150 solved. 95% CI 70.7–83.9%"><circle class="dot ring" cx="222.5" cy="100.4" r="4.5"/><circle cx="222.5" cy="100.4" r="6" fill="transparent"/></g><line class="whc" x1="366.5" x2="366.5" y1="120.9" y2="93.3"/><g data-condition="2" data-method="1" data-rate="75.33" data-detail="113 of 150 solved" data-ci="95% CI 67.9–81.5%" role="button" tabindex="-1" aria-label="Rerun, graph of 4,000 nodes and 64 codes, goal 100 steps away. 113 of 150 solved. 95% CI 67.9–81.5%"><circle class="dot ring" cx="366.5" cy="105.8" r="4.5"/><circle cx="366.5" cy="105.8" r="6" fill="transparent"/></g></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw c-g25"></i>goal 25 steps away</span><span class="lg"><i class="sw c-g50"></i>goal 50 steps away</span><span class="lg"><i class="sw c-g100"></i>goal 100 steps away</span><span class="lg"><i class="sw c-g150"></i>goal 150 steps away</span><span class="lg"><i class="sw c-other"></i>goal from another episode</span></div>
 <figcaption>The first pair of panels shows the value as CEM's cost. The second pair shows the rerun of the value inside the shrinking-horizon planner, which ran at 50 and 100 steps only. In each pair, the first panel varies the number of nodes with 32 action codes. The second panel varies the number of action codes with 4,000 nodes. Each point pools 150 tasks, 50 for each of three seeds, and the whisker is its 95% Wilson interval. A line is one condition. Hover or tap a point for its count and interval.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#limits/fig-graph-size" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script>
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip} = selected;
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.remove('is-hollow');
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
+      }
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  function bind(root, tip, selector) {
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      ci.textContent = mark.dataset.ci || '';
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      clear();
+      fill(mark);
+      paint(mark);
+      selected = {mark, tip, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
+</script><script data-outline-script>
 /* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
@@ -1430,9 +1630,7 @@ try{
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
   // Reserve a common readout height for plots sharing a row. This keeps their
-  // axes aligned even when only one needs its fixed line.
-  let dismiss;
-  document.addEventListener('result-open', () => dismiss?.());
+  // axes aligned when the fixed lines wrap.
   const reserves = new WeakMap();
   function align(chart, reserve) {
     reserves.set(chart, reserve);
@@ -1453,7 +1651,7 @@ try{
 
   function groupedBars(chart, svg, sets, refresh) {
     const title = svg.querySelector(':scope > .ptitle');
-    const count = sets[0].querySelectorAll('[data-method]').length;
+    const count = sets[0].querySelectorAll(':scope > [data-method]').length;
     const picker = document.createElement('div');
     picker.className = 'result-picker';
     picker.hidden = true;
@@ -1522,7 +1720,7 @@ try{
             line.setAttribute('x2',-step/2);
           }
         }
-        all(set, '[data-method]').forEach((mark, j) => {
+        all(set, ':scope > [data-method]').forEach((mark, j) => {
           mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
           for (const rect of all(mark, 'rect')) {
             const w = rect.matches('.result-slot') ? pitch : barWidth;
@@ -1539,43 +1737,6 @@ try{
     };
   }
 
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
-    const anchor = bounds(mark.querySelector('.bv') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = Math.min(glyph.top, anchor.top);
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
-      }
-    }
-    return best;
-  }
-
   // This report also uses fixed viewBoxes for paired bars, lines and score grids.
   // Apply the 12 px floor in screen units, including in narrow embedded figures.
   function sizeLabels(svg) {
@@ -1590,7 +1751,6 @@ try{
   function attach(chart) {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
-    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
     const scroller = chart.closest('.pl-wrap,.end-scroll');
@@ -1600,9 +1760,8 @@ try{
       scroller.addEventListener('scroll', follow, {passive:true});
       follow();
     }
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
     if (svg.matches('.vp')) {
       const size = svg.viewBox.baseVal.width;
       svg.style.maxWidth = size + 'px';
@@ -1610,104 +1769,12 @@ try{
       if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
-    function hide() {
-      active?.classList.remove('current');
-      active = tapped = null;
-      if (dismiss === hide) dismiss = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
-    }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
-      tip.hidden = false;
-    }
     function layout() {
       width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      if (fit) fit(width);
-      sizeLabels(svg);
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense')) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      align(chart, reserve);
+      if (width && fit) fit(width);
+      if (width) sizeLabels(svg);
+      align(chart, measure());
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      document.dispatchEvent(new Event('result-open'));
-      dismiss = hide;
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
-    }
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
-    });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
-      const mark = target(e);
-      if (!mark) return;
-      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
-      show(mark);
-    });
-    chart.addEventListener('focusout', hide);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
-      const mark = target(e);
-      if (!mark) return;
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
-        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
-        const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
-      e.preventDefault();
-    });
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);
