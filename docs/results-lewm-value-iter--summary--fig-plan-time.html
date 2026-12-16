@@ -708,12 +708,12 @@ i.sw.m-vcem-plain{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 svg.cost .cloud{fill:var(--c)}
 svg.cost .own{stroke:var(--fg);stroke-width:.5}
 svg.cost .ax{stroke:var(--border);stroke-width:1}
-svg.cost .band{fill:var(--c);opacity:.22}
+svg.cost .band{fill:var(--c);fill-opacity:.22}
 svg.cost .med{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 svg.cost .hit{fill:transparent}
 svg.cost .hit:hover{fill:var(--c)}
 svg.cost .guide{stroke:var(--border);stroke-width:1;stroke-dasharray:2 3}
-svg.cost .nr{fill:var(--c);opacity:.1}
+svg.cost .nr{fill:var(--c);fill-opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
@@ -740,6 +740,12 @@ svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend svg.k{width:22px;height:11px;vertical-align:-1px}
 .legend svg.k[viewBox="0 0 12 12"]{width:11px}
 .legend i.sw.grey-sw{background:#969aa2}
+.maprow .map-unreachable{fill:none;pointer-events:none;shape-rendering:crispEdges}
+@media screen{
+  .maprow .map-unreachable.kit-series-hit{fill:#969aa2;filter:none}
+  .maprow image.kit-series-hit ~ .map-unreachable.kit-series-muted{fill:var(--bg);opacity:.82!important}
+  .maprow .mn.kit-series-hit{stroke:var(--fg)}
+}
 
 /* ---- the two training sets (common/fig_data.py): one colour per dataset, in light and in dark mode ---- */
 :root{--d-expert:#0c8fa7;--d-random:#964d09}
@@ -1089,6 +1095,8 @@ svg.pl-toy{max-width:360px}
   svg.pl-toy{max-width:340px}
 }
 
+.pl-lab .lg{display:inline-flex;align-items:baseline;gap:8px}
+
 /* Let the chart switch task groups when the labels would touch. */
 .panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
 .panels.kinds.wide{grid-template-columns:minmax(0,880px)}
@@ -1395,6 +1403,179 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
 </style><style>:root{--doc-summary:#000000;--doc-methods:#5f6670;--doc-graph:#2a5fcb;--doc-far:#7a3db8;--doc-edges:#0b8567;--doc-arrive:#c2342c;--doc-limits:#8a6d00;--doc-pro:#b0307a;--doc-walled:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-summary);--doc-solid:#000000}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-graph:#8fb2ff;--doc-far:#c7a2f2;--doc-edges:#5fd6b0;--doc-arrive:#ff8f86;--doc-limits:#e6c84f;--doc-pro:#f08fc4;--doc-walled:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-graph:#8fb2ff;--doc-far:#c7a2f2;--doc-edges:#5fd6b0;--doc-arrive:#ff8f86;--doc-limits:#e6c84f;--doc-pro:#f08fc4;--doc-walled:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="summary"]{--c:var(--doc-summary)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="graph"]{--c:var(--doc-graph)}[data-doc="far"]{--c:var(--doc-far)}[data-doc="edges"]{--c:var(--doc-edges)}[data-doc="arrive"]{--c:var(--doc-arrive)}[data-doc="limits"]{--c:var(--doc-limits)}[data-doc="pro"]{--c:var(--doc-pro)}[data-doc="walled"]{--c:var(--doc-walled)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
+
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
 body{background:var(--card);font-size:17px}
@@ -1429,7 +1610,7 @@ try{
 <div class="origin">LeWM · Summary · Figure 2</div>
 <h1>Planning time per episode, goals 100 steps away, expert data</h1>
 <figure id="fig-plan-time">
-<div class="panels tf-one"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 366" role="group" aria-label="Planning seconds per episode, goal 100 steps away"><text class="ptitle" x="200.0" y="16" text-anchor="middle">Planning time per episode, goal 100 steps away</text><line class="grid" x1="10.0" x2="10.0" y1="30" y2="326"/><text class="tick" x="10.0" y="341" text-anchor="start">1 s</text><line class="grid minor" x1="62.5" x2="62.5" y1="30" y2="326"/><line class="grid" x1="120.0" x2="120.0" y1="30" y2="326"/><text class="tick" x="120.0" y="341" text-anchor="middle">10 s</text><line class="grid minor" x1="172.5" x2="172.5" y1="30" y2="326"/><line class="grid" x1="230.0" x2="230.0" y1="30" y2="326"/><text class="tick" x="230.0" y="341" text-anchor="middle">100 s</text><line class="grid minor" x1="282.5" x2="282.5" y1="30" y2="326"/><line class="grid" x1="340.0" x2="340.0" y1="30" y2="326"/><text class="tick" x="340.0" y="341" text-anchor="middle">1,000 s</text><text class="axl" x="175.0" y="360" text-anchor="middle">planning seconds per episode (log scale)</text><rect class="m-cem" x="0" y="38" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl lg" data-series="m-cem" x="10" y="45">LeWM&#x27;s CEM</text><rect data-condition="0" data-method="0" data-detail="5.58 s per episode" data-series="m-cem" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, goal 100 steps away. 5.58 s per episode" class="bar m-cem" x="10" y="51" width="82.1" height="12" rx="2"/><circle data-condition="0" data-method="1" data-detail="4.82 s per episode" data-series="m-cem" data-swatch="var(--m-cem)" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, model 1. 4.82 s per episode" class="dotk" cx="85.1" cy="57" r="2.4"/><circle data-condition="0" data-method="2" data-detail="6.03 s per episode" data-series="m-cem" data-swatch="var(--m-cem)" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, model 2. 6.03 s per episode" class="dotk" cx="95.8" cy="57" r="2.4"/><circle data-condition="0" data-method="3" data-detail="5.90 s per episode" data-series="m-cem" data-swatch="var(--m-cem)" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, model 3. 5.90 s per episode" class="dotk" cx="94.8" cy="57" r="2.4"/><text class="cnt" x="102.8" y="61">5.6 s</text><rect class="m-ngc" x="0" y="75" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl lg" data-series="m-ngc" x="10" y="82">NGC&#x27;s graph distance as CEM&#x27;s cost</text><rect data-condition="1" data-method="0" data-detail="8.58 s per episode" data-series="m-ngc" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 100 steps away. 8.58 s per episode" class="bar m-ngc" x="10" y="88" width="102.7" height="12" rx="2"/><circle data-condition="1" data-method="1" data-detail="4.86 s per episode" data-series="m-ngc" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, model 1. 4.86 s per episode" class="dotk" cx="85.5" cy="94" r="2.4"/><circle data-condition="1" data-method="2" data-detail="10.63 s per episode" data-series="m-ngc" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, model 2. 10.63 s per episode" class="dotk" cx="122.9" cy="94" r="2.4"/><circle data-condition="1" data-method="3" data-detail="10.24 s per episode" data-series="m-ngc" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, model 3. 10.24 s per episode" class="dotk" cx="121.1" cy="94" r="2.4"/><text class="cnt" x="129.9" y="98">8.6 s</text><rect class="m-vcem" x="0" y="112" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl lg" data-series="m-vcem" x="10" y="119">Value as CEM&#x27;s cost</text><rect data-condition="2" data-method="0" data-detail="13.36 s per episode" data-series="m-vcem" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 13.36 s per episode" class="bar m-vcem" x="10" y="125" width="123.8" height="12" rx="2"/><circle data-condition="2" data-method="1" data-detail="6.78 s per episode" data-series="m-vcem" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, model 1. 6.78 s per episode" class="dotk" cx="101.4" cy="131" r="2.4"/><circle data-condition="2" data-method="2" data-detail="16.09 s per episode" data-series="m-vcem" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, model 2. 16.09 s per episode" class="dotk" cx="142.7" cy="131" r="2.4"/><circle data-condition="2" data-method="3" data-detail="17.20 s per episode" data-series="m-vcem" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, model 3. 17.20 s per episode" class="dotk" cx="145.9" cy="131" r="2.4"/><text class="cnt" x="152.9" y="135">13 s</text><rect class="m-anchors" x="0" y="149" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl lg" data-series="m-anchors" x="10" y="156">Graph Anchors (our seeds)</text><rect data-condition="3" data-method="0" data-detail="9.26 s per episode" data-series="m-anchors" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, goal 100 steps away. 9.26 s per episode" class="bar m-anchors" x="10" y="162" width="106.3" height="12" rx="2"/><circle data-condition="3" data-method="1" data-detail="7.90 s per episode" data-series="m-anchors" data-swatch="var(--m-anchors)" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, model 1. 7.90 s per episode" class="dotk" cx="108.7" cy="168" r="2.4"/><circle data-condition="3" data-method="2" data-detail="10.23 s per episode" data-series="m-anchors" data-swatch="var(--m-anchors)" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, model 2. 10.23 s per episode" class="dotk" cx="121.1" cy="168" r="2.4"/><circle data-condition="3" data-method="3" data-detail="9.66 s per episode" data-series="m-anchors" data-swatch="var(--m-anchors)" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, model 3. 9.66 s per episode" class="dotk" cx="118.3" cy="168" r="2.4"/><text class="cnt" x="128.1" y="172">9.3 s</text><rect class="m-shrink" x="0" y="186" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl lg" data-series="m-shrink" x="10" y="193">Shrinking-horizon planner</text><rect data-condition="4" data-method="0" data-detail="114.14 s per episode" data-series="m-shrink" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, goal 100 steps away. 114.14 s per episode" class="bar m-shrink" x="10" y="199" width="226.3" height="12" rx="2"/><circle data-condition="4" data-method="1" data-detail="123.60 s per episode" data-series="m-shrink" data-swatch="var(--m-shrink)" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, model 1. 123.60 s per episode" class="dotk" cx="240.1" cy="205" r="2.4"/><circle data-condition="4" data-method="2" data-detail="115.39 s per episode" data-series="m-shrink" data-swatch="var(--m-shrink)" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, model 2. 115.39 s per episode" class="dotk" cx="236.8" cy="205" r="2.4"/><circle data-condition="4" data-method="3" data-detail="103.42 s per episode" data-series="m-shrink" data-swatch="var(--m-shrink)" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, model 3. 103.42 s per episode" class="dotk" cx="231.6" cy="205" r="2.4"/><text class="cnt" x="247.1" y="209">114 s</text><rect class="m-fixed" x="0" y="223" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl lg" data-series="m-fixed" x="10" y="230">The same planner, horizon held fixed</text><rect data-condition="5" data-method="0" data-detail="343.15 s per episode" data-series="m-fixed" role="button" tabindex="-1" aria-label="The same planner, horizon held fixed, goal 100 steps away. 343.15 s per episode" class="bar m-fixed" x="10" y="236" width="278.9" height="12" rx="2"/><circle data-condition="5" data-method="1" data-detail="343.23 s per episode" data-series="m-fixed" data-swatch="var(--m-fixed)" role="button" tabindex="-1" aria-label="The same planner, horizon held fixed, model 1. 343.23 s per episode" class="dotk" cx="288.9" cy="242" r="2.4"/><circle data-condition="5" data-method="2" data-detail="340.85 s per episode" data-series="m-fixed" data-swatch="var(--m-fixed)" role="button" tabindex="-1" aria-label="The same planner, horizon held fixed, model 2. 340.85 s per episode" class="dotk" cx="288.6" cy="242" r="2.4"/><circle data-condition="5" data-method="3" data-detail="345.37 s per episode" data-series="m-fixed" data-swatch="var(--m-fixed)" role="button" tabindex="-1" aria-label="The same planner, horizon held fixed, model 3. 345.37 s per episode" class="dotk" cx="289.2" cy="242" r="2.4"/><text class="cnt" x="296.2" y="246">343 s</text><rect class="m-vgd" x="0" y="260" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl lg" data-series="m-vgd" x="10" y="267">Value inside the shrinking-horizon planner</text><rect data-condition="6" data-method="0" data-detail="139.71 s per episode" data-series="m-vgd" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, goal 100 steps away. 139.71 s per episode" class="bar m-vgd" x="10" y="273" width="236.0" height="12" rx="2"/><circle data-condition="6" data-method="1" data-detail="129.83 s per episode" data-series="m-vgd" data-swatch="var(--m-vgd)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, model 1. 129.83 s per episode" class="dotk" cx="242.5" cy="279" r="2.4"/><circle data-condition="6" data-method="2" data-detail="142.97 s per episode" data-series="m-vgd" data-swatch="var(--m-vgd)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, model 2. 142.97 s per episode" class="dotk" cx="247.1" cy="279" r="2.4"/><circle data-condition="6" data-method="3" data-detail="146.33 s per episode" data-series="m-vgd" data-swatch="var(--m-vgd)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, model 3. 146.33 s per episode" class="dotk" cx="248.2" cy="279" r="2.4"/><text class="cnt" x="255.2" y="283">140 s</text><rect class="m-vgd-ns" x="0" y="297" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl lg" data-series="m-vgd-ns" x="10" y="304">Value inside the shrinking-horizon planner, rerun</text><rect data-condition="7" data-method="0" data-detail="199.78 s per episode" data-series="m-vgd-ns" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 100 steps away. 199.78 s per episode" class="bar m-vgd-ns" x="10" y="310" width="253.1" height="12" rx="2"/><circle data-condition="7" data-method="1" data-detail="202.00 s per episode" data-series="m-vgd-ns" data-swatch="var(--m-vgd-ns)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, model 1. 202.00 s per episode" class="dotk" cx="263.6" cy="316" r="2.4"/><circle data-condition="7" data-method="2" data-detail="204.94 s per episode" data-series="m-vgd-ns" data-swatch="var(--m-vgd-ns)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, model 2. 204.94 s per episode" class="dotk" cx="264.3" cy="316" r="2.4"/><circle data-condition="7" data-method="3" data-detail="192.39 s per episode" data-series="m-vgd-ns" data-swatch="var(--m-vgd-ns)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, model 3. 192.39 s per episode" class="dotk" cx="261.3" cy="316" r="2.4"/><text class="cnt" x="271.3" y="320">200 s</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div>
+<div class="panels tf-one"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf up" viewBox="0 0 400 366" role="group" aria-label="Planning seconds per episode, goal 100 steps away"><text class="ptitle" x="200.0" y="16" text-anchor="middle">Planning time per episode, goal 100 steps away</text><line class="grid" x1="10.0" x2="10.0" y1="30" y2="326"/><text class="tick" x="10.0" y="341" text-anchor="start">1 s</text><line class="grid minor" x1="62.5" x2="62.5" y1="30" y2="326"/><line class="grid" x1="120.0" x2="120.0" y1="30" y2="326"/><text class="tick" x="120.0" y="341" text-anchor="middle">10 s</text><line class="grid minor" x1="172.5" x2="172.5" y1="30" y2="326"/><line class="grid" x1="230.0" x2="230.0" y1="30" y2="326"/><text class="tick" x="230.0" y="341" text-anchor="middle">100 s</text><line class="grid minor" x1="282.5" x2="282.5" y1="30" y2="326"/><line class="grid" x1="340.0" x2="340.0" y1="30" y2="326"/><text class="tick" x="340.0" y="341" text-anchor="middle">1,000 s</text><text class="axl" x="175.0" y="360" text-anchor="middle">planning seconds per episode (log scale)</text><g class="lg" data-series="m-cem"><rect class="m-cem" x="0" y="38" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl" x="10" y="45">LeWM&#x27;s CEM</text></g><rect data-condition="0" data-method="0" data-detail="5.58 s per episode" data-series="m-cem" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, goal 100 steps away. 5.58 s per episode" class="bar m-cem" x="10" y="51" width="82.1" height="12" rx="2"/><circle data-condition="0" data-method="1" data-detail="4.82 s per episode" data-series="m-cem" data-swatch="var(--m-cem)" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, model 1. 4.82 s per episode" class="dotk" cx="85.1" cy="57" r="2.4"/><circle data-condition="0" data-method="2" data-detail="6.03 s per episode" data-series="m-cem" data-swatch="var(--m-cem)" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, model 2. 6.03 s per episode" class="dotk" cx="95.8" cy="57" r="2.4"/><circle data-condition="0" data-method="3" data-detail="5.90 s per episode" data-series="m-cem" data-swatch="var(--m-cem)" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, model 3. 5.90 s per episode" class="dotk" cx="94.8" cy="57" r="2.4"/><text class="cnt" x="102.8" y="61">5.6 s</text><g class="lg" data-series="m-ngc"><rect class="m-ngc" x="0" y="75" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl" x="10" y="82">NGC&#x27;s graph distance as CEM&#x27;s cost</text></g><rect data-condition="1" data-method="0" data-detail="8.58 s per episode" data-series="m-ngc" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, goal 100 steps away. 8.58 s per episode" class="bar m-ngc" x="10" y="88" width="102.7" height="12" rx="2"/><circle data-condition="1" data-method="1" data-detail="4.86 s per episode" data-series="m-ngc" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, model 1. 4.86 s per episode" class="dotk" cx="85.5" cy="94" r="2.4"/><circle data-condition="1" data-method="2" data-detail="10.63 s per episode" data-series="m-ngc" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, model 2. 10.63 s per episode" class="dotk" cx="122.9" cy="94" r="2.4"/><circle data-condition="1" data-method="3" data-detail="10.24 s per episode" data-series="m-ngc" data-swatch="var(--m-ngc)" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, model 3. 10.24 s per episode" class="dotk" cx="121.1" cy="94" r="2.4"/><text class="cnt" x="129.9" y="98">8.6 s</text><g class="lg" data-series="m-vcem"><rect class="m-vcem" x="0" y="112" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl" x="10" y="119">Value as CEM&#x27;s cost</text></g><rect data-condition="2" data-method="0" data-detail="13.36 s per episode" data-series="m-vcem" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 13.36 s per episode" class="bar m-vcem" x="10" y="125" width="123.8" height="12" rx="2"/><circle data-condition="2" data-method="1" data-detail="6.78 s per episode" data-series="m-vcem" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, model 1. 6.78 s per episode" class="dotk" cx="101.4" cy="131" r="2.4"/><circle data-condition="2" data-method="2" data-detail="16.09 s per episode" data-series="m-vcem" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, model 2. 16.09 s per episode" class="dotk" cx="142.7" cy="131" r="2.4"/><circle data-condition="2" data-method="3" data-detail="17.20 s per episode" data-series="m-vcem" data-swatch="var(--m-vcem)" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, model 3. 17.20 s per episode" class="dotk" cx="145.9" cy="131" r="2.4"/><text class="cnt" x="152.9" y="135">13 s</text><g class="lg" data-series="m-anchors"><rect class="m-anchors" x="0" y="149" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl" x="10" y="156">Graph Anchors (our seeds)</text></g><rect data-condition="3" data-method="0" data-detail="9.26 s per episode" data-series="m-anchors" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, goal 100 steps away. 9.26 s per episode" class="bar m-anchors" x="10" y="162" width="106.3" height="12" rx="2"/><circle data-condition="3" data-method="1" data-detail="7.90 s per episode" data-series="m-anchors" data-swatch="var(--m-anchors)" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, model 1. 7.90 s per episode" class="dotk" cx="108.7" cy="168" r="2.4"/><circle data-condition="3" data-method="2" data-detail="10.23 s per episode" data-series="m-anchors" data-swatch="var(--m-anchors)" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, model 2. 10.23 s per episode" class="dotk" cx="121.1" cy="168" r="2.4"/><circle data-condition="3" data-method="3" data-detail="9.66 s per episode" data-series="m-anchors" data-swatch="var(--m-anchors)" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, model 3. 9.66 s per episode" class="dotk" cx="118.3" cy="168" r="2.4"/><text class="cnt" x="128.1" y="172">9.3 s</text><g class="lg" data-series="m-shrink"><rect class="m-shrink" x="0" y="186" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl" x="10" y="193">Shrinking-horizon planner</text></g><rect data-condition="4" data-method="0" data-detail="114.14 s per episode" data-series="m-shrink" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, goal 100 steps away. 114.14 s per episode" class="bar m-shrink" x="10" y="199" width="226.3" height="12" rx="2"/><circle data-condition="4" data-method="1" data-detail="123.60 s per episode" data-series="m-shrink" data-swatch="var(--m-shrink)" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, model 1. 123.60 s per episode" class="dotk" cx="240.1" cy="205" r="2.4"/><circle data-condition="4" data-method="2" data-detail="115.39 s per episode" data-series="m-shrink" data-swatch="var(--m-shrink)" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, model 2. 115.39 s per episode" class="dotk" cx="236.8" cy="205" r="2.4"/><circle data-condition="4" data-method="3" data-detail="103.42 s per episode" data-series="m-shrink" data-swatch="var(--m-shrink)" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, model 3. 103.42 s per episode" class="dotk" cx="231.6" cy="205" r="2.4"/><text class="cnt" x="247.1" y="209">114 s</text><g class="lg" data-series="m-fixed"><rect class="m-fixed" x="0" y="223" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl" x="10" y="230">The same planner, horizon held fixed</text></g><rect data-condition="5" data-method="0" data-detail="343.15 s per episode" data-series="m-fixed" role="button" tabindex="-1" aria-label="The same planner, horizon held fixed, goal 100 steps away. 343.15 s per episode" class="bar m-fixed" x="10" y="236" width="278.9" height="12" rx="2"/><circle data-condition="5" data-method="1" data-detail="343.23 s per episode" data-series="m-fixed" data-swatch="var(--m-fixed)" role="button" tabindex="-1" aria-label="The same planner, horizon held fixed, model 1. 343.23 s per episode" class="dotk" cx="288.9" cy="242" r="2.4"/><circle data-condition="5" data-method="2" data-detail="340.85 s per episode" data-series="m-fixed" data-swatch="var(--m-fixed)" role="button" tabindex="-1" aria-label="The same planner, horizon held fixed, model 2. 340.85 s per episode" class="dotk" cx="288.6" cy="242" r="2.4"/><circle data-condition="5" data-method="3" data-detail="345.37 s per episode" data-series="m-fixed" data-swatch="var(--m-fixed)" role="button" tabindex="-1" aria-label="The same planner, horizon held fixed, model 3. 345.37 s per episode" class="dotk" cx="289.2" cy="242" r="2.4"/><text class="cnt" x="296.2" y="246">343 s</text><g class="lg" data-series="m-vgd"><rect class="m-vgd" x="0" y="260" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl" x="10" y="267">Value inside the shrinking-horizon planner</text></g><rect data-condition="6" data-method="0" data-detail="139.71 s per episode" data-series="m-vgd" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, goal 100 steps away. 139.71 s per episode" class="bar m-vgd" x="10" y="273" width="236.0" height="12" rx="2"/><circle data-condition="6" data-method="1" data-detail="129.83 s per episode" data-series="m-vgd" data-swatch="var(--m-vgd)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, model 1. 129.83 s per episode" class="dotk" cx="242.5" cy="279" r="2.4"/><circle data-condition="6" data-method="2" data-detail="142.97 s per episode" data-series="m-vgd" data-swatch="var(--m-vgd)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, model 2. 142.97 s per episode" class="dotk" cx="247.1" cy="279" r="2.4"/><circle data-condition="6" data-method="3" data-detail="146.33 s per episode" data-series="m-vgd" data-swatch="var(--m-vgd)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, model 3. 146.33 s per episode" class="dotk" cx="248.2" cy="279" r="2.4"/><text class="cnt" x="255.2" y="283">140 s</text><g class="lg" data-series="m-vgd-ns"><rect class="m-vgd-ns" x="0" y="297" width="7" height="7" rx="1" fill="var(--c)"/><text class="rl" x="10" y="304">Value inside the shrinking-horizon planner, rerun</text></g><rect data-condition="7" data-method="0" data-detail="199.78 s per episode" data-series="m-vgd-ns" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 100 steps away. 199.78 s per episode" class="bar m-vgd-ns" x="10" y="310" width="253.1" height="12" rx="2"/><circle data-condition="7" data-method="1" data-detail="202.00 s per episode" data-series="m-vgd-ns" data-swatch="var(--m-vgd-ns)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, model 1. 202.00 s per episode" class="dotk" cx="263.6" cy="316" r="2.4"/><circle data-condition="7" data-method="2" data-detail="204.94 s per episode" data-series="m-vgd-ns" data-swatch="var(--m-vgd-ns)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, model 2. 204.94 s per episode" class="dotk" cx="264.3" cy="316" r="2.4"/><circle data-condition="7" data-method="3" data-detail="192.39 s per episode" data-series="m-vgd-ns" data-swatch="var(--m-vgd-ns)" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, model 3. 192.39 s per episode" class="dotk" cx="261.3" cy="316" r="2.4"/><text class="cnt" x="271.3" y="320">200 s</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div>
 <figcaption>Each run records the planning time per episode in seconds. The bars show the mean over three seeds, and the dots show individual seeds. The axis is logarithmic. The clock covers every planning call of an episode of up to 200 steps. "The same planner, horizon held fixed" is the shrinking-horizon planner without its schedule, and the bar below it is the value inside the shrinking-horizon planner as it first ran (<a href="https://hadivafaii.github.io/results-lewm-value-iter.html#arrive/rerun" data-doc="arrive" data-frag="rerun" class="pub" target="_blank" rel="noopener">When to arrive, section 5</a>). The times are rough. The runs shared their GPUs with other jobs. For both NGC's distance and the value as CEM's cost, the first seed ran about twice as fast as the other two.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#summary/fig-plan-time" target="_blank" rel="noopener">Open the original figure ↗</a>
@@ -1449,6 +1630,7 @@ const resultReadout = (() => {
     tip.hidden = true;
     selected = null;
   };
+  document.addEventListener('kit-legend-select', clear);
   document.addEventListener('click', e => {
     if (!selected?.mark.contains(e.target)) clear();
   }, true);
@@ -1502,11 +1684,8 @@ const resultReadout = (() => {
   }
   function legendKeys(root) {
     const scope = root.closest('[data-legend-scope],figure,.ic-fig');
-    const keys = new Map();
-    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
-      for (const id of seriesOf(item)) keys.set(id, item);
-    }
-    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+    const keys = Array.from(scope?.querySelectorAll('.legend .lg, .lg[data-series]') || []);
+    return mark => keys.filter(item => seriesOf(item).some(id => seriesOf(mark).includes(id)));
   }
 
   function bind(root, tip, selector) {
@@ -1545,7 +1724,8 @@ const resultReadout = (() => {
       if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
     }
     function show(mark, pin = false) {
-      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      if (!mark || (!pin && (window.kitLegend?.active() || selected?.pinned || selected?.mark === mark))) return;
+      if (pin) window.kitLegend?.clear();
       clear();
       fill(mark);
       paint(mark);

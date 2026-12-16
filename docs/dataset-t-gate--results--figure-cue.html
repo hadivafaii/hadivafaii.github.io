@@ -914,7 +914,7 @@ a.nextpage .nd{display:block;color:var(--muted)}
   background:repeating-linear-gradient(120deg,var(--miss) 0 4px,var(--hatch) 4px 5px)
 }
 .tg-strip>span:last-child,.tg-legend span:last-child i{background:var(--none)}
-.tg-strip .edge b{position:absolute}
+.tg-strip .edge b{position:absolute;white-space:nowrap}
 .tg-strip .edge:first-child b{right:calc(100% + 6px);color:var(--goal)}
 .tg-strip .edge:last-child b{left:calc(100% + 6px);color:var(--muted)}
 @container (max-width:680px){
@@ -960,16 +960,15 @@ a.nextpage .nd{display:block;color:var(--muted)}
 .excerpt .table-readout .result-line{background:var(--card)}
 [data-fact]{cursor:pointer;touch-action:manipulation}
 [data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].current{text-decoration:underline;text-underline-offset:2px}
+[data-fact].current{outline:2px solid var(--fg);outline-offset:1px}
 
 [data-compare] .current :is(.dot,.bar1,.bar2,.hm){stroke:var(--fg);stroke-width:1.6}
 [data-compare] .current .dot2{stroke-width:3}
 .result-swatch{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 18%,transparent)}
 .tg-strip .current{box-shadow:inset 0 0 0 2px var(--fg)}
 .tg-strip .current.edge b{outline:1px solid var(--fg);outline-offset:1px}
-[data-compare]:has(.tg-strip .current[data-series=miss]) .result-swatch{
-  background-image:repeating-linear-gradient(120deg,transparent 0 4px,color-mix(in srgb,var(--doc) 48%,var(--card)) 4px 5px)}
 .key.legend .lg{display:inline-flex;align-items:center}
+.ramp.legend .scale{display:inline-flex;align-items:center;flex-wrap:wrap;gap:inherit}
 .key.paths i{height:2px;border-radius:0;width:20px}
 .key.histogram i{height:10px;width:14px;border-radius:2px}
 .key.lines i{width:20px;height:10px;border:0;border-radius:0;
@@ -977,10 +976,11 @@ a.nextpage .nd{display:block;color:var(--muted)}
              linear-gradient(var(--stem),var(--stem)) center / 100% 2px no-repeat}
 .key.lines .k1{--line:var(--accent);--inside:var(--accent);--stem:var(--accent)}
 .key.lines .k2{--line:var(--muted);--inside:var(--card);--stem:var(--faint)}
-.path.current{opacity:1;stroke-width:4}
-.cue-bar.current{outline:2px solid var(--accent);outline-offset:2px}
-.cue-bar{position:relative}
-.cue-bar::after{content:"";position:absolute;inset:-6px 0}
+/* Keep individual paths translucent even while the series is selected. */
+@media screen{
+  .path.kit-series-hit{opacity:.7}
+  .path.kit-series-muted{opacity:.035!important}
+}
 .tg-strip .edge{outline:none}
 .tg-strip .edge:focus-visible b{outline:2px solid var(--fg);outline-offset:1px}
 .tg-outcomes{margin-top:0}
@@ -999,6 +999,179 @@ a.nextpage .nd{display:block;color:var(--muted)}
 .runs .svgbox > [data-compare]{align-self:end}
 
 </style><style>:root{--doc-intro:#2a5fcb;--doc-dataset:#08765c;--doc-methods:#a34c06;--doc-results:#7141ba;--doc-glossary:#5b5767;--doc:var(--doc-results);--doc-solid:#7141ba}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-intro:#8fb2ff;--doc-dataset:#5fd6b0;--doc-methods:#ffb36c;--doc-results:#c5a2ff;--doc-glossary:#c8c6d0;}}:root[data-theme="dark"]{--doc-intro:#8fb2ff;--doc-dataset:#5fd6b0;--doc-methods:#ffb36c;--doc-results:#c5a2ff;--doc-glossary:#c8c6d0;}[data-doc="intro"]{--c:var(--doc-intro)}[data-doc="dataset"]{--c:var(--doc-dataset)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="results"]{--c:var(--doc-results)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
+
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
 body{background:var(--card);font-size:17px}
@@ -1033,39 +1206,39 @@ try{
 <div class="origin">T-Gate introduction · Figure</div>
 <h1>Drawing the blocker at the open gate sharply reduces crossings</h1>
 <div class="exhibit" id="figure-cue">
-<div class="cue-figure" role="group" aria-label="Cue check"><p class="cue-heading">Tasks in which the T crossed the open gate</p><div class="cue-cases panels"><div data-compare data-gloss-ignore data-legend-scope><div class="result-plot"><details class="cue-case" id="cue-true" data-outline-title="Gate crossings with the blocker shown" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level.">
+<div class="cue-figure" data-legend-scope role="group" aria-label="Cue check"><p class="cue-heading">Tasks in which the T crossed the open gate</p><div class="cue-cases panels"><div data-compare data-gloss-ignore><div class="result-plot"><details class="cue-case" id="cue-true" data-outline-title="Gate crossings with the blocker shown" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level.">
 <summary>
 <span class="cue-title"><b>Shown</b><span>Disc on the left</span></span>
 <span class="cue-scene"><img class="px" src="data:image/png;base64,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" alt="Blocker at the blocked gate" width="224" height="224"></span>
-<span class="cue-totals legend"><span class="cue-total"><span class="lg" data-series="cue-video">Video planner</span><b>189 of 200</b><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="0" data-method="0" aria-label="Video planner, All levels, 189 of 200, 94.5% crossed" data-detail="94.5% crossed" data-ci=""><span style="width:94.5%"></span></span></span><span class="cue-total"><span class="lg" data-series="cue-policy">Diffusion Policy</span><b>200 of 200</b><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="0" data-method="1" aria-label="Diffusion Policy, All levels, 200 of 200, 100.0% crossed" data-detail="100.0% crossed" data-ci=""><span style="width:100%"></span></span></span></span>
+<span class="cue-totals legend"><span class="cue-total"><span class="lg" data-series="cue-video">Video planner</span><b data-legend-mark="cue-video">189 of 200</b><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:94.5%"></span></span></span><span class="cue-total"><span class="lg" data-series="cue-policy">Diffusion Policy</span><b data-legend-mark="cue-policy">200 of 200</b><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:100%"></span></span></span></span>
 <span class="cue-expand">By blocker level</span>
 </summary>
 <table id="tab-cue-true" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level." aria-label="Shown blocker, crossings through the open gate by level">
 <caption>Crossings with the blocker shown (out of 40)</caption>
 <thead><tr><th scope="col">Blocker</th><th scope="col" data-cue-series="cue-video">Video planner</th><th scope="col" data-cue-series="cue-policy">Diffusion Policy</th></tr></thead>
-<tbody><tr><th scope="row">1 px</th><td>38<span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="1" data-method="0" aria-label="Video planner, 1 px, 38 of 40, 95.0% crossed" data-detail="95.0% crossed" data-ci=""><span style="width:95%"></span></span></td><td><strong>40</strong><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="1" data-method="1" aria-label="Diffusion Policy, 1 px, 40 of 40, 100.0% crossed" data-detail="100.0% crossed" data-ci=""><span style="width:100%"></span></span></td></tr><tr><th scope="row">2 px</th><td>39<span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="2" data-method="0" aria-label="Video planner, 2 px, 39 of 40, 97.5% crossed" data-detail="97.5% crossed" data-ci=""><span style="width:97.5%"></span></span></td><td><strong>40</strong><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="2" data-method="1" aria-label="Diffusion Policy, 2 px, 40 of 40, 100.0% crossed" data-detail="100.0% crossed" data-ci=""><span style="width:100%"></span></span></td></tr><tr><th scope="row">4 px</th><td>37<span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="3" data-method="0" aria-label="Video planner, 4 px, 37 of 40, 92.5% crossed" data-detail="92.5% crossed" data-ci=""><span style="width:92.5%"></span></span></td><td><strong>40</strong><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="3" data-method="1" aria-label="Diffusion Policy, 4 px, 40 of 40, 100.0% crossed" data-detail="100.0% crossed" data-ci=""><span style="width:100%"></span></span></td></tr><tr><th scope="row">8 px</th><td>36<span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="4" data-method="0" aria-label="Video planner, 8 px, 36 of 40, 90.0% crossed" data-detail="90.0% crossed" data-ci=""><span style="width:90%"></span></span></td><td><strong>40</strong><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="4" data-method="1" aria-label="Diffusion Policy, 8 px, 40 of 40, 100.0% crossed" data-detail="100.0% crossed" data-ci=""><span style="width:100%"></span></span></td></tr><tr><th scope="row">Wall</th><td>39<span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="5" data-method="0" aria-label="Video planner, wall, 39 of 40, 97.5% crossed" data-detail="97.5% crossed" data-ci=""><span style="width:97.5%"></span></span></td><td><strong>40</strong><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="5" data-method="1" aria-label="Diffusion Policy, wall, 40 of 40, 100.0% crossed" data-detail="100.0% crossed" data-ci=""><span style="width:100%"></span></span></td></tr></tbody></table>
-</details></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore data-legend-scope><div class="result-plot"><details class="cue-case" id="cue-hidden" data-outline-title="Gate crossings with the blocker hidden" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level.">
+<tbody><tr><th scope="row">1 px</th><td data-legend-mark="cue-video">38<span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:95%"></span></span></td><td data-legend-mark="cue-policy"><strong>40</strong><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:100%"></span></span></td></tr><tr><th scope="row">2 px</th><td data-legend-mark="cue-video">39<span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:97.5%"></span></span></td><td data-legend-mark="cue-policy"><strong>40</strong><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:100%"></span></span></td></tr><tr><th scope="row">4 px</th><td data-legend-mark="cue-video">37<span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:92.5%"></span></span></td><td data-legend-mark="cue-policy"><strong>40</strong><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:100%"></span></span></td></tr><tr><th scope="row">8 px</th><td data-legend-mark="cue-video">36<span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:90%"></span></span></td><td data-legend-mark="cue-policy"><strong>40</strong><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:100%"></span></span></td></tr><tr><th scope="row">Wall</th><td data-legend-mark="cue-video">39<span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:97.5%"></span></span></td><td data-legend-mark="cue-policy"><strong>40</strong><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:100%"></span></span></td></tr></tbody></table>
+</details></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><details class="cue-case" id="cue-hidden" data-outline-title="Gate crossings with the blocker hidden" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level.">
 <summary>
 <span class="cue-title"><b>Hidden</b><span>Both gates look open</span></span>
 <span class="cue-scene"><img class="px" src="data:image/png;base64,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" alt="Blocker hidden" width="224" height="224"></span>
-<span class="cue-totals legend"><span class="cue-total"><span class="lg" data-series="cue-video">Video planner</span><b>90 of 200</b><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="6" data-method="0" aria-label="Video planner, All levels, 90 of 200, 45.0% crossed" data-detail="45.0% crossed" data-ci=""><span style="width:45%"></span></span></span><span class="cue-total"><span class="lg" data-series="cue-policy">Diffusion Policy</span><b>47 of 200</b><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="6" data-method="1" aria-label="Diffusion Policy, All levels, 47 of 200, 23.5% crossed" data-detail="23.5% crossed" data-ci=""><span style="width:23.5%"></span></span></span></span>
+<span class="cue-totals legend"><span class="cue-total"><span class="lg" data-series="cue-video">Video planner</span><b data-legend-mark="cue-video">90 of 200</b><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:45%"></span></span></span><span class="cue-total"><span class="lg" data-series="cue-policy">Diffusion Policy</span><b data-legend-mark="cue-policy">47 of 200</b><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:23.5%"></span></span></span></span>
 <span class="cue-expand">By blocker level</span>
 </summary>
 <table id="tab-cue-hidden" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level." aria-label="Hidden blocker, crossings through the open gate by level">
 <caption>Crossings with the blocker hidden (out of 40)</caption>
 <thead><tr><th scope="col">Blocker</th><th scope="col" data-cue-series="cue-video">Video planner</th><th scope="col" data-cue-series="cue-policy">Diffusion Policy</th></tr></thead>
-<tbody><tr><th scope="row">1 px</th><td><strong>19</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="7" data-method="0" aria-label="Video planner, 1 px, 19 of 40, 47.5% crossed" data-detail="47.5% crossed" data-ci=""><span style="width:47.5%"></span></span></td><td>8<span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="7" data-method="1" aria-label="Diffusion Policy, 1 px, 8 of 40, 20.0% crossed" data-detail="20.0% crossed" data-ci=""><span style="width:20%"></span></span></td></tr><tr><th scope="row">2 px</th><td><strong>16</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="8" data-method="0" aria-label="Video planner, 2 px, 16 of 40, 40.0% crossed" data-detail="40.0% crossed" data-ci=""><span style="width:40%"></span></span></td><td>12<span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="8" data-method="1" aria-label="Diffusion Policy, 2 px, 12 of 40, 30.0% crossed" data-detail="30.0% crossed" data-ci=""><span style="width:30%"></span></span></td></tr><tr><th scope="row">4 px</th><td><strong>17</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="9" data-method="0" aria-label="Video planner, 4 px, 17 of 40, 42.5% crossed" data-detail="42.5% crossed" data-ci=""><span style="width:42.5%"></span></span></td><td>8<span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="9" data-method="1" aria-label="Diffusion Policy, 4 px, 8 of 40, 20.0% crossed" data-detail="20.0% crossed" data-ci=""><span style="width:20%"></span></span></td></tr><tr><th scope="row">8 px</th><td><strong>16</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="10" data-method="0" aria-label="Video planner, 8 px, 16 of 40, 40.0% crossed" data-detail="40.0% crossed" data-ci=""><span style="width:40%"></span></span></td><td>8<span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="10" data-method="1" aria-label="Diffusion Policy, 8 px, 8 of 40, 20.0% crossed" data-detail="20.0% crossed" data-ci=""><span style="width:20%"></span></span></td></tr><tr><th scope="row">Wall</th><td><strong>22</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="11" data-method="0" aria-label="Video planner, wall, 22 of 40, 55.0% crossed" data-detail="55.0% crossed" data-ci=""><span style="width:55%"></span></span></td><td>11<span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="11" data-method="1" aria-label="Diffusion Policy, wall, 11 of 40, 27.5% crossed" data-detail="27.5% crossed" data-ci=""><span style="width:27.5%"></span></span></td></tr></tbody></table>
-</details></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore data-legend-scope><div class="result-plot"><details class="cue-case" id="cue-swapped" data-outline-title="Gate crossings with the blocker swapped" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level.">
+<tbody><tr><th scope="row">1 px</th><td data-legend-mark="cue-video"><strong>19</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:47.5%"></span></span></td><td data-legend-mark="cue-policy">8<span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:20%"></span></span></td></tr><tr><th scope="row">2 px</th><td data-legend-mark="cue-video"><strong>16</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:40%"></span></span></td><td data-legend-mark="cue-policy">12<span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:30%"></span></span></td></tr><tr><th scope="row">4 px</th><td data-legend-mark="cue-video"><strong>17</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:42.5%"></span></span></td><td data-legend-mark="cue-policy">8<span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:20%"></span></span></td></tr><tr><th scope="row">8 px</th><td data-legend-mark="cue-video"><strong>16</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:40%"></span></span></td><td data-legend-mark="cue-policy">8<span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:20%"></span></span></td></tr><tr><th scope="row">Wall</th><td data-legend-mark="cue-video"><strong>22</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:55%"></span></span></td><td data-legend-mark="cue-policy">11<span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:27.5%"></span></span></td></tr></tbody></table>
+</details></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><details class="cue-case" id="cue-swapped" data-outline-title="Gate crossings with the blocker swapped" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level.">
 <summary>
 <span class="cue-title"><b>Swapped</b><span>Disc on the right</span></span>
 <span class="cue-scene"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAADgCAIAAACVT/22AAAII0lEQVR42u3dbUxTVxzH8VMEKw8VAzihSkOabAnbEjrjTJb5kEuqGcEH9s4NlpKFEYNO5nzYJlGDBuNQx2ZcswfjNBNn9mazjphtTclAY+Je7I3RxERCihZxSoYWGSplL1iAKA+9vbeXI/f7eUOQ9oL33PzPOb977qllcHBQALJK4BRAZolDXxRF4VxAKjabzefzJQ5/73K5XC4X5wUyOH78uMViGamgQoiCggKPx8OpgSQX6NDsiDEoJDVUQblAISkqKAQxE0AXDzN08UMXLCBpBeWeJ5gkAYxBQQUFBDET6OK5QEHMBBAzgUkSwBgUoIJCEDMBdPEgZgKImQAmSWAMClBBIYiZALp4gJgJxEwAkyQwBgWooIAgZgJdPEDMBCooMROYJAGMQUEFBQQxE0AXD2ImgJgJTJIAxqAAFRSCmAmgiwcxE0DMBDBJAmNQgAoKQcwE0MUDxEwgZgKYJIEKClBBAUHMBLp4gJgJVFBiJjBJAhiDggoKCGImgC4exEwAMROYJAGMQQEqKAQxE0AXD2ImgJgJYJIExqAAFRSCmAmgiweImUDMBDBJAhUUoIICgpgJdPEAMRNAzAQmSQBjUFBBAUHMBNDFg5gJIGYCkyRg6itoIifCVPx+f11d3fC3NTU1brdb5gpqGfqiKIrT6XQ6nVqOWFNT84w2W2tra0tLi2x/lb7nMxQKlZaWjvmjxsZGu90u1fn0+/02m83n841U0La2tra2NnNeoNevX/f7/dP7Ah3v6hz6UXNzs2znk5jJLEKhkKIoE79GUZRQKMQkSerx+HQ1Qe2M4WWGnU8qqDBDxKaqq9VrnKPL+aSCmsLoObu+L+ZWJ+jWuEAhWM0E0MVDaA5TpUqy6eJNETOpupOp121PYiZiJhUaGxt1fBkxE3Rmt9snvZPZ3Nys7+14Kih0q6M61s44rmbyeDzl5eU0pGC5nQQURXlyNRPMwO12S7sAlC4ePDQH8NAcuBcPMAYFqKAQrGYC6OJBzAQQMwFMksAYFKCCQhAzASbq4kN/P+bkQtKY6Zuf/ynbHWq7+YjzC+lipgPf3z392z0hREVd54b6W5xiSDRJ6n80eO5i7/C3V9sfrt9/q/8R2SokGIP2hAeKqjue+MdrwYdF1R094QHONaa4gr65/eYEP2o41c3phpiqmKls1yQ78549H1677QbnGlPQxX905HbozuS50v3eSGFV8Gp7P+cdxsVM/ku9f175N/rXb6jvaroQjvd/jJCLmEkIIXr7IvuO31X7Ww81dsc1gSrbFaqo6+zti9DAZp8krd4S47DyavvDwqrg/QeReNzEGhpvrN5yY/1+glhzj0GXL0zR8uvXbr1x+bqeQ9JLV/rKdodGh1yFVUFCLvNW0N0VWTvKM7X8BZsOdW062KXX/2ffd3cJuQQx02juxalNDblajnC5rX/NVh0SqKLqjnu9kfFCrs+4Rk0bMyVbLQGvIy8nKeYjhB9oTaDOXQxPfE/1l/PhwqrgQIT7rmZdzXRsZ07D5nla/poN9V2HGrtjXaQS1RtXbOwwIOSCpKuZCp63HtuZo+UITRfCKzYG1b5L1VviHXJB6kc+8nKSAl5HsjX2SjwQEYVVwfFGk0+r/fbOgJq0akaC+HJ7Nm1v6hX1TQ251esytByhZNuNs62T98Wfn+7+468Hqo5c+kY6Dc9Dc2LtsrTdFVlajtDwQ3fJhOtL+voHfS3qBpSb38ooX8UFKnhoTgghli9M+f2IpgTqXm+kqLrjWvDhmD8t3tyh9oCrlqTR3nTxowd8loDXUfRaqtCwSn/9/ltPJ1Dv7u1Ue6iA18HWPjw0N4Zt72Se+yJXYwJVUTdyRZ5o6mnvVLdeqbYyi/bmoblxWZMsP9UvENpW0BVWBXv7Iu2dj0409ah6ry01YakrhfZ+RiuoQR9Dk56WEPA6ynaFolndLPRbP5U6y3LmwAIamzFoVE7usZ+sNfTz9r7+JIeWJmZSwT438WhNtj3LiMp9tCbbPpdPKhPETOo45888uSfudfQFx0zn/Jk0MF18jAJex6cb58bv+F99zC1NYiZtXn0xubYyy5qk/+/VGGyBLcD/t9SVovvFtKM8Mx4XPcy7gW3A66gsmaPLoVYtSXMvTqV1GYPqbN3K2QGvQ+NBkhItH76dQdNSQePl18O5a5alaXk77SqImeInKdHywbqM5a/Ecmey/v3naE66eCO8p3486ilOX5Q/i0YlZjLC6P0XopE1Z4anmJXIxEzGXJ27Qmrf8uO++TQnkyQjDG+uFL0zB1msxBjUEE9srhSNl51WWwof9UQFNcSYmytN4CWn9fDWeTTk9CbLarSi6g61HwlCrmSGLl6KC3TSzZXEWHdHaUJiJoNEubnSsOLXeYCYmMkoMezHtKWUG+5MkgwRw+ZKdO7ETAZhcyXI8tix0GlzpdVLGX0KVjMZgc2VIG/MFNvmSrQZMZMR2FwJUsdMnuJ0VR+6wOZKVFCjHduZE+UqJDZXooJODVtKQsDryM5MZHMlyBvUn9prn+Dj6thcCVO/3M69OHXMdUlsrkQXL8t60EX5s57+/Bo2V6KLl+uhuaaG3HUrZws2V8KYQb0MD81VlsxZ6kq+efsxmythiu/Fjyc/z5qfZ6V5IO/GDYCkjx0DQua9mQC6eBAzAdN1byaASRIYgwJUUAhiJoAuHiBmAjETwCQJjEEBKiggiJlAFw8QM4GYiZMCJkkAY1BQQQFBzAS6eICYCYipglqGrlNFUTgjkIrNZvP5fInD33BGIBWfzzdSQQE5/QflV56nUHCZiQAAAABJRU5ErkJggg==" alt="Blocker at the open gate" width="224" height="224"></span>
-<span class="cue-totals legend"><span class="cue-total"><span class="lg" data-series="cue-video">Video planner</span><b>5 of 200</b><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="12" data-method="0" aria-label="Video planner, All levels, 5 of 200, 2.5% crossed" data-detail="2.5% crossed" data-ci=""><span style="width:2.5%"></span></span></span><span class="cue-total"><span class="lg" data-series="cue-policy">Diffusion Policy</span><b>3 of 200</b><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="12" data-method="1" aria-label="Diffusion Policy, All levels, 3 of 200, 1.5% crossed" data-detail="1.5% crossed" data-ci=""><span style="width:1.5%"></span></span></span></span>
+<span class="cue-totals legend"><span class="cue-total"><span class="lg" data-series="cue-video">Video planner</span><b data-legend-mark="cue-video">5 of 200</b><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:2.5%"></span></span></span><span class="cue-total"><span class="lg" data-series="cue-policy">Diffusion Policy</span><b data-legend-mark="cue-policy">3 of 200</b><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:1.5%"></span></span></span></span>
 <span class="cue-expand">By blocker level</span>
 </summary>
 <table id="tab-cue-swapped" data-outline-description="Compare the video planner and Diffusion Policy at each blocker level, with 40 tasks per level." aria-label="Swapped blocker, crossings through the open gate by level">
 <caption>Crossings with the blocker swapped (out of 40)</caption>
 <thead><tr><th scope="col">Blocker</th><th scope="col" data-cue-series="cue-video">Video planner</th><th scope="col" data-cue-series="cue-policy">Diffusion Policy</th></tr></thead>
-<tbody><tr><th scope="row">1 px</th><td><strong>1</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="13" data-method="0" aria-label="Video planner, 1 px, 1 of 40, 2.5% crossed" data-detail="2.5% crossed" data-ci=""><span style="width:2.5%"></span></span></td><td><strong>1</strong><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="13" data-method="1" aria-label="Diffusion Policy, 1 px, 1 of 40, 2.5% crossed" data-detail="2.5% crossed" data-ci=""><span style="width:2.5%"></span></span></td></tr><tr><th scope="row">2 px</th><td><strong>2</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="14" data-method="0" aria-label="Video planner, 2 px, 2 of 40, 5.0% crossed" data-detail="5.0% crossed" data-ci=""><span style="width:5%"></span></span></td><td>0<span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="14" data-method="1" aria-label="Diffusion Policy, 2 px, 0 of 40, 0.0% crossed" data-detail="0.0% crossed" data-ci=""><span style="width:0%"></span></span></td></tr><tr><th scope="row">4 px</th><td><strong>1</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="15" data-method="0" aria-label="Video planner, 4 px, 1 of 40, 2.5% crossed" data-detail="2.5% crossed" data-ci=""><span style="width:2.5%"></span></span></td><td>0<span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="15" data-method="1" aria-label="Diffusion Policy, 4 px, 0 of 40, 0.0% crossed" data-detail="0.0% crossed" data-ci=""><span style="width:0%"></span></span></td></tr><tr><th scope="row">8 px</th><td>0<span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="16" data-method="0" aria-label="Video planner, 8 px, 0 of 40, 0.0% crossed" data-detail="0.0% crossed" data-ci=""><span style="width:0%"></span></span></td><td><strong>1</strong><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="16" data-method="1" aria-label="Diffusion Policy, 8 px, 1 of 40, 2.5% crossed" data-detail="2.5% crossed" data-ci=""><span style="width:2.5%"></span></span></td></tr><tr><th scope="row">Wall</th><td><strong>1</strong><span class="cue-bar" role="button" data-series="cue-video" data-swatch="var(--cue-video)" data-condition="17" data-method="0" aria-label="Video planner, wall, 1 of 40, 2.5% crossed" data-detail="2.5% crossed" data-ci=""><span style="width:2.5%"></span></span></td><td><strong>1</strong><span class="cue-bar" role="button" data-series="cue-policy" data-swatch="var(--cue-policy)" data-condition="17" data-method="1" aria-label="Diffusion Policy, wall, 1 of 40, 2.5% crossed" data-detail="2.5% crossed" data-ci=""><span style="width:2.5%"></span></span></td></tr></tbody></table>
+<tbody><tr><th scope="row">1 px</th><td data-legend-mark="cue-video"><strong>1</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:2.5%"></span></span></td><td data-legend-mark="cue-policy"><strong>1</strong><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:2.5%"></span></span></td></tr><tr><th scope="row">2 px</th><td data-legend-mark="cue-video"><strong>2</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:5%"></span></span></td><td data-legend-mark="cue-policy">0<span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:0%"></span></span></td></tr><tr><th scope="row">4 px</th><td data-legend-mark="cue-video"><strong>1</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:2.5%"></span></span></td><td data-legend-mark="cue-policy">0<span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:0%"></span></span></td></tr><tr><th scope="row">8 px</th><td data-legend-mark="cue-video">0<span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:0%"></span></span></td><td data-legend-mark="cue-policy"><strong>1</strong><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:2.5%"></span></span></td></tr><tr><th scope="row">Wall</th><td data-legend-mark="cue-video"><strong>1</strong><span class="cue-bar" data-legend-mark="cue-video" data-static-result aria-hidden="true"><span style="width:2.5%"></span></span></td><td data-legend-mark="cue-policy"><strong>1</strong><span class="cue-bar" data-legend-mark="cue-policy" data-static-result aria-hidden="true"><span style="width:2.5%"></span></span></td></tr></tbody></table>
 </details></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div></div>
 <p class="capt"><b>Figure <span class="cn" data-n="figure-cue">10</span>.</b> <b>Drawing the blocker at the open gate sharply reduces crossings.</b> The images illustrate one start <a class="gl" href="https://hadivafaii.github.io/dataset-t-gate.html#glossary/g-pose" data-doc="glossary" data-frag="g-pose" target="_blank" rel="noopener" data-gloss-auto="">pose</a> with an 8 px disc. The real blocker stays on the left in this example. Counts cover all <span class="cn" data-n="tasks">200</span> tasks, including the wall. Open a box to compare the five blocker levels.</p>
 </div>
@@ -1085,6 +1258,7 @@ const resultReadout = (() => {
     tip.hidden = true;
     selected = null;
   };
+  document.addEventListener('kit-legend-select', clear);
   document.addEventListener('click', e => {
     if (!selected?.mark.contains(e.target)) clear();
   }, true);
@@ -1181,7 +1355,8 @@ const resultReadout = (() => {
       if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
     }
     function show(mark, pin = false) {
-      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      if (!mark || (!pin && (window.kitLegend?.active() || selected?.pinned || selected?.mark === mark))) return;
+      if (pin) window.kitLegend?.clear();
       clear();
       fill(mark);
       paint(mark);
@@ -1292,18 +1467,13 @@ const resultReadout = (() => {
 (() => {
   function attach(chart) {
     const tip = chart.querySelector('.result-tip');
-    if (!tip) return;
+    if (!tip || !chart.querySelector('[data-detail]')) return;
     const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
     let width;
     function layout() {
       width = chart.clientWidth;
       chart.style.paddingTop = measure() + 'px';
     }
-    // The cue summary is also a disclosure. A click on a bar only pins that value.
-    chart.addEventListener('click', e => {
-      if (e.target.closest('summary .cue-bar')) e.preventDefault();
-    });
-    for (const node of chart.querySelectorAll('details')) node.addEventListener('toggle', layout);
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

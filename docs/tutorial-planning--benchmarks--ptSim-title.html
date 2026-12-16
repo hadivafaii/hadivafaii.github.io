@@ -768,6 +768,179 @@ figure.lesson .fn.aux .fn-b.active{box-shadow:0 0 0 2px var(--bridge)}
 @container (max-width:599px){#fig-partial .flow{max-width:425px}}
 
 </style><style>:root{--doc-orientation:#0f766e;--doc-essentials:#2a5fcb;--doc-models:#7a3db8;--doc-benchmarks:#b4560b;--doc-methods:#36713c;--doc-failures:#c2342c;--doc-reference:#7a5230;--doc-glossary:#5f6670;--doc:var(--doc-benchmarks);--doc-solid:#b4560b}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-orientation:#5eead4;--doc-essentials:#8fb2ff;--doc-models:#c7a2f2;--doc-benchmarks:#f5ab6a;--doc-methods:#90db8b;--doc-failures:#ff8f86;--doc-reference:#d6ab82;--doc-glossary:#b4bac2;}}:root[data-theme="dark"]{--doc-orientation:#5eead4;--doc-essentials:#8fb2ff;--doc-models:#c7a2f2;--doc-benchmarks:#f5ab6a;--doc-methods:#90db8b;--doc-failures:#ff8f86;--doc-reference:#d6ab82;--doc-glossary:#b4bac2;}[data-doc="orientation"]{--c:var(--doc-orientation)}[data-doc="essentials"]{--c:var(--doc-essentials)}[data-doc="models"]{--c:var(--doc-models)}[data-doc="benchmarks"]{--c:var(--doc-benchmarks)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="failures"]{--c:var(--doc-failures)}[data-doc="reference"]{--c:var(--doc-reference)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
+
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
 body{background:var(--card);font-size:17px}
@@ -1018,6 +1191,9 @@ window.addEventListener('kit-theme-change', () => redrawers.forEach(draw => draw
 
   /* ---- drawing ---- */
   const P = (x, y) => [x*PX, (HH-y)*PX];
+  const scope = cv.closest('.sim');
+  const keys = scope.querySelectorAll('.legend > span');
+  const alphaFor = kitLegend.canvas(scope, keys, draw);
   function polyline(pts, color, width, alpha){
     ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
     pts.forEach((p, i) => { const q = P(p[0], p[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
@@ -1042,9 +1218,13 @@ window.addEventListener('kit-theme-change', () => redrawers.forEach(draw => draw
       ctx.strokeStyle = C.warn; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
       ctx.strokeRect(a[0], a[1], 2*(WALLHW+0.012)*PX, (HOLE[1]-HOLE[0])*PX); ctx.setLineDash([]);
     }
+    alphaFor.available(0, samples.length > 0);
+    alphaFor.available(1, elites.length > 0);
+    alphaFor.available(2, !!mu);
+    alphaFor.available(3, exec.length > 1);
     const shown = samples.slice(0, 90);
-    for(const s of shown) polyline(rollout(s.a, state), C.sample, 1, .22);
-    for(const e of elites) polyline(rollout(e.a, state), C.elite, 1.6, .75);
+    for(const s of shown) polyline(rollout(s.a, state), C.sample, 1, .22 * alphaFor(0));
+    for(const e of elites) polyline(rollout(e.a, state), C.elite, 1.6, alphaFor(1, .75));
     // Keep the labels legible over the sample paths as the canvas shrinks.
     if($('labWind').checked || hole()){
       const scale = CW / (cv.clientWidth || CW);
@@ -1067,11 +1247,12 @@ window.addEventListener('kit-theme-change', () => redrawers.forEach(draw => draw
     }
     if(mu){
       const pts = rollout(mu, state);
-      polyline(pts, C.agent, 3.2, 1);
-      ctx.fillStyle = C.agent;
+      polyline(pts, C.agent, keys[2].classList.contains('is-selected') ? 5 : 3.2, alphaFor(2));
+      ctx.fillStyle = C.agent; ctx.globalAlpha = alphaFor(2);
       for(const p of pts){ const q = P(p[0], p[1]); ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
     }
-    if(exec.length > 1) polyline(exec, C.path, 2.6, 1);
+    if(exec.length > 1) polyline(exec, C.path, keys[3].classList.contains('is-selected') ? 4.3 : 2.6, alphaFor(3));
     const g = P(GOAL[0], GOAL[1]);
     ctx.strokeStyle = C.goal; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(g[0], g[1], 16, 0, 7); ctx.stroke();
     ctx.fillStyle = C.goal; ctx.beginPath(); ctx.arc(g[0], g[1], 5, 0, 7); ctx.fill();
@@ -1325,6 +1506,9 @@ window.addEventListener('kit-theme-change', () => redrawers.forEach(draw => draw
     requestAnimationFrame(tick);
   }
 
+  const scope = cv.closest('.sim');
+  const keys = scope.querySelectorAll('.legend > span');
+  const alphaFor = kitLegend.canvas(scope, keys, draw);
   function drawT(b, fill, stroke, dash, alpha){
     ctx.save(); ctx.globalAlpha = alpha === undefined ? 1 : alpha; ctx.translate(b.x, b.y); ctx.rotate(b.th);
     ctx.beginPath(); OUTLINE.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
@@ -1340,12 +1524,14 @@ window.addEventListener('kit-theme-change', () => redrawers.forEach(draw => draw
     const C = colors();
     ctx.clearRect(0, 0, S, S); ctx.fillStyle = C.card; ctx.fillRect(0, 0, S, S);
     ctx.strokeStyle = C.border; ctx.lineWidth = 2; ctx.strokeRect(1, 1, S-2, S-2);
-    drawT(GOAL, C.goal, null, null, .12); drawT(GOAL, null, C.goal, [8, 6], 1);
-    if(shown && $('ptSamples').checked){
-      for(const r of shown.all) line(r.traj, C.sample, 1, .25);
-      for(const r of shown.el) line(r.traj, C.elite, 1.5, .7);
-      drawT(shown.best.fin, null, C.agent, [5, 4], .9);
-      line(shown.best.traj, C.agent, 2.5, 1);
+    drawT(GOAL, C.goal, null, null, keys[0].classList.contains('is-selected') ? .32 : .12 * alphaFor(0)); drawT(GOAL, null, C.goal, [8, 6], alphaFor(0));
+    const showPlan = !!shown && $('ptSamples').checked;
+    for(let i = 1; i <= 3; i++) alphaFor.available(i, showPlan);
+    if(showPlan){
+      for(const r of shown.all) line(r.traj, C.sample, 1, .25 * alphaFor(1));
+      for(const r of shown.el) line(r.traj, C.elite, 1.5, alphaFor(2, .7));
+      drawT(shown.best.fin, null, C.agent, [5, 4], alphaFor(3, .9));
+      line(shown.best.traj, C.agent, 2.5, alphaFor(3));
     }
     drawT(st, C.block, null, null, 1);
     ctx.fillStyle = C.agent; ctx.beginPath(); ctx.arc(st.ax, st.ay, AR, 0, 7); ctx.fill();
@@ -1440,27 +1626,32 @@ window.addEventListener('kit-theme-change', () => redrawers.forEach(draw => draw
     for(const p of paths){ const [x, y] = p[p.length-1]; if(inT(x, y)) T++; else if(x < 0) L++; else R++; }
     $('dfRead').innerHTML = paths.length ? `<span>left <b>${(100*L/N).toFixed(0)}%</b> · right <b>${(100*R/N).toFixed(0)}%</b> · inside the T <b>${(100*T/N).toFixed(0)}%</b></span><span>exact posterior mass on the left mode <b>${(100*C[0].w).toFixed(0)}%</b></span>` : '<span>press Sample</span>';
   }
+  const scope = cv.closest('.sim');
+  const alphaFor = kitLegend.canvas(scope, scope.querySelectorAll('.legend > span'), draw);
   function draw(){
+    alphaFor.available(1, paths.length > 0);
     const Cc = colors();
     ctx.clearRect(0, 0, CW, CH); ctx.fillStyle = Cc.card; ctx.fillRect(0, 0, CW, CH);
     ctx.fillStyle = Cc.block;
     for(const r of [STEM, BAR]){ const a = P(r[0], r[3]); ctx.fillRect(a[0], a[1], (r[2]-r[0])*S, (r[3]-r[1])*S); }
     const d = P(0, -1.45); ctx.fillStyle = Cc.agent; ctx.beginPath(); ctx.arc(d[0], d[1], 14, 0, 7); ctx.fill();
-    ctx.fillStyle = Cc.elite; ctx.globalAlpha = .55;
+    ctx.fillStyle = Cc.elite; ctx.globalAlpha = alphaFor(0, .55);
     for(const q of data){ const a = P(q[0], q[1]); ctx.beginPath(); ctx.arc(a[0], a[1], 2.6, 0, 7); ctx.fill(); }
     ctx.globalAlpha = 1;
     if(paths.length){
       const k = Math.min(shown, paths[0].length-1);
       if($('dfTraj').checked){
-        ctx.strokeStyle = Cc.agent; ctx.lineWidth = 1; ctx.globalAlpha = .13;
+        ctx.strokeStyle = Cc.agent; ctx.lineWidth = 1; ctx.globalAlpha = .13 * alphaFor(1);
         for(const p of paths){ ctx.beginPath(); for(let i=0; i<=k; i++){ const a = P(Math.max(X0, Math.min(X1, p[i][0])), Math.max(Y0, Math.min(Y1, p[i][1]))); i ? ctx.lineTo(a[0], a[1]) : ctx.moveTo(a[0], a[1]); } ctx.stroke(); }
         ctx.globalAlpha = 1;
       }
-      ctx.fillStyle = Cc.agent;
+      ctx.fillStyle = Cc.agent; ctx.globalAlpha = alphaFor(1);
       for(const p of paths){ const q = p[k]; const a = P(q[0], q[1]); ctx.beginPath(); ctx.arc(a[0], a[1], 3, 0, 7); ctx.fill(); }
     }
+    ctx.globalAlpha = alphaFor(2);
     const m = P(0, 0.9); ctx.strokeStyle = Cc.warn; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(m[0]-9, m[1]-9); ctx.lineTo(m[0]+9, m[1]+9); ctx.moveTo(m[0]+9, m[1]-9); ctx.lineTo(m[0]-9, m[1]+9); ctx.stroke();
+    ctx.globalAlpha = 1;
   }
   $('dfSample').addEventListener('click', sample);
   $('dfSteps').addEventListener('input', () => { $('dfStepsVal').textContent = $('dfSteps').value; });

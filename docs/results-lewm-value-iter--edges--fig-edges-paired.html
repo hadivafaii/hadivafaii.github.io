@@ -708,12 +708,12 @@ i.sw.m-vcem-plain{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 svg.cost .cloud{fill:var(--c)}
 svg.cost .own{stroke:var(--fg);stroke-width:.5}
 svg.cost .ax{stroke:var(--border);stroke-width:1}
-svg.cost .band{fill:var(--c);opacity:.22}
+svg.cost .band{fill:var(--c);fill-opacity:.22}
 svg.cost .med{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 svg.cost .hit{fill:transparent}
 svg.cost .hit:hover{fill:var(--c)}
 svg.cost .guide{stroke:var(--border);stroke-width:1;stroke-dasharray:2 3}
-svg.cost .nr{fill:var(--c);opacity:.1}
+svg.cost .nr{fill:var(--c);fill-opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
@@ -740,6 +740,12 @@ svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend svg.k{width:22px;height:11px;vertical-align:-1px}
 .legend svg.k[viewBox="0 0 12 12"]{width:11px}
 .legend i.sw.grey-sw{background:#969aa2}
+.maprow .map-unreachable{fill:none;pointer-events:none;shape-rendering:crispEdges}
+@media screen{
+  .maprow .map-unreachable.kit-series-hit{fill:#969aa2;filter:none}
+  .maprow image.kit-series-hit ~ .map-unreachable.kit-series-muted{fill:var(--bg);opacity:.82!important}
+  .maprow .mn.kit-series-hit{stroke:var(--fg)}
+}
 
 /* ---- the two training sets (common/fig_data.py): one colour per dataset, in light and in dark mode ---- */
 :root{--d-expert:#0c8fa7;--d-random:#964d09}
@@ -1089,6 +1095,8 @@ svg.pl-toy{max-width:360px}
   svg.pl-toy{max-width:340px}
 }
 
+.pl-lab .lg{display:inline-flex;align-items:baseline;gap:8px}
+
 /* Let the chart switch task groups when the labels would touch. */
 .panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
 .panels.kinds.wide{grid-template-columns:minmax(0,880px)}
@@ -1395,6 +1403,179 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
 </style><style>:root{--doc-summary:#000000;--doc-methods:#5f6670;--doc-graph:#2a5fcb;--doc-far:#7a3db8;--doc-edges:#0b8567;--doc-arrive:#c2342c;--doc-limits:#8a6d00;--doc-pro:#b0307a;--doc-walled:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-edges);--doc-solid:#0b8567}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-graph:#8fb2ff;--doc-far:#c7a2f2;--doc-edges:#5fd6b0;--doc-arrive:#ff8f86;--doc-limits:#e6c84f;--doc-pro:#f08fc4;--doc-walled:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-graph:#8fb2ff;--doc-far:#c7a2f2;--doc-edges:#5fd6b0;--doc-arrive:#ff8f86;--doc-limits:#e6c84f;--doc-pro:#f08fc4;--doc-walled:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="summary"]{--c:var(--doc-summary)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="graph"]{--c:var(--doc-graph)}[data-doc="far"]{--c:var(--doc-far)}[data-doc="edges"]{--c:var(--doc-edges)}[data-doc="arrive"]{--c:var(--doc-arrive)}[data-doc="limits"]{--c:var(--doc-limits)}[data-doc="pro"]{--c:var(--doc-pro)}[data-doc="walled"]{--c:var(--doc-walled)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
+
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
 body{background:var(--card);font-size:17px}
@@ -1429,7 +1610,7 @@ try{
 <div class="origin">LeWM · Edges and arrival · Figure 3</div>
 <h1>Edges from the predictor against edges from the recorded data, pair by pair</h1>
 <figure id="fig-edges-paired">
-<div class="panels"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf" viewBox="0 0 280 264" role="group" aria-label="expert data, steps-left rule: pairs of a task and a seed that only one kind of edges solves"><text class="ptitle" x="140.0" y="16" text-anchor="middle">Expert data, steps-left rule</text><text class="tick" x="132" y="42" text-anchor="end">recorded only</text><text class="tick" x="148" y="42">predictor only</text><text class="rl" x="4" y="68">25 steps</text><text class="tick" x="276" y="68" text-anchor="end">both 138 · neither 6</text><g data-condition="0" data-method="0" data-detail="2.7% of pairs" data-series="m-vcem-rec" role="button" tabindex="0" aria-label="expert data, steps-left rule, goal 25 steps away, 4 of 150 pairs solved only with edges from the recorded data. 2.7% of pairs"><rect class="bar m-vcem-rec" x="129.0" y="74" width="11.0" height="16" rx="2"/><text class="cnt" x="124.0" y="86" text-anchor="end">4</text></g><g data-condition="0" data-method="1" data-detail="1.3% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="expert data, steps-left rule, goal 25 steps away, 2 of 150 pairs solved only with edges from the predictor. 1.3% of pairs"><rect class="bar m-vcem" x="140.0" y="74" width="5.5" height="16" rx="2"/><text class="cnt" x="150.5" y="86" text-anchor="start">2</text></g><text class="rl" x="4" y="114">50 steps</text><text class="tick" x="276" y="114" text-anchor="end">both 77 · neither 41</text><g data-condition="1" data-method="0" data-detail="6.0% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="expert data, steps-left rule, goal 50 steps away, 9 of 150 pairs solved only with edges from the recorded data. 6.0% of pairs"><rect class="bar m-vcem-rec" x="115.2" y="120" width="24.8" height="16" rx="2"/><text class="cnt" x="110.2" y="132" text-anchor="end">9</text></g><g data-condition="1" data-method="1" data-detail="15.3% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="expert data, steps-left rule, goal 50 steps away, 23 of 150 pairs solved only with edges from the predictor. 15.3% of pairs"><rect class="bar m-vcem" x="140.0" y="120" width="63.2" height="16" rx="2"/><text class="cnt" x="208.2" y="132" text-anchor="start">23</text></g><text class="rl" x="4" y="160">100 steps</text><text class="tick" x="276" y="160" text-anchor="end">both 14 · neither 79</text><g data-condition="2" data-method="0" data-detail="11.3% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="expert data, steps-left rule, goal 100 steps away, 17 of 150 pairs solved only with edges from the recorded data. 11.3% of pairs"><rect class="bar m-vcem-rec" x="93.2" y="166" width="46.8" height="16" rx="2"/><text class="cnt" x="88.2" y="178" text-anchor="end">17</text></g><g data-condition="2" data-method="1" data-detail="26.7% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="expert data, steps-left rule, goal 100 steps away, 40 of 150 pairs solved only with edges from the predictor. 26.7% of pairs"><rect class="bar m-vcem" x="140.0" y="166" width="110.0" height="16" rx="2"/><text class="cnt" x="255.0" y="178" text-anchor="start">40</text></g><text class="rl" x="4" y="206">other episode</text><text class="tick" x="276" y="206" text-anchor="end">both 8 · neither 98</text><g data-condition="3" data-method="0" data-detail="6.0% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="expert data, steps-left rule, goal from another episode, 9 of 150 pairs solved only with edges from the recorded data. 6.0% of pairs"><rect class="bar m-vcem-rec" x="115.2" y="212" width="24.8" height="16" rx="2"/><text class="cnt" x="110.2" y="224" text-anchor="end">9</text></g><g data-condition="3" data-method="1" data-detail="23.3% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="expert data, steps-left rule, goal from another episode, 35 of 150 pairs solved only with edges from the predictor. 23.3% of pairs"><rect class="bar m-vcem" x="140.0" y="212" width="96.2" height="16" rx="2"/><text class="cnt" x="241.2" y="224" text-anchor="start">35</text></g><line class="zero" x1="140" x2="140" y1="68" y2="234"/><text class="axl" x="140" y="258" text-anchor="middle">pairs of a task and a seed, of 150</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf" viewBox="0 0 280 264" role="group" aria-label="expert data, discount rule: pairs of a task and a seed that only one kind of edges solves"><text class="ptitle" x="140.0" y="16" text-anchor="middle">Expert data, discount rule</text><text class="tick" x="132" y="42" text-anchor="end">recorded only</text><text class="tick" x="148" y="42">predictor only</text><text class="rl" x="4" y="68">25 steps</text><text class="tick" x="276" y="68" text-anchor="end">both 131 · neither 6</text><g data-condition="0" data-method="0" data-detail="8.0% of pairs" data-series="m-vcem-rec" role="button" tabindex="0" aria-label="expert data, discount rule, goal 25 steps away, 12 of 150 pairs solved only with edges from the recorded data. 8.0% of pairs"><rect class="bar m-vcem-rec" x="107.0" y="74" width="33.0" height="16" rx="2"/><text class="cnt" x="102.0" y="86" text-anchor="end">12</text></g><g data-condition="0" data-method="1" data-detail="0.7% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="expert data, discount rule, goal 25 steps away, 1 of 150 pairs solved only with edges from the predictor. 0.7% of pairs"><rect class="bar m-vcem" x="140.0" y="74" width="2.8" height="16" rx="2"/><text class="cnt" x="147.8" y="86" text-anchor="start">1</text></g><text class="rl" x="4" y="114">50 steps</text><text class="tick" x="276" y="114" text-anchor="end">both 74 · neither 42</text><g data-condition="1" data-method="0" data-detail="12.7% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="expert data, discount rule, goal 50 steps away, 19 of 150 pairs solved only with edges from the recorded data. 12.7% of pairs"><rect class="bar m-vcem-rec" x="87.8" y="120" width="52.2" height="16" rx="2"/><text class="cnt" x="82.8" y="132" text-anchor="end">19</text></g><g data-condition="1" data-method="1" data-detail="10.0% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="expert data, discount rule, goal 50 steps away, 15 of 150 pairs solved only with edges from the predictor. 10.0% of pairs"><rect class="bar m-vcem" x="140.0" y="120" width="41.2" height="16" rx="2"/><text class="cnt" x="186.2" y="132" text-anchor="start">15</text></g><text class="rl" x="4" y="160">100 steps</text><text class="tick" x="276" y="160" text-anchor="end">both 23 · neither 83</text><g data-condition="2" data-method="0" data-detail="10.0% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="expert data, discount rule, goal 100 steps away, 15 of 150 pairs solved only with edges from the recorded data. 10.0% of pairs"><rect class="bar m-vcem-rec" x="98.8" y="166" width="41.2" height="16" rx="2"/><text class="cnt" x="93.8" y="178" text-anchor="end">15</text></g><g data-condition="2" data-method="1" data-detail="19.3% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="expert data, discount rule, goal 100 steps away, 29 of 150 pairs solved only with edges from the predictor. 19.3% of pairs"><rect class="bar m-vcem" x="140.0" y="166" width="79.8" height="16" rx="2"/><text class="cnt" x="224.8" y="178" text-anchor="start">29</text></g><text class="rl" x="4" y="206">other episode</text><text class="tick" x="276" y="206" text-anchor="end">both 8 · neither 101</text><g data-condition="3" data-method="0" data-detail="12.0% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="expert data, discount rule, goal from another episode, 18 of 150 pairs solved only with edges from the recorded data. 12.0% of pairs"><rect class="bar m-vcem-rec" x="90.5" y="212" width="49.5" height="16" rx="2"/><text class="cnt" x="85.5" y="224" text-anchor="end">18</text></g><g data-condition="3" data-method="1" data-detail="15.3% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="expert data, discount rule, goal from another episode, 23 of 150 pairs solved only with edges from the predictor. 15.3% of pairs"><rect class="bar m-vcem" x="140.0" y="212" width="63.2" height="16" rx="2"/><text class="cnt" x="208.2" y="224" text-anchor="start">23</text></g><line class="zero" x1="140" x2="140" y1="68" y2="234"/><text class="axl" x="140" y="258" text-anchor="middle">pairs of a task and a seed, of 150</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf" viewBox="0 0 280 264" role="group" aria-label="random-walk data, steps-left rule: pairs of a task and a seed that only one kind of edges solves"><text class="ptitle" x="140.0" y="16" text-anchor="middle">Random-walk data, steps-left rule</text><text class="tick" x="132" y="42" text-anchor="end">recorded only</text><text class="tick" x="148" y="42">predictor only</text><text class="rl" x="4" y="68">25 steps</text><text class="tick" x="276" y="68" text-anchor="end">both 72 · neither 42</text><g data-condition="0" data-method="0" data-detail="14.0% of pairs" data-series="m-vcem-rec" role="button" tabindex="0" aria-label="random-walk data, steps-left rule, goal 25 steps away, 21 of 150 pairs solved only with edges from the recorded data. 14.0% of pairs"><rect class="bar m-vcem-rec" x="82.2" y="74" width="57.8" height="16" rx="2"/><text class="cnt" x="77.2" y="86" text-anchor="end">21</text></g><g data-condition="0" data-method="1" data-detail="10.0% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="random-walk data, steps-left rule, goal 25 steps away, 15 of 150 pairs solved only with edges from the predictor. 10.0% of pairs"><rect class="bar m-vcem" x="140.0" y="74" width="41.2" height="16" rx="2"/><text class="cnt" x="186.2" y="86" text-anchor="start">15</text></g><text class="rl" x="4" y="114">50 steps</text><text class="tick" x="276" y="114" text-anchor="end">both 27 · neither 90</text><g data-condition="1" data-method="0" data-detail="13.3% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="random-walk data, steps-left rule, goal 50 steps away, 20 of 150 pairs solved only with edges from the recorded data. 13.3% of pairs"><rect class="bar m-vcem-rec" x="85.0" y="120" width="55.0" height="16" rx="2"/><text class="cnt" x="80.0" y="132" text-anchor="end">20</text></g><g data-condition="1" data-method="1" data-detail="8.7% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="random-walk data, steps-left rule, goal 50 steps away, 13 of 150 pairs solved only with edges from the predictor. 8.7% of pairs"><rect class="bar m-vcem" x="140.0" y="120" width="35.8" height="16" rx="2"/><text class="cnt" x="180.8" y="132" text-anchor="start">13</text></g><text class="rl" x="4" y="160">100 steps</text><text class="tick" x="276" y="160" text-anchor="end">both 2 · neither 136</text><g data-condition="2" data-method="0" data-detail="2.7% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="random-walk data, steps-left rule, goal 100 steps away, 4 of 150 pairs solved only with edges from the recorded data. 2.7% of pairs"><rect class="bar m-vcem-rec" x="129.0" y="166" width="11.0" height="16" rx="2"/><text class="cnt" x="124.0" y="178" text-anchor="end">4</text></g><g data-condition="2" data-method="1" data-detail="5.3% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="random-walk data, steps-left rule, goal 100 steps away, 8 of 150 pairs solved only with edges from the predictor. 5.3% of pairs"><rect class="bar m-vcem" x="140.0" y="166" width="22.0" height="16" rx="2"/><text class="cnt" x="167.0" y="178" text-anchor="start">8</text></g><text class="rl" x="4" y="206">other episode</text><text class="tick" x="276" y="206" text-anchor="end">both 2 · neither 143</text><g data-condition="3" data-method="0" data-detail="2.7% of pairs" data-series="m-vcem-rec" role="button" tabindex="-1" aria-label="random-walk data, steps-left rule, goal from another episode, 4 of 150 pairs solved only with edges from the recorded data. 2.7% of pairs"><rect class="bar m-vcem-rec" x="129.0" y="212" width="11.0" height="16" rx="2"/><text class="cnt" x="124.0" y="224" text-anchor="end">4</text></g><g data-condition="3" data-method="1" data-detail="0.7% of pairs" data-series="m-vcem" role="button" tabindex="-1" aria-label="random-walk data, steps-left rule, goal from another episode, 1 of 150 pairs solved only with edges from the predictor. 0.7% of pairs"><rect class="bar m-vcem" x="140.0" y="212" width="2.8" height="16" rx="2"/><text class="cnt" x="147.8" y="224" text-anchor="start">1</text></g><line class="zero" x1="140" x2="140" y1="68" y2="234"/><text class="axl" x="140" y="258" text-anchor="middle">pairs of a task and a seed, of 150</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="m-vcem-rec"><i class="sw m-vcem-rec"></i>Recorded edges only</span><span class="lg" data-series="m-vcem"><i class="sw m-vcem"></i>Predicted edges only</span></div>
+<div class="panels"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf" viewBox="0 0 280 264" role="group" aria-label="expert data, steps-left rule: pairs of a task and a seed that only one kind of edges solves"><text class="ptitle" x="140.0" y="16" text-anchor="middle">Expert data, steps-left rule</text><text class="tick" x="132" y="42" text-anchor="end">recorded only</text><text class="tick" x="148" y="42">predictor only</text><text class="rl" x="4" y="68">25 steps</text><text class="tick" x="276" y="68" text-anchor="end">both 138 · neither 6</text><g data-condition="0" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="expert data, steps-left rule, goal 25 steps away, 4 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="129.0" y="74" width="11.0" height="16" rx="2"/><text class="cnt" x="124.0" y="86" text-anchor="end">4</text></g><g data-condition="0" data-method="1" data-static-result data-series="m-vcem" aria-label="expert data, steps-left rule, goal 25 steps away, 2 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="74" width="5.5" height="16" rx="2"/><text class="cnt" x="150.5" y="86" text-anchor="start">2</text></g><text class="rl" x="4" y="114">50 steps</text><text class="tick" x="276" y="114" text-anchor="end">both 77 · neither 41</text><g data-condition="1" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="expert data, steps-left rule, goal 50 steps away, 9 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="115.2" y="120" width="24.8" height="16" rx="2"/><text class="cnt" x="110.2" y="132" text-anchor="end">9</text></g><g data-condition="1" data-method="1" data-static-result data-series="m-vcem" aria-label="expert data, steps-left rule, goal 50 steps away, 23 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="120" width="63.2" height="16" rx="2"/><text class="cnt" x="208.2" y="132" text-anchor="start">23</text></g><text class="rl" x="4" y="160">100 steps</text><text class="tick" x="276" y="160" text-anchor="end">both 14 · neither 79</text><g data-condition="2" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="expert data, steps-left rule, goal 100 steps away, 17 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="93.2" y="166" width="46.8" height="16" rx="2"/><text class="cnt" x="88.2" y="178" text-anchor="end">17</text></g><g data-condition="2" data-method="1" data-static-result data-series="m-vcem" aria-label="expert data, steps-left rule, goal 100 steps away, 40 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="166" width="110.0" height="16" rx="2"/><text class="cnt" x="255.0" y="178" text-anchor="start">40</text></g><text class="rl" x="4" y="206">other episode</text><text class="tick" x="276" y="206" text-anchor="end">both 8 · neither 98</text><g data-condition="3" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="expert data, steps-left rule, goal from another episode, 9 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="115.2" y="212" width="24.8" height="16" rx="2"/><text class="cnt" x="110.2" y="224" text-anchor="end">9</text></g><g data-condition="3" data-method="1" data-static-result data-series="m-vcem" aria-label="expert data, steps-left rule, goal from another episode, 35 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="212" width="96.2" height="16" rx="2"/><text class="cnt" x="241.2" y="224" text-anchor="start">35</text></g><line class="zero" x1="140" x2="140" y1="68" y2="234"/><text class="axl" x="140" y="258" text-anchor="middle">pairs of a task and a seed, of 150</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf" viewBox="0 0 280 264" role="group" aria-label="expert data, discount rule: pairs of a task and a seed that only one kind of edges solves"><text class="ptitle" x="140.0" y="16" text-anchor="middle">Expert data, discount rule</text><text class="tick" x="132" y="42" text-anchor="end">recorded only</text><text class="tick" x="148" y="42">predictor only</text><text class="rl" x="4" y="68">25 steps</text><text class="tick" x="276" y="68" text-anchor="end">both 131 · neither 6</text><g data-condition="0" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="expert data, discount rule, goal 25 steps away, 12 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="107.0" y="74" width="33.0" height="16" rx="2"/><text class="cnt" x="102.0" y="86" text-anchor="end">12</text></g><g data-condition="0" data-method="1" data-static-result data-series="m-vcem" aria-label="expert data, discount rule, goal 25 steps away, 1 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="74" width="2.8" height="16" rx="2"/><text class="cnt" x="147.8" y="86" text-anchor="start">1</text></g><text class="rl" x="4" y="114">50 steps</text><text class="tick" x="276" y="114" text-anchor="end">both 74 · neither 42</text><g data-condition="1" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="expert data, discount rule, goal 50 steps away, 19 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="87.8" y="120" width="52.2" height="16" rx="2"/><text class="cnt" x="82.8" y="132" text-anchor="end">19</text></g><g data-condition="1" data-method="1" data-static-result data-series="m-vcem" aria-label="expert data, discount rule, goal 50 steps away, 15 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="120" width="41.2" height="16" rx="2"/><text class="cnt" x="186.2" y="132" text-anchor="start">15</text></g><text class="rl" x="4" y="160">100 steps</text><text class="tick" x="276" y="160" text-anchor="end">both 23 · neither 83</text><g data-condition="2" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="expert data, discount rule, goal 100 steps away, 15 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="98.8" y="166" width="41.2" height="16" rx="2"/><text class="cnt" x="93.8" y="178" text-anchor="end">15</text></g><g data-condition="2" data-method="1" data-static-result data-series="m-vcem" aria-label="expert data, discount rule, goal 100 steps away, 29 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="166" width="79.8" height="16" rx="2"/><text class="cnt" x="224.8" y="178" text-anchor="start">29</text></g><text class="rl" x="4" y="206">other episode</text><text class="tick" x="276" y="206" text-anchor="end">both 8 · neither 101</text><g data-condition="3" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="expert data, discount rule, goal from another episode, 18 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="90.5" y="212" width="49.5" height="16" rx="2"/><text class="cnt" x="85.5" y="224" text-anchor="end">18</text></g><g data-condition="3" data-method="1" data-static-result data-series="m-vcem" aria-label="expert data, discount rule, goal from another episode, 23 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="212" width="63.2" height="16" rx="2"/><text class="cnt" x="208.2" y="224" text-anchor="start">23</text></g><line class="zero" x1="140" x2="140" y1="68" y2="234"/><text class="axl" x="140" y="258" text-anchor="middle">pairs of a task and a seed, of 150</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart tf" viewBox="0 0 280 264" role="group" aria-label="random-walk data, steps-left rule: pairs of a task and a seed that only one kind of edges solves"><text class="ptitle" x="140.0" y="16" text-anchor="middle">Random-walk data, steps-left rule</text><text class="tick" x="132" y="42" text-anchor="end">recorded only</text><text class="tick" x="148" y="42">predictor only</text><text class="rl" x="4" y="68">25 steps</text><text class="tick" x="276" y="68" text-anchor="end">both 72 · neither 42</text><g data-condition="0" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="random-walk data, steps-left rule, goal 25 steps away, 21 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="82.2" y="74" width="57.8" height="16" rx="2"/><text class="cnt" x="77.2" y="86" text-anchor="end">21</text></g><g data-condition="0" data-method="1" data-static-result data-series="m-vcem" aria-label="random-walk data, steps-left rule, goal 25 steps away, 15 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="74" width="41.2" height="16" rx="2"/><text class="cnt" x="186.2" y="86" text-anchor="start">15</text></g><text class="rl" x="4" y="114">50 steps</text><text class="tick" x="276" y="114" text-anchor="end">both 27 · neither 90</text><g data-condition="1" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="random-walk data, steps-left rule, goal 50 steps away, 20 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="85.0" y="120" width="55.0" height="16" rx="2"/><text class="cnt" x="80.0" y="132" text-anchor="end">20</text></g><g data-condition="1" data-method="1" data-static-result data-series="m-vcem" aria-label="random-walk data, steps-left rule, goal 50 steps away, 13 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="120" width="35.8" height="16" rx="2"/><text class="cnt" x="180.8" y="132" text-anchor="start">13</text></g><text class="rl" x="4" y="160">100 steps</text><text class="tick" x="276" y="160" text-anchor="end">both 2 · neither 136</text><g data-condition="2" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="random-walk data, steps-left rule, goal 100 steps away, 4 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="129.0" y="166" width="11.0" height="16" rx="2"/><text class="cnt" x="124.0" y="178" text-anchor="end">4</text></g><g data-condition="2" data-method="1" data-static-result data-series="m-vcem" aria-label="random-walk data, steps-left rule, goal 100 steps away, 8 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="166" width="22.0" height="16" rx="2"/><text class="cnt" x="167.0" y="178" text-anchor="start">8</text></g><text class="rl" x="4" y="206">other episode</text><text class="tick" x="276" y="206" text-anchor="end">both 2 · neither 143</text><g data-condition="3" data-method="0" data-static-result data-series="m-vcem-rec" aria-label="random-walk data, steps-left rule, goal from another episode, 4 of 150 pairs solved only with edges from the recorded data"><rect class="bar m-vcem-rec" x="129.0" y="212" width="11.0" height="16" rx="2"/><text class="cnt" x="124.0" y="224" text-anchor="end">4</text></g><g data-condition="3" data-method="1" data-static-result data-series="m-vcem" aria-label="random-walk data, steps-left rule, goal from another episode, 1 of 150 pairs solved only with edges from the predictor"><rect class="bar m-vcem" x="140.0" y="212" width="2.8" height="16" rx="2"/><text class="cnt" x="147.8" y="224" text-anchor="start">1</text></g><line class="zero" x1="140" x2="140" y1="68" y2="234"/><text class="axl" x="140" y="258" text-anchor="middle">pairs of a task and a seed, of 150</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="m-vcem-rec"><i class="sw m-vcem-rec"></i>Recorded edges only</span><span class="lg" data-series="m-vcem"><i class="sw m-vcem"></i>Predicted edges only</span></div>
 <figcaption>Each row is one condition with 150 pairs of a task and a seed. The rightward bar counts pairs that only the planner using the predictor's edges solves. The leftward bar counts pairs that only the planner using recorded edges solves. The small text gives the pairs that both solve and that neither solves. The first panel shows expert data under the steps-left rule. The second panel shows expert data under the discount rule, and the third panel shows random-walk data under the steps-left rule. Hover or tap a bar to see its share of the pairs.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#edges/fig-edges-paired" target="_blank" rel="noopener">Open the original figure ↗</a>
@@ -1449,6 +1630,7 @@ const resultReadout = (() => {
     tip.hidden = true;
     selected = null;
   };
+  document.addEventListener('kit-legend-select', clear);
   document.addEventListener('click', e => {
     if (!selected?.mark.contains(e.target)) clear();
   }, true);
@@ -1502,11 +1684,8 @@ const resultReadout = (() => {
   }
   function legendKeys(root) {
     const scope = root.closest('[data-legend-scope],figure,.ic-fig');
-    const keys = new Map();
-    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
-      for (const id of seriesOf(item)) keys.set(id, item);
-    }
-    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+    const keys = Array.from(scope?.querySelectorAll('.legend .lg, .lg[data-series]') || []);
+    return mark => keys.filter(item => seriesOf(item).some(id => seriesOf(mark).includes(id)));
   }
 
   function bind(root, tip, selector) {
@@ -1545,7 +1724,8 @@ const resultReadout = (() => {
       if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
     }
     function show(mark, pin = false) {
-      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      if (!mark || (!pin && (window.kitLegend?.active() || selected?.pinned || selected?.mark === mark))) return;
+      if (pin) window.kitLegend?.clear();
       clear();
       fill(mark);
       paint(mark);

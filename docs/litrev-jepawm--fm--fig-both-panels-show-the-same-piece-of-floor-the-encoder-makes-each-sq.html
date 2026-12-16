@@ -833,12 +833,191 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 .census .result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
   clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
 .census .is-pinned .result-value::after{visibility:visible}
-.census .row{cursor:pointer;touch-action:manipulation}
+.census [data-census-mark]{cursor:pointer;touch-action:manipulation}
+/* The gray segment can match its track. Trace it when selected without changing the bar size. */
+@media screen{
+  .census .kit-series-hit{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 65%,transparent)}
+  .census .fill2.kit-series-hit{opacity:1;background:color-mix(in srgb,var(--accent) 35%,var(--code))}
+  .census + .legend .is-selected{color:var(--fg)}
+}
 .census [data-census-mark]:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
 .census .lab.is-pinned,.census + .legend .is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 @media(max-width:560px){.census .census-readout{height:2.9em}}
 @media print{.census .census-readout{display:none}}
 </style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
+
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
 body{background:var(--card);font-size:17px}
@@ -873,18 +1052,18 @@ try{
 <div class="origin">JEPA planning · Figure</div>
 <h1>How an encoder changes distance</h1>
 <figure class="plan-distances" aria-labelledby="plan-distances" id="fig-both-panels-show-the-same-piece-of-floor-the-encoder-makes-each-sq" data-outline-title="How an encoder changes distance">
-<div class="distance-comparison"><div class="distance-key"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path class="distance-data" d="M3.5 5h.01M9 3.5h.01M12.5 8h.01M6.5 9h.01M3 12.5h.01M11 12.5h.01"/></svg>training positions</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path class="distance-mark distance-mark-a" d="M8 1.5l6.5 6.5-6.5 6.5-6.5-6.5z"/></svg>where plan A ends</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="distance-mark distance-mark-b" cx="8" cy="8" r="6"/></svg>where plan B ends</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="distance-win" cx="8" cy="8" r="6.5"/></svg>the endpoint closer to the goal</span></div><div class="distance-panel distance-world"><div class="distance-label">In the world</div><div class="distance-view"><svg viewBox="0 0 136.4 308" role="img" aria-labelledby="distance-world-title distance-world-desc">
+<div class="distance-comparison"><div class="distance-key"><span data-legend-key="training"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="distance-data" d="M3.5 5h.01M9 3.5h.01M12.5 8h.01M6.5 9h.01M3 12.5h.01M11 12.5h.01"/></svg>training positions</span><span data-legend-key="a"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="distance-mark distance-mark-a" d="M8 1.5l6.5 6.5-6.5 6.5-6.5-6.5z"/></svg>where plan A ends</span><span data-legend-key="b"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="distance-mark distance-mark-b" cx="8" cy="8" r="6"/></svg>where plan B ends</span><span data-legend-key="near"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="distance-win" cx="8" cy="8" r="6.5"/></svg>the endpoint closer to the goal</span></div><div class="distance-panel distance-world"><div class="distance-label">In the world</div><div class="distance-view"><svg viewBox="0 0 136.4 308" role="img" aria-labelledby="distance-world-title distance-world-desc">
           <title id="distance-world-title">In the world</title><desc id="distance-world-desc">Plan A ends two squares above the goal. Plan B ends one square to the right of the goal. B is closer.</desc>
           <rect class="distance-frame" x=".5" y=".5" width="135.4" height="307" rx="6"/>
-          <ellipse class="distance-spread" cx="68.2" cy="154" rx="44" ry="132"/>
+          <ellipse class="distance-spread" data-legend-mark="training" cx="68.2" cy="154" rx="44" ry="132"/>
           <path class="distance-grid" d="M24.2 0V308M68.2 0V308M112.2 0V308M0 286H136.4M0 242H136.4M0 198H136.4M0 154H136.4M0 110H136.4M0 66H136.4M0 22H136.4"/>
-          <path class="distance-data" d="M85.8 214.8h.01M56.1 137.3h.01M54.9 75.1h.01M84.2 164.4h.01M49.8 249.7h.01M60 171.9h.01M87.5 214.5h.01M48 169.8h.01M71.9 207h.01M78.4 88.2h.01M59.4 206.4h.01M91.4 203.6h.01M54.6 232.2h.01M77.9 208.9h.01M52.5 272.7h.01M82.9 92.2h.01M77.3 121.6h.01M73.4 112.1h.01M27.4 115.9h.01M57.8 195.8h.01M57.4 189.2h.01M66 174h.01M53.9 237.3h.01M52.1 234.6h.01M71.4 197.7h.01M81.8 172h.01M63.9 136.3h.01M52.7 178.5h.01M71 277.2h.01M51.7 34.8h.01M66.5 168.8h.01M42.2 205.5h.01M44.6 111.4h.01M62.3 144.7h.01M57.8 268.1h.01M87.5 110.7h.01M53.7 78.1h.01M82.9 231.3h.01M72.5 103.7h.01M95.3 240h.01M85.9 207h.01M76 172.8h.01M42.8 251.2h.01M43.5 63.1h.01M79.5 52.9h.01M63.8 71.4h.01M56.4 67.7h.01M53.8 93.6h.01M33.4 177.7h.01M45.9 169.9h.01M57.2 78.1h.01M87.5 187.2h.01M75.1 251.5h.01M65.5 175.7h.01M82.4 85h.01M45.9 118.1h.01M76.7 97h.01M54.5 126.9h.01M72.4 122.9h.01M86.2 208.5h.01M82.4 99h.01M42.8 170.2h.01M69 52.6h.01M56.9 244.2h.01M54.6 159.4h.01M48.1 194.5h.01M64.4 160.2h.01M71.9 151.4h.01M45.9 92h.01M71 243.8h.01M50.3 163.7h.01M52.9 114.1h.01M73.1 157h.01M38.7 145.4h.01M49.2 212.4h.01M44.2 127.1h.01M49.5 161.2h.01M85.6 199.6h.01M79 121.8h.01M98.4 123h.01M64.1 156.4h.01M92.5 78.2h.01M64.2 170.7h.01M98.2 126.5h.01M70.2 194.4h.01M29.8 186h.01M28.7 130.2h.01M98.4 174.7h.01M55.6 97.9h.01M64 148.3h.01M56.5 202.1h.01M83.3 244.2h.01M84.4 167.6h.01M53.3 128.4h.01M46.4 119h.01M57.1 265.7h.01M72.7 140h.01M83.5 192.1h.01M39.9 97h.01M74.9 77h.01M63.4 268.9h.01M74.8 165.5h.01M70.3 218.8h.01M58.2 55.7h.01M64.3 179h.01M53.7 168.2h.01M60.3 90h.01M94.9 237.5h.01M71.1 72.2h.01M43.2 205.8h.01M55 143.1h.01M56.8 197.6h.01M67.5 209.5h.01M45.6 223.8h.01M84.1 188.2h.01M74.9 55h.01M104.9 93.5h.01M99.1 195h.01M58.2 84.7h.01M67.2 173.1h.01"/>
-          <path class="distance-line distance-a" d="M68.2 154V66"/>
-          <path class="distance-line distance-b" d="M68.2 154H112.2"/>
-          <circle class="distance-win" cx="112.2" cy="154" r="13"/>
+          <path class="distance-data" data-legend-mark="training" d="M85.8 214.8h.01M56.1 137.3h.01M54.9 75.1h.01M84.2 164.4h.01M49.8 249.7h.01M60 171.9h.01M87.5 214.5h.01M48 169.8h.01M71.9 207h.01M78.4 88.2h.01M59.4 206.4h.01M91.4 203.6h.01M54.6 232.2h.01M77.9 208.9h.01M52.5 272.7h.01M82.9 92.2h.01M77.3 121.6h.01M73.4 112.1h.01M27.4 115.9h.01M57.8 195.8h.01M57.4 189.2h.01M66 174h.01M53.9 237.3h.01M52.1 234.6h.01M71.4 197.7h.01M81.8 172h.01M63.9 136.3h.01M52.7 178.5h.01M71 277.2h.01M51.7 34.8h.01M66.5 168.8h.01M42.2 205.5h.01M44.6 111.4h.01M62.3 144.7h.01M57.8 268.1h.01M87.5 110.7h.01M53.7 78.1h.01M82.9 231.3h.01M72.5 103.7h.01M95.3 240h.01M85.9 207h.01M76 172.8h.01M42.8 251.2h.01M43.5 63.1h.01M79.5 52.9h.01M63.8 71.4h.01M56.4 67.7h.01M53.8 93.6h.01M33.4 177.7h.01M45.9 169.9h.01M57.2 78.1h.01M87.5 187.2h.01M75.1 251.5h.01M65.5 175.7h.01M82.4 85h.01M45.9 118.1h.01M76.7 97h.01M54.5 126.9h.01M72.4 122.9h.01M86.2 208.5h.01M82.4 99h.01M42.8 170.2h.01M69 52.6h.01M56.9 244.2h.01M54.6 159.4h.01M48.1 194.5h.01M64.4 160.2h.01M71.9 151.4h.01M45.9 92h.01M71 243.8h.01M50.3 163.7h.01M52.9 114.1h.01M73.1 157h.01M38.7 145.4h.01M49.2 212.4h.01M44.2 127.1h.01M49.5 161.2h.01M85.6 199.6h.01M79 121.8h.01M98.4 123h.01M64.1 156.4h.01M92.5 78.2h.01M64.2 170.7h.01M98.2 126.5h.01M70.2 194.4h.01M29.8 186h.01M28.7 130.2h.01M98.4 174.7h.01M55.6 97.9h.01M64 148.3h.01M56.5 202.1h.01M83.3 244.2h.01M84.4 167.6h.01M53.3 128.4h.01M46.4 119h.01M57.1 265.7h.01M72.7 140h.01M83.5 192.1h.01M39.9 97h.01M74.9 77h.01M63.4 268.9h.01M74.8 165.5h.01M70.3 218.8h.01M58.2 55.7h.01M64.3 179h.01M53.7 168.2h.01M60.3 90h.01M94.9 237.5h.01M71.1 72.2h.01M43.2 205.8h.01M55 143.1h.01M56.8 197.6h.01M67.5 209.5h.01M45.6 223.8h.01M84.1 188.2h.01M74.9 55h.01M104.9 93.5h.01M99.1 195h.01M58.2 84.7h.01M67.2 173.1h.01"/>
+          <path class="distance-line distance-a" data-legend-mark="a" d="M68.2 154V66"/>
+          <path class="distance-line distance-b" data-legend-mark="b" d="M68.2 154H112.2"/>
+          <circle class="distance-win" data-legend-mark="near" cx="112.2" cy="154" r="13"/>
           <circle class="distance-goal" cx="68.2" cy="154" r="6.5"/><circle class="distance-goal-dot" cx="68.2" cy="154" r="2.2"/>
-          <path class="distance-mark distance-mark-a" d="M68.2 58.5l7.5 7.5-7.5 7.5-7.5-7.5z"/>
-          <circle class="distance-mark distance-mark-b" cx="112.2" cy="154" r="6.5"/>
+          <path class="distance-mark distance-mark-a" data-legend-mark="a" d="M68.2 58.5l7.5 7.5-7.5 7.5-7.5-7.5z"/>
+          <circle class="distance-mark distance-mark-b" data-legend-mark="b" cx="112.2" cy="154" r="6.5"/>
           <g class="distance-text">
             <text x="87.2" y="71.5">A</text>
             <text x="112.2" y="134" text-anchor="middle">B</text>
@@ -895,15 +1074,15 @@ try{
         </svg></div><div class="distance-result"><b>B is closer to the goal.</b> B is 1 square away and A is 2 squares away.</div></div><div class="distance-step" role="img" aria-label="The encoder stretches the horizontal direction threefold"><span>encoder</span><svg class="distance-right" viewBox="0 0 64 12" aria-hidden="true"><path d="M1 6H61M54.5 1.5 61.5 6l-7 4.5"/></svg><svg class="distance-down" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 1V28M1.5 21.5 6 28.5l4.5-7"/></svg><span>horizontal ×3</span></div><div class="distance-panel distance-latent"><div class="distance-label">In the encoder’s latent space</div><div class="distance-view"><svg viewBox="0 0 409.2 308" role="img" aria-labelledby="distance-latent-title distance-latent-desc">
           <title id="distance-latent-title">In the encoder’s latent space</title><desc id="distance-latent-desc">The horizontal direction is three times as long. A is 2 latent units from the goal and B is 3. A is closer.</desc>
           <rect class="distance-frame" x=".5" y=".5" width="408.2" height="307" rx="6"/>
-          <ellipse class="distance-spread" cx="204.6" cy="154" rx="132" ry="132"/>
+          <ellipse class="distance-spread" data-legend-mark="training" cx="204.6" cy="154" rx="132" ry="132"/>
           <path class="distance-grid" d="M72.6 0V308M204.6 0V308M336.6 0V308M0 286H409.2M0 242H409.2M0 198H409.2M0 154H409.2M0 110H409.2M0 66H409.2M0 22H409.2"/>
-          <path class="distance-data" d="M257.3 214.8h.01M168.3 137.3h.01M164.7 75.1h.01M252.5 164.4h.01M149.5 249.7h.01M180.1 171.9h.01M262.5 214.5h.01M144.1 169.8h.01M215.7 207h.01M235.3 88.2h.01M178.1 206.4h.01M274.1 203.6h.01M163.9 232.2h.01M233.6 208.9h.01M157.6 272.7h.01M248.7 92.2h.01M232 121.6h.01M220.1 112.1h.01M82.3 115.9h.01M173.3 195.8h.01M172.1 189.2h.01M198 174h.01M161.6 237.3h.01M156.2 234.6h.01M214.1 197.7h.01M245.5 172h.01M191.8 136.3h.01M158 178.5h.01M212.9 277.2h.01M155.1 34.8h.01M199.6 168.8h.01M126.6 205.5h.01M133.8 111.4h.01M186.9 144.7h.01M173.5 268.1h.01M262.6 110.7h.01M161.1 78.1h.01M248.8 231.3h.01M217.4 103.7h.01M286 240h.01M257.8 207h.01M228 172.8h.01M128.4 251.2h.01M130.5 63.1h.01M238.5 52.9h.01M191.3 71.4h.01M169.3 67.7h.01M161.3 93.6h.01M100.3 177.7h.01M137.8 169.9h.01M171.5 78.1h.01M262.4 187.2h.01M225.4 251.5h.01M196.4 175.7h.01M247.2 85h.01M137.6 118.1h.01M230.1 97h.01M163.5 126.9h.01M217.2 122.9h.01M258.6 208.5h.01M247.3 99h.01M128.5 170.2h.01M206.9 52.6h.01M170.7 244.2h.01M163.7 159.4h.01M144.3 194.5h.01M193.1 160.2h.01M215.8 151.4h.01M137.7 92h.01M213.1 243.8h.01M151 163.7h.01M158.7 114.1h.01M219.2 157h.01M116.2 145.4h.01M147.7 212.4h.01M132.6 127.1h.01M148.5 161.2h.01M256.8 199.6h.01M237 121.8h.01M295.1 123h.01M192.4 156.4h.01M277.4 78.2h.01M192.5 170.7h.01M294.7 126.5h.01M210.6 194.4h.01M89.3 186h.01M86.1 130.2h.01M295.2 174.7h.01M166.7 97.9h.01M192.1 148.3h.01M169.5 202.1h.01M249.9 244.2h.01M253.3 167.6h.01M159.8 128.4h.01M139.3 119h.01M171.4 265.7h.01M218.2 140h.01M250.6 192.1h.01M119.6 97h.01M224.8 77h.01M190.1 268.9h.01M224.4 165.5h.01M210.9 218.8h.01M174.6 55.7h.01M193 179h.01M161.1 168.2h.01M181 90h.01M284.7 237.5h.01M213.2 72.2h.01M129.6 205.8h.01M165.1 143.1h.01M170.5 197.6h.01M202.4 209.5h.01M136.8 223.8h.01M252.3 188.2h.01M224.6 55h.01M314.6 93.5h.01M297.3 195h.01M174.5 84.7h.01M201.6 173.1h.01"/>
-          <path class="distance-line distance-a" d="M204.6 154V66"/>
-          <path class="distance-line distance-b" d="M204.6 154H336.6"/>
-          <circle class="distance-win" cx="204.6" cy="66" r="13"/>
+          <path class="distance-data" data-legend-mark="training" d="M257.3 214.8h.01M168.3 137.3h.01M164.7 75.1h.01M252.5 164.4h.01M149.5 249.7h.01M180.1 171.9h.01M262.5 214.5h.01M144.1 169.8h.01M215.7 207h.01M235.3 88.2h.01M178.1 206.4h.01M274.1 203.6h.01M163.9 232.2h.01M233.6 208.9h.01M157.6 272.7h.01M248.7 92.2h.01M232 121.6h.01M220.1 112.1h.01M82.3 115.9h.01M173.3 195.8h.01M172.1 189.2h.01M198 174h.01M161.6 237.3h.01M156.2 234.6h.01M214.1 197.7h.01M245.5 172h.01M191.8 136.3h.01M158 178.5h.01M212.9 277.2h.01M155.1 34.8h.01M199.6 168.8h.01M126.6 205.5h.01M133.8 111.4h.01M186.9 144.7h.01M173.5 268.1h.01M262.6 110.7h.01M161.1 78.1h.01M248.8 231.3h.01M217.4 103.7h.01M286 240h.01M257.8 207h.01M228 172.8h.01M128.4 251.2h.01M130.5 63.1h.01M238.5 52.9h.01M191.3 71.4h.01M169.3 67.7h.01M161.3 93.6h.01M100.3 177.7h.01M137.8 169.9h.01M171.5 78.1h.01M262.4 187.2h.01M225.4 251.5h.01M196.4 175.7h.01M247.2 85h.01M137.6 118.1h.01M230.1 97h.01M163.5 126.9h.01M217.2 122.9h.01M258.6 208.5h.01M247.3 99h.01M128.5 170.2h.01M206.9 52.6h.01M170.7 244.2h.01M163.7 159.4h.01M144.3 194.5h.01M193.1 160.2h.01M215.8 151.4h.01M137.7 92h.01M213.1 243.8h.01M151 163.7h.01M158.7 114.1h.01M219.2 157h.01M116.2 145.4h.01M147.7 212.4h.01M132.6 127.1h.01M148.5 161.2h.01M256.8 199.6h.01M237 121.8h.01M295.1 123h.01M192.4 156.4h.01M277.4 78.2h.01M192.5 170.7h.01M294.7 126.5h.01M210.6 194.4h.01M89.3 186h.01M86.1 130.2h.01M295.2 174.7h.01M166.7 97.9h.01M192.1 148.3h.01M169.5 202.1h.01M249.9 244.2h.01M253.3 167.6h.01M159.8 128.4h.01M139.3 119h.01M171.4 265.7h.01M218.2 140h.01M250.6 192.1h.01M119.6 97h.01M224.8 77h.01M190.1 268.9h.01M224.4 165.5h.01M210.9 218.8h.01M174.6 55.7h.01M193 179h.01M161.1 168.2h.01M181 90h.01M284.7 237.5h.01M213.2 72.2h.01M129.6 205.8h.01M165.1 143.1h.01M170.5 197.6h.01M202.4 209.5h.01M136.8 223.8h.01M252.3 188.2h.01M224.6 55h.01M314.6 93.5h.01M297.3 195h.01M174.5 84.7h.01M201.6 173.1h.01"/>
+          <path class="distance-line distance-a" data-legend-mark="a" d="M204.6 154V66"/>
+          <path class="distance-line distance-b" data-legend-mark="b" d="M204.6 154H336.6"/>
+          <circle class="distance-win" data-legend-mark="near" cx="204.6" cy="66" r="13"/>
           <circle class="distance-goal" cx="204.6" cy="154" r="6.5"/><circle class="distance-goal-dot" cx="204.6" cy="154" r="2.2"/>
-          <path class="distance-mark distance-mark-a" d="M204.6 58.5l7.5 7.5-7.5 7.5-7.5-7.5z"/>
-          <circle class="distance-mark distance-mark-b" cx="336.6" cy="154" r="6.5"/>
+          <path class="distance-mark distance-mark-a" data-legend-mark="a" d="M204.6 58.5l7.5 7.5-7.5 7.5-7.5-7.5z"/>
+          <circle class="distance-mark distance-mark-b" data-legend-mark="b" cx="336.6" cy="154" r="6.5"/>
           <g class="distance-text">
             <text x="223.6" y="71.5">A</text>
             <text x="336.6" y="134" text-anchor="middle">B</text>

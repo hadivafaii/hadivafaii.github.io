@@ -708,12 +708,12 @@ i.sw.m-vcem-plain{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 svg.cost .cloud{fill:var(--c)}
 svg.cost .own{stroke:var(--fg);stroke-width:.5}
 svg.cost .ax{stroke:var(--border);stroke-width:1}
-svg.cost .band{fill:var(--c);opacity:.22}
+svg.cost .band{fill:var(--c);fill-opacity:.22}
 svg.cost .med{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 svg.cost .hit{fill:transparent}
 svg.cost .hit:hover{fill:var(--c)}
 svg.cost .guide{stroke:var(--border);stroke-width:1;stroke-dasharray:2 3}
-svg.cost .nr{fill:var(--c);opacity:.1}
+svg.cost .nr{fill:var(--c);fill-opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
@@ -740,6 +740,12 @@ svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend svg.k{width:22px;height:11px;vertical-align:-1px}
 .legend svg.k[viewBox="0 0 12 12"]{width:11px}
 .legend i.sw.grey-sw{background:#969aa2}
+.maprow .map-unreachable{fill:none;pointer-events:none;shape-rendering:crispEdges}
+@media screen{
+  .maprow .map-unreachable.kit-series-hit{fill:#969aa2;filter:none}
+  .maprow image.kit-series-hit ~ .map-unreachable.kit-series-muted{fill:var(--bg);opacity:.82!important}
+  .maprow .mn.kit-series-hit{stroke:var(--fg)}
+}
 
 /* ---- the two training sets (common/fig_data.py): one colour per dataset, in light and in dark mode ---- */
 :root{--d-expert:#0c8fa7;--d-random:#964d09}
@@ -1089,6 +1095,8 @@ svg.pl-toy{max-width:360px}
   svg.pl-toy{max-width:340px}
 }
 
+.pl-lab .lg{display:inline-flex;align-items:baseline;gap:8px}
+
 /* Let the chart switch task groups when the labels would touch. */
 .panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
 .panels.kinds.wide{grid-template-columns:minmax(0,880px)}
@@ -1395,6 +1403,179 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
 </style><style>:root{--doc-summary:#000000;--doc-methods:#5f6670;--doc-graph:#2a5fcb;--doc-far:#7a3db8;--doc-edges:#0b8567;--doc-arrive:#c2342c;--doc-limits:#8a6d00;--doc-pro:#b0307a;--doc-walled:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-arrive);--doc-solid:#c2342c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-graph:#8fb2ff;--doc-far:#c7a2f2;--doc-edges:#5fd6b0;--doc-arrive:#ff8f86;--doc-limits:#e6c84f;--doc-pro:#f08fc4;--doc-walled:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-graph:#8fb2ff;--doc-far:#c7a2f2;--doc-edges:#5fd6b0;--doc-arrive:#ff8f86;--doc-limits:#e6c84f;--doc-pro:#f08fc4;--doc-walled:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="summary"]{--c:var(--doc-summary)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="graph"]{--c:var(--doc-graph)}[data-doc="far"]{--c:var(--doc-far)}[data-doc="edges"]{--c:var(--doc-edges)}[data-doc="arrive"]{--c:var(--doc-arrive)}[data-doc="limits"]{--c:var(--doc-limits)}[data-doc="pro"]{--c:var(--doc-pro)}[data-doc="walled"]{--c:var(--doc-walled)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
+
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
 body{background:var(--card);font-size:17px}
@@ -1429,7 +1610,7 @@ try{
 <div class="origin">LeWM · When to arrive · Figure</div>
 <h1>The switch and the value in the tasks that the rerun lost and in the tasks that both…</h1>
 <figure id="fig-lost">
-<div class="panels narrow"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 388 282" role="group" aria-label="bar chart" data-pitch="24" data-limit="500"><line class="grid" x1="46" x2="382" y1="226.0" y2="226.0"/><text class="tick" x="40" y="230.0" text-anchor="end">0</text><line class="grid" x1="46" x2="382" y1="175.5" y2="175.5"/><text class="tick" x="40" y="179.5" text-anchor="end">25</text><line class="grid" x1="46" x2="382" y1="125.0" y2="125.0"/><text class="tick" x="40" y="129.0" text-anchor="end">50</text><line class="grid" x1="46" x2="382" y1="74.5" y2="74.5"/><text class="tick" x="40" y="78.5" text-anchor="end">75</text><line class="grid" x1="46" x2="382" y1="24.0" y2="24.0"/><text class="tick" x="40" y="28.0" text-anchor="end">100</text><text class="axl" transform="translate(15,125) rotate(-90)" text-anchor="middle">%</text><g class="result-set" data-label="switch on, median share of replans" transform="translate(102.0,0)"><g data-condition="0" data-method="0" data-rate="27.00" data-detail="27% median across 28 tasks" data-series="m-x-lost" role="button" tabindex="0" aria-label="the 28 tasks that the rerun lost, share of replans with the switch on, 27%. 27% median across 28 tasks" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="151.5" width="24" height="74.5"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V174.46 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="171.5" y2="171.5"/><text class="bv" x="0" y="166.5" text-anchor="middle">27</text></g><g data-condition="0" data-method="1" data-rate="73.00" data-detail="73% median across 107 tasks" data-series="m-x-both" role="button" tabindex="-1" aria-label="the 107 tasks that both planners solve, share of replans with the switch on, 73%. 73% median across 107 tasks" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="58.5" width="24" height="167.5"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V81.54 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="78.5" y2="78.5"/><text class="bv" x="0" y="73.5" text-anchor="middle">73</text></g><text class="tick" x="0" y="242" text-anchor="middle">switch on,</text><text class="tick" x="0" y="258" text-anchor="middle">median share</text><text class="tick" x="0" y="274" text-anchor="middle">of replans</text></g><g class="result-set" data-label="switch turned off again, share of tasks" transform="translate(214.0,0)"><g data-condition="1" data-method="0" data-rate="64.29" data-detail="18 of 28 tasks" data-series="m-x-lost" role="button" tabindex="-1" aria-label="the 28 tasks that the rerun lost, the switch turned off again after it first fired, 64%. 18 of 28 tasks" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="76.1" width="24" height="149.9"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V99.14 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="96.1" y2="96.1"/><text class="bv" x="0" y="91.1" text-anchor="middle">64</text></g><g data-condition="1" data-method="1" data-rate="43.93" data-detail="47 of 107 tasks" data-series="m-x-both" role="button" tabindex="-1" aria-label="the 107 tasks that both planners solve, the switch turned off again after it first fired, 44%. 47 of 107 tasks" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="117.3" width="24" height="108.7"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V140.27 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="137.3" y2="137.3"/><text class="bv" x="0" y="132.3" text-anchor="middle">44</text></g><text class="tick" x="0" y="242" text-anchor="middle">switch turned</text><text class="tick" x="0" y="258" text-anchor="middle">off again,</text><text class="tick" x="0" y="274" text-anchor="middle">share of tasks</text></g><g class="result-set" data-label="value fell, share of tasks" transform="translate(326.0,0)"><g data-condition="2" data-method="0" data-rate="64.00" data-detail="16 of 25 tasks" data-series="m-x-lost" role="button" tabindex="-1" aria-label="the 28 tasks that the rerun lost, the value of the current node fell between the first and the last replan that used the value&#x27;s cost, 64%. 16 of 25 tasks" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="76.7" width="24" height="149.3"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V99.72 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="96.7" y2="96.7"/><text class="bv" x="0" y="91.7" text-anchor="middle">64</text></g><g data-condition="2" data-method="1" data-rate="20.43" data-detail="19 of 93 tasks" data-series="m-x-both" role="button" tabindex="-1" aria-label="the 107 tasks that both planners solve, the value of the current node fell between the first and the last replan that used the value&#x27;s cost, 20%. 19 of 93 tasks" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="164.7" width="24" height="61.3"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V187.73 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="184.7" y2="184.7"/><text class="bv" x="0" y="179.7" text-anchor="middle">20</text></g><text class="tick" x="0" y="242" text-anchor="middle">value fell,</text><text class="tick" x="0" y="258" text-anchor="middle">share of tasks</text></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="m-x-lost"><i class="sw m-x-lost"></i>Rerun lost (28 tasks)</span><span class="lg" data-series="m-x-both"><i class="sw m-x-both"></i>Both solved (107 tasks)</span></div>
+<div class="panels narrow"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 388 282" role="group" aria-label="bar chart" data-pitch="24" data-limit="500"><line class="grid" x1="46" x2="382" y1="226.0" y2="226.0"/><text class="tick" x="40" y="230.0" text-anchor="end">0</text><line class="grid" x1="46" x2="382" y1="175.5" y2="175.5"/><text class="tick" x="40" y="179.5" text-anchor="end">25</text><line class="grid" x1="46" x2="382" y1="125.0" y2="125.0"/><text class="tick" x="40" y="129.0" text-anchor="end">50</text><line class="grid" x1="46" x2="382" y1="74.5" y2="74.5"/><text class="tick" x="40" y="78.5" text-anchor="end">75</text><line class="grid" x1="46" x2="382" y1="24.0" y2="24.0"/><text class="tick" x="40" y="28.0" text-anchor="end">100</text><text class="axl" transform="translate(15,125) rotate(-90)" text-anchor="middle">%</text><g class="result-set" data-label="switch on, median share of replans" transform="translate(102.0,0)"><g data-condition="0" data-method="0" data-rate="27.00" data-static-result data-series="m-x-lost" aria-label="the 28 tasks that the rerun lost, share of replans with the switch on, 27%" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="151.5" width="24" height="74.5"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V174.46 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="171.5" y2="171.5"/><text class="bv" x="0" y="166.5" text-anchor="middle">27</text></g><g data-condition="0" data-method="1" data-rate="73.00" data-static-result data-series="m-x-both" aria-label="the 107 tasks that both planners solve, share of replans with the switch on, 73%" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="58.5" width="24" height="167.5"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V81.54 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="78.5" y2="78.5"/><text class="bv" x="0" y="73.5" text-anchor="middle">73</text></g><text class="tick" x="0" y="242" text-anchor="middle">switch on,</text><text class="tick" x="0" y="258" text-anchor="middle">median share</text><text class="tick" x="0" y="274" text-anchor="middle">of replans</text></g><g class="result-set" data-label="switch turned off again, share of tasks" transform="translate(214.0,0)"><g data-condition="1" data-method="0" data-rate="64.29" data-detail="18 of 28 tasks" data-series="m-x-lost" role="button" tabindex="-1" aria-label="the 28 tasks that the rerun lost, the switch turned off again after it first fired, 64%. 18 of 28 tasks" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="76.1" width="24" height="149.9"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V99.14 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="96.1" y2="96.1"/><text class="bv" x="0" y="91.1" text-anchor="middle">64</text></g><g data-condition="1" data-method="1" data-rate="43.93" data-detail="47 of 107 tasks" data-series="m-x-both" role="button" tabindex="-1" aria-label="the 107 tasks that both planners solve, the switch turned off again after it first fired, 44%. 47 of 107 tasks" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="117.3" width="24" height="108.7"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V140.27 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="137.3" y2="137.3"/><text class="bv" x="0" y="132.3" text-anchor="middle">44</text></g><text class="tick" x="0" y="242" text-anchor="middle">switch turned</text><text class="tick" x="0" y="258" text-anchor="middle">off again,</text><text class="tick" x="0" y="274" text-anchor="middle">share of tasks</text></g><g class="result-set" data-label="value fell, share of tasks" transform="translate(326.0,0)"><g data-condition="2" data-method="0" data-rate="64.00" data-detail="16 of 25 tasks" data-series="m-x-lost" role="button" tabindex="-1" aria-label="the 28 tasks that the rerun lost, the value of the current node fell between the first and the last replan that used the value&#x27;s cost, 64%. 16 of 25 tasks" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="76.7" width="24" height="149.3"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V99.72 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="96.7" y2="96.7"/><text class="bv" x="0" y="91.7" text-anchor="middle">64</text></g><g data-condition="2" data-method="1" data-rate="20.43" data-detail="19 of 93 tasks" data-series="m-x-both" role="button" tabindex="-1" aria-label="the 107 tasks that both planners solve, the value of the current node fell between the first and the last replan that used the value&#x27;s cost, 20%. 19 of 93 tasks" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="164.7" width="24" height="61.3"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V187.73 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="184.7" y2="184.7"/><text class="bv" x="0" y="179.7" text-anchor="middle">20</text></g><text class="tick" x="0" y="242" text-anchor="middle">value fell,</text><text class="tick" x="0" y="258" text-anchor="middle">share of tasks</text></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="m-x-lost"><i class="sw m-x-lost"></i>Rerun lost (28 tasks)</span><span class="lg" data-series="m-x-both"><i class="sw m-x-both"></i>Both solved (107 tasks)</span></div>
 <figcaption><b class="fn">Figure 5. The switch and the value in the tasks that the rerun lost and in the tasks that both planners solve, goals 50 steps away.</b> The first pair of bars gives the median share of replans at which the switch is on. The second pair gives the share of tasks in which the switch turned off again after it first fired. The third pair gives the share of tasks in which the value of the current node was lower at the last replan that used the value's cost than at the first, among the tasks that the report compared. The numbers come from the stage's written report.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#arrive/fig-lost" target="_blank" rel="noopener">Open the original figure ↗</a>
@@ -1449,6 +1630,7 @@ const resultReadout = (() => {
     tip.hidden = true;
     selected = null;
   };
+  document.addEventListener('kit-legend-select', clear);
   document.addEventListener('click', e => {
     if (!selected?.mark.contains(e.target)) clear();
   }, true);
@@ -1502,11 +1684,8 @@ const resultReadout = (() => {
   }
   function legendKeys(root) {
     const scope = root.closest('[data-legend-scope],figure,.ic-fig');
-    const keys = new Map();
-    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
-      for (const id of seriesOf(item)) keys.set(id, item);
-    }
-    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+    const keys = Array.from(scope?.querySelectorAll('.legend .lg, .lg[data-series]') || []);
+    return mark => keys.filter(item => seriesOf(item).some(id => seriesOf(mark).includes(id)));
   }
 
   function bind(root, tip, selector) {
@@ -1545,7 +1724,8 @@ const resultReadout = (() => {
       if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
     }
     function show(mark, pin = false) {
-      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      if (!mark || (!pin && (window.kitLegend?.active() || selected?.pinned || selected?.mark === mark))) return;
+      if (pin) window.kitLegend?.clear();
       clear();
       fill(mark);
       paint(mark);

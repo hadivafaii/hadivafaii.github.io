@@ -914,7 +914,7 @@ a.nextpage .nd{display:block;color:var(--muted)}
   background:repeating-linear-gradient(120deg,var(--miss) 0 4px,var(--hatch) 4px 5px)
 }
 .tg-strip>span:last-child,.tg-legend span:last-child i{background:var(--none)}
-.tg-strip .edge b{position:absolute}
+.tg-strip .edge b{position:absolute;white-space:nowrap}
 .tg-strip .edge:first-child b{right:calc(100% + 6px);color:var(--goal)}
 .tg-strip .edge:last-child b{left:calc(100% + 6px);color:var(--muted)}
 @container (max-width:680px){
@@ -960,16 +960,15 @@ a.nextpage .nd{display:block;color:var(--muted)}
 .excerpt .table-readout .result-line{background:var(--card)}
 [data-fact]{cursor:pointer;touch-action:manipulation}
 [data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].current{text-decoration:underline;text-underline-offset:2px}
+[data-fact].current{outline:2px solid var(--fg);outline-offset:1px}
 
 [data-compare] .current :is(.dot,.bar1,.bar2,.hm){stroke:var(--fg);stroke-width:1.6}
 [data-compare] .current .dot2{stroke-width:3}
 .result-swatch{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 18%,transparent)}
 .tg-strip .current{box-shadow:inset 0 0 0 2px var(--fg)}
 .tg-strip .current.edge b{outline:1px solid var(--fg);outline-offset:1px}
-[data-compare]:has(.tg-strip .current[data-series=miss]) .result-swatch{
-  background-image:repeating-linear-gradient(120deg,transparent 0 4px,color-mix(in srgb,var(--doc) 48%,var(--card)) 4px 5px)}
 .key.legend .lg{display:inline-flex;align-items:center}
+.ramp.legend .scale{display:inline-flex;align-items:center;flex-wrap:wrap;gap:inherit}
 .key.paths i{height:2px;border-radius:0;width:20px}
 .key.histogram i{height:10px;width:14px;border-radius:2px}
 .key.lines i{width:20px;height:10px;border:0;border-radius:0;
@@ -977,10 +976,11 @@ a.nextpage .nd{display:block;color:var(--muted)}
              linear-gradient(var(--stem),var(--stem)) center / 100% 2px no-repeat}
 .key.lines .k1{--line:var(--accent);--inside:var(--accent);--stem:var(--accent)}
 .key.lines .k2{--line:var(--muted);--inside:var(--card);--stem:var(--faint)}
-.path.current{opacity:1;stroke-width:4}
-.cue-bar.current{outline:2px solid var(--accent);outline-offset:2px}
-.cue-bar{position:relative}
-.cue-bar::after{content:"";position:absolute;inset:-6px 0}
+/* Keep individual paths translucent even while the series is selected. */
+@media screen{
+  .path.kit-series-hit{opacity:.7}
+  .path.kit-series-muted{opacity:.035!important}
+}
 .tg-strip .edge{outline:none}
 .tg-strip .edge:focus-visible b{outline:2px solid var(--fg);outline-offset:1px}
 .tg-outcomes{margin-top:0}
@@ -999,6 +999,179 @@ a.nextpage .nd{display:block;color:var(--muted)}
 .runs .svgbox > [data-compare]{align-self:end}
 
 </style><style>:root{--doc-intro:#2a5fcb;--doc-dataset:#08765c;--doc-methods:#a34c06;--doc-results:#7141ba;--doc-glossary:#5b5767;--doc:var(--doc-results);--doc-solid:#7141ba}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-intro:#8fb2ff;--doc-dataset:#5fd6b0;--doc-methods:#ffb36c;--doc-results:#c5a2ff;--doc-glossary:#c8c6d0;}}:root[data-theme="dark"]{--doc-intro:#8fb2ff;--doc-dataset:#5fd6b0;--doc-methods:#ffb36c;--doc-results:#c5a2ff;--doc-glossary:#c8c6d0;}[data-doc="intro"]{--c:var(--doc-intro)}[data-doc="dataset"]{--c:var(--doc-dataset)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="results"]{--c:var(--doc-results)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
+
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
 body{background:var(--card);font-size:17px}
@@ -1033,7 +1206,7 @@ try{
 <div class="origin">T-Gate introduction · Figure</div>
 <h1>Where the attempts ended</h1>
 <div class="exhibit" id="figure-outcomes" data-legend-scope>
-<div data-compare data-gloss-ignore><div class="result-plot"><div class="tg-outcomes"><div class="tg-legend"><strong>200 tasks per run</strong><div class="legend"><span class="lg" data-series="goal"><i></i>Reached the goal</span><span class="lg" data-series="miss"><i></i>Crossed but missed the goal</span><span class="lg" data-series="none"><i></i>Never crossed</span></div></div><div class="tg-run"><span class="tg-name">Video planner</span><div class="tg-strip"><span role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="0" aria-label="Video planner, 128 of 200, 64.0% solved, 95% CI 57.1–70.3%" data-detail="64.0% solved" data-ci="95% CI 57.1–70.3%" style="width:64.000000%"><b>128</b></span><span role="button" data-series="miss" data-swatch="var(--miss)" data-condition="1" data-method="0" aria-label="Video planner, 61 of 200, 30.5% crossed but missed" data-detail="30.5% crossed but missed" data-ci="" style="width:30.500000%"><b>61</b></span><span class="edge" role="button" data-series="none" data-swatch="var(--none)" data-condition="2" data-method="0" aria-label="Video planner, 11 of 200, 5.5% never crossed" data-detail="5.5% never crossed" data-ci="" style="width:5.500000%"><b>11</b></span></div></div><div class="tg-run"><span class="tg-name">Diffusion Policy</span><div class="tg-strip"><span role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="1" aria-label="Diffusion Policy, 80 of 200, 40.0% solved, 95% CI 33.5–46.9%" data-detail="40.0% solved" data-ci="95% CI 33.5–46.9%" style="width:40.000000%"><b>80</b></span><span role="button" data-series="miss" data-swatch="var(--miss)" data-condition="1" data-method="1" aria-label="Diffusion Policy, 120 of 200, 60.0% crossed but missed" data-detail="60.0% crossed but missed" data-ci="" style="width:60.000000%"><b>120</b></span><span class="edge" role="button" data-series="none" data-swatch="var(--none)" data-condition="2" data-method="1" aria-label="Diffusion Policy, 0 of 200, 0.0% never crossed" data-detail="0.0% never crossed" data-ci="" style="width:0.000000%"><b>0</b></span></div></div><div class="tg-run"><span class="tg-name">Diffusion world model</span><div class="tg-strip"><span class="edge" role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="2" aria-label="Diffusion world model, 2 of 200, 1.0% solved, 95% CI 0.3–3.6%" data-detail="1.0% solved" data-ci="95% CI 0.3–3.6%" style="width:1.000000%"><b>2</b></span><span role="button" data-series="miss" data-swatch="var(--miss)" data-condition="1" data-method="2" aria-label="Diffusion world model, 39 of 200, 19.5% crossed but missed" data-detail="19.5% crossed but missed" data-ci="" style="width:19.500000%"><b>39</b></span><span role="button" data-series="none" data-swatch="var(--none)" data-condition="2" data-method="2" aria-label="Diffusion world model, 159 of 200, 79.5% never crossed" data-detail="79.5% never crossed" data-ci="" style="width:79.500000%"><b>159</b></span></div></div><div class="tg-run"><span class="tg-name">LeWM, seed 3072</span><div class="tg-strip"><span class="edge" role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="3" aria-label="LeWM, seed 3072, 0 of 200, 0.0% solved, 95% CI 0.0–1.9%" data-detail="0.0% solved" data-ci="95% CI 0.0–1.9%" style="width:0.000000%"><b>0</b></span><span role="button" data-series="miss" data-swatch="var(--miss)" data-condition="1" data-method="3" aria-label="LeWM, seed 3072, 57 of 200, 28.5% crossed but missed" data-detail="28.5% crossed but missed" data-ci="" style="width:28.500000%"><b>57</b></span><span role="button" data-series="none" data-swatch="var(--none)" data-condition="2" data-method="3" aria-label="LeWM, seed 3072, 143 of 200, 71.5% never crossed" data-detail="71.5% never crossed" data-ci="" style="width:71.500000%"><b>143</b></span></div></div><div class="tg-run"><span class="tg-name">LeWM, seed 3073</span><div class="tg-strip"><span class="edge" role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="4" aria-label="LeWM, seed 3073, 0 of 200, 0.0% solved, 95% CI 0.0–1.9%" data-detail="0.0% solved" data-ci="95% CI 0.0–1.9%" style="width:0.000000%"><b>0</b></span><span role="button" data-series="miss" data-swatch="var(--miss)" data-condition="1" data-method="4" aria-label="LeWM, seed 3073, 48 of 200, 24.0% crossed but missed" data-detail="24.0% crossed but missed" data-ci="" style="width:24.000000%"><b>48</b></span><span role="button" data-series="none" data-swatch="var(--none)" data-condition="2" data-method="4" aria-label="LeWM, seed 3073, 152 of 200, 76.0% never crossed" data-detail="76.0% never crossed" data-ci="" style="width:76.000000%"><b>152</b></span></div></div><div class="tg-run"><span class="tg-name">LeWM, seed 3074</span><div class="tg-strip"><span class="edge" role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="5" aria-label="LeWM, seed 3074, 0 of 200, 0.0% solved, 95% CI 0.0–1.9%" data-detail="0.0% solved" data-ci="95% CI 0.0–1.9%" style="width:0.000000%"><b>0</b></span><span role="button" data-series="miss" data-swatch="var(--miss)" data-condition="1" data-method="5" aria-label="LeWM, seed 3074, 41 of 200, 20.5% crossed but missed" data-detail="20.5% crossed but missed" data-ci="" style="width:20.500000%"><b>41</b></span><span role="button" data-series="none" data-swatch="var(--none)" data-condition="2" data-method="5" aria-label="LeWM, seed 3074, 159 of 200, 79.5% never crossed" data-detail="79.5% never crossed" data-ci="" style="width:79.500000%"><b>159</b></span></div></div></div></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div>
+<div data-compare data-gloss-ignore><div class="result-plot"><div class="tg-outcomes"><div class="tg-legend"><strong>200 tasks per run</strong><div class="legend"><span class="lg" data-series="goal"><i></i>Reached the goal</span><span class="lg" data-series="miss"><i></i>Crossed but missed the goal</span><span class="lg" data-series="none"><i></i>Never crossed</span></div></div><div class="tg-run"><span class="tg-name">Video planner</span><div class="tg-strip"><span role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="0" aria-label="Video planner, 128 of 200, 64.0% solved, 95% CI 57.1–70.3%" data-detail="64.0% solved" data-ci="95% CI 57.1–70.3%" style="width:64.000000%"><b>128</b></span><span data-static-result data-legend-mark="miss" aria-label="61 of 200, crossed but missed the goal" style="width:30.500000%"><b>61</b></span><span class="edge" data-static-result data-legend-mark="none" aria-label="11 of 200, never crossed" style="width:5.500000%"><b>11</b></span></div></div><div class="tg-run"><span class="tg-name">Diffusion Policy</span><div class="tg-strip"><span role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="1" aria-label="Diffusion Policy, 80 of 200, 40.0% solved, 95% CI 33.5–46.9%" data-detail="40.0% solved" data-ci="95% CI 33.5–46.9%" style="width:40.000000%"><b>80</b></span><span data-static-result data-legend-mark="miss" aria-label="120 of 200, crossed but missed the goal" style="width:60.000000%"><b>120</b></span><span class="edge" data-static-result data-legend-mark="none" aria-label="0 of 200, never crossed" style="width:0.000000%"><b>0</b></span></div></div><div class="tg-run"><span class="tg-name">Diffusion world model</span><div class="tg-strip"><span class="edge" role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="2" aria-label="Diffusion world model, 2 of 200, 1.0% solved, 95% CI 0.3–3.6%" data-detail="1.0% solved" data-ci="95% CI 0.3–3.6%" style="width:1.000000%"><b>2</b></span><span data-static-result data-legend-mark="miss" aria-label="39 of 200, crossed but missed the goal" style="width:19.500000%"><b>39</b></span><span data-static-result data-legend-mark="none" aria-label="159 of 200, never crossed" style="width:79.500000%"><b>159</b></span></div></div><div class="tg-run"><span class="tg-name">LeWM, seed 3072</span><div class="tg-strip"><span class="edge" role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="3" aria-label="LeWM, seed 3072, 0 of 200, 0.0% solved, 95% CI 0.0–1.9%" data-detail="0.0% solved" data-ci="95% CI 0.0–1.9%" style="width:0.000000%"><b>0</b></span><span data-static-result data-legend-mark="miss" aria-label="57 of 200, crossed but missed the goal" style="width:28.500000%"><b>57</b></span><span data-static-result data-legend-mark="none" aria-label="143 of 200, never crossed" style="width:71.500000%"><b>143</b></span></div></div><div class="tg-run"><span class="tg-name">LeWM, seed 3073</span><div class="tg-strip"><span class="edge" role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="4" aria-label="LeWM, seed 3073, 0 of 200, 0.0% solved, 95% CI 0.0–1.9%" data-detail="0.0% solved" data-ci="95% CI 0.0–1.9%" style="width:0.000000%"><b>0</b></span><span data-static-result data-legend-mark="miss" aria-label="48 of 200, crossed but missed the goal" style="width:24.000000%"><b>48</b></span><span data-static-result data-legend-mark="none" aria-label="152 of 200, never crossed" style="width:76.000000%"><b>152</b></span></div></div><div class="tg-run"><span class="tg-name">LeWM, seed 3074</span><div class="tg-strip"><span class="edge" role="button" data-series="goal" data-swatch="var(--goal)" data-condition="0" data-method="5" aria-label="LeWM, seed 3074, 0 of 200, 0.0% solved, 95% CI 0.0–1.9%" data-detail="0.0% solved" data-ci="95% CI 0.0–1.9%" style="width:0.000000%"><b>0</b></span><span data-static-result data-legend-mark="miss" aria-label="41 of 200, crossed but missed the goal" style="width:20.500000%"><b>41</b></span><span data-static-result data-legend-mark="none" aria-label="159 of 200, never crossed" style="width:79.500000%"><b>159</b></span></div></div></div></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div>
 <p class="capt"><b>Figure <span class="cn" data-n="figure-outcomes">8</span>.</b> <b>Where the attempts ended.</b> Each bar covers the same <span class="cn" data-n="tasks">200</span> tasks. The first two segments together count tasks where the T got through the open gate. No run crossed the blocked gate. The three LeWM rows are separate training runs.</p>
 </div>
 <a class="original" href="https://hadivafaii.github.io/dataset-t-gate.html#results/figure-outcomes" target="_blank" rel="noopener">Open the original figure ↗</a>
@@ -1052,6 +1225,7 @@ const resultReadout = (() => {
     tip.hidden = true;
     selected = null;
   };
+  document.addEventListener('kit-legend-select', clear);
   document.addEventListener('click', e => {
     if (!selected?.mark.contains(e.target)) clear();
   }, true);
@@ -1148,7 +1322,8 @@ const resultReadout = (() => {
       if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
     }
     function show(mark, pin = false) {
-      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      if (!mark || (!pin && (window.kitLegend?.active() || selected?.pinned || selected?.mark === mark))) return;
+      if (pin) window.kitLegend?.clear();
       clear();
       fill(mark);
       paint(mark);
@@ -1259,18 +1434,13 @@ const resultReadout = (() => {
 (() => {
   function attach(chart) {
     const tip = chart.querySelector('.result-tip');
-    if (!tip) return;
+    if (!tip || !chart.querySelector('[data-detail]')) return;
     const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
     let width;
     function layout() {
       width = chart.clientWidth;
       chart.style.paddingTop = measure() + 'px';
     }
-    // The cue summary is also a disclosure. A click on a bar only pins that value.
-    chart.addEventListener('click', e => {
-      if (e.target.closest('summary .cue-bar')) e.preventDefault();
-    });
-    for (const node of chart.querySelectorAll('details')) node.addEventListener('toggle', layout);
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

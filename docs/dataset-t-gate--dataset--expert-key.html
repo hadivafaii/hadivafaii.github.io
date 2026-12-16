@@ -858,16 +858,15 @@ a.nextpage .nd{display:block;color:var(--muted)}
 .excerpt .table-readout .result-line{background:var(--card)}
 [data-fact]{cursor:pointer;touch-action:manipulation}
 [data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-[data-fact].current{text-decoration:underline;text-underline-offset:2px}
+[data-fact].current{outline:2px solid var(--fg);outline-offset:1px}
 
 [data-compare] .current :is(.dot,.bar1,.bar2,.hm){stroke:var(--fg);stroke-width:1.6}
 [data-compare] .current .dot2{stroke-width:3}
 .result-swatch{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 18%,transparent)}
 .tg-strip .current{box-shadow:inset 0 0 0 2px var(--fg)}
 .tg-strip .current.edge b{outline:1px solid var(--fg);outline-offset:1px}
-[data-compare]:has(.tg-strip .current[data-series=miss]) .result-swatch{
-  background-image:repeating-linear-gradient(120deg,transparent 0 4px,color-mix(in srgb,var(--doc) 48%,var(--card)) 4px 5px)}
 .key.legend .lg{display:inline-flex;align-items:center}
+.ramp.legend .scale{display:inline-flex;align-items:center;flex-wrap:wrap;gap:inherit}
 .key.paths i{height:2px;border-radius:0;width:20px}
 .key.histogram i{height:10px;width:14px;border-radius:2px}
 .key.lines i{width:20px;height:10px;border:0;border-radius:0;
@@ -875,10 +874,11 @@ a.nextpage .nd{display:block;color:var(--muted)}
              linear-gradient(var(--stem),var(--stem)) center / 100% 2px no-repeat}
 .key.lines .k1{--line:var(--accent);--inside:var(--accent);--stem:var(--accent)}
 .key.lines .k2{--line:var(--muted);--inside:var(--card);--stem:var(--faint)}
-.path.current{opacity:1;stroke-width:4}
-.cue-bar.current{outline:2px solid var(--accent);outline-offset:2px}
-.cue-bar{position:relative}
-.cue-bar::after{content:"";position:absolute;inset:-6px 0}
+/* Keep individual paths translucent even while the series is selected. */
+@media screen{
+  .path.kit-series-hit{opacity:.7}
+  .path.kit-series-muted{opacity:.035!important}
+}
 .tg-strip .edge{outline:none}
 .tg-strip .edge:focus-visible b{outline:2px solid var(--fg);outline-offset:1px}
 .tg-outcomes{margin-top:0}
@@ -897,6 +897,7 @@ a.nextpage .nd{display:block;color:var(--muted)}
 .runs .svgbox > [data-compare]{align-self:end}
 
 </style><style>:root{--doc-intro:#2a5fcb;--doc-dataset:#08765c;--doc-methods:#a34c06;--doc-results:#7141ba;--doc-glossary:#5b5767;--doc:var(--doc-dataset);--doc-solid:#08765c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-intro:#8fb2ff;--doc-dataset:#5fd6b0;--doc-methods:#ffb36c;--doc-results:#c5a2ff;--doc-glossary:#c8c6d0;}}:root[data-theme="dark"]{--doc-intro:#8fb2ff;--doc-dataset:#5fd6b0;--doc-methods:#ffb36c;--doc-results:#c5a2ff;--doc-glossary:#c8c6d0;}[data-doc="intro"]{--c:var(--doc-intro)}[data-doc="dataset"]{--c:var(--doc-dataset)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="results"]{--c:var(--doc-results)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
 body{background:var(--card);font-size:17px}
