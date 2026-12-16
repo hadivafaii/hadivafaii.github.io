@@ -414,10 +414,10 @@ i.sw.m-vgd-near{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 /* ---- charts ---- */
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
-svg.chart .tick{fill:var(--muted);font-size:11px}
-svg.chart .axl{fill:var(--muted);font-size:11.5px}
+svg.chart .tick{fill:var(--muted);font-size:12px}
+svg.chart .axl{fill:var(--muted);font-size:12px}
 svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
-svg.chart .note{fill:var(--faint);font-size:11px;font-style:italic}
+svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
 svg.chart .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.2}
@@ -538,13 +538,13 @@ a.nextpage .nd{display:block;color:var(--muted)}
 svg.chart .dl{font-size:11.5px;font-weight:600;fill:var(--fg)}
 svg.chart .whc{stroke:var(--c);stroke-width:1.4;opacity:.8}
 svg.chart .ring{stroke:var(--bg);stroke-width:2}
-.panels.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.panels.two{grid-template-columns:minmax(0,496px) minmax(0,288px);justify-content:center}
 @media (max-width:640px){.panels.two{grid-template-columns:minmax(0,1fr)}}
 
 td.rowh{white-space:normal}
 td.rowh i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:.5em}
 @media (max-width:640px){
-.panels.two > svg.chart:not(.lines){max-width:300px;margin:0 auto}
+.panels.two > [data-compare]:last-child{width:100%;max-width:300px;margin:0 auto}
 svg.chart.lines .tick,svg.chart.lines .axl,svg.chart.lines .dl{font-size:13px}
 svg.chart.lines .ptitle{font-size:15px}
 }
@@ -563,8 +563,8 @@ table.sweep th{white-space:normal}
 .panels.narrow{grid-template-columns:minmax(0,340px);justify-content:center}
 
 /* ---- numbers printed on bars, "not run" marks, and the score grid ---- */
-svg.chart .bv{fill:var(--fg);font-size:10.5px;font-weight:650}
-svg.chart .nr{fill:var(--faint);font-size:10px;font-style:italic}
+svg.chart .bv{fill:var(--fg);font-size:12px;font-weight:650}
+svg.chart .nr{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .hit{fill:transparent}
 /* the score grid: each cell prints its rate and draws it on a scale from 0 to 100 */
 table.grid{width:auto}
@@ -630,32 +630,42 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Compare methods in the same condition. The readout fits beside a wide plot, below a narrow one. */
-[data-compare]{container-type:inline-size;min-width:0}
-.result-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px}
-@container (min-width:580px){
-  .result-layout{grid-template-columns:minmax(0,1fr) 215px;gap:18px}
-}
-[data-compare] [data-condition]{cursor:pointer;touch-action:manipulation}
+/* One fact at the mark, or a fixed line above a crowded plot. */
+[data-compare]{position:relative;min-width:0;align-self:start}
+.result-plot{min-width:0}
+.result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
-[data-compare] .current .result-slot{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1}
+[data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-comparison{min-width:0;font:13px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  padding:10px 12px;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px}
-.result-comparison button{float:right;margin:0 0 5px 5px;border:1px solid var(--border);border-radius:6px;
-  font:600 12px/1.3 var(--font-ui);cursor:pointer;background:var(--bg);color:var(--fg);padding:4px 8px}
-.result-comparison button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:currentColor}
-.result-row{clear:both;margin-top:9px}
-.result-row>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
-.result-row>div span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;
-  border-radius:2px;background:var(--c,var(--muted))}
-.result-row.current>div span{font-weight:700}
-.result-track{display:block;height:5px;border-radius:4px;background:var(--grid);margin:4px 0}
-.result-track i{display:block;height:100%;background:var(--c,var(--muted));border-radius:inherit}
-.result-row small{display:block;font-size:11.5px;color:var(--muted)}
-[data-compare] svg.chart :is(.dot,.hollow).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2.5}
-.plot-scroll{min-width:0;overflow-x:auto;padding-block:3px}
-.plot-scroll>svg.chart{min-width:var(--plot-width)}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
+.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
+  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
+  border-radius:8px;box-shadow:0 2px 8px #0001}
+.result-tip[hidden]{display:none}
+.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci:empty{display:none}
+.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  padding:0;border:0;background:none;box-shadow:none}
+.result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.result-picker[hidden],.result-picker [hidden]{display:none}
+.result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;overflow-wrap:anywhere}
+.result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+@media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
+.result-plot .divider{stroke:var(--grid)}
+.result-plot svg.chart{max-width:100%}
+[data-compare] .current:is(.dot,.pt,.own,.hit,.ck,.pk,.bar,.dotk,.seg,.df){stroke:var(--fg);stroke-width:1.4}
+@media (min-width:641px) and (max-width:915px){
+  .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+  .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
+}
+/* Keep table details outside clipped and horizontally scrolling cells. */
+.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -742,7 +752,7 @@ svg.chart .hm rect:hover{stroke:var(--fg);stroke-width:1.5;vector-effect:non-sca
 svg.chart .tedge{fill:none;stroke:var(--muted);stroke-width:1}
 /* six panels: .panels of shared.css gives three in a row on a wide page, two on a narrow one and one on a phone */
 .panels.dstats{gap:16px 18px}
-.panels.dstats > svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
+.panels.dstats svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
 .legend .lg.d-expert i.sw,.legend .lg.d-random i.sw{background:var(--c)}
 .legend svg.dmk{display:inline-block}
 .legend svg.dmk path{fill:var(--muted)}
@@ -770,8 +780,8 @@ svg.chart.eo .bv{font-size:11.5px}
 .vd-fail{color:var(--muted)}
 
 /* How failed episodes end (common/fig_ends.py): stacked horizontal bars, one row per planner. */
-.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.4rem 1rem}
-.endp.one{grid-template-columns:minmax(0,510px);justify-content:center}
+.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,408px),1fr));gap:.4rem 1rem;justify-items:center}
+.endp.one{grid-template-columns:minmax(0,436px);justify-content:center}
 .endp svg.chart .ptitle{text-anchor:start}
 .endp .elab{font-size:11.5px;fill:var(--fg)}
 .endp .esw{fill:var(--c)}
@@ -784,13 +794,15 @@ svg.chart.eo .bv{font-size:11.5px}
 .legend i.sw.e-off-sw{background:var(--warn)}
 .legend i.sw.e-placed-sw{background:var(--accent)}
 .legend i.sw.e-none-sw{background:var(--faint);opacity:.55}
-/* On a phone the chart keeps a readable size and scrolls inside its own box. */
-@media (max-width:640px){.endp,.endp.one{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.endp > svg.chart{min-width:470px}}
+/* Keep two-digit counts in their original segments. At phone width only the plot scrolls. */
+.end-scroll{width:100%;max-width:454px;container-type:inline-size;overflow-x:auto}
+.end-scroll [data-compare]{min-width:414px}
+.end-scroll .result-line{width:100cqw;right:auto}
 
 /* Push-T Pro, matched models. Keep the text legible independently of the bars. */
 .pro-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 36px;font:14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
 .pro-costs h4{font:650 16px/1.4 var(--font-ui);margin:0 0 12px}
-.pro-cost>div{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
+.pro-cost>div:first-child{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
 .pro-cost{margin-block:10px}
 .pro-costs .chart .dot{fill:var(--card);stroke:var(--fg);stroke-width:1}
 .pro-axis{position:relative;margin-inline:0.98%;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-5px}
@@ -956,6 +968,7 @@ svg.chart.more .rest{stroke:var(--muted)}
 table.grid .gv.wide{min-width:4.6em}
 /* a chart with many bars keeps its size on a phone and scrolls inside its own box */
 @media (max-width:640px){.panels.one.scrollx{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.panels.one.scrollx > svg.chart{min-width:450px}}
+.panels.one.pilots{grid-template-columns:minmax(0,410px)}
 
 /* The figure of the planners (common/fig_planners.py): when each planner plans, how far its plan reaches, what its cost reads.
    A row's bars wear the method's colour (--c, from shared.css). The three costs wear the colours the other figures give them:
@@ -1058,28 +1071,15 @@ svg.pl-toy{max-width:360px}
   .pl-rows{min-width:640px}
   .pl-hint{display:block}
   .pl-wrap{container-type:inline-size}
+  .pl-wrap .result-line{width:100cqw;right:auto}
   .pl-lab{position:sticky;left:0;max-width:100%;width:calc(100vw - 36px);width:100cqw}
   svg.pl-toy{max-width:340px}
 }
 
-/* fig_pro.py: the chart of the Push-T Pro planners by kind of task is one wide panel */
-.panels.kinds{grid-template-columns:minmax(0,600px);justify-content:center}
-@media (max-width:640px){.panels.kinds{overflow-x:auto;justify-content:start}.panels.kinds > svg.chart{min-width:500px}}
-.panels.kinds.wide{grid-template-columns:minmax(0,680px)}
-@media (max-width:640px){.panels.kinds.wide > svg.chart{min-width:600px}}
-#fig-play-kinds .panels{grid-template-columns:minmax(0,800px);overflow-x:auto;justify-content:safe center}
-#fig-play-kinds svg.chart{min-width:760px}
-/* A cut between groups can look like the end of a chart on touch screens. */
-figure:has(.panels.kinds){container-type:inline-size}
-@container (width < 760px){
-  #fig-play-kinds .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 600px){
-  .panels.kinds.wide + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 500px){
-  .panels.kinds + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
+/* Let the chart switch task groups when the labels would touch. */
+.panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
+.panels.kinds.wide{grid-template-columns:minmax(0,880px)}
+#fig-pro .panels.narrow{grid-template-columns:minmax(0,406px)}
 
 /* ---- the task-by-task figures (common/fig_tasks.py): the colours of the conditions and of the failure labels,
    in light and in dark mode ---- */
@@ -1131,7 +1131,7 @@ svg.chart.tf .pendc{fill:none;stroke:var(--c);stroke-width:1.4;stroke-dasharray:
 .legend i.pend-sw.tf-round{width:11px;height:11px;border-radius:50%}
 /* one chart alone keeps a readable width; six small panels make three columns, two on a tablet, one on a phone */
 .panels.tf-one{grid-template-columns:minmax(0,560px);justify-content:center}
-.panels.tf-six > svg.chart{max-width:330px;margin:0 auto}
+.panels.tf-six svg.chart{max-width:330px;margin:0 auto}
 /* a phone shrinks the wide panels, so their text grows to stay at 11 px or more on the screen */
 @media (max-width:640px){
 svg.chart.tf.up .tick,svg.chart.tf.up .axl,svg.chart.tf.up .rl,svg.chart.tf.up .cnt,svg.chart.tf.up .df,svg.chart.tf.up .note,svg.chart.tf.up .segt{font-size:13px}
@@ -1415,150 +1415,73 @@ try{
 <body><main class="excerpt">
 <div class="origin">LeWM · Edges and arrival · Table</div>
 <h1>Random-walk data · tasks solved out of 50 per seed</h1>
-<div class="tblwrap"><table class="tbl full matrix" id="tab-numbers-random"><caption><b class="fn">Table 4.</b> Random-walk data · tasks solved out of 50 per seed</caption><colgroup span="1"></colgroup><colgroup span="1"></colgroup><colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup><thead><tr><th scope="col" rowspan="3"><span class="table-label">Goal distance</span></th><th id="matrix-random-0-0" scope="col" rowspan="3" title="LeWM&#x27;s CEM"><span class="table-label">LeWM&#x27;s CEM</span></th><th id="matrix-random-0-1" scope="col" rowspan="3" title="NGC&#x27;s graph distance as CEM&#x27;s cost"><span class="table-label"><a class="gl" href="https://hadivafaii.github.io/results-lewm-value-iter.html#glossary/g-ngc" data-doc="glossary" data-frag="g-ngc" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">NGC</a>&#x27;s graph distance as CEM&#x27;s cost</span></th><th id="matrix-random-0-2" scope="colgroup" colspan="4"><span class="table-label">Value as CEM&#x27;s cost</span></th><th id="matrix-random-0-6" scope="colgroup" colspan="4"><span class="table-label">Graph policy, no search</span></th></tr><tr><th id="matrix-random-1-2" colspan="2"><span class="table-label">Predicted edges</span></th><th id="matrix-random-1-4" colspan="2"><span class="table-label">Recorded edges</span></th><th id="matrix-random-1-6" colspan="2"><span class="table-label">Predicted edges</span></th><th id="matrix-random-1-8" colspan="2"><span class="table-label">Recorded edges</span></th></tr><tr><th id="matrix-random-2-2" scope="col" rowspan="1" title="Value as CEM&#x27;s cost" class="rule-label"><span class="table-label">Steps left</span></th><th id="matrix-random-2-3" scope="col" rowspan="1" title="Value as CEM&#x27;s cost, discount" class="rule-label"><span class="table-label">Discount</span></th><th id="matrix-random-2-4" scope="col" rowspan="1" title="Value as CEM&#x27;s cost, recorded edges" class="rule-label"><span class="table-label">Steps left</span></th><th id="matrix-random-2-5" scope="col" rowspan="1" title="Value as CEM&#x27;s cost, recorded edges, discount" class="rule-label"><span class="table-label">Discount</span></th><th id="matrix-random-2-6" scope="col" rowspan="1" title="Graph policy, no search" class="rule-label"><span class="table-label">Steps left</span></th><th id="matrix-random-2-7" scope="col" rowspan="1" title="Graph policy, no search, discount" class="rule-label"><span class="table-label">Discount</span></th><th id="matrix-random-2-8" scope="col" rowspan="1" title="Graph policy, no search, recorded edges" class="rule-label"><span class="table-label">Steps left</span></th><th id="matrix-random-2-9" scope="col" rowspan="1" title="Graph policy, no search, recorded edges, discount" class="rule-label"><span class="table-label">Discount</span></th></tr></thead><tbody><tr><th id="matrix-random-row-g25" scope="row" title="goal 25 steps away"><span class="table-label">25 steps</span></th><td headers="matrix-random-row-g25 matrix-random-0-0" title="32/50 · 64.0% · 95% CI 50.1–75.9%
-29/50 · 58.0% · 95% CI 44.2–70.6%
-32/50 · 64.0% · 95% CI 50.1–75.9%">32 / 29 / 32</td><td headers="matrix-random-row-g25 matrix-random-0-1" title="33/50 · 66.0% · 95% CI 52.2–77.6%
-35/50 · 70.0% · 95% CI 56.2–80.9%
-32/50 · 64.0% · 95% CI 50.1–75.9%">33 / 35 / 32</td><td headers="matrix-random-row-g25 matrix-random-0-2 matrix-random-1-2 matrix-random-2-2" title="31/50 · 62.0% · 95% CI 48.2–74.1%
-31/50 · 62.0% · 95% CI 48.2–74.1%
-25/50 · 50.0% · 95% CI 36.6–63.4%">31 / 31 / 25</td><td headers="matrix-random-row-g25 matrix-random-0-2 matrix-random-1-2 matrix-random-2-3" title="29/50 · 58.0% · 95% CI 44.2–70.6%
-33/50 · 66.0% · 95% CI 52.2–77.6%
-29/50 · 58.0% · 95% CI 44.2–70.6%">29 / 33 / 29</td><td headers="matrix-random-row-g25 matrix-random-0-2 matrix-random-1-4 matrix-random-2-4" title="32/50 · 64.0% · 95% CI 50.1–75.9%
-29/50 · 58.0% · 95% CI 44.2–70.6%
-32/50 · 64.0% · 95% CI 50.1–75.9%">32 / 29 / 32</td><td headers="matrix-random-row-g25 matrix-random-0-2 matrix-random-1-4 matrix-random-2-5" title="32/50 · 64.0% · 95% CI 50.1–75.9%
-29/50 · 58.0% · 95% CI 44.2–70.6%
-32/50 · 64.0% · 95% CI 50.1–75.9%">32 / 29 / 32</td><td headers="matrix-random-row-g25 matrix-random-0-6 matrix-random-1-6 matrix-random-2-6" title="15/50 · 30.0% · 95% CI 19.1–43.8%
-13/50 · 26.0% · 95% CI 15.9–39.6%
-16/50 · 32.0% · 95% CI 20.8–45.8%">15 / 13 / 16</td><td headers="matrix-random-row-g25 matrix-random-0-6 matrix-random-1-6 matrix-random-2-7" title="11/50 · 22.0% · 95% CI 12.8–35.2%
-11/50 · 22.0% · 95% CI 12.8–35.2%
-8/50 · 16.0% · 95% CI 8.3–28.5%">11 / 11 / 8</td><td headers="matrix-random-row-g25 matrix-random-0-6 matrix-random-1-8 matrix-random-2-8" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-3/50 · 6.0% · 95% CI 2.1–16.2%">1 / 2 / 3</td><td headers="matrix-random-row-g25 matrix-random-0-6 matrix-random-1-8 matrix-random-2-9" title="3/50 · 6.0% · 95% CI 2.1–16.2%
-3/50 · 6.0% · 95% CI 2.1–16.2%
-4/50 · 8.0% · 95% CI 3.2–18.8%">3 / 3 / 4</td></tr><tr><th id="matrix-random-row-g50" scope="row" title="goal 50 steps away"><span class="table-label">50 steps</span></th><td headers="matrix-random-row-g50 matrix-random-0-0" title="17/50 · 34.0% · 95% CI 22.4–47.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%">17 / 15 / 15</td><td headers="matrix-random-row-g50 matrix-random-0-1" title="14/50 · 28.0% · 95% CI 17.5–41.7%
-18/50 · 36.0% · 95% CI 24.1–49.9%
-15/50 · 30.0% · 95% CI 19.1–43.8%">14 / 18 / 15</td><td headers="matrix-random-row-g50 matrix-random-0-2 matrix-random-1-2 matrix-random-2-2" title="14/50 · 28.0% · 95% CI 17.5–41.7%
-13/50 · 26.0% · 95% CI 15.9–39.6%
-13/50 · 26.0% · 95% CI 15.9–39.6%">14 / 13 / 13</td><td headers="matrix-random-row-g50 matrix-random-0-2 matrix-random-1-2 matrix-random-2-3" title="14/50 · 28.0% · 95% CI 17.5–41.7%
-18/50 · 36.0% · 95% CI 24.1–49.9%
-15/50 · 30.0% · 95% CI 19.1–43.8%">14 / 18 / 15</td><td headers="matrix-random-row-g50 matrix-random-0-2 matrix-random-1-4 matrix-random-2-4" title="17/50 · 34.0% · 95% CI 22.4–47.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%">17 / 15 / 15</td><td headers="matrix-random-row-g50 matrix-random-0-2 matrix-random-1-4 matrix-random-2-5" title="17/50 · 34.0% · 95% CI 22.4–47.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%">17 / 15 / 15</td><td headers="matrix-random-row-g50 matrix-random-0-6 matrix-random-1-6 matrix-random-2-6" title="4/50 · 8.0% · 95% CI 3.2–18.8%
-5/50 · 10.0% · 95% CI 4.3–21.4%
-6/50 · 12.0% · 95% CI 5.6–23.8%">4 / 5 / 6</td><td headers="matrix-random-row-g50 matrix-random-0-6 matrix-random-1-6 matrix-random-2-7" title="6/50 · 12.0% · 95% CI 5.6–23.8%
-6/50 · 12.0% · 95% CI 5.6–23.8%
-5/50 · 10.0% · 95% CI 4.3–21.4%">6 / 6 / 5</td><td headers="matrix-random-row-g50 matrix-random-0-6 matrix-random-1-8 matrix-random-2-8" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-0/50 · 0.0% · 95% CI 0.0–7.1%">2 / 2 / 0</td><td headers="matrix-random-row-g50 matrix-random-0-6 matrix-random-1-8 matrix-random-2-9" title="3/50 · 6.0% · 95% CI 2.1–16.2%
-5/50 · 10.0% · 95% CI 4.3–21.4%
-2/50 · 4.0% · 95% CI 1.1–13.5%">3 / 5 / 2</td></tr><tr><th id="matrix-random-row-g100" scope="row" title="goal 100 steps away"><span class="table-label">100 steps</span></th><td headers="matrix-random-row-g100 matrix-random-0-0" title="0/50 · 0.0% · 95% CI 0.0–7.1%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">0 / 2 / 2</td><td headers="matrix-random-row-g100 matrix-random-0-1" title="3/50 · 6.0% · 95% CI 2.1–16.2%
-4/50 · 8.0% · 95% CI 3.2–18.8%
-1/50 · 2.0% · 95% CI 0.4–10.5%">3 / 4 / 1</td><td headers="matrix-random-row-g100 matrix-random-0-2 matrix-random-1-2 matrix-random-2-2" title="4/50 · 8.0% · 95% CI 3.2–18.8%
-4/50 · 8.0% · 95% CI 3.2–18.8%
-2/50 · 4.0% · 95% CI 1.1–13.5%">4 / 4 / 2</td><td headers="matrix-random-row-g100 matrix-random-0-2 matrix-random-1-2 matrix-random-2-3" title="4/50 · 8.0% · 95% CI 3.2–18.8%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-3/50 · 6.0% · 95% CI 2.1–16.2%">4 / 2 / 3</td><td headers="matrix-random-row-g100 matrix-random-0-2 matrix-random-1-4 matrix-random-2-4" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">2 / 2 / 2</td><td headers="matrix-random-row-g100 matrix-random-0-2 matrix-random-1-4 matrix-random-2-5" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">2 / 2 / 2</td><td headers="matrix-random-row-g100 matrix-random-0-6 matrix-random-1-6 matrix-random-2-6" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-9/50 · 18.0% · 95% CI 9.8–30.8%
-5/50 · 10.0% · 95% CI 4.3–21.4%">2 / 9 / 5</td><td headers="matrix-random-row-g100 matrix-random-0-6 matrix-random-1-6 matrix-random-2-7" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-6/50 · 12.0% · 95% CI 5.6–23.8%
-2/50 · 4.0% · 95% CI 1.1–13.5%">1 / 6 / 2</td><td headers="matrix-random-row-g100 matrix-random-0-6 matrix-random-1-8 matrix-random-2-8" title="0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%">0 / 0 / 0</td><td headers="matrix-random-row-g100 matrix-random-0-6 matrix-random-1-8 matrix-random-2-9" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%">1 / 0 / 0</td></tr><tr><th id="matrix-random-row-g150" scope="row" title="goal 150 steps away"><span class="table-label">150 steps</span></th><td headers="matrix-random-row-g150 matrix-random-0-0" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-1/50 · 2.0% · 95% CI 0.4–10.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">1 / 1 / 2</td><td headers="matrix-random-row-g150 matrix-random-0-1" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">2 / 2 / 2</td><td headers="matrix-random-row-g150 matrix-random-0-2 matrix-random-1-2 matrix-random-2-2" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-3/50 · 6.0% · 95% CI 2.1–16.2%
-2/50 · 4.0% · 95% CI 1.1–13.5%">2 / 3 / 2</td><td headers="matrix-random-row-g150 matrix-random-0-2 matrix-random-1-2 matrix-random-2-3" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-4/50 · 8.0% · 95% CI 3.2–18.8%
-1/50 · 2.0% · 95% CI 0.4–10.5%">2 / 4 / 1</td><td headers="matrix-random-row-g150 matrix-random-0-2 matrix-random-1-4 matrix-random-2-4" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-1/50 · 2.0% · 95% CI 0.4–10.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">1 / 1 / 2</td><td headers="matrix-random-row-g150 matrix-random-0-2 matrix-random-1-4 matrix-random-2-5" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-1/50 · 2.0% · 95% CI 0.4–10.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">1 / 1 / 2</td><td headers="matrix-random-row-g150 matrix-random-0-6 matrix-random-1-6 matrix-random-2-6" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">2 / 2 / 2</td><td headers="matrix-random-row-g150 matrix-random-0-6 matrix-random-1-6 matrix-random-2-7" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-1/50 · 2.0% · 95% CI 0.4–10.5%
-1/50 · 2.0% · 95% CI 0.4–10.5%">1 / 1 / 1</td><td headers="matrix-random-row-g150 matrix-random-0-6 matrix-random-1-8 matrix-random-2-8" title="0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%">0 / 0 / 0</td><td headers="matrix-random-row-g150 matrix-random-0-6 matrix-random-1-8 matrix-random-2-9" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-0/50 · 0.0% · 95% CI 0.0–7.1%
-1/50 · 2.0% · 95% CI 0.4–10.5%">1 / 0 / 1</td></tr><tr><th id="matrix-random-row-other" scope="row" title="goal from another episode"><span class="table-label">Other episode</span></th><td headers="matrix-random-row-other matrix-random-0-0" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">2 / 2 / 2</td><td headers="matrix-random-row-other matrix-random-0-1" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-0/50 · 0.0% · 95% CI 0.0–7.1%">1 / 2 / 0</td><td headers="matrix-random-row-other matrix-random-0-2 matrix-random-1-2 matrix-random-2-2" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-1/50 · 2.0% · 95% CI 0.4–10.5%
-1/50 · 2.0% · 95% CI 0.4–10.5%">1 / 1 / 1</td><td headers="matrix-random-row-other matrix-random-0-2 matrix-random-1-2 matrix-random-2-3" title="5/50 · 10.0% · 95% CI 4.3–21.4%
-3/50 · 6.0% · 95% CI 2.1–16.2%
-4/50 · 8.0% · 95% CI 3.2–18.8%">5 / 3 / 4</td><td headers="matrix-random-row-other matrix-random-0-2 matrix-random-1-4 matrix-random-2-4" title="2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">2 / 2 / 2</td><td headers="matrix-random-row-other matrix-random-0-2 matrix-random-1-4 matrix-random-2-5" title="4/50 · 8.0% · 95% CI 3.2–18.8%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">4 / 2 / 2</td><td headers="matrix-random-row-other matrix-random-0-6 matrix-random-1-6 matrix-random-2-6" title="4/50 · 8.0% · 95% CI 3.2–18.8%
-1/50 · 2.0% · 95% CI 0.4–10.5%
-1/50 · 2.0% · 95% CI 0.4–10.5%">4 / 1 / 1</td><td headers="matrix-random-row-other matrix-random-0-6 matrix-random-1-6 matrix-random-2-7" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%
-2/50 · 4.0% · 95% CI 1.1–13.5%">1 / 2 / 2</td><td headers="matrix-random-row-other matrix-random-0-6 matrix-random-1-8 matrix-random-2-8" title="0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%">0 / 0 / 0</td><td headers="matrix-random-row-other matrix-random-0-6 matrix-random-1-8 matrix-random-2-9" title="0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%
-0/50 · 0.0% · 95% CI 0.0–7.1%">0 / 0 / 0</td></tr><tr><th id="matrix-random-row-g25f" scope="row" title="goal 25 steps away, budget 200"><span class="table-label">25 steps, budget 200</span></th><td headers="matrix-random-row-g25f matrix-random-0-0" title="32/50 · 64.0% · 95% CI 50.1–75.9%
-33/50 · 66.0% · 95% CI 52.2–77.6%
-35/50 · 70.0% · 95% CI 56.2–80.9%">32 / 33 / 35</td><td headers="matrix-random-row-g25f matrix-random-0-1" title="35/50 · 70.0% · 95% CI 56.2–80.9%
-38/50 · 76.0% · 95% CI 62.6–85.7%
-36/50 · 72.0% · 95% CI 58.3–82.5%">35 / 38 / 36</td><td headers="matrix-random-row-g25f matrix-random-0-2 matrix-random-1-2 matrix-random-2-2" title="33/50 · 66.0% · 95% CI 52.2–77.6%
-36/50 · 72.0% · 95% CI 58.3–82.5%
-30/50 · 60.0% · 95% CI 46.2–72.4%">33 / 36 / 30</td><td headers="matrix-random-row-g25f matrix-random-0-2 matrix-random-1-2 matrix-random-2-3" title="34/50 · 68.0% · 95% CI 54.2–79.2%
-38/50 · 76.0% · 95% CI 62.6–85.7%
-31/50 · 62.0% · 95% CI 48.2–74.1%">34 / 38 / 31</td><td headers="matrix-random-row-g25f matrix-random-0-2 matrix-random-1-4 matrix-random-2-4" title="32/50 · 64.0% · 95% CI 50.1–75.9%
-33/50 · 66.0% · 95% CI 52.2–77.6%
-35/50 · 70.0% · 95% CI 56.2–80.9%">32 / 33 / 35</td><td headers="matrix-random-row-g25f matrix-random-0-2 matrix-random-1-4 matrix-random-2-5" title="32/50 · 64.0% · 95% CI 50.1–75.9%
-33/50 · 66.0% · 95% CI 52.2–77.6%
-35/50 · 70.0% · 95% CI 56.2–80.9%">32 / 33 / 35</td><td headers="matrix-random-row-g25f matrix-random-0-6 matrix-random-1-6 matrix-random-2-6" title="14/50 · 28.0% · 95% CI 17.5–41.7%
-12/50 · 24.0% · 95% CI 14.3–37.4%
-16/50 · 32.0% · 95% CI 20.8–45.8%">14 / 12 / 16</td><td headers="matrix-random-row-g25f matrix-random-0-6 matrix-random-1-6 matrix-random-2-7" title="19/50 · 38.0% · 95% CI 25.9–51.8%
-16/50 · 32.0% · 95% CI 20.8–45.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%">19 / 16 / 15</td><td headers="matrix-random-row-g25f matrix-random-0-6 matrix-random-1-8 matrix-random-2-8" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-0/50 · 0.0% · 95% CI 0.0–7.1%
-1/50 · 2.0% · 95% CI 0.4–10.5%">1 / 0 / 1</td><td headers="matrix-random-row-g25f matrix-random-0-6 matrix-random-1-8 matrix-random-2-9" title="7/50 · 14.0% · 95% CI 7.0–26.2%
-4/50 · 8.0% · 95% CI 3.2–18.8%
-4/50 · 8.0% · 95% CI 3.2–18.8%">7 / 4 / 4</td></tr><tr><th id="matrix-random-row-g50f" scope="row" title="goal 50 steps away, budget 200"><span class="table-label">50 steps, budget 200</span></th><td headers="matrix-random-row-g50f matrix-random-0-0" title="17/50 · 34.0% · 95% CI 22.4–47.8%
-16/50 · 32.0% · 95% CI 20.8–45.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%">17 / 16 / 15</td><td headers="matrix-random-row-g50f matrix-random-0-1" title="14/50 · 28.0% · 95% CI 17.5–41.7%
-19/50 · 38.0% · 95% CI 25.9–51.8%
-16/50 · 32.0% · 95% CI 20.8–45.8%">14 / 19 / 16</td><td headers="matrix-random-row-g50f matrix-random-0-2 matrix-random-1-2 matrix-random-2-2" title="19/50 · 38.0% · 95% CI 25.9–51.8%
-11/50 · 22.0% · 95% CI 12.8–35.2%
-14/50 · 28.0% · 95% CI 17.5–41.7%">19 / 11 / 14</td><td headers="matrix-random-row-g50f matrix-random-0-2 matrix-random-1-2 matrix-random-2-3" title="15/50 · 30.0% · 95% CI 19.1–43.8%
-20/50 · 40.0% · 95% CI 27.6–53.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%">15 / 20 / 15</td><td headers="matrix-random-row-g50f matrix-random-0-2 matrix-random-1-4 matrix-random-2-4" title="17/50 · 34.0% · 95% CI 22.4–47.8%
-16/50 · 32.0% · 95% CI 20.8–45.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%">17 / 16 / 15</td><td headers="matrix-random-row-g50f matrix-random-0-2 matrix-random-1-4 matrix-random-2-5" title="17/50 · 34.0% · 95% CI 22.4–47.8%
-16/50 · 32.0% · 95% CI 20.8–45.8%
-15/50 · 30.0% · 95% CI 19.1–43.8%">17 / 16 / 15</td><td headers="matrix-random-row-g50f matrix-random-0-6 matrix-random-1-6 matrix-random-2-6" title="7/50 · 14.0% · 95% CI 7.0–26.2%
-6/50 · 12.0% · 95% CI 5.6–23.8%
-8/50 · 16.0% · 95% CI 8.3–28.5%">7 / 6 / 8</td><td headers="matrix-random-row-g50f matrix-random-0-6 matrix-random-1-6 matrix-random-2-7" title="7/50 · 14.0% · 95% CI 7.0–26.2%
-6/50 · 12.0% · 95% CI 5.6–23.8%
-5/50 · 10.0% · 95% CI 4.3–21.4%">7 / 6 / 5</td><td headers="matrix-random-row-g50f matrix-random-0-6 matrix-random-1-8 matrix-random-2-8" title="1/50 · 2.0% · 95% CI 0.4–10.5%
-0/50 · 0.0% · 95% CI 0.0–7.1%
-1/50 · 2.0% · 95% CI 0.4–10.5%">1 / 0 / 1</td><td headers="matrix-random-row-g50f matrix-random-0-6 matrix-random-1-8 matrix-random-2-9" title="3/50 · 6.0% · 95% CI 2.1–16.2%
-5/50 · 10.0% · 95% CI 4.3–21.4%
-3/50 · 6.0% · 95% CI 2.1–16.2%">3 / 5 / 3</td></tr></tbody></table></div>
+<div class="tblwrap"><table class="tbl full matrix" id="tab-numbers-random"><caption><b class="fn">Table 4.</b> Random-walk data · tasks solved out of 50 per seed</caption><colgroup span="1"></colgroup><colgroup span="1"></colgroup><colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup><thead><tr><th scope="col" rowspan="3"><span class="table-label">Goal distance</span></th><th id="matrix-random-0-0" scope="col" rowspan="3" title="LeWM&#x27;s CEM"><span class="table-label">LeWM&#x27;s CEM</span></th><th id="matrix-random-0-1" scope="col" rowspan="3" title="NGC&#x27;s graph distance as CEM&#x27;s cost"><span class="table-label"><a class="gl" href="https://hadivafaii.github.io/results-lewm-value-iter.html#glossary/g-ngc" data-doc="glossary" data-frag="g-ngc" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">NGC</a>&#x27;s graph distance as CEM&#x27;s cost</span></th><th id="matrix-random-0-2" scope="colgroup" colspan="4"><span class="table-label">Value as CEM&#x27;s cost</span></th><th id="matrix-random-0-6" scope="colgroup" colspan="4"><span class="table-label">Graph policy, no search</span></th></tr><tr><th id="matrix-random-1-2" colspan="2"><span class="table-label">Predicted edges</span></th><th id="matrix-random-1-4" colspan="2"><span class="table-label">Recorded edges</span></th><th id="matrix-random-1-6" colspan="2"><span class="table-label">Predicted edges</span></th><th id="matrix-random-1-8" colspan="2"><span class="table-label">Recorded edges</span></th></tr><tr><th id="matrix-random-2-2" scope="col" rowspan="1" title="Value as CEM&#x27;s cost" class="rule-label"><span class="table-label">Steps left</span></th><th id="matrix-random-2-3" scope="col" rowspan="1" title="Value as CEM&#x27;s cost, discount" class="rule-label"><span class="table-label">Discount</span></th><th id="matrix-random-2-4" scope="col" rowspan="1" title="Value as CEM&#x27;s cost, recorded edges" class="rule-label"><span class="table-label">Steps left</span></th><th id="matrix-random-2-5" scope="col" rowspan="1" title="Value as CEM&#x27;s cost, recorded edges, discount" class="rule-label"><span class="table-label">Discount</span></th><th id="matrix-random-2-6" scope="col" rowspan="1" title="Graph policy, no search" class="rule-label"><span class="table-label">Steps left</span></th><th id="matrix-random-2-7" scope="col" rowspan="1" title="Graph policy, no search, discount" class="rule-label"><span class="table-label">Discount</span></th><th id="matrix-random-2-8" scope="col" rowspan="1" title="Graph policy, no search, recorded edges" class="rule-label"><span class="table-label">Steps left</span></th><th id="matrix-random-2-9" scope="col" rowspan="1" title="Graph policy, no search, recorded edges, discount" class="rule-label"><span class="table-label">Discount</span></th></tr></thead><tbody><tr><th id="matrix-random-row-g25" scope="row" title="goal 25 steps away"><span class="table-label">25 steps</span></th><td headers="matrix-random-row-g25 matrix-random-0-0"><span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span> / <span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span> / <span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span></td><td headers="matrix-random-row-g25 matrix-random-0-1"><span data-fact="66.0% solved" data-ci="95% CI 52.2–77.6%">33</span> / <span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span> / <span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span></td><td headers="matrix-random-row-g25 matrix-random-0-2 matrix-random-1-2 matrix-random-2-2"><span data-fact="62.0% solved" data-ci="95% CI 48.2–74.1%">31</span> / <span data-fact="62.0% solved" data-ci="95% CI 48.2–74.1%">31</span> / <span data-fact="50.0% solved" data-ci="95% CI 36.6–63.4%">25</span></td><td headers="matrix-random-row-g25 matrix-random-0-2 matrix-random-1-2 matrix-random-2-3"><span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span> / <span data-fact="66.0% solved" data-ci="95% CI 52.2–77.6%">33</span> / <span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span></td><td headers="matrix-random-row-g25 matrix-random-0-2 matrix-random-1-4 matrix-random-2-4"><span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span> / <span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span> / <span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span></td><td headers="matrix-random-row-g25 matrix-random-0-2 matrix-random-1-4 matrix-random-2-5"><span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span> / <span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span> / <span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span></td><td headers="matrix-random-row-g25 matrix-random-0-6 matrix-random-1-6 matrix-random-2-6"><span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span> / <span data-fact="26.0% solved" data-ci="95% CI 15.9–39.6%">13</span> / <span data-fact="32.0% solved" data-ci="95% CI 20.8–45.8%">16</span></td><td headers="matrix-random-row-g25 matrix-random-0-6 matrix-random-1-6 matrix-random-2-7"><span data-fact="22.0% solved" data-ci="95% CI 12.8–35.2%">11</span> / <span data-fact="22.0% solved" data-ci="95% CI 12.8–35.2%">11</span> / <span data-fact="16.0% solved" data-ci="95% CI 8.3–28.5%">8</span></td><td headers="matrix-random-row-g25 matrix-random-0-6 matrix-random-1-8 matrix-random-2-8"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td><td headers="matrix-random-row-g25 matrix-random-0-6 matrix-random-1-8 matrix-random-2-9"><span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span> / <span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span></td></tr><tr><th id="matrix-random-row-g50" scope="row" title="goal 50 steps away"><span class="table-label">50 steps</span></th><td headers="matrix-random-row-g50 matrix-random-0-0"><span data-fact="34.0% solved" data-ci="95% CI 22.4–47.8%">17</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50 matrix-random-0-1"><span data-fact="28.0% solved" data-ci="95% CI 17.5–41.7%">14</span> / <span data-fact="36.0% solved" data-ci="95% CI 24.1–49.9%">18</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50 matrix-random-0-2 matrix-random-1-2 matrix-random-2-2"><span data-fact="28.0% solved" data-ci="95% CI 17.5–41.7%">14</span> / <span data-fact="26.0% solved" data-ci="95% CI 15.9–39.6%">13</span> / <span data-fact="26.0% solved" data-ci="95% CI 15.9–39.6%">13</span></td><td headers="matrix-random-row-g50 matrix-random-0-2 matrix-random-1-2 matrix-random-2-3"><span data-fact="28.0% solved" data-ci="95% CI 17.5–41.7%">14</span> / <span data-fact="36.0% solved" data-ci="95% CI 24.1–49.9%">18</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50 matrix-random-0-2 matrix-random-1-4 matrix-random-2-4"><span data-fact="34.0% solved" data-ci="95% CI 22.4–47.8%">17</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50 matrix-random-0-2 matrix-random-1-4 matrix-random-2-5"><span data-fact="34.0% solved" data-ci="95% CI 22.4–47.8%">17</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50 matrix-random-0-6 matrix-random-1-6 matrix-random-2-6"><span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span> / <span data-fact="12.0% solved" data-ci="95% CI 5.6–23.8%">6</span></td><td headers="matrix-random-row-g50 matrix-random-0-6 matrix-random-1-6 matrix-random-2-7"><span data-fact="12.0% solved" data-ci="95% CI 5.6–23.8%">6</span> / <span data-fact="12.0% solved" data-ci="95% CI 5.6–23.8%">6</span> / <span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span></td><td headers="matrix-random-row-g50 matrix-random-0-6 matrix-random-1-8 matrix-random-2-8"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td><td headers="matrix-random-row-g50 matrix-random-0-6 matrix-random-1-8 matrix-random-2-9"><span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span> / <span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td></tr><tr><th id="matrix-random-row-g100" scope="row" title="goal 100 steps away"><span class="table-label">100 steps</span></th><td headers="matrix-random-row-g100 matrix-random-0-0"><span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g100 matrix-random-0-1"><span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td headers="matrix-random-row-g100 matrix-random-0-2 matrix-random-1-2 matrix-random-2-2"><span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g100 matrix-random-0-2 matrix-random-1-2 matrix-random-2-3"><span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td><td headers="matrix-random-row-g100 matrix-random-0-2 matrix-random-1-4 matrix-random-2-4"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g100 matrix-random-0-2 matrix-random-1-4 matrix-random-2-5"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g100 matrix-random-0-6 matrix-random-1-6 matrix-random-2-6"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="18.0% solved" data-ci="95% CI 9.8–30.8%">9</span> / <span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span></td><td headers="matrix-random-row-g100 matrix-random-0-6 matrix-random-1-6 matrix-random-2-7"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="12.0% solved" data-ci="95% CI 5.6–23.8%">6</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g100 matrix-random-0-6 matrix-random-1-8 matrix-random-2-8"><span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td><td headers="matrix-random-row-g100 matrix-random-0-6 matrix-random-1-8 matrix-random-2-9"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td></tr><tr><th id="matrix-random-row-g150" scope="row" title="goal 150 steps away"><span class="table-label">150 steps</span></th><td headers="matrix-random-row-g150 matrix-random-0-0"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g150 matrix-random-0-1"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g150 matrix-random-0-2 matrix-random-1-2 matrix-random-2-2"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g150 matrix-random-0-2 matrix-random-1-2 matrix-random-2-3"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td headers="matrix-random-row-g150 matrix-random-0-2 matrix-random-1-4 matrix-random-2-4"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g150 matrix-random-0-2 matrix-random-1-4 matrix-random-2-5"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g150 matrix-random-0-6 matrix-random-1-6 matrix-random-2-6"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-g150 matrix-random-0-6 matrix-random-1-6 matrix-random-2-7"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td headers="matrix-random-row-g150 matrix-random-0-6 matrix-random-1-8 matrix-random-2-8"><span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td><td headers="matrix-random-row-g150 matrix-random-0-6 matrix-random-1-8 matrix-random-2-9"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td></tr><tr><th id="matrix-random-row-other" scope="row" title="goal from another episode"><span class="table-label">Other episode</span></th><td headers="matrix-random-row-other matrix-random-0-0"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-other matrix-random-0-1"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td><td headers="matrix-random-row-other matrix-random-0-2 matrix-random-1-2 matrix-random-2-2"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td headers="matrix-random-row-other matrix-random-0-2 matrix-random-1-2 matrix-random-2-3"><span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span> / <span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span></td><td headers="matrix-random-row-other matrix-random-0-2 matrix-random-1-4 matrix-random-2-4"><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-other matrix-random-0-2 matrix-random-1-4 matrix-random-2-5"><span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-other matrix-random-0-6 matrix-random-1-6 matrix-random-2-6"><span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td headers="matrix-random-row-other matrix-random-0-6 matrix-random-1-6 matrix-random-2-7"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td headers="matrix-random-row-other matrix-random-0-6 matrix-random-1-8 matrix-random-2-8"><span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td><td headers="matrix-random-row-other matrix-random-0-6 matrix-random-1-8 matrix-random-2-9"><span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td></tr><tr><th id="matrix-random-row-g25f" scope="row" title="goal 25 steps away, budget 200"><span class="table-label">25 steps, budget 200</span></th><td headers="matrix-random-row-g25f matrix-random-0-0"><span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span> / <span data-fact="66.0% solved" data-ci="95% CI 52.2–77.6%">33</span> / <span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span></td><td headers="matrix-random-row-g25f matrix-random-0-1"><span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span> / <span data-fact="76.0% solved" data-ci="95% CI 62.6–85.7%">38</span> / <span data-fact="72.0% solved" data-ci="95% CI 58.3–82.5%">36</span></td><td headers="matrix-random-row-g25f matrix-random-0-2 matrix-random-1-2 matrix-random-2-2"><span data-fact="66.0% solved" data-ci="95% CI 52.2–77.6%">33</span> / <span data-fact="72.0% solved" data-ci="95% CI 58.3–82.5%">36</span> / <span data-fact="60.0% solved" data-ci="95% CI 46.2–72.4%">30</span></td><td headers="matrix-random-row-g25f matrix-random-0-2 matrix-random-1-2 matrix-random-2-3"><span data-fact="68.0% solved" data-ci="95% CI 54.2–79.2%">34</span> / <span data-fact="76.0% solved" data-ci="95% CI 62.6–85.7%">38</span> / <span data-fact="62.0% solved" data-ci="95% CI 48.2–74.1%">31</span></td><td headers="matrix-random-row-g25f matrix-random-0-2 matrix-random-1-4 matrix-random-2-4"><span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span> / <span data-fact="66.0% solved" data-ci="95% CI 52.2–77.6%">33</span> / <span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span></td><td headers="matrix-random-row-g25f matrix-random-0-2 matrix-random-1-4 matrix-random-2-5"><span data-fact="64.0% solved" data-ci="95% CI 50.1–75.9%">32</span> / <span data-fact="66.0% solved" data-ci="95% CI 52.2–77.6%">33</span> / <span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span></td><td headers="matrix-random-row-g25f matrix-random-0-6 matrix-random-1-6 matrix-random-2-6"><span data-fact="28.0% solved" data-ci="95% CI 17.5–41.7%">14</span> / <span data-fact="24.0% solved" data-ci="95% CI 14.3–37.4%">12</span> / <span data-fact="32.0% solved" data-ci="95% CI 20.8–45.8%">16</span></td><td headers="matrix-random-row-g25f matrix-random-0-6 matrix-random-1-6 matrix-random-2-7"><span data-fact="38.0% solved" data-ci="95% CI 25.9–51.8%">19</span> / <span data-fact="32.0% solved" data-ci="95% CI 20.8–45.8%">16</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g25f matrix-random-0-6 matrix-random-1-8 matrix-random-2-8"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td headers="matrix-random-row-g25f matrix-random-0-6 matrix-random-1-8 matrix-random-2-9"><span data-fact="14.0% solved" data-ci="95% CI 7.0–26.2%">7</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span></td></tr><tr><th id="matrix-random-row-g50f" scope="row" title="goal 50 steps away, budget 200"><span class="table-label">50 steps, budget 200</span></th><td headers="matrix-random-row-g50f matrix-random-0-0"><span data-fact="34.0% solved" data-ci="95% CI 22.4–47.8%">17</span> / <span data-fact="32.0% solved" data-ci="95% CI 20.8–45.8%">16</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50f matrix-random-0-1"><span data-fact="28.0% solved" data-ci="95% CI 17.5–41.7%">14</span> / <span data-fact="38.0% solved" data-ci="95% CI 25.9–51.8%">19</span> / <span data-fact="32.0% solved" data-ci="95% CI 20.8–45.8%">16</span></td><td headers="matrix-random-row-g50f matrix-random-0-2 matrix-random-1-2 matrix-random-2-2"><span data-fact="38.0% solved" data-ci="95% CI 25.9–51.8%">19</span> / <span data-fact="22.0% solved" data-ci="95% CI 12.8–35.2%">11</span> / <span data-fact="28.0% solved" data-ci="95% CI 17.5–41.7%">14</span></td><td headers="matrix-random-row-g50f matrix-random-0-2 matrix-random-1-2 matrix-random-2-3"><span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span> / <span data-fact="40.0% solved" data-ci="95% CI 27.6–53.8%">20</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50f matrix-random-0-2 matrix-random-1-4 matrix-random-2-4"><span data-fact="34.0% solved" data-ci="95% CI 22.4–47.8%">17</span> / <span data-fact="32.0% solved" data-ci="95% CI 20.8–45.8%">16</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50f matrix-random-0-2 matrix-random-1-4 matrix-random-2-5"><span data-fact="34.0% solved" data-ci="95% CI 22.4–47.8%">17</span> / <span data-fact="32.0% solved" data-ci="95% CI 20.8–45.8%">16</span> / <span data-fact="30.0% solved" data-ci="95% CI 19.1–43.8%">15</span></td><td headers="matrix-random-row-g50f matrix-random-0-6 matrix-random-1-6 matrix-random-2-6"><span data-fact="14.0% solved" data-ci="95% CI 7.0–26.2%">7</span> / <span data-fact="12.0% solved" data-ci="95% CI 5.6–23.8%">6</span> / <span data-fact="16.0% solved" data-ci="95% CI 8.3–28.5%">8</span></td><td headers="matrix-random-row-g50f matrix-random-0-6 matrix-random-1-6 matrix-random-2-7"><span data-fact="14.0% solved" data-ci="95% CI 7.0–26.2%">7</span> / <span data-fact="12.0% solved" data-ci="95% CI 5.6–23.8%">6</span> / <span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span></td><td headers="matrix-random-row-g50f matrix-random-0-6 matrix-random-1-8 matrix-random-2-8"><span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td headers="matrix-random-row-g50f matrix-random-0-6 matrix-random-1-8 matrix-random-2-9"><span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span> / <span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span> / <span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td></tr></tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#edges/tab-numbers-random" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>
-
+<script data-outline-script data-table-facts>
+/* One compact readout for the counts tables. Arrow keys
+   move through the individual marks without adding a tab stop for every cell. */
+(() => {
+  const tip = document.createElement('div');
+  tip.className = 'result-tip mark-detail';
+  tip.hidden = true;
+  tip.setAttribute('aria-hidden','true');
+  tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+  document.body.append(tip);
+  let active, tapped;
+  function hide(){
+    active?.classList.remove('mark-current');
+    active = tapped = null;
+    tip.hidden = true;
+  }
+  function show(mark){
+    if(active === mark) return;
+    document.dispatchEvent(new Event('result-open'));
+    active = mark;
+    mark.classList.add('mark-current');
+    tip.firstElementChild.textContent = mark.dataset.fact;
+    tip.lastElementChild.textContent = mark.dataset.ci || '';
+    tip.hidden = false;
+    tip.style.left = '0px';
+    const b = mark.getBoundingClientRect();
+    const x = Math.min(innerWidth-tip.offsetWidth-8,(b.left+b.right-tip.offsetWidth)/2);
+    const y = b.top-tip.offsetHeight-7;
+    tip.style.left = Math.max(8,x) + 'px';
+    tip.style.top = (y > 48 ? y : b.bottom+7) + 'px';
+  }
+  for(const group of document.querySelectorAll('table')){
+    const marks = Array.from(group.querySelectorAll('[data-fact]'));
+    for(const [i,mark] of marks.entries()){
+      mark.tabIndex = i ? -1 : 0;
+      mark.setAttribute('aria-description',[mark.dataset.fact,mark.dataset.ci].filter(Boolean).join('. '));
+      mark.addEventListener('pointerenter', e=>{ if(e.pointerType !== 'touch') show(mark); });
+      mark.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch' && mark===active) hide(); });
+      mark.addEventListener('focus', ()=>{
+        for(const value of marks) value.tabIndex = value === mark ? 0 : -1;
+        show(mark);
+      });
+      mark.addEventListener('blur', hide);
+      mark.addEventListener('keydown', e=>{
+        const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+        if(step) marks[(i+step+marks.length)%marks.length].focus();
+        else if(e.key === 'Enter' || e.key === ' ') mark===active ? hide() : show(mark);
+        else return;
+        e.preventDefault();
+      });
+    }
+  }
+  document.addEventListener('result-open', hide);
+  document.addEventListener('click', e=>{
+    const mark = e.target.closest('[data-fact]');
+    if(!mark || tapped === mark) hide();
+    else {show(mark); tapped = mark;}
+  });
+  document.addEventListener('keydown', e=>{if(e.key === 'Escape') hide();});
+  document.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
+  if(window.frameElement) new MutationObserver(hide).observe(window.frameElement, {attributes:true, attributeFilter:['inert']});
+})();
+</script>
 <a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
 <style>
 #site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}

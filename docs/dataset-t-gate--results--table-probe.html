@@ -655,6 +655,10 @@ figure.hero video{max-width:820px}
 .t-fill{fill:#4169e1}.t-goal{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:7 5}
 .band{fill:var(--accent-soft)}.dim{stroke:var(--fg);stroke-width:1.6}
 .svgbox .f-t{font-size:17px}.svgbox .f-s{font-size:15px}
+.svgbox:has(.f-s),.svgbox:has(.ax){container-type:inline-size}
+@container (max-width:422px){.svgbox .f-s{font-size:17px}}
+@container (max-width:373px){.svgbox :is(.f-s,.f-t){font-size:20px}}
+@container (max-width:220px){.svgbox svg:not(.chart) .ax{font-size:14px}}
 .svgbox text.ok{fill:var(--key)}.svgbox text.no{fill:var(--warn)}
 :root[data-theme="dark"] .w-fill{fill:#b9b9bd}:root[data-theme="dark"] .w-line{stroke:#b9b9bd}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .w-fill{fill:#b9b9bd}:root:not([data-theme="light"]) .w-line{stroke:#b9b9bd}}
@@ -738,7 +742,6 @@ main > section.question + section h2{border:0;margin-top:1em}
 }
 @container (max-width:510px){
   .cols.runs{grid-template-columns:1fr}
-  #figure-lengths .ax{font-size:14px}
 }
 @media(max-width:700px){
   .tbl.stack th[scope=row]{display:block;border:0;padding:0 0 3px;font-size:16px;color:var(--accent)}
@@ -923,27 +926,45 @@ a.nextpage .nd{display:block;color:var(--muted)}
   .tg-legend>div{display:grid}
 }
 
-/* Compare methods in the same condition. The readout fits beside a wide plot, below a narrow one. */
-[data-compare]{container-type:inline-size;min-width:0}
-[data-compare] [data-condition]{cursor:pointer;touch-action:manipulation}
+/* One fact at the mark, or a fixed line above a crowded plot. */
+[data-compare]{position:relative;min-width:0;align-self:start}
+.result-plot{min-width:0}
+.result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
-[data-compare] .current .result-slot{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1}
+[data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-comparison{min-width:0;font:13px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  padding:10px 12px;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px}
-.result-comparison button{float:right;margin:0 0 5px 5px;border:1px solid var(--border);border-radius:6px;
-  font:600 12px/1.3 var(--font-ui);cursor:pointer;background:var(--bg);color:var(--fg);padding:4px 8px}
-.result-comparison button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:currentColor}
-.result-row{clear:both;margin-top:9px}
-.result-row>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
-.result-row>div span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;
-  border-radius:2px;background:var(--c,var(--muted))}
-.result-row.current>div span{font-weight:700}
-.result-row small{display:block;font-size:11.5px;color:var(--muted)}
-.tg-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:0 20px}
-.result-comparison{margin-top:12px}
-.result-row.current{--c:var(--accent)}
-.cue-bar.current,.tg-run.current{outline:2px solid var(--accent);outline-offset:2px}
+.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
+  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
+  border-radius:8px;box-shadow:0 2px 8px #0001}
+.result-tip[hidden]{display:none}
+.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci:empty{display:none}
+.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  padding:0;border:0;background:none;box-shadow:none}
+
+.result-line{justify-content:center}
+[data-compare] .current :is(.dot,.dot2,.hm,.bar1,.bar2){stroke:var(--fg);stroke-width:1.6}
+.tg-strip .current b,.tbl.probe .current{text-decoration:underline;text-underline-offset:2px}
+.cue-bar.current{outline:2px solid var(--accent);outline-offset:2px}
+.cue-bar{position:relative}
+.cue-bar::after{content:"";position:absolute;inset:-6px 0}
+.tg-strip .edge{outline:none}
+.tg-strip .edge:focus-visible b{outline:2px solid var(--fg);outline-offset:1px}
+.tg-outcomes{margin-top:0}
+#figure-outcomes{margin-top:1.1em}
+@media print{.result-tip{display:none!important}[data-compare]{padding-top:0!important}}
+/* SVG text scales with the viewBox. Compensate only when it would drop below 12 px. */
+.svgbox:has(svg.chart){container-type:inline-size}
+@container (max-width:240px){.runs .svgbox .ax{font-size:14px}}
+@container (max-width:206px){.runs .svgbox .ax{font-size:15px}}
+@container (max-width:430px){.svgbox .lengths .ax{font-size:14px}}
+@container (max-width:369px){.svgbox .lengths .ax{font-size:16.5px}}
+@container (max-width:313px){.svgbox .lengths .ax{font-size:18px}}
+/* Match baselines when only some panels in the row need the fallback line. */
+.runs > div{display:flex;flex-direction:column}
+.runs .svgbox{flex:1;display:grid;align-items:end}
+.runs .svgbox > [data-compare]{align-self:end}
 
 </style><style>:root{--doc-intro:#2a5fcb;--doc-dataset:#08765c;--doc-methods:#a34c06;--doc-results:#7141ba;--doc-glossary:#5b5767;--doc:var(--doc-results);--doc-solid:#7141ba}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-intro:#8fb2ff;--doc-dataset:#5fd6b0;--doc-methods:#ffb36c;--doc-results:#c5a2ff;--doc-glossary:#c8c6d0;}}:root[data-theme="dark"]{--doc-intro:#8fb2ff;--doc-dataset:#5fd6b0;--doc-methods:#ffb36c;--doc-results:#c5a2ff;--doc-glossary:#c8c6d0;}[data-doc="intro"]{--c:var(--doc-intro)}[data-doc="dataset"]{--c:var(--doc-dataset)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="results"]{--c:var(--doc-results)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
 <style>/* An excerpt can open on its own or in a narrow document frame. */
@@ -980,12 +1001,178 @@ try{
 <div class="origin">T-Gate introduction · Table</div>
 <h1>Which gate is blocked, decoded from a frozen representation</h1>
 <div class="exhibit" id="table-probe">
-<div class="tblwrap" role="region" aria-label="Linear readout accuracy in percent" tabindex="0"><table class="tbl compact probe" aria-label="Linear readout accuracy in percent"><colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup><thead><tr><th scope="col" rowspan="2">Representation of one frame</th><th scope="colgroup" colspan="4">Disc radius</th><th scope="col" rowspan="2" class="num nowrap">Wall</th></tr><tr><th scope="col" class="num nowrap">1 px</th><th scope="col" class="num nowrap">2 px</th><th scope="col" class="num nowrap">4 px</th><th scope="col" class="num nowrap">8 px</th></tr></thead><tbody><tr><th scope="row"><span class="row-label">LeWM seed 3072</span></th><td class="num" style="--k:0.75" title="95% interval 85.7–88.9%">87.4</td><td class="num" style="--k:0.92" title="95% interval 95.0–96.9%">96.1</td><td class="num" style="--k:0.26" title="95% interval 60.5–65.2%">62.9</td><td class="num" style="--k:0.37" title="95% interval 66.3–70.9%">68.6</td><td class="num" style="--k:0.27" title="95% interval 61.0–65.8%">63.4</td></tr><tr><th scope="row"><span class="row-label">LeWM seed 3073</span></th><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.5–100.0%">99.9</td><td class="num" style="--k:1.00" title="95% interval 99.6–100.0%">99.9</td><td class="num" style="--k:0.99" title="95% interval 99.2–99.8%">99.6</td></tr><tr><th scope="row"><span class="row-label">LeWM seed 3074</span></th><td class="num" style="--k:0.15" title="95% interval 54.9–59.7%">57.3</td><td class="num" style="--k:0.32" title="95% interval 63.8–68.4%">66.1</td><td class="num" style="--k:0.29" title="95% interval 62.3–67.0%">64.7</td><td class="num" style="--k:0.42" title="95% interval 68.9–73.3%">71.1</td><td class="num" style="--k:0.14" title="95% interval 54.6–59.5%">57.1</td></tr><tr><th scope="row"><span class="row-label">Diffusion autoencoder latent</span></th><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td></tr><tr><th scope="row"><span class="row-label">Denoiser features, layer 6</span></th><td class="num" style="--k:0.86" title="95% interval 91.5–94.0%">92.9</td><td class="num" style="--k:0.94" title="95% interval 96.3–97.9%">97.2</td><td class="num" style="--k:0.94" title="95% interval 96.3–97.9%">97.2</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td></tr><tr><th scope="row"><span class="row-label">Denoiser features, layer 12</span></th><td class="num" style="--k:0.38" title="95% interval 66.5–71.0%">68.8</td><td class="num" style="--k:0.51" title="95% interval 73.1–77.3%">75.2</td><td class="num" style="--k:0.52" title="95% interval 73.6–77.8%">75.8</td><td class="num" style="--k:0.68" title="95% interval 82.0–85.6%">83.9</td><td class="num" style="--k:0.95" title="95% interval 96.8–98.3%">97.6</td></tr><tr><th scope="row"><span class="row-label">Raw pixels</span></th><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td><td class="num" style="--k:1.00" title="95% interval 99.8–100.0%">100.0</td></tr></tbody></table></div>
+<div data-compare data-gloss-ignore data-dense><div class="result-plot"><div class="tblwrap" role="region" aria-label="Linear readout accuracy in percent" tabindex="0"><table class="tbl compact probe" aria-label="Linear readout accuracy in percent"><colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup><thead><tr><th scope="col" rowspan="2">Representation of one frame</th><th scope="colgroup" colspan="4">Disc radius</th><th scope="col" rowspan="2" class="num nowrap">Wall</th></tr><tr><th scope="col" class="num nowrap">1 px</th><th scope="col" class="num nowrap">2 px</th><th scope="col" class="num nowrap">4 px</th><th scope="col" class="num nowrap">8 px</th></tr></thead><tbody><tr><th scope="row"><span class="row-label">LeWM seed 3072</span></th><td class="num" style="--k:0.75"><span role="button" data-condition="0" data-method="0" aria-label="LeWM seed 3072, 1 px, 1,398 of 1,600 correct, 95% CI 85.7–88.9%" data-detail="1,398 of 1,600 correct" data-ci="95% CI 85.7–88.9%">87.4</span></td><td class="num" style="--k:0.92"><span role="button" data-condition="1" data-method="0" aria-label="LeWM seed 3072, 2 px, 1,537 of 1,600 correct, 95% CI 95.0–96.9%" data-detail="1,537 of 1,600 correct" data-ci="95% CI 95.0–96.9%">96.1</span></td><td class="num" style="--k:0.26"><span role="button" data-condition="2" data-method="0" aria-label="LeWM seed 3072, 4 px, 1,006 of 1,600 correct, 95% CI 60.5–65.2%" data-detail="1,006 of 1,600 correct" data-ci="95% CI 60.5–65.2%">62.9</span></td><td class="num" style="--k:0.37"><span role="button" data-condition="3" data-method="0" aria-label="LeWM seed 3072, 8 px, 1,098 of 1,600 correct, 95% CI 66.3–70.9%" data-detail="1,098 of 1,600 correct" data-ci="95% CI 66.3–70.9%">68.6</span></td><td class="num" style="--k:0.27"><span role="button" data-condition="4" data-method="0" aria-label="LeWM seed 3072, wall, 1,015 of 1,600 correct, 95% CI 61.0–65.8%" data-detail="1,015 of 1,600 correct" data-ci="95% CI 61.0–65.8%">63.4</span></td></tr><tr><th scope="row"><span class="row-label">LeWM seed 3073</span></th><td class="num" style="--k:1.00"><span role="button" data-condition="0" data-method="1" aria-label="LeWM seed 3073, 1 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="1" data-method="1" aria-label="LeWM seed 3073, 2 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="2" data-method="1" aria-label="LeWM seed 3073, 4 px, 1,598 of 1,600 correct, 95% CI 99.5–100.0%" data-detail="1,598 of 1,600 correct" data-ci="95% CI 99.5–100.0%">99.9</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="3" data-method="1" aria-label="LeWM seed 3073, 8 px, 1,599 of 1,600 correct, 95% CI 99.6–100.0%" data-detail="1,599 of 1,600 correct" data-ci="95% CI 99.6–100.0%">99.9</span></td><td class="num" style="--k:0.99"><span role="button" data-condition="4" data-method="1" aria-label="LeWM seed 3073, wall, 1,594 of 1,600 correct, 95% CI 99.2–99.8%" data-detail="1,594 of 1,600 correct" data-ci="95% CI 99.2–99.8%">99.6</span></td></tr><tr><th scope="row"><span class="row-label">LeWM seed 3074</span></th><td class="num" style="--k:0.15"><span role="button" data-condition="0" data-method="2" aria-label="LeWM seed 3074, 1 px, 917 of 1,600 correct, 95% CI 54.9–59.7%" data-detail="917 of 1,600 correct" data-ci="95% CI 54.9–59.7%">57.3</span></td><td class="num" style="--k:0.32"><span role="button" data-condition="1" data-method="2" aria-label="LeWM seed 3074, 2 px, 1,058 of 1,600 correct, 95% CI 63.8–68.4%" data-detail="1,058 of 1,600 correct" data-ci="95% CI 63.8–68.4%">66.1</span></td><td class="num" style="--k:0.29"><span role="button" data-condition="2" data-method="2" aria-label="LeWM seed 3074, 4 px, 1,035 of 1,600 correct, 95% CI 62.3–67.0%" data-detail="1,035 of 1,600 correct" data-ci="95% CI 62.3–67.0%">64.7</span></td><td class="num" style="--k:0.42"><span role="button" data-condition="3" data-method="2" aria-label="LeWM seed 3074, 8 px, 1,138 of 1,600 correct, 95% CI 68.9–73.3%" data-detail="1,138 of 1,600 correct" data-ci="95% CI 68.9–73.3%">71.1</span></td><td class="num" style="--k:0.14"><span role="button" data-condition="4" data-method="2" aria-label="LeWM seed 3074, wall, 913 of 1,600 correct, 95% CI 54.6–59.5%" data-detail="913 of 1,600 correct" data-ci="95% CI 54.6–59.5%">57.1</span></td></tr><tr><th scope="row"><span class="row-label">Diffusion autoencoder latent</span></th><td class="num" style="--k:1.00"><span role="button" data-condition="0" data-method="3" aria-label="Diffusion autoencoder latent, 1 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="1" data-method="3" aria-label="Diffusion autoencoder latent, 2 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="2" data-method="3" aria-label="Diffusion autoencoder latent, 4 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="3" data-method="3" aria-label="Diffusion autoencoder latent, 8 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="4" data-method="3" aria-label="Diffusion autoencoder latent, wall, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td></tr><tr><th scope="row"><span class="row-label">Denoiser features, layer 6</span></th><td class="num" style="--k:0.86"><span role="button" data-condition="0" data-method="4" aria-label="Denoiser features, layer 6, 1 px, 1,486 of 1,600 correct, 95% CI 91.5–94.0%" data-detail="1,486 of 1,600 correct" data-ci="95% CI 91.5–94.0%">92.9</span></td><td class="num" style="--k:0.94"><span role="button" data-condition="1" data-method="4" aria-label="Denoiser features, layer 6, 2 px, 1,555 of 1,600 correct, 95% CI 96.3–97.9%" data-detail="1,555 of 1,600 correct" data-ci="95% CI 96.3–97.9%">97.2</span></td><td class="num" style="--k:0.94"><span role="button" data-condition="2" data-method="4" aria-label="Denoiser features, layer 6, 4 px, 1,556 of 1,600 correct, 95% CI 96.3–97.9%" data-detail="1,556 of 1,600 correct" data-ci="95% CI 96.3–97.9%">97.2</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="3" data-method="4" aria-label="Denoiser features, layer 6, 8 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="4" data-method="4" aria-label="Denoiser features, layer 6, wall, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td></tr><tr><th scope="row"><span class="row-label">Denoiser features, layer 12</span></th><td class="num" style="--k:0.38"><span role="button" data-condition="0" data-method="5" aria-label="Denoiser features, layer 12, 1 px, 1,101 of 1,600 correct, 95% CI 66.5–71.0%" data-detail="1,101 of 1,600 correct" data-ci="95% CI 66.5–71.0%">68.8</span></td><td class="num" style="--k:0.51"><span role="button" data-condition="1" data-method="5" aria-label="Denoiser features, layer 12, 2 px, 1,204 of 1,600 correct, 95% CI 73.1–77.3%" data-detail="1,204 of 1,600 correct" data-ci="95% CI 73.1–77.3%">75.2</span></td><td class="num" style="--k:0.52"><span role="button" data-condition="2" data-method="5" aria-label="Denoiser features, layer 12, 4 px, 1,212 of 1,600 correct, 95% CI 73.6–77.8%" data-detail="1,212 of 1,600 correct" data-ci="95% CI 73.6–77.8%">75.8</span></td><td class="num" style="--k:0.68"><span role="button" data-condition="3" data-method="5" aria-label="Denoiser features, layer 12, 8 px, 1,342 of 1,600 correct, 95% CI 82.0–85.6%" data-detail="1,342 of 1,600 correct" data-ci="95% CI 82.0–85.6%">83.9</span></td><td class="num" style="--k:0.95"><span role="button" data-condition="4" data-method="5" aria-label="Denoiser features, layer 12, wall, 1,562 of 1,600 correct, 95% CI 96.8–98.3%" data-detail="1,562 of 1,600 correct" data-ci="95% CI 96.8–98.3%">97.6</span></td></tr><tr><th scope="row"><span class="row-label">Raw pixels</span></th><td class="num" style="--k:1.00"><span role="button" data-condition="0" data-method="6" aria-label="Raw pixels, 1 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="1" data-method="6" aria-label="Raw pixels, 2 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="2" data-method="6" aria-label="Raw pixels, 4 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="3" data-method="6" aria-label="Raw pixels, 8 px, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td><td class="num" style="--k:1.00"><span role="button" data-condition="4" data-method="6" aria-label="Raw pixels, wall, 1,600 of 1,600 correct, 95% CI 99.8–100.0%" data-detail="1,600 of 1,600 correct" data-ci="95% CI 99.8–100.0%">100.0</span></td></tr></tbody></table></div></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div>
 <p class="capt"><b>Table <span class="cn" data-n="table-probe">9</span>.</b> <b>Which gate is blocked, decoded from a frozen representation.</b> Each cell is the test accuracy of the <a class="gl" href="https://hadivafaii.github.io/dataset-t-gate.html#glossary/g-readout" data-doc="glossary" data-frag="g-readout" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">linear readout</a> in percent, on 1,600 test images. More blue means higher accuracy. Chance is 50. The rows are LeWM's embedding for each training seed, the autoencoder's latent, the denoiser's features after layers 6 and 12, and the raw pixels as the ceiling.</p>
 </div>
 <a class="original" href="https://hadivafaii.github.io/dataset-t-gate.html#results/table-probe" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>
+<script>/* T-Gate uses the same readout for SVGs, stacked bars, and probe cells.
+   The same script runs in the tab, the bundle and a standalone Outline excerpt. */
+(() => {
+  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
+  const bounds = el => el.getBoundingClientRect();
+  // All coordinates are relative to the plot. A tall bar must never push the tooltip
+  // over a neighboring number, above the title or outside a narrow excerpt.
+  function position(mark, plot, obstacles, width, height) {
+    const glyph = bounds(mark.querySelector('.bar1,.bar2,.dot,.dot2') || mark);
+    const x = (glyph.left + glyph.right) / 2;
+    const y = glyph.top;
+    const gap = 5;
+    // Try above the value first. Move up past nearby dots or numbers only if
+    // the detail stays near its mark. The fixed line handles the remaining cases.
+    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
+    const candidates = starts.map(a => [a, y-height-gap, true]);
+    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
+                    [x-width/2, glyph.bottom+7]);
+    let best, cost = Infinity;
+    for (const [start, top, above] of candidates) {
+      const a = Math.max(plot.left, Math.min(start, plot.right - width));
+      if (a + width > plot.right) continue;
+      let b = top;
+      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
+      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
+        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
+        if (!hit) {
+          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
+          if (score < cost) {
+            best = {x:a - plot.left, y:b - plot.top};
+            cost = score;
+          }
+          break;
+        }
+        if (!above) break;
+        b = hit.top - height - gap;
+      }
+    }
+    return best;
+  }
 
+  let dismiss;
+  function attach(chart) {
+    const svg = chart.querySelector('svg.chart') || chart.querySelector('.result-plot'), tip = chart.querySelector('.result-tip');
+    if (!svg || !tip) return;
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const marks = all(svg, '[data-condition][data-method][data-detail]');
+    const locations = new Map();
+    let active, visible = [], width = 0, tapped;
+    function hide() {
+      if (dismiss === hide) dismiss = null;
+      active?.classList.remove('current');
+      active = tapped = null;
+      tip.hidden = true;
+      tip.style.left = tip.style.top = '';
+    }
+    function fill(mark, fixed) {
+      detail.textContent = mark.dataset.detail || '';
+      ci.textContent = mark.dataset.ci || '';
+      tip.classList.toggle('result-line', fixed);
+      tip.hidden = false;
+    }
+    function layout() {
+      width = chart.clientWidth;
+      if (!width) return;
+      hide();
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      const plot = bounds(svg.parentElement);
+      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.whisk,polyline,path,polygon')
+        .filter(n => n.getClientRects().length).map(bounds);
+      // Allocate only the height the fixed line needs, once at layout time.
+      let reserve = 0;
+      locations.clear();
+      tip.style.visibility = 'hidden';
+      for (const mark of visible) {
+        let spot;
+        if (!chart.hasAttribute('data-dense')) {
+          fill(mark, false);
+          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
+        }
+        if (spot) locations.set(mark, spot);
+        else {
+          fill(mark, true);
+          reserve = Math.max(reserve, tip.offsetHeight + 3);
+        }
+      }
+      tip.hidden = true;
+      tip.style.visibility = '';
+      chart.style.paddingTop = reserve + 'px';
+    }
+    function show(mark) {
+      if (active === mark) return;
+      hide();
+      if (!mark?.dataset.detail) return;
+      dismiss?.();
+      dismiss = hide;
+      active = mark;
+      mark.classList.add('current');
+      const spot = locations.get(mark);
+      fill(mark, !spot);
+      const plot = bounds(svg.parentElement), box = bounds(chart);
+      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
+      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
+    }
+    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
+    chart.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'touch') show(target(e));
+    });
+    chart.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
+    });
+    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+    chart.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      // Keep the focused value to the right of the frozen row name.
+      const scroller = mark.closest('.tblwrap.overflow');
+      if (scroller) {
+        const left = bounds(mark.closest('tr').querySelector('th')).right;
+        const right = bounds(scroller).right;
+        const cell = bounds(mark.closest('td'));
+        scroller.scrollLeft += Math.min(0, cell.left-left) + Math.max(0, cell.right-right);
+      }
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    chart.addEventListener('focusout', hide);
+    // An explicit tap on the cue bar must not toggle its parent disclosure.
+    chart.addEventListener('click', e => {
+      if (target(e)?.closest('summary')) e.preventDefault();
+    });
+    for (const node of all(chart, 'details')) node.addEventListener('toggle', layout);
+    document.addEventListener('click', e => {
+      const mark = chart.contains(e.target) && target(e);
+      if (!mark || tapped === mark) hide();
+      else {
+        show(mark);
+        tapped = mark;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && active) hide();
+    });
+    chart.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
+      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
+      else return;
+      e.preventDefault();
+    });
+    layout();
+    new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
+    document.fonts.ready.then(layout);
+  }
+  const start = () => document.querySelectorAll('[data-compare]').forEach(attach);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
 <a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
 <style>
 #site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}

@@ -414,10 +414,10 @@ i.sw.m-vgd-near{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 /* ---- charts ---- */
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
-svg.chart .tick{fill:var(--muted);font-size:11px}
-svg.chart .axl{fill:var(--muted);font-size:11.5px}
+svg.chart .tick{fill:var(--muted);font-size:12px}
+svg.chart .axl{fill:var(--muted);font-size:12px}
 svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
-svg.chart .note{fill:var(--faint);font-size:11px;font-style:italic}
+svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
 svg.chart .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.2}
@@ -538,13 +538,13 @@ a.nextpage .nd{display:block;color:var(--muted)}
 svg.chart .dl{font-size:11.5px;font-weight:600;fill:var(--fg)}
 svg.chart .whc{stroke:var(--c);stroke-width:1.4;opacity:.8}
 svg.chart .ring{stroke:var(--bg);stroke-width:2}
-.panels.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.panels.two{grid-template-columns:minmax(0,496px) minmax(0,288px);justify-content:center}
 @media (max-width:640px){.panels.two{grid-template-columns:minmax(0,1fr)}}
 
 td.rowh{white-space:normal}
 td.rowh i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:.5em}
 @media (max-width:640px){
-.panels.two > svg.chart:not(.lines){max-width:300px;margin:0 auto}
+.panels.two > [data-compare]:last-child{width:100%;max-width:300px;margin:0 auto}
 svg.chart.lines .tick,svg.chart.lines .axl,svg.chart.lines .dl{font-size:13px}
 svg.chart.lines .ptitle{font-size:15px}
 }
@@ -563,8 +563,8 @@ table.sweep th{white-space:normal}
 .panels.narrow{grid-template-columns:minmax(0,340px);justify-content:center}
 
 /* ---- numbers printed on bars, "not run" marks, and the score grid ---- */
-svg.chart .bv{fill:var(--fg);font-size:10.5px;font-weight:650}
-svg.chart .nr{fill:var(--faint);font-size:10px;font-style:italic}
+svg.chart .bv{fill:var(--fg);font-size:12px;font-weight:650}
+svg.chart .nr{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .hit{fill:transparent}
 /* the score grid: each cell prints its rate and draws it on a scale from 0 to 100 */
 table.grid{width:auto}
@@ -630,32 +630,42 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Compare methods in the same condition. The readout fits beside a wide plot, below a narrow one. */
-[data-compare]{container-type:inline-size;min-width:0}
-.result-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px}
-@container (min-width:580px){
-  .result-layout{grid-template-columns:minmax(0,1fr) 215px;gap:18px}
-}
-[data-compare] [data-condition]{cursor:pointer;touch-action:manipulation}
+/* One fact at the mark, or a fixed line above a crowded plot. */
+[data-compare]{position:relative;min-width:0;align-self:start}
+.result-plot{min-width:0}
+.result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
-[data-compare] .current .result-slot{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1}
+[data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-comparison{min-width:0;font:13px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  padding:10px 12px;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px}
-.result-comparison button{float:right;margin:0 0 5px 5px;border:1px solid var(--border);border-radius:6px;
-  font:600 12px/1.3 var(--font-ui);cursor:pointer;background:var(--bg);color:var(--fg);padding:4px 8px}
-.result-comparison button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:currentColor}
-.result-row{clear:both;margin-top:9px}
-.result-row>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
-.result-row>div span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;
-  border-radius:2px;background:var(--c,var(--muted))}
-.result-row.current>div span{font-weight:700}
-.result-track{display:block;height:5px;border-radius:4px;background:var(--grid);margin:4px 0}
-.result-track i{display:block;height:100%;background:var(--c,var(--muted));border-radius:inherit}
-.result-row small{display:block;font-size:11.5px;color:var(--muted)}
-[data-compare] svg.chart :is(.dot,.hollow).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2.5}
-.plot-scroll{min-width:0;overflow-x:auto;padding-block:3px}
-.plot-scroll>svg.chart{min-width:var(--plot-width)}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
+.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
+  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
+  border-radius:8px;box-shadow:0 2px 8px #0001}
+.result-tip[hidden]{display:none}
+.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci:empty{display:none}
+.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  padding:0;border:0;background:none;box-shadow:none}
+.result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.result-picker[hidden],.result-picker [hidden]{display:none}
+.result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;overflow-wrap:anywhere}
+.result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+@media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
+.result-plot .divider{stroke:var(--grid)}
+.result-plot svg.chart{max-width:100%}
+[data-compare] .current:is(.dot,.pt,.own,.hit,.ck,.pk,.bar,.dotk,.seg,.df){stroke:var(--fg);stroke-width:1.4}
+@media (min-width:641px) and (max-width:915px){
+  .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+  .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
+}
+/* Keep table details outside clipped and horizontally scrolling cells. */
+.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -742,7 +752,7 @@ svg.chart .hm rect:hover{stroke:var(--fg);stroke-width:1.5;vector-effect:non-sca
 svg.chart .tedge{fill:none;stroke:var(--muted);stroke-width:1}
 /* six panels: .panels of shared.css gives three in a row on a wide page, two on a narrow one and one on a phone */
 .panels.dstats{gap:16px 18px}
-.panels.dstats > svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
+.panels.dstats svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
 .legend .lg.d-expert i.sw,.legend .lg.d-random i.sw{background:var(--c)}
 .legend svg.dmk{display:inline-block}
 .legend svg.dmk path{fill:var(--muted)}
@@ -770,8 +780,8 @@ svg.chart.eo .bv{font-size:11.5px}
 .vd-fail{color:var(--muted)}
 
 /* How failed episodes end (common/fig_ends.py): stacked horizontal bars, one row per planner. */
-.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.4rem 1rem}
-.endp.one{grid-template-columns:minmax(0,510px);justify-content:center}
+.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,408px),1fr));gap:.4rem 1rem;justify-items:center}
+.endp.one{grid-template-columns:minmax(0,436px);justify-content:center}
 .endp svg.chart .ptitle{text-anchor:start}
 .endp .elab{font-size:11.5px;fill:var(--fg)}
 .endp .esw{fill:var(--c)}
@@ -784,13 +794,15 @@ svg.chart.eo .bv{font-size:11.5px}
 .legend i.sw.e-off-sw{background:var(--warn)}
 .legend i.sw.e-placed-sw{background:var(--accent)}
 .legend i.sw.e-none-sw{background:var(--faint);opacity:.55}
-/* On a phone the chart keeps a readable size and scrolls inside its own box. */
-@media (max-width:640px){.endp,.endp.one{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.endp > svg.chart{min-width:470px}}
+/* Keep two-digit counts in their original segments. At phone width only the plot scrolls. */
+.end-scroll{width:100%;max-width:454px;container-type:inline-size;overflow-x:auto}
+.end-scroll [data-compare]{min-width:414px}
+.end-scroll .result-line{width:100cqw;right:auto}
 
 /* Push-T Pro, matched models. Keep the text legible independently of the bars. */
 .pro-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 36px;font:14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
 .pro-costs h4{font:650 16px/1.4 var(--font-ui);margin:0 0 12px}
-.pro-cost>div{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
+.pro-cost>div:first-child{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
 .pro-cost{margin-block:10px}
 .pro-costs .chart .dot{fill:var(--card);stroke:var(--fg);stroke-width:1}
 .pro-axis{position:relative;margin-inline:0.98%;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-5px}
@@ -956,6 +968,7 @@ svg.chart.more .rest{stroke:var(--muted)}
 table.grid .gv.wide{min-width:4.6em}
 /* a chart with many bars keeps its size on a phone and scrolls inside its own box */
 @media (max-width:640px){.panels.one.scrollx{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.panels.one.scrollx > svg.chart{min-width:450px}}
+.panels.one.pilots{grid-template-columns:minmax(0,410px)}
 
 /* The figure of the planners (common/fig_planners.py): when each planner plans, how far its plan reaches, what its cost reads.
    A row's bars wear the method's colour (--c, from shared.css). The three costs wear the colours the other figures give them:
@@ -1058,28 +1071,15 @@ svg.pl-toy{max-width:360px}
   .pl-rows{min-width:640px}
   .pl-hint{display:block}
   .pl-wrap{container-type:inline-size}
+  .pl-wrap .result-line{width:100cqw;right:auto}
   .pl-lab{position:sticky;left:0;max-width:100%;width:calc(100vw - 36px);width:100cqw}
   svg.pl-toy{max-width:340px}
 }
 
-/* fig_pro.py: the chart of the Push-T Pro planners by kind of task is one wide panel */
-.panels.kinds{grid-template-columns:minmax(0,600px);justify-content:center}
-@media (max-width:640px){.panels.kinds{overflow-x:auto;justify-content:start}.panels.kinds > svg.chart{min-width:500px}}
-.panels.kinds.wide{grid-template-columns:minmax(0,680px)}
-@media (max-width:640px){.panels.kinds.wide > svg.chart{min-width:600px}}
-#fig-play-kinds .panels{grid-template-columns:minmax(0,800px);overflow-x:auto;justify-content:safe center}
-#fig-play-kinds svg.chart{min-width:760px}
-/* A cut between groups can look like the end of a chart on touch screens. */
-figure:has(.panels.kinds){container-type:inline-size}
-@container (width < 760px){
-  #fig-play-kinds .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 600px){
-  .panels.kinds.wide + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 500px){
-  .panels.kinds + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
+/* Let the chart switch task groups when the labels would touch. */
+.panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
+.panels.kinds.wide{grid-template-columns:minmax(0,880px)}
+#fig-pro .panels.narrow{grid-template-columns:minmax(0,406px)}
 
 /* ---- the task-by-task figures (common/fig_tasks.py): the colours of the conditions and of the failure labels,
    in light and in dark mode ---- */
@@ -1131,7 +1131,7 @@ svg.chart.tf .pendc{fill:none;stroke:var(--c);stroke-width:1.4;stroke-dasharray:
 .legend i.pend-sw.tf-round{width:11px;height:11px;border-radius:50%}
 /* one chart alone keeps a readable width; six small panels make three columns, two on a tablet, one on a phone */
 .panels.tf-one{grid-template-columns:minmax(0,560px);justify-content:center}
-.panels.tf-six > svg.chart{max-width:330px;margin:0 auto}
+.panels.tf-six svg.chart{max-width:330px;margin:0 auto}
 /* a phone shrinks the wide panels, so their text grows to stay at 11 px or more on the screen */
 @media (max-width:640px){
 svg.chart.tf.up .tick,svg.chart.tf.up .axl,svg.chart.tf.up .rl,svg.chart.tf.up .cnt,svg.chart.tf.up .df,svg.chart.tf.up .note,svg.chart.tf.up .segt{font-size:13px}
@@ -1416,68 +1416,309 @@ try{
 <div class="origin">LeWM · Push-T Pro · Figure 6</div>
 <h1>The test tasks of Push-T Pro, one LeWM at a time</h1>
 <figure id="fig-play-seeds">
-<div class="panels kinds wide"><div data-compare data-gloss-ignore><div class="result-layout"><div class="plot-scroll" style="--plot-width:604px"><svg class="chart" viewBox="0 0 686 300" role="group" aria-label="bar chart"><line class="grid" x1="52" x2="680" y1="236.0" y2="236.0"/><text class="tick" x="46" y="240.0" text-anchor="end">0</text><line class="grid" x1="52" x2="680" y1="168.7" y2="168.7"/><text class="tick" x="46" y="172.7" text-anchor="end">100</text><line class="grid" x1="52" x2="680" y1="101.3" y2="101.3"/><text class="tick" x="46" y="105.3" text-anchor="end">200</text><line class="grid" x1="52" x2="680" y1="34.0" y2="34.0"/><text class="tick" x="46" y="38.0" text-anchor="end">300</text><text class="axl" transform="translate(18,135) rotate(-90)" text-anchor="middle">test tasks solved, of 500</text><text class="ptitle" x="146.0" y="16" text-anchor="middle">Recipe&#x27;s learning rate</text><text class="ptitle" x="454.0" y="16" text-anchor="middle">Lower learning rate</text><line class="grid" x1="234.0" x2="234.0" y1="12" y2="270"/><g data-condition="0" data-method="0" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, seed 3072 · Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, test tasks: 5 of 500 (1.0%, 95% CI 0.4–2.3%)" aria-pressed="false"><rect class="result-slot" x="66.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M66.0,236 V235.6 q0,-3 3,-3 H79.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="74.0" x2="74.0" y1="234.6" y2="228.2"/><text class="bv" x="74.0" y="224.2" text-anchor="middle">5</text></g><g data-condition="0" data-method="1" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, seed 3072 · Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, test tasks: 5 of 500 (1.0%, 95% CI 0.4–2.3%)" aria-pressed="false"><rect class="result-slot" x="84.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M84.0,236 V235.6 q0,-3 3,-3 H97.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="92.0" x2="92.0" y1="234.6" y2="228.2"/><text class="bv" x="92.0" y="224.2" text-anchor="middle">5</text></g><g data-condition="0" data-method="2" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, seed 3072 · Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, test tasks: 2 of 500 (0.4%, 95% CI 0.1–1.4%)" aria-pressed="false"><rect class="result-slot" x="102.0" y="34" width="16" height="202"/><path class="m-anchors bar" d="M102.0,236 V237.7 q0,-3 3,-3 H115.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="110.0" x2="110.0" y1="235.6" y2="231.1"/><text class="bv" x="110.0" y="227.1" text-anchor="middle">2</text></g><text class="nr" transform="translate(131.5,231) rotate(-90)">not run<title>Value inside the shrinking-horizon planner, rerun with the changed switch · Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, first seed, test tasks: not run</title></text><text class="tick" x="102.0" y="252" text-anchor="middle">first</text><text class="tick" x="102.0" y="265" text-anchor="middle">seed</text><g data-condition="1" data-method="0" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, seed 3073 · Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, test tasks: 31 of 500 (6.2%, 95% CI 4.4–8.7%)" aria-pressed="false"><rect class="result-slot" x="154.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M154.0,236 V218.1 q0,-3 3,-3 H167.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="162.0" x2="162.0" y1="221.2" y2="206.8"/><text class="bv" x="162.0" y="202.8" text-anchor="middle">31</text></g><g data-condition="1" data-method="1" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, seed 3073 · Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, test tasks: 123 of 500 (24.6%, 95% CI 21.0–28.6%)" aria-pressed="false"><rect class="result-slot" x="172.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M172.0,236 V156.2 q0,-3 3,-3 H185.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="180.0" x2="180.0" y1="165.2" y2="139.9"/><text class="bv" x="180.0" y="135.9" text-anchor="middle">123</text></g><g data-condition="1" data-method="2" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, seed 3073 · Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, test tasks: 52 of 500 (10.4%, 95% CI 8.0–13.4%)" aria-pressed="false"><rect class="result-slot" x="190.0" y="34" width="16" height="202"/><path class="m-anchors bar" d="M190.0,236 V204.0 q0,-3 3,-3 H203.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="198.0" x2="198.0" y1="209.0" y2="190.9"/><text class="bv" x="198.0" y="186.9" text-anchor="middle">52</text></g><g data-condition="1" data-method="3" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, seed 3073 · Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, test tasks: 247 of 500 (49.4%, 95% CI 45.0–53.8%)" aria-pressed="false"><rect class="result-slot" x="208.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M208.0,236 V72.7 q0,-3 3,-3 H221.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="216.0" x2="216.0" y1="84.4" y2="55.0"/><text class="bv" x="216.0" y="51.0" text-anchor="middle">247</text></g><text class="tick" x="190.0" y="252" text-anchor="middle">second</text><text class="tick" x="190.0" y="265" text-anchor="middle">seed</text><g data-condition="2" data-method="0" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, seed 3072 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 8 of 500 (1.6%, 95% CI 0.8–3.1%)" aria-pressed="false"><rect class="result-slot" x="242.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M242.0,236 V233.6 q0,-3 3,-3 H255.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="250.0" x2="250.0" y1="233.3" y2="225.5"/><text class="bv" x="250.0" y="221.5" text-anchor="middle">8</text></g><g data-condition="2" data-method="1" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, seed 3072 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 32 of 500 (6.4%, 95% CI 4.6–8.9%)" aria-pressed="false"><rect class="result-slot" x="260.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M260.0,236 V217.5 q0,-3 3,-3 H273.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="268.0" x2="268.0" y1="220.6" y2="206.1"/><text class="bv" x="268.0" y="202.1" text-anchor="middle">32</text></g><g data-condition="2" data-method="2" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, seed 3072 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 29 of 500 (5.8%, 95% CI 4.1–8.2%)" aria-pressed="false"><rect class="result-slot" x="278.0" y="34" width="16" height="202"/><path class="m-anchors bar" d="M278.0,236 V219.5 q0,-3 3,-3 H291.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="286.0" x2="286.0" y1="222.3" y2="208.4"/><text class="bv" x="286.0" y="204.4" text-anchor="middle">29</text></g><g data-condition="2" data-method="3" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, seed 3072 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 24 of 500 (4.8%, 95% CI 3.2–7.0%)" aria-pressed="false"><rect class="result-slot" x="296.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M296.0,236 V222.8 q0,-3 3,-3 H309.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="304.0" x2="304.0" y1="225.1" y2="212.3"/><text class="bv" x="304.0" y="208.3" text-anchor="middle">24</text></g><text class="tick" x="278.0" y="252" text-anchor="middle">first</text><text class="tick" x="278.0" y="265" text-anchor="middle">seed</text><g data-condition="3" data-method="0" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, seed 3073 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 13 of 500 (2.6%, 95% CI 1.5–4.4%)" aria-pressed="false"><rect class="result-slot" x="330.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M330.0,236 V230.2 q0,-3 3,-3 H343.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="338.0" x2="338.0" y1="230.9" y2="221.2"/><text class="bv" x="338.0" y="217.2" text-anchor="middle">13</text></g><g data-condition="3" data-method="1" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, seed 3073 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 62 of 500 (12.4%, 95% CI 9.8–15.6%)" aria-pressed="false"><rect class="result-slot" x="348.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M348.0,236 V197.3 q0,-3 3,-3 H361.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="356.0" x2="356.0" y1="203.0" y2="183.6"/><text class="bv" x="356.0" y="179.6" text-anchor="middle">62</text></g><g data-condition="3" data-method="2" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, seed 3073 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 38 of 500 (7.6%, 95% CI 5.6–10.3%)" aria-pressed="false"><rect class="result-slot" x="366.0" y="34" width="16" height="202"/><path class="m-anchors bar" d="M366.0,236 V213.4 q0,-3 3,-3 H379.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="374.0" x2="374.0" y1="217.2" y2="201.5"/><text class="bv" x="374.0" y="197.5" text-anchor="middle">38</text></g><g data-condition="3" data-method="3" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, seed 3073 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 115 of 500 (23.0%, 95% CI 19.5–26.9%)" aria-pressed="false"><rect class="result-slot" x="384.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M384.0,236 V161.6 q0,-3 3,-3 H397.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="392.0" x2="392.0" y1="170.3" y2="145.5"/><text class="bv" x="392.0" y="141.5" text-anchor="middle">115</text></g><text class="tick" x="366.0" y="252" text-anchor="middle">second</text><text class="tick" x="366.0" y="265" text-anchor="middle">seed</text><g data-condition="4" data-method="0" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, seed 3074 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 3 of 500 (0.6%, 95% CI 0.2–1.7%)" aria-pressed="false"><rect class="result-slot" x="418.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M418.0,236 V237.0 q0,-3 3,-3 H431.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="426.0" x2="426.0" y1="235.3" y2="230.1"/><text class="bv" x="426.0" y="226.1" text-anchor="middle">3</text></g><g data-condition="4" data-method="1" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, seed 3074 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 33 of 500 (6.6%, 95% CI 4.7–9.1%)" aria-pressed="false"><rect class="result-slot" x="436.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M436.0,236 V216.8 q0,-3 3,-3 H449.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="444.0" x2="444.0" y1="220.0" y2="205.3"/><text class="bv" x="444.0" y="201.3" text-anchor="middle">33</text></g><g data-condition="4" data-method="2" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, seed 3074 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 42 of 500 (8.4%, 95% CI 6.3–11.2%)" aria-pressed="false"><rect class="result-slot" x="454.0" y="34" width="16" height="202"/><path class="m-anchors bar" d="M454.0,236 V210.7 q0,-3 3,-3 H467.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="462.0" x2="462.0" y1="214.9" y2="198.4"/><text class="bv" x="462.0" y="194.4" text-anchor="middle">42</text></g><g data-condition="4" data-method="3" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, seed 3074 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 38 of 500 (7.6%, 95% CI 5.6–10.3%)" aria-pressed="false"><rect class="result-slot" x="472.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M472.0,236 V213.4 q0,-3 3,-3 H485.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="480.0" x2="480.0" y1="217.2" y2="201.5"/><text class="bv" x="480.0" y="197.5" text-anchor="middle">38</text></g><text class="tick" x="454.0" y="252" text-anchor="middle">third</text><text class="tick" x="454.0" y="265" text-anchor="middle">seed</text><g data-condition="5" data-method="0" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, seed 3075 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 7 of 500 (1.4%, 95% CI 0.7–2.9%)" aria-pressed="false"><rect class="result-slot" x="506.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M506.0,236 V234.3 q0,-3 3,-3 H519.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="514.0" x2="514.0" y1="233.7" y2="226.4"/><text class="bv" x="514.0" y="222.4" text-anchor="middle">7</text></g><g data-condition="5" data-method="1" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, seed 3075 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 22 of 500 (4.4%, 95% CI 2.9–6.6%)" aria-pressed="false"><rect class="result-slot" x="524.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M524.0,236 V224.2 q0,-3 3,-3 H537.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="532.0" x2="532.0" y1="226.2" y2="213.9"/><text class="bv" x="532.0" y="209.9" text-anchor="middle">22</text></g><g data-condition="5" data-method="2" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, seed 3075 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 34 of 500 (6.8%, 95% CI 4.9–9.4%)" aria-pressed="false"><rect class="result-slot" x="542.0" y="34" width="16" height="202"/><path class="m-anchors bar" d="M542.0,236 V216.1 q0,-3 3,-3 H555.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="550.0" x2="550.0" y1="219.5" y2="204.5"/><text class="bv" x="550.0" y="200.5" text-anchor="middle">34</text></g><g data-condition="5" data-method="3" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, seed 3075 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 36 of 500 (7.2%, 95% CI 5.2–9.8%)" aria-pressed="false"><rect class="result-slot" x="560.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M560.0,236 V214.8 q0,-3 3,-3 H573.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="568.0" x2="568.0" y1="218.3" y2="203.0"/><text class="bv" x="568.0" y="199.0" text-anchor="middle">36</text></g><text class="tick" x="542.0" y="252" text-anchor="middle">fourth</text><text class="tick" x="542.0" y="265" text-anchor="middle">seed</text><g data-condition="6" data-method="0" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, seed 3076 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 7 of 500 (1.4%, 95% CI 0.7–2.9%)" aria-pressed="false"><rect class="result-slot" x="594.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M594.0,236 V234.3 q0,-3 3,-3 H607.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="602.0" x2="602.0" y1="233.7" y2="226.4"/><text class="bv" x="602.0" y="222.4" text-anchor="middle">7</text></g><g data-condition="6" data-method="1" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, seed 3076 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 20 of 500 (4.0%, 95% CI 2.6–6.1%)" aria-pressed="false"><rect class="result-slot" x="612.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M612.0,236 V225.5 q0,-3 3,-3 H625.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="620.0" x2="620.0" y1="227.2" y2="215.5"/><text class="bv" x="620.0" y="211.5" text-anchor="middle">20</text></g><g data-condition="6" data-method="2" role="button" tabindex="-1" aria-label="Graph Anchors with our LeWM seeds, seed 3076 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 30 of 500 (6.0%, 95% CI 4.2–8.4%)" aria-pressed="false"><rect class="result-slot" x="630.0" y="34" width="16" height="202"/><path class="m-anchors bar" d="M630.0,236 V218.8 q0,-3 3,-3 H643.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="638.0" x2="638.0" y1="221.7" y2="207.6"/><text class="bv" x="638.0" y="203.6" text-anchor="middle">30</text></g><g data-condition="6" data-method="3" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, seed 3076 · Push-T Pro, LeWMs trained on its play data at the lower learning rate, test tasks: 36 of 500 (7.2%, 95% CI 5.2–9.8%)" aria-pressed="false"><rect class="result-slot" x="648.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M648.0,236 V214.8 q0,-3 3,-3 H661.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="656.0" x2="656.0" y1="218.3" y2="203.0"/><text class="bv" x="656.0" y="199.0" text-anchor="middle">36</text></g><text class="tick" x="630.0" y="252" text-anchor="middle">fifth</text><text class="tick" x="630.0" y="265" text-anchor="middle">seed</text></svg></div><div class="result-comparison"><button type="button" aria-pressed="false">Pin</button><div aria-live="polite" aria-atomic="true"><div class="result-condition"><b>Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, first seed, test tasks</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>5</b></div><small>5 of 500 · 95% CI 2.1–11.6 tasks</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>5</b></div><small>5 of 500 · 95% CI 2.1–11.6 tasks</small></div><div class="result-row m-anchors"><div><span>Graph Anchors with our LeWM seeds</span><b>2</b></div><small>2 of 500 · 95% CI 0.5–7.2 tasks</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>Not run</b></div></div></div><div class="result-condition" hidden><b>Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, second seed, test tasks</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>31</b></div><small>31 of 500 · 95% CI 22.0–43.3 tasks</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>123</b></div><small>123 of 500 · 95% CI 105.1–142.8 tasks</small></div><div class="result-row m-anchors"><div><span>Graph Anchors with our LeWM seeds</span><b>52</b></div><small>52 of 500 · 95% CI 40.1–66.9 tasks</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>247</b></div><small>247 of 500 · 95% CI 225.2–268.9 tasks</small></div></div><div class="result-condition" hidden><b>Push-T Pro, LeWMs trained on its play data at the lower learning rate, first seed, test tasks</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>8</b></div><small>8 of 500 · 95% CI 4.1–15.6 tasks</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>32</b></div><small>32 of 500 · 95% CI 22.8–44.5 tasks</small></div><div class="result-row m-anchors"><div><span>Graph Anchors with our LeWM seeds</span><b>29</b></div><small>29 of 500 · 95% CI 20.3–41.0 tasks</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>24</b></div><small>24 of 500 · 95% CI 16.2–35.2 tasks</small></div></div><div class="result-condition" hidden><b>Push-T Pro, LeWMs trained on its play data at the lower learning rate, second seed, test tasks</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>13</b></div><small>13 of 500 · 95% CI 7.6–22.0 tasks</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>62</b></div><small>62 of 500 · 95% CI 49.0–77.9 tasks</small></div><div class="result-row m-anchors"><div><span>Graph Anchors with our LeWM seeds</span><b>38</b></div><small>38 of 500 · 95% CI 27.9–51.3 tasks</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>115</b></div><small>115 of 500 · 95% CI 97.6–134.4 tasks</small></div></div><div class="result-condition" hidden><b>Push-T Pro, LeWMs trained on its play data at the lower learning rate, third seed, test tasks</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>3</b></div><small>3 of 500 · 95% CI 1.0–8.7 tasks</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>33</b></div><small>33 of 500 · 95% CI 23.7–45.6 tasks</small></div><div class="result-row m-anchors"><div><span>Graph Anchors with our LeWM seeds</span><b>42</b></div><small>42 of 500 · 95% CI 31.4–55.8 tasks</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>38</b></div><small>38 of 500 · 95% CI 27.9–51.3 tasks</small></div></div><div class="result-condition" hidden><b>Push-T Pro, LeWMs trained on its play data at the lower learning rate, fourth seed, test tasks</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>7</b></div><small>7 of 500 · 95% CI 3.4–14.3 tasks</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>22</b></div><small>22 of 500 · 95% CI 14.6–32.9 tasks</small></div><div class="result-row m-anchors"><div><span>Graph Anchors with our LeWM seeds</span><b>34</b></div><small>34 of 500 · 95% CI 24.5–46.8 tasks</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>36</b></div><small>36 of 500 · 95% CI 26.2–49.0 tasks</small></div></div><div class="result-condition" hidden><b>Push-T Pro, LeWMs trained on its play data at the lower learning rate, fifth seed, test tasks</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>7</b></div><small>7 of 500 · 95% CI 3.4–14.3 tasks</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>20</b></div><small>20 of 500 · 95% CI 13.0–30.5 tasks</small></div><div class="result-row m-anchors"><div><span>Graph Anchors with our LeWM seeds</span><b>30</b></div><small>30 of 500 · 95% CI 21.2–42.2 tasks</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>36</b></div><small>36 of 500 · 95% CI 26.2–49.0 tasks</small></div></div></div></div></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><i class="sw m-anchors"></i>Graph Anchors</span><span class="lg"><i class="sw m-vgd-ns"></i>Value inside the shrinking-horizon planner (the rerun)</span></div>
-<figcaption>Each bar is one planner with one LeWM, and the number above it is the count of the 500 test tasks that it solved. The line on a bar is the 95% Wilson interval. The two LeWMs on the left finished <span class="cn" data-n="rep play passes">60</span> passes at the recipe's learning rate. The first seed misses the bar of the domain check, and the rerun did not run with it. The five LeWMs to the right of the line trained at the lower learning rate.</figcaption>
+<div class="panels kinds wide"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 686 284" role="group" aria-label="bar chart" data-pitch="18" data-limit="798"><line class="grid" x1="46" x2="680" y1="244.0" y2="244.0"/><text class="tick" x="40" y="248.0" text-anchor="end">0</text><line class="grid" x1="46" x2="680" y1="176.7" y2="176.7"/><text class="tick" x="40" y="180.7" text-anchor="end">100</text><line class="grid" x1="46" x2="680" y1="109.3" y2="109.3"/><text class="tick" x="40" y="113.3" text-anchor="end">200</text><line class="grid" x1="46" x2="680" y1="42.0" y2="42.0"/><text class="tick" x="40" y="46.0" text-anchor="end">300</text><text class="axl" transform="translate(15,143) rotate(-90)" text-anchor="middle">test tasks solved, of 500</text><g class="result-set" data-label="Recipe&#x27;s learning rate · first seed" transform="translate(91.3,0)"><g class="section-head" data-span="2"><text class="ptitle" x="44.0" y="16" text-anchor="middle">Recipe&#x27;s learning rate</text></g><g data-condition="0" data-method="0" data-detail="1.0% solved" data-ci="95% CI 0.4–2.3%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, first seed, test. 1.0% solved. 95% CI 0.4–2.3%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V243.63 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="242.6" y2="236.2"/><text class="bv" x="0" y="231.2" text-anchor="middle">5</text></g><g data-condition="0" data-method="1" data-detail="1.0% solved" data-ci="95% CI 0.4–2.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, first seed, test. 1.0% solved. 95% CI 0.4–2.3%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V243.63 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="242.6" y2="236.2"/><text class="bv" x="0" y="231.2" text-anchor="middle">5</text></g><g data-condition="0" data-method="2" data-detail="0.4% solved" data-ci="95% CI 0.1–1.4%" role="button" tabindex="-1" aria-label="Graph Anchors, Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, first seed, test. 0.4% solved. 95% CI 0.1–1.4%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-anchors bar" data-width="16" d="M-8.0,244 V244.00 q0,-1.35 1.35,-1.35 H6.65 q1.35,0 1.35,1.35 V244 Z"/><line class="wh2" x1="0" x2="0" y1="243.6" y2="239.1"/><text class="bv" x="0" y="234.1" text-anchor="middle">2</text></g><g data-condition="0" data-method="3" role="img" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, first seed, test tasks, not run" transform="translate(27.0,0)"><text class="nr" transform="translate(4,239) rotate(-90)">not run</text></g><text class="tick" x="0" y="260" text-anchor="middle">first</text><text class="tick" x="0" y="276" text-anchor="middle">seed</text></g><g class="result-set" data-label="Recipe&#x27;s learning rate · second seed" transform="translate(181.9,0)"><g data-condition="1" data-method="0" data-detail="6.2% solved" data-ci="95% CI 4.4–8.7%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, second seed, test. 6.2% solved. 95% CI 4.4–8.7%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="194.8" width="18" height="49.2"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V226.13 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="229.2" y2="214.8"/><text class="bv" x="0" y="209.8" text-anchor="middle">31</text></g><g data-condition="1" data-method="1" data-detail="24.6% solved" data-ci="95% CI 21.0–28.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, second seed, test. 24.6% solved. 95% CI 21.0–28.6%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="127.9" width="18" height="116.1"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V164.18 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="173.2" y2="147.9"/><text class="bv" x="0" y="142.9" text-anchor="middle">123</text></g><g data-condition="1" data-method="2" data-detail="10.4% solved" data-ci="95% CI 8.0–13.4%" role="button" tabindex="-1" aria-label="Graph Anchors, Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, second seed, test. 10.4% solved. 95% CI 8.0–13.4%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="178.9" width="18" height="65.1"/><path class="m-anchors bar" data-width="16" d="M-8.0,244 V211.99 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="217.0" y2="198.9"/><text class="bv" x="0" y="193.9" text-anchor="middle">52</text></g><g data-condition="1" data-method="3" data-detail="49.4% solved" data-ci="95% CI 45.0–53.8%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), Push-T Pro, LeWMs trained on its play data for 60 passes at the recipe&#x27;s learning rate, second seed, test. 49.4% solved. 95% CI 45.0–53.8%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="43.0" width="18" height="201.0"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,244 V80.69 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="92.4" y2="63.0"/><text class="bv" x="0" y="58.0" text-anchor="middle">247</text></g><text class="tick" x="0" y="260" text-anchor="middle">second</text><text class="tick" x="0" y="276" text-anchor="middle">seed</text></g><g class="result-set" data-label="Lower learning rate · first seed" transform="translate(272.4,0)"><g class="section-head" data-span="5"><text class="ptitle" x="176.0" y="16" text-anchor="middle">Lower learning rate</text><line class="divider" x1="-44.0" x2="-44.0" y1="12" y2="278"/></g><g data-condition="2" data-method="0" data-detail="1.6% solved" data-ci="95% CI 0.8–3.1%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, Push-T Pro, LeWMs trained on its play data at the lower learning rate, first seed, test. 1.6% solved. 95% CI 0.8–3.1%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V241.61 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="241.3" y2="233.5"/><text class="bv" x="0" y="228.5" text-anchor="middle">8</text></g><g data-condition="2" data-method="1" data-detail="6.4% solved" data-ci="95% CI 4.6–8.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Push-T Pro, LeWMs trained on its play data at the lower learning rate, first seed, test. 6.4% solved. 95% CI 4.6–8.9%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="194.1" width="18" height="49.9"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V225.45 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="228.6" y2="214.1"/><text class="bv" x="0" y="209.1" text-anchor="middle">32</text></g><g data-condition="2" data-method="2" data-detail="5.8% solved" data-ci="95% CI 4.1–8.2%" role="button" tabindex="-1" aria-label="Graph Anchors, Push-T Pro, LeWMs trained on its play data at the lower learning rate, first seed, test. 5.8% solved. 95% CI 4.1–8.2%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="196.4" width="18" height="47.6"/><path class="m-anchors bar" data-width="16" d="M-8.0,244 V227.47 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="230.3" y2="216.4"/><text class="bv" x="0" y="211.4" text-anchor="middle">29</text></g><g data-condition="2" data-method="3" data-detail="4.8% solved" data-ci="95% CI 3.2–7.0%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), Push-T Pro, LeWMs trained on its play data at the lower learning rate, first seed, test. 4.8% solved. 95% CI 3.2–7.0%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,244 V230.84 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="233.1" y2="220.3"/><text class="bv" x="0" y="215.3" text-anchor="middle">24</text></g><text class="tick" x="0" y="260" text-anchor="middle">first</text><text class="tick" x="0" y="276" text-anchor="middle">seed</text></g><g class="result-set" data-label="Lower learning rate · second seed" transform="translate(363.0,0)"><g data-condition="3" data-method="0" data-detail="2.6% solved" data-ci="95% CI 1.5–4.4%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, Push-T Pro, LeWMs trained on its play data at the lower learning rate, second seed, test. 2.6% solved. 95% CI 1.5–4.4%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V238.25 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="238.9" y2="229.2"/><text class="bv" x="0" y="224.2" text-anchor="middle">13</text></g><g data-condition="3" data-method="1" data-detail="12.4% solved" data-ci="95% CI 9.8–15.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Push-T Pro, LeWMs trained on its play data at the lower learning rate, second seed, test. 12.4% solved. 95% CI 9.8–15.6%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="171.6" width="18" height="72.4"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V205.25 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="211.0" y2="191.6"/><text class="bv" x="0" y="186.6" text-anchor="middle">62</text></g><g data-condition="3" data-method="2" data-detail="7.6% solved" data-ci="95% CI 5.6–10.3%" role="button" tabindex="-1" aria-label="Graph Anchors, Push-T Pro, LeWMs trained on its play data at the lower learning rate, second seed, test. 7.6% solved. 95% CI 5.6–10.3%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="189.5" width="18" height="54.5"/><path class="m-anchors bar" data-width="16" d="M-8.0,244 V221.41 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="225.2" y2="209.5"/><text class="bv" x="0" y="204.5" text-anchor="middle">38</text></g><g data-condition="3" data-method="3" data-detail="23.0% solved" data-ci="95% CI 19.5–26.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), Push-T Pro, LeWMs trained on its play data at the lower learning rate, second seed, test. 23.0% solved. 95% CI 19.5–26.9%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="133.5" width="18" height="110.5"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,244 V169.57 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="178.3" y2="153.5"/><text class="bv" x="0" y="148.5" text-anchor="middle">115</text></g><text class="tick" x="0" y="260" text-anchor="middle">second</text><text class="tick" x="0" y="276" text-anchor="middle">seed</text></g><g class="result-set" data-label="Lower learning rate · third seed" transform="translate(453.6,0)"><g data-condition="4" data-method="0" data-detail="0.6% solved" data-ci="95% CI 0.2–1.7%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, Push-T Pro, LeWMs trained on its play data at the lower learning rate, third seed, test. 0.6% solved. 95% CI 0.2–1.7%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V244.00 q0,-2.02 2.02,-2.02 H5.98 q2.02,0 2.02,2.02 V244 Z"/><line class="wh2" x1="0" x2="0" y1="243.3" y2="238.1"/><text class="bv" x="0" y="233.1" text-anchor="middle">3</text></g><g data-condition="4" data-method="1" data-detail="6.6% solved" data-ci="95% CI 4.7–9.1%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Push-T Pro, LeWMs trained on its play data at the lower learning rate, third seed, test. 6.6% solved. 95% CI 4.7–9.1%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="193.3" width="18" height="50.7"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V224.78 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="228.0" y2="213.3"/><text class="bv" x="0" y="208.3" text-anchor="middle">33</text></g><g data-condition="4" data-method="2" data-detail="8.4% solved" data-ci="95% CI 6.3–11.2%" role="button" tabindex="-1" aria-label="Graph Anchors, Push-T Pro, LeWMs trained on its play data at the lower learning rate, third seed, test. 8.4% solved. 95% CI 6.3–11.2%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="186.4" width="18" height="57.6"/><path class="m-anchors bar" data-width="16" d="M-8.0,244 V218.72 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="222.9" y2="206.4"/><text class="bv" x="0" y="201.4" text-anchor="middle">42</text></g><g data-condition="4" data-method="3" data-detail="7.6% solved" data-ci="95% CI 5.6–10.3%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), Push-T Pro, LeWMs trained on its play data at the lower learning rate, third seed, test. 7.6% solved. 95% CI 5.6–10.3%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="189.5" width="18" height="54.5"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,244 V221.41 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="225.2" y2="209.5"/><text class="bv" x="0" y="204.5" text-anchor="middle">38</text></g><text class="tick" x="0" y="260" text-anchor="middle">third</text><text class="tick" x="0" y="276" text-anchor="middle">seed</text></g><g class="result-set" data-label="Lower learning rate · fourth seed" transform="translate(544.1,0)"><g data-condition="5" data-method="0" data-detail="1.4% solved" data-ci="95% CI 0.7–2.9%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, Push-T Pro, LeWMs trained on its play data at the lower learning rate, fourth seed, test. 1.4% solved. 95% CI 0.7–2.9%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V242.29 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="241.7" y2="234.4"/><text class="bv" x="0" y="229.4" text-anchor="middle">7</text></g><g data-condition="5" data-method="1" data-detail="4.4% solved" data-ci="95% CI 2.9–6.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Push-T Pro, LeWMs trained on its play data at the lower learning rate, fourth seed, test. 4.4% solved. 95% CI 2.9–6.6%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V232.19 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="234.2" y2="221.9"/><text class="bv" x="0" y="216.9" text-anchor="middle">22</text></g><g data-condition="5" data-method="2" data-detail="6.8% solved" data-ci="95% CI 4.9–9.4%" role="button" tabindex="-1" aria-label="Graph Anchors, Push-T Pro, LeWMs trained on its play data at the lower learning rate, fourth seed, test. 6.8% solved. 95% CI 4.9–9.4%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="192.5" width="18" height="51.5"/><path class="m-anchors bar" data-width="16" d="M-8.0,244 V224.11 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="227.5" y2="212.5"/><text class="bv" x="0" y="207.5" text-anchor="middle">34</text></g><g data-condition="5" data-method="3" data-detail="7.2% solved" data-ci="95% CI 5.2–9.8%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), Push-T Pro, LeWMs trained on its play data at the lower learning rate, fourth seed, test. 7.2% solved. 95% CI 5.2–9.8%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="191.0" width="18" height="53.0"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,244 V222.76 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="226.3" y2="211.0"/><text class="bv" x="0" y="206.0" text-anchor="middle">36</text></g><text class="tick" x="0" y="260" text-anchor="middle">fourth</text><text class="tick" x="0" y="276" text-anchor="middle">seed</text></g><g class="result-set" data-label="Lower learning rate · fifth seed" transform="translate(634.7,0)"><g data-condition="6" data-method="0" data-detail="1.4% solved" data-ci="95% CI 0.7–2.9%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, Push-T Pro, LeWMs trained on its play data at the lower learning rate, fifth seed, test. 1.4% solved. 95% CI 0.7–2.9%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V242.29 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="241.7" y2="234.4"/><text class="bv" x="0" y="229.4" text-anchor="middle">7</text></g><g data-condition="6" data-method="1" data-detail="4.0% solved" data-ci="95% CI 2.6–6.1%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, Push-T Pro, LeWMs trained on its play data at the lower learning rate, fifth seed, test. 4.0% solved. 95% CI 2.6–6.1%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V233.53 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="235.2" y2="223.5"/><text class="bv" x="0" y="218.5" text-anchor="middle">20</text></g><g data-condition="6" data-method="2" data-detail="6.0% solved" data-ci="95% CI 4.2–8.4%" role="button" tabindex="-1" aria-label="Graph Anchors, Push-T Pro, LeWMs trained on its play data at the lower learning rate, fifth seed, test. 6.0% solved. 95% CI 4.2–8.4%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="195.6" width="18" height="48.4"/><path class="m-anchors bar" data-width="16" d="M-8.0,244 V226.80 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="229.7" y2="215.6"/><text class="bv" x="0" y="210.6" text-anchor="middle">30</text></g><g data-condition="6" data-method="3" data-detail="7.2% solved" data-ci="95% CI 5.2–9.8%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner (the rerun), Push-T Pro, LeWMs trained on its play data at the lower learning rate, fifth seed, test. 7.2% solved. 95% CI 5.2–9.8%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="191.0" width="18" height="53.0"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,244 V222.76 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="226.3" y2="211.0"/><text class="bv" x="0" y="206.0" text-anchor="middle">36</text></g><text class="tick" x="0" y="260" text-anchor="middle">fifth</text><text class="tick" x="0" y="276" text-anchor="middle">seed</text></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><i class="sw m-anchors"></i>Graph Anchors</span><span class="lg"><i class="sw m-vgd-ns"></i>Value inside the shrinking-horizon planner (the rerun)</span></div>
+<figcaption>Each bar is one planner with one LeWM, and the number above it is the count of the 500 test tasks that it solved. The line on a bar is the 95% Wilson interval. The first two LeWMs finished <span class="cn" data-n="rep play passes">60</span> passes at the recipe's learning rate. The first seed misses the bar of the domain check, and the rerun did not run with it. The other five LeWMs trained at the lower learning rate.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#pro/fig-play-seeds" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
 <script data-outline-script>
-/* Each chart has one tab stop. Its numbers already live in the comparison rows. */
+/* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
+   The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
-  function attach(chart) {
-    const marks = Array.from(chart.querySelectorAll('[data-condition][data-method]'));
-    const panels = chart.querySelectorAll('.result-condition');
-    const pin = chart.querySelector('.result-comparison button');
-    if (!marks.length || !panels.length || !pin) return;
-    let active, pinned = false;
-    function show(mark, lock) {
-      if (active === mark && pinned === lock) return;
-      active = mark;
-      pinned = lock;
-      const {condition, method} = mark.dataset;
-      for (const point of marks) {
-        point.classList.toggle('current', point === mark);
-        point.setAttribute('tabindex', point === mark ? '0' : '-1');
-        point.setAttribute('aria-pressed', String(pinned && point === mark));
-      }
-      panels.forEach((panel, i) => panel.hidden = i !== +condition);
-      panels[condition].querySelectorAll('.result-row').forEach((row, i) =>
-        row.classList.toggle('current', i === +method));
-      pin.textContent = pinned ? 'Unpin' : 'Pin';
-      pin.setAttribute('aria-pressed', String(pinned));
+  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
+  const bounds = el => el.getBoundingClientRect();
+  const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
+
+  // Reserve a common readout height for plots sharing a row. This keeps their
+  // axes aligned even when only one needs its fixed line.
+  let dismiss;
+  document.addEventListener('result-open', () => dismiss?.());
+  const reserves = new WeakMap();
+  function align(chart, reserve) {
+    reserves.set(chart, reserve);
+    const grid = chart.parentElement;
+    if (!grid.matches('.panels,.mpgrid,.endp')) {
+      chart.style.paddingTop = reserve + 'px';
+      return;
     }
-    show(marks[0], false);
-    pin.addEventListener('click', () => show(active, !pinned));
-    chart.addEventListener('pointerover', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark && !pinned && e.pointerType !== 'touch') show(mark, false);
+    const row = all(grid, ':scope > [data-compare]').filter(c => Math.abs(bounds(c).top - bounds(chart).top) < 1);
+    const overhead = row.map(c => {
+      const plot = c.querySelector('svg.chart');
+      const offset = grid.matches('.two') ? bounds(plot.querySelector('.grid')).top - bounds(plot).top : 0;
+      return (c.querySelector('.result-picker')?.offsetHeight || 0) + offset;
     });
-    chart.addEventListener('click', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark) show(mark, !pinned || mark !== active);
+    const height = Math.max(...row.map((c, i) => (reserves.get(c) || 0) + overhead[i]));
+    row.forEach((c, i) => { c.style.paddingTop = (height - overhead[i]) + 'px'; });
+  }
+
+  function groupedBars(chart, svg, sets, refresh) {
+    const title = svg.querySelector(':scope > .ptitle');
+    const count = sets[0].querySelectorAll('[data-method]').length;
+    const picker = document.createElement('div');
+    picker.className = 'result-picker';
+    picker.hidden = true;
+    let chosen = 0;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Condition');
+    select.onchange = () => { chosen = select.selectedIndex; refresh(); };
+    const buttons = sets.map((set, i) => {
+      const label = set.dataset.label;
+      select.add(new Option(label, String(i)));
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => { chosen = i; refresh(); };
+      return button;
+    });
+    picker.append(...buttons, select);
+    chart.prepend(picker);
+
+    return available => {
+      for (const set of sets) {
+        set.style.display = '';
+        for (const t of all(set, '.tick')) t.style.display = '';
+      }
+      if (svg.dataset.limit && !svg.querySelector('.section-head')) available = Math.min(available, +svg.dataset.limit);
+      const labels = longest(all(svg, '.result-set .tick'));
+      const minPitch = Math.max(19, longest(all(svg, '.bv')) + 2);
+      const room = available - 52;
+      const target = matchMedia('(pointer:coarse)').matches ? Math.max(42, minPitch) : minPitch;
+      const split = sets.length > 1 && Math.max(labels + 8, count * target + 6) * sets.length > room;
+      picker.hidden = !split;
+      if (split) {
+        // Long condition names should not turn a short plot into a column of controls.
+        select.hidden = true;
+        for (const button of buttons) button.hidden = false;
+        const dropdown = sets.length > 4 || picker.offsetHeight > 2 * buttons[0].offsetHeight + 6;
+        if (dropdown) for (const button of buttons) button.hidden = true;
+        select.hidden = !dropdown;
+        select.selectedIndex = chosen;
+      }
+      const groups = split ? 1 : sets.length;
+      const width = Math.min(available, Math.max(250, 52 + groups * Math.max(count * 60 + 24, labels + 12),
+                                                title ? longest([title]) + 12 : 0));
+      const step = (width - 52) / groups;
+      const pitch = Math.max(minPitch, Math.min(60, (step - 12) / count, Math.max(target, Math.min(+svg.dataset.pitch + 10, step / (count + .9)))));
+      const barWidth = Math.min(pitch - 3, 48);
+      const box = svg.viewBox.baseVal;
+      if (!svg.dataset.height) svg.dataset.height = box.height;
+      box.width = width;
+      box.height = +svg.dataset.height - (split ? 16 : 0);
+      svg.style.width = width + 'px';
+      if (title) title.setAttribute('x', width / 2);
+      for (const grid of all(svg, '.grid')) grid.setAttribute('x2', width - 6);
+      sets.forEach((set, i) => {
+        buttons[i].setAttribute('aria-pressed', String(i === chosen));
+        set.style.display = split && i !== chosen ? 'none' : '';
+        const mid = 46 + step * ((split ? 0 : i) + .5);
+        set.setAttribute('transform', 'translate(' + mid + ',0)');
+        for (const t of all(set, '.tick')) t.style.display = split ? 'none' : '';
+        const section = set.querySelector('.section-head');
+        if (section) {
+          section.style.display = split ? 'none' : '';
+          for (const t of all(section,'text')) t.setAttribute('x', (+section.dataset.span-1)*step/2);
+          for (const line of all(section,'.divider')) {
+            line.setAttribute('x1',-step/2);
+            line.setAttribute('x2',-step/2);
+          }
+        }
+        all(set, '[data-method]').forEach((mark, j) => {
+          mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
+          for (const rect of all(mark, 'rect')) {
+            const w = rect.matches('.result-slot') ? pitch : barWidth;
+            rect.setAttribute('width', w);
+            rect.setAttribute('x', -w / 2);
+          }
+          const rounded = mark.querySelector('path.bar[data-width]');
+          if (rounded) rounded.setAttribute('transform','scale(' + barWidth / +rounded.dataset.width + ',1)');
+          const dots = all(mark, '.dotk');
+          dots.forEach((dot, k) => dot.setAttribute('cx',
+            (k - (dots.length - 1) / 2) * Math.min(8, (barWidth - 5) / Math.max(1, dots.length - 1))));
+        });
+      });
+    };
+  }
+
+  // All coordinates are relative to the plot. A tall bar must never push the tooltip
+  // over a neighboring number, above the title or outside a narrow excerpt.
+  function position(mark, plot, obstacles, width, height) {
+    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
+    const anchor = bounds(mark.querySelector('.bv') || mark);
+    const x = (glyph.left + glyph.right) / 2;
+    const y = Math.min(glyph.top, anchor.top);
+    const gap = 5;
+    // Try above the value first. Move up past nearby dots or numbers only if
+    // the detail stays near its mark. The fixed line handles the remaining cases.
+    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
+    const candidates = starts.map(a => [a, y-height-gap, true]);
+    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
+                    [x-width/2, glyph.bottom+7]);
+    let best, cost = Infinity;
+    for (const [start, top, above] of candidates) {
+      const a = Math.max(plot.left, Math.min(start, plot.right - width));
+      if (a + width > plot.right) continue;
+      let b = top;
+      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
+      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
+        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
+        if (!hit) {
+          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
+          if (score < cost) {
+            best = {x:a - plot.left, y:b - plot.top};
+            cost = score;
+          }
+          break;
+        }
+        if (!above) break;
+        b = hit.top - height - gap;
+      }
+    }
+    return best;
+  }
+
+  // This report also uses fixed viewBoxes for paired bars, lines and score grids.
+  // Apply the 12 px floor in screen units, including in narrow embedded figures.
+  function sizeLabels(svg) {
+    const scale = svg.getScreenCTM()?.a;
+    if (!scale) return;
+    const labels = all(svg, 'text');
+    for (const label of labels) label.style.fontSize = '';
+    const adjust = labels.filter(label => parseFloat(getComputedStyle(label).fontSize) * scale < 12);
+    for (const label of adjust) label.style.fontSize = 12 / scale + 'px';
+  }
+
+  function attach(chart) {
+    const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
+    if (!svg || !tip) return;
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const sets = all(svg, '.result-set');
+    const fit = sets.length && groupedBars(chart, svg, sets, layout);
+    const scroller = chart.closest('.pl-wrap,.end-scroll');
+    if (scroller) {
+      // The wide plot scrolls under its labels and readouts.
+      const follow = () => { tip.style.transform = 'translateX(' + scroller.scrollLeft + 'px)'; };
+      scroller.addEventListener('scroll', follow, {passive:true});
+      follow();
+    }
+    const marks = all(svg, '[data-condition][data-method][data-detail]');
+    const locations = new Map();
+    let active, visible = [], width = 0, tapped;
+    if (svg.matches('.vp')) {
+      const size = svg.viewBox.baseVal.width;
+      svg.style.maxWidth = size + 'px';
+      const panels = chart.closest('.vpanels');
+      if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
+        panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
+    }
+    function hide() {
+      active?.classList.remove('current');
+      active = tapped = null;
+      if (dismiss === hide) dismiss = null;
+      tip.hidden = true;
+      tip.style.left = tip.style.top = '';
+    }
+    function fill(mark, fixed) {
+      detail.textContent = mark.dataset.detail || '';
+      ci.textContent = mark.dataset.ci || '';
+      tip.classList.toggle('result-line', fixed);
+      tip.hidden = false;
+    }
+    function layout() {
+      width = chart.clientWidth;
+      if (!width) return;
+      hide();
+      if (fit) fit(width);
+      sizeLabels(svg);
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      const plot = bounds(svg.parentElement);
+      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
+        .filter(n => n.getClientRects().length).map(bounds);
+      // Allocate only the height the fixed line needs, once at layout time.
+      let reserve = 0;
+      locations.clear();
+      tip.style.visibility = 'hidden';
+      for (const mark of visible) {
+        let spot;
+        if (!chart.hasAttribute('data-dense')) {
+          fill(mark, false);
+          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
+        }
+        if (spot) locations.set(mark, spot);
+        else {
+          fill(mark, true);
+          reserve = Math.max(reserve, tip.offsetHeight + 3);
+        }
+      }
+      tip.hidden = true;
+      tip.style.visibility = '';
+      align(chart, reserve);
+    }
+    function show(mark) {
+      if (active === mark) return;
+      hide();
+      if (!mark?.dataset.detail) return;
+      document.dispatchEvent(new Event('result-open'));
+      dismiss = hide;
+      active = mark;
+      mark.classList.add('current');
+      const spot = locations.get(mark);
+      fill(mark, !spot);
+      const plot = bounds(svg.parentElement), box = bounds(chart);
+      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
+      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
+    }
+    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
+    chart.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'touch') show(target(e));
+    });
+    chart.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
+    });
+    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+    chart.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    chart.addEventListener('focusout', hide);
+    document.addEventListener('click', e => {
+      const mark = chart.contains(e.target) && target(e);
+      if (!mark || tapped === mark) hide();
+      else {
+        show(mark);
+        tapped = mark;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && active) hide();
     });
     chart.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        show(active, false);
-        return;
-      }
-      if (!marks.includes(e.target)) return;
+      const mark = target(e);
+      if (!mark) return;
       const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
       if (step) {
-        // Left and right change the condition. Up and down change the method.
         const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = marks.filter(mark => mark.dataset[key] === e.target.dataset[key]);
-        const choices = peers.length > 1 ? peers : marks;
-        const i = choices.indexOf(e.target);
-        show(choices[(i + step + choices.length) % choices.length], true);
-        active.focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        show(e.target, !pinned || active !== e.target);
-      } else return;
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
+      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
+      else return;
       e.preventDefault();
     });
+    layout();
+    new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
+    document.fonts.ready.then(layout);
   }
-  const start = () => document.querySelectorAll('[data-compare]').forEach(attach);
+  const start = () => {
+    document.querySelectorAll('[data-compare]').forEach(attach);
+    const observer = new ResizeObserver(entries => entries.forEach(e => sizeLabels(e.target)));
+    for (const svg of document.querySelectorAll('svg.chart')) {
+      if (!svg.closest('[data-compare]')) observer.observe(svg);
+    }
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

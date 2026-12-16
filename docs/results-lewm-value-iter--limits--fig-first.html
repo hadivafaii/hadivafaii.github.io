@@ -414,10 +414,10 @@ i.sw.m-vgd-near{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 /* ---- charts ---- */
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
-svg.chart .tick{fill:var(--muted);font-size:11px}
-svg.chart .axl{fill:var(--muted);font-size:11.5px}
+svg.chart .tick{fill:var(--muted);font-size:12px}
+svg.chart .axl{fill:var(--muted);font-size:12px}
 svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
-svg.chart .note{fill:var(--faint);font-size:11px;font-style:italic}
+svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
 svg.chart .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.2}
@@ -538,13 +538,13 @@ a.nextpage .nd{display:block;color:var(--muted)}
 svg.chart .dl{font-size:11.5px;font-weight:600;fill:var(--fg)}
 svg.chart .whc{stroke:var(--c);stroke-width:1.4;opacity:.8}
 svg.chart .ring{stroke:var(--bg);stroke-width:2}
-.panels.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.panels.two{grid-template-columns:minmax(0,496px) minmax(0,288px);justify-content:center}
 @media (max-width:640px){.panels.two{grid-template-columns:minmax(0,1fr)}}
 
 td.rowh{white-space:normal}
 td.rowh i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:.5em}
 @media (max-width:640px){
-.panels.two > svg.chart:not(.lines){max-width:300px;margin:0 auto}
+.panels.two > [data-compare]:last-child{width:100%;max-width:300px;margin:0 auto}
 svg.chart.lines .tick,svg.chart.lines .axl,svg.chart.lines .dl{font-size:13px}
 svg.chart.lines .ptitle{font-size:15px}
 }
@@ -563,8 +563,8 @@ table.sweep th{white-space:normal}
 .panels.narrow{grid-template-columns:minmax(0,340px);justify-content:center}
 
 /* ---- numbers printed on bars, "not run" marks, and the score grid ---- */
-svg.chart .bv{fill:var(--fg);font-size:10.5px;font-weight:650}
-svg.chart .nr{fill:var(--faint);font-size:10px;font-style:italic}
+svg.chart .bv{fill:var(--fg);font-size:12px;font-weight:650}
+svg.chart .nr{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .hit{fill:transparent}
 /* the score grid: each cell prints its rate and draws it on a scale from 0 to 100 */
 table.grid{width:auto}
@@ -630,32 +630,42 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Compare methods in the same condition. The readout fits beside a wide plot, below a narrow one. */
-[data-compare]{container-type:inline-size;min-width:0}
-.result-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px}
-@container (min-width:580px){
-  .result-layout{grid-template-columns:minmax(0,1fr) 215px;gap:18px}
-}
-[data-compare] [data-condition]{cursor:pointer;touch-action:manipulation}
+/* One fact at the mark, or a fixed line above a crowded plot. */
+[data-compare]{position:relative;min-width:0;align-self:start}
+.result-plot{min-width:0}
+.result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
-[data-compare] .current .result-slot{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1}
+[data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-comparison{min-width:0;font:13px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  padding:10px 12px;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px}
-.result-comparison button{float:right;margin:0 0 5px 5px;border:1px solid var(--border);border-radius:6px;
-  font:600 12px/1.3 var(--font-ui);cursor:pointer;background:var(--bg);color:var(--fg);padding:4px 8px}
-.result-comparison button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:currentColor}
-.result-row{clear:both;margin-top:9px}
-.result-row>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
-.result-row>div span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;
-  border-radius:2px;background:var(--c,var(--muted))}
-.result-row.current>div span{font-weight:700}
-.result-track{display:block;height:5px;border-radius:4px;background:var(--grid);margin:4px 0}
-.result-track i{display:block;height:100%;background:var(--c,var(--muted));border-radius:inherit}
-.result-row small{display:block;font-size:11.5px;color:var(--muted)}
-[data-compare] svg.chart :is(.dot,.hollow).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2.5}
-.plot-scroll{min-width:0;overflow-x:auto;padding-block:3px}
-.plot-scroll>svg.chart{min-width:var(--plot-width)}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
+.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
+  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
+  border-radius:8px;box-shadow:0 2px 8px #0001}
+.result-tip[hidden]{display:none}
+.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci:empty{display:none}
+.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  padding:0;border:0;background:none;box-shadow:none}
+.result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.result-picker[hidden],.result-picker [hidden]{display:none}
+.result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;overflow-wrap:anywhere}
+.result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+@media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
+.result-plot .divider{stroke:var(--grid)}
+.result-plot svg.chart{max-width:100%}
+[data-compare] .current:is(.dot,.pt,.own,.hit,.ck,.pk,.bar,.dotk,.seg,.df){stroke:var(--fg);stroke-width:1.4}
+@media (min-width:641px) and (max-width:915px){
+  .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+  .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
+}
+/* Keep table details outside clipped and horizontally scrolling cells. */
+.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -742,7 +752,7 @@ svg.chart .hm rect:hover{stroke:var(--fg);stroke-width:1.5;vector-effect:non-sca
 svg.chart .tedge{fill:none;stroke:var(--muted);stroke-width:1}
 /* six panels: .panels of shared.css gives three in a row on a wide page, two on a narrow one and one on a phone */
 .panels.dstats{gap:16px 18px}
-.panels.dstats > svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
+.panels.dstats svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
 .legend .lg.d-expert i.sw,.legend .lg.d-random i.sw{background:var(--c)}
 .legend svg.dmk{display:inline-block}
 .legend svg.dmk path{fill:var(--muted)}
@@ -770,8 +780,8 @@ svg.chart.eo .bv{font-size:11.5px}
 .vd-fail{color:var(--muted)}
 
 /* How failed episodes end (common/fig_ends.py): stacked horizontal bars, one row per planner. */
-.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.4rem 1rem}
-.endp.one{grid-template-columns:minmax(0,510px);justify-content:center}
+.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,408px),1fr));gap:.4rem 1rem;justify-items:center}
+.endp.one{grid-template-columns:minmax(0,436px);justify-content:center}
 .endp svg.chart .ptitle{text-anchor:start}
 .endp .elab{font-size:11.5px;fill:var(--fg)}
 .endp .esw{fill:var(--c)}
@@ -784,13 +794,15 @@ svg.chart.eo .bv{font-size:11.5px}
 .legend i.sw.e-off-sw{background:var(--warn)}
 .legend i.sw.e-placed-sw{background:var(--accent)}
 .legend i.sw.e-none-sw{background:var(--faint);opacity:.55}
-/* On a phone the chart keeps a readable size and scrolls inside its own box. */
-@media (max-width:640px){.endp,.endp.one{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.endp > svg.chart{min-width:470px}}
+/* Keep two-digit counts in their original segments. At phone width only the plot scrolls. */
+.end-scroll{width:100%;max-width:454px;container-type:inline-size;overflow-x:auto}
+.end-scroll [data-compare]{min-width:414px}
+.end-scroll .result-line{width:100cqw;right:auto}
 
 /* Push-T Pro, matched models. Keep the text legible independently of the bars. */
 .pro-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 36px;font:14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
 .pro-costs h4{font:650 16px/1.4 var(--font-ui);margin:0 0 12px}
-.pro-cost>div{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
+.pro-cost>div:first-child{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
 .pro-cost{margin-block:10px}
 .pro-costs .chart .dot{fill:var(--card);stroke:var(--fg);stroke-width:1}
 .pro-axis{position:relative;margin-inline:0.98%;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-5px}
@@ -956,6 +968,7 @@ svg.chart.more .rest{stroke:var(--muted)}
 table.grid .gv.wide{min-width:4.6em}
 /* a chart with many bars keeps its size on a phone and scrolls inside its own box */
 @media (max-width:640px){.panels.one.scrollx{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.panels.one.scrollx > svg.chart{min-width:450px}}
+.panels.one.pilots{grid-template-columns:minmax(0,410px)}
 
 /* The figure of the planners (common/fig_planners.py): when each planner plans, how far its plan reaches, what its cost reads.
    A row's bars wear the method's colour (--c, from shared.css). The three costs wear the colours the other figures give them:
@@ -1058,28 +1071,15 @@ svg.pl-toy{max-width:360px}
   .pl-rows{min-width:640px}
   .pl-hint{display:block}
   .pl-wrap{container-type:inline-size}
+  .pl-wrap .result-line{width:100cqw;right:auto}
   .pl-lab{position:sticky;left:0;max-width:100%;width:calc(100vw - 36px);width:100cqw}
   svg.pl-toy{max-width:340px}
 }
 
-/* fig_pro.py: the chart of the Push-T Pro planners by kind of task is one wide panel */
-.panels.kinds{grid-template-columns:minmax(0,600px);justify-content:center}
-@media (max-width:640px){.panels.kinds{overflow-x:auto;justify-content:start}.panels.kinds > svg.chart{min-width:500px}}
-.panels.kinds.wide{grid-template-columns:minmax(0,680px)}
-@media (max-width:640px){.panels.kinds.wide > svg.chart{min-width:600px}}
-#fig-play-kinds .panels{grid-template-columns:minmax(0,800px);overflow-x:auto;justify-content:safe center}
-#fig-play-kinds svg.chart{min-width:760px}
-/* A cut between groups can look like the end of a chart on touch screens. */
-figure:has(.panels.kinds){container-type:inline-size}
-@container (width < 760px){
-  #fig-play-kinds .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 600px){
-  .panels.kinds.wide + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 500px){
-  .panels.kinds + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
+/* Let the chart switch task groups when the labels would touch. */
+.panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
+.panels.kinds.wide{grid-template-columns:minmax(0,880px)}
+#fig-pro .panels.narrow{grid-template-columns:minmax(0,406px)}
 
 /* ---- the task-by-task figures (common/fig_tasks.py): the colours of the conditions and of the failure labels,
    in light and in dark mode ---- */
@@ -1131,7 +1131,7 @@ svg.chart.tf .pendc{fill:none;stroke:var(--c);stroke-width:1.4;stroke-dasharray:
 .legend i.pend-sw.tf-round{width:11px;height:11px;border-radius:50%}
 /* one chart alone keeps a readable width; six small panels make three columns, two on a tablet, one on a phone */
 .panels.tf-one{grid-template-columns:minmax(0,560px);justify-content:center}
-.panels.tf-six > svg.chart{max-width:330px;margin:0 auto}
+.panels.tf-six svg.chart{max-width:330px;margin:0 auto}
 /* a phone shrinks the wide panels, so their text grows to stay at 11 px or more on the screen */
 @media (max-width:640px){
 svg.chart.tf.up .tick,svg.chart.tf.up .axl,svg.chart.tf.up .rl,svg.chart.tf.up .cnt,svg.chart.tf.up .df,svg.chart.tf.up .note,svg.chart.tf.up .segt{font-size:13px}
@@ -1416,68 +1416,309 @@ try{
 <div class="origin">LeWM · Limits · Figure 2</div>
 <h1>The planners with random-walk data</h1>
 <figure id="fig-first">
-<div class="panels one scrollx"><div data-compare data-gloss-ignore><div class="result-layout"><div class="plot-scroll" style="--plot-width:415px"><svg class="chart" viewBox="0 0 472 300" role="group" aria-label="bar chart"><line class="grid" x1="52" x2="466" y1="236.0" y2="236.0"/><text class="tick" x="46" y="240.0" text-anchor="end">0</text><line class="grid" x1="52" x2="466" y1="185.5" y2="185.5"/><text class="tick" x="46" y="189.5" text-anchor="end">25</text><line class="grid" x1="52" x2="466" y1="135.0" y2="135.0"/><text class="tick" x="46" y="139.0" text-anchor="end">50</text><line class="grid" x1="52" x2="466" y1="84.5" y2="84.5"/><text class="tick" x="46" y="88.5" text-anchor="end">75</text><line class="grid" x1="52" x2="466" y1="34.0" y2="34.0"/><text class="tick" x="46" y="38.0" text-anchor="end">100</text><text class="axl" transform="translate(18,135) rotate(-90)" text-anchor="middle">% solved</text><g data-condition="0" data-method="0" data-rate="62.00" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM · random-walk data, goal 25 steps away: 93 of 150 (62%, 95% CI 54–69%) · per seed 32, 29, 32" aria-pressed="false"><rect class="result-slot" x="71.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M71.0,236 V113.8 q0,-3 3,-3 H84.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="79.0" x2="79.0" y1="126.9" y2="95.9"/><circle class="dotk" cx="74.0" cy="106.7" r="2"/><circle class="dotk" cx="79.0" cy="118.8" r="2"/><circle class="dotk" cx="84.0" cy="106.7" r="2"/><text class="bv" x="79.0" y="91.9" text-anchor="middle">62</text></g><g data-condition="0" data-method="1" data-rate="58.00" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost · random-walk data, goal 25 steps away: 87 of 150 (58%, 95% CI 50–66%) · per seed 31, 31, 25" aria-pressed="false"><rect class="result-slot" x="89.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M89.0,236 V121.8 q0,-3 3,-3 H102.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="97.0" x2="97.0" y1="135.0" y2="103.5"/><circle class="dotk" cx="92.0" cy="110.8" r="2"/><circle class="dotk" cx="97.0" cy="110.8" r="2"/><circle class="dotk" cx="102.0" cy="135.0" r="2"/><text class="bv" x="97.0" y="99.5" text-anchor="middle">58</text></g><g data-condition="0" data-method="2" data-rate="49.33" role="button" tabindex="-1" aria-label="Shrinking-horizon planner · random-walk data, goal 25 steps away: 74 of 150 (49%, 95% CI 41–57%) · per seed 28, 19, 27" aria-pressed="false"><rect class="result-slot" x="107.0" y="34" width="16" height="202"/><path class="m-shrink bar" d="M107.0,236 V139.3 q0,-3 3,-3 H120.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="115.0" x2="115.0" y1="152.3" y2="120.4"/><circle class="dotk" cx="110.0" cy="122.9" r="2"/><circle class="dotk" cx="115.0" cy="159.2" r="2"/><circle class="dotk" cx="120.0" cy="126.9" r="2"/><text class="bv" x="115.0" y="116.4" text-anchor="middle">49</text></g><g data-condition="0" data-method="3" data-rate="28.00" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner · random-walk data, goal 25 steps away: 42 of 150 (28%, 95% CI 21–36%) · per seed 19, 10, 13" aria-pressed="false"><rect class="result-slot" x="125.0" y="34" width="16" height="202"/><path class="m-vgd bar" d="M125.0,236 V182.4 q0,-3 3,-3 H138.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="133.0" x2="133.0" y1="192.7" y2="164.0"/><circle class="dotk" cx="128.0" cy="159.2" r="2"/><circle class="dotk" cx="133.0" cy="195.6" r="2"/><circle class="dotk" cx="138.0" cy="183.5" r="2"/><text class="bv" x="133.0" y="153.2" text-anchor="middle">28</text></g><g data-condition="0" data-method="4" data-rate="32.00" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch · random-walk data, goal 25 steps away: 48 of 150 (32%, 95% CI 25–40%) · per seed 18, 13, 17" aria-pressed="false"><rect class="result-slot" x="143.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M143.0,236 V174.4 q0,-3 3,-3 H156.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="151.0" x2="151.0" y1="185.4" y2="155.5"/><circle class="dotk" cx="146.0" cy="163.3" r="2"/><circle class="dotk" cx="151.0" cy="183.5" r="2"/><circle class="dotk" cx="156.0" cy="167.3" r="2"/><text class="bv" x="151.0" y="151.5" text-anchor="middle">32</text></g><text class="tick" x="125.0" y="252" text-anchor="middle">25 steps</text><g data-condition="1" data-method="0" data-rate="31.33" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM · random-walk data, goal 50 steps away: 47 of 150 (31%, 95% CI 24–39%) · per seed 17, 15, 15" aria-pressed="false"><rect class="result-slot" x="205.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M205.0,236 V175.7 q0,-3 3,-3 H218.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="213.0" x2="213.0" y1="186.6" y2="156.9"/><circle class="dotk" cx="208.0" cy="167.3" r="2"/><circle class="dotk" cx="213.0" cy="175.4" r="2"/><circle class="dotk" cx="218.0" cy="175.4" r="2"/><text class="bv" x="213.0" y="152.9" text-anchor="middle">31</text></g><g data-condition="1" data-method="1" data-rate="26.67" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost · random-walk data, goal 50 steps away: 40 of 150 (27%, 95% CI 20–34%) · per seed 14, 13, 13" aria-pressed="false"><rect class="result-slot" x="223.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M223.0,236 V185.1 q0,-3 3,-3 H236.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="231.0" x2="231.0" y1="195.1" y2="166.8"/><circle class="dotk" cx="226.0" cy="179.4" r="2"/><circle class="dotk" cx="231.0" cy="183.5" r="2"/><circle class="dotk" cx="236.0" cy="183.5" r="2"/><text class="bv" x="231.0" y="162.8" text-anchor="middle">27</text></g><g data-condition="1" data-method="2" data-rate="32.67" role="button" tabindex="-1" aria-label="Shrinking-horizon planner · random-walk data, goal 50 steps away: 49 of 150 (33%, 95% CI 26–41%) · per seed 18, 14, 17" aria-pressed="false"><rect class="result-slot" x="241.0" y="34" width="16" height="202"/><path class="m-shrink bar" d="M241.0,236 V173.0 q0,-3 3,-3 H254.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="249.0" x2="249.0" y1="184.1" y2="154.1"/><circle class="dotk" cx="244.0" cy="163.3" r="2"/><circle class="dotk" cx="249.0" cy="179.4" r="2"/><circle class="dotk" cx="254.0" cy="167.3" r="2"/><text class="bv" x="249.0" y="150.1" text-anchor="middle">33</text></g><g data-condition="1" data-method="3" data-rate="16.67" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner · random-walk data, goal 50 steps away: 25 of 150 (17%, 95% CI 12–23%) · per seed 6, 11, 8" aria-pressed="false"><rect class="result-slot" x="259.0" y="34" width="16" height="202"/><path class="m-vgd bar" d="M259.0,236 V205.3 q0,-3 3,-3 H272.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="267.0" x2="267.0" y1="212.7" y2="188.6"/><circle class="dotk" cx="262.0" cy="211.8" r="2"/><circle class="dotk" cx="267.0" cy="191.6" r="2"/><circle class="dotk" cx="272.0" cy="203.7" r="2"/><text class="bv" x="267.0" y="184.6" text-anchor="middle">17</text></g><g data-condition="1" data-method="4" data-rate="22.00" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch · random-walk data, goal 50 steps away: 33 of 150 (22%, 95% CI 16–29%) · per seed 8, 12, 13" aria-pressed="false"><rect class="result-slot" x="277.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M277.0,236 V194.6 q0,-3 3,-3 H290.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="285.0" x2="285.0" y1="203.4" y2="176.8"/><circle class="dotk" cx="280.0" cy="203.7" r="2"/><circle class="dotk" cx="285.0" cy="187.5" r="2"/><circle class="dotk" cx="290.0" cy="183.5" r="2"/><text class="bv" x="285.0" y="172.8" text-anchor="middle">22</text></g><g data-condition="1" data-method="5" data-rate="35.33" role="button" tabindex="-1" aria-label="Graph Anchors on the three random-walk seeds (diffusion-search&#x27;s report) · goal 50 steps away: 53 of 150" aria-pressed="false"><rect class="result-slot" x="295.0" y="34" width="16" height="202"/><path class="m-x-anchors-rel bar" d="M295.0,236 V167.6 q0,-3 3,-3 H308.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="303.0" x2="303.0" y1="179.2" y2="148.6"/><circle class="dotk" cx="298.0" cy="159.2" r="2"/><circle class="dotk" cx="303.0" cy="159.2" r="2"/><circle class="dotk" cx="308.0" cy="175.4" r="2"/><text class="bv" x="303.0" y="144.6" text-anchor="middle">35</text></g><text class="tick" x="259.0" y="252" text-anchor="middle">50 steps</text><g data-condition="2" data-method="0" data-rate="2.67" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM · random-walk data, goal 100 steps away: 4 of 150 (3%, 95% CI 1–7%) · per seed 0, 2, 2" aria-pressed="false"><rect class="result-slot" x="339.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M339.0,236 V233.6 q0,-3 3,-3 H352.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="347.0" x2="347.0" y1="233.9" y2="222.6"/><circle class="dotk" cx="342.0" cy="236.0" r="2"/><circle class="dotk" cx="347.0" cy="227.9" r="2"/><circle class="dotk" cx="352.0" cy="227.9" r="2"/><text class="bv" x="347.0" y="218.6" text-anchor="middle">3</text></g><g data-condition="2" data-method="1" data-rate="6.67" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost · random-walk data, goal 100 steps away: 10 of 150 (7%, 95% CI 4–12%) · per seed 4, 4, 2" aria-pressed="false"><rect class="result-slot" x="357.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M357.0,236 V225.5 q0,-3 3,-3 H370.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="365.0" x2="365.0" y1="228.6" y2="212.1"/><circle class="dotk" cx="360.0" cy="219.8" r="2"/><circle class="dotk" cx="365.0" cy="219.8" r="2"/><circle class="dotk" cx="370.0" cy="227.9" r="2"/><text class="bv" x="365.0" y="208.1" text-anchor="middle">7</text></g><g data-condition="2" data-method="2" data-rate="8.00" role="button" tabindex="-1" aria-label="Shrinking-horizon planner · random-walk data, goal 100 steps away: 12 of 150 (8%, 95% CI 5–13%) · per seed 4, 1, 7" aria-pressed="false"><rect class="result-slot" x="375.0" y="34" width="16" height="202"/><path class="m-shrink bar" d="M375.0,236 V222.8 q0,-3 3,-3 H388.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="383.0" x2="383.0" y1="226.6" y2="208.8"/><circle class="dotk" cx="378.0" cy="219.8" r="2"/><circle class="dotk" cx="383.0" cy="232.0" r="2"/><circle class="dotk" cx="388.0" cy="207.7" r="2"/><text class="bv" x="383.0" y="201.7" text-anchor="middle">8</text></g><g data-condition="2" data-method="3" data-rate="6.67" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner · random-walk data, goal 100 steps away: 10 of 150 (7%, 95% CI 4–12%) · per seed 6, 1, 3" aria-pressed="false"><rect class="result-slot" x="393.0" y="34" width="16" height="202"/><path class="m-vgd bar" d="M393.0,236 V225.5 q0,-3 3,-3 H406.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="401.0" x2="401.0" y1="228.6" y2="212.1"/><circle class="dotk" cx="396.0" cy="211.8" r="2"/><circle class="dotk" cx="401.0" cy="232.0" r="2"/><circle class="dotk" cx="406.0" cy="223.9" r="2"/><text class="bv" x="401.0" y="205.8" text-anchor="middle">7</text></g><g data-condition="2" data-method="4" data-rate="8.00" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch · random-walk data, goal 100 steps away: 12 of 150 (8%, 95% CI 5–13%) · per seed 9, 1, 2" aria-pressed="false"><rect class="result-slot" x="411.0" y="34" width="16" height="202"/><path class="m-vgd-ns bar" d="M411.0,236 V222.8 q0,-3 3,-3 H424.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="419.0" x2="419.0" y1="226.6" y2="208.8"/><circle class="dotk" cx="414.0" cy="199.6" r="2"/><circle class="dotk" cx="419.0" cy="232.0" r="2"/><circle class="dotk" cx="424.0" cy="227.9" r="2"/><text class="bv" x="419.0" y="193.6" text-anchor="middle">8</text></g><g data-condition="2" data-method="5" data-rate="10.67" role="button" tabindex="-1" aria-label="Graph Anchors on the three random-walk seeds (diffusion-search&#x27;s report) · goal 100 steps away: 16 of 150" aria-pressed="false"><rect class="result-slot" x="429.0" y="34" width="16" height="202"/><path class="m-x-anchors-rel bar" d="M429.0,236 V217.5 q0,-3 3,-3 H442.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="437.0" x2="437.0" y1="222.5" y2="202.4"/><circle class="dotk" cx="432.0" cy="219.8" r="2"/><circle class="dotk" cx="437.0" cy="211.8" r="2"/><circle class="dotk" cx="442.0" cy="211.8" r="2"/><text class="bv" x="437.0" y="198.4" text-anchor="middle">11</text></g><text class="tick" x="393.0" y="252" text-anchor="middle">100 steps</text></svg></div><div class="result-comparison"><button type="button" aria-pressed="false">Pin</button><div aria-live="polite" aria-atomic="true"><div class="result-condition"><b>25 steps</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>62%</b></div><span class="result-track"><i style="width:62.00%"></i></span><small>93 of 150 · 95% CI 54.0–69.4% · by seed 64%, 58%, 64%</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>58%</b></div><span class="result-track"><i style="width:58.00%"></i></span><small>87 of 150 · 95% CI 50.0–65.6% · by seed 62%, 62%, 50%</small></div><div class="result-row m-shrink"><div><span>Shrinking-horizon planner</span><b>49%</b></div><span class="result-track"><i style="width:49.33%"></i></span><small>74 of 150 · 95% CI 41.4–57.3% · by seed 56%, 38%, 54%</small></div><div class="result-row m-vgd"><div><span>Value inside the shrinking-horizon planner</span><b>28%</b></div><span class="result-track"><i style="width:28.00%"></i></span><small>42 of 150 · 95% CI 21.4–35.7% · by seed 38%, 20%, 26%</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>32%</b></div><span class="result-track"><i style="width:32.00%"></i></span><small>48 of 150 · 95% CI 25.1–39.8% · by seed 36%, 26%, 34%</small></div><div class="result-row m-x-anchors-rel"><div><span>Graph Anchors</span><b>Not run</b></div></div></div><div class="result-condition" hidden><b>50 steps</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>31%</b></div><span class="result-track"><i style="width:31.33%"></i></span><small>47 of 150 · 95% CI 24.5–39.1% · by seed 34%, 30%, 30%</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>27%</b></div><span class="result-track"><i style="width:26.67%"></i></span><small>40 of 150 · 95% CI 20.2–34.3% · by seed 28%, 26%, 26%</small></div><div class="result-row m-shrink"><div><span>Shrinking-horizon planner</span><b>33%</b></div><span class="result-track"><i style="width:32.67%"></i></span><small>49 of 150 · 95% CI 25.7–40.5% · by seed 36%, 28%, 34%</small></div><div class="result-row m-vgd"><div><span>Value inside the shrinking-horizon planner</span><b>17%</b></div><span class="result-track"><i style="width:16.67%"></i></span><small>25 of 150 · 95% CI 11.6–23.4% · by seed 12%, 22%, 16%</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>22%</b></div><span class="result-track"><i style="width:22.00%"></i></span><small>33 of 150 · 95% CI 16.1–29.3% · by seed 16%, 24%, 26%</small></div><div class="result-row m-x-anchors-rel"><div><span>Graph Anchors on the three random-walk seeds (diffusion-search&#x27;s report)</span><b>35%</b></div><span class="result-track"><i style="width:35.33%"></i></span><small>53 of 150 · 95% CI 28.1–43.3% · by seed 38%, 38%, 30%</small></div></div><div class="result-condition" hidden><b>100 steps</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>3%</b></div><span class="result-track"><i style="width:2.67%"></i></span><small>4 of 150 · 95% CI 1.0–6.7% · by seed 0%, 4%, 4%</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>7%</b></div><span class="result-track"><i style="width:6.67%"></i></span><small>10 of 150 · 95% CI 3.7–11.8% · by seed 8%, 8%, 4%</small></div><div class="result-row m-shrink"><div><span>Shrinking-horizon planner</span><b>8%</b></div><span class="result-track"><i style="width:8.00%"></i></span><small>12 of 150 · 95% CI 4.6–13.5% · by seed 8%, 2%, 14%</small></div><div class="result-row m-vgd"><div><span>Value inside the shrinking-horizon planner</span><b>7%</b></div><span class="result-track"><i style="width:6.67%"></i></span><small>10 of 150 · 95% CI 3.7–11.8% · by seed 12%, 2%, 6%</small></div><div class="result-row m-vgd-ns"><div><span>Value inside the shrinking-horizon planner, rerun with the changed switch</span><b>8%</b></div><span class="result-track"><i style="width:8.00%"></i></span><small>12 of 150 · 95% CI 4.6–13.5% · by seed 18%, 2%, 4%</small></div><div class="result-row m-x-anchors-rel"><div><span>Graph Anchors on the three random-walk seeds (diffusion-search&#x27;s report)</span><b>11%</b></div><span class="result-track"><i style="width:10.67%"></i></span><small>16 of 150 · 95% CI 6.7–16.6% · by seed 8%, 12%, 12%</small></div></div></div></div></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><i class="sw m-shrink"></i>Shrinking-horizon planner</span><span class="lg"><i class="sw m-vgd"></i>Value inside the shrinking-horizon planner</span><span class="lg"><i class="sw m-vgd-ns"></i>Value inside the shrinking-horizon planner, rerun with the changed switch</span><span class="lg"><i class="sw m-x-anchors-rel"></i>Graph Anchors, run by diffusion-search (its report)</span></div>
+<div class="panels one scrollx"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 472 250" role="group" aria-label="bar chart" data-pitch="18" data-limit="584"><line class="grid" x1="46" x2="466" y1="226.0" y2="226.0"/><text class="tick" x="40" y="230.0" text-anchor="end">0</text><line class="grid" x1="46" x2="466" y1="175.5" y2="175.5"/><text class="tick" x="40" y="179.5" text-anchor="end">25</text><line class="grid" x1="46" x2="466" y1="125.0" y2="125.0"/><text class="tick" x="40" y="129.0" text-anchor="end">50</text><line class="grid" x1="46" x2="466" y1="74.5" y2="74.5"/><text class="tick" x="40" y="78.5" text-anchor="end">75</text><line class="grid" x1="46" x2="466" y1="24.0" y2="24.0"/><text class="tick" x="40" y="28.0" text-anchor="end">100</text><text class="axl" transform="translate(15,125) rotate(-90)" text-anchor="middle">% solved</text><g class="result-set" data-label="25 steps" transform="translate(116.0,0)"><g data-condition="0" data-method="0" data-rate="62.00" data-detail="93 of 150 solved" data-ci="95% CI 54.0–69.4%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, goal 25 steps away. 93 of 150 solved. 95% CI 54.0–69.4%" transform="translate(-45.0,0)"><rect class="result-slot" x="-9.0" y="65.9" width="18" height="160.1"/><path class="m-cem bar" data-width="16" d="M-8.0,226 V103.76 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="116.9" y2="85.9"/><circle class="dotk" cx="-5.0" cy="96.7" r="2"/><circle class="dotk" cx="0.0" cy="108.8" r="2"/><circle class="dotk" cx="5.0" cy="96.7" r="2"/><text class="bv" x="0" y="80.9" text-anchor="middle">62</text></g><g data-condition="0" data-method="1" data-rate="58.00" data-detail="87 of 150 solved" data-ci="95% CI 50.0–65.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 25 steps away. 87 of 150 solved. 95% CI 50.0–65.6%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="73.5" width="18" height="152.5"/><path class="m-vcem bar" data-width="16" d="M-8.0,226 V111.84 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="125.0" y2="93.5"/><circle class="dotk" cx="-5.0" cy="100.8" r="2"/><circle class="dotk" cx="0.0" cy="100.8" r="2"/><circle class="dotk" cx="5.0" cy="125.0" r="2"/><text class="bv" x="0" y="88.5" text-anchor="middle">58</text></g><g data-condition="0" data-method="2" data-rate="49.33" data-detail="74 of 150 solved" data-ci="95% CI 41.4–57.3%" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, goal 25 steps away. 74 of 150 solved. 95% CI 41.4–57.3%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="90.4" width="18" height="135.6"/><path class="m-shrink bar" data-width="16" d="M-8.0,226 V129.35 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="142.3" y2="110.4"/><circle class="dotk" cx="-5.0" cy="112.9" r="2"/><circle class="dotk" cx="0.0" cy="149.2" r="2"/><circle class="dotk" cx="5.0" cy="116.9" r="2"/><text class="bv" x="0" y="105.4" text-anchor="middle">49</text></g><g data-condition="0" data-method="3" data-rate="28.00" data-detail="42 of 150 solved" data-ci="95% CI 21.4–35.7%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, goal 25 steps away. 42 of 150 solved. 95% CI 21.4–35.7%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="127.2" width="18" height="98.8"/><path class="m-vgd bar" data-width="16" d="M-8.0,226 V172.44 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="182.7" y2="154.0"/><circle class="dotk" cx="-5.0" cy="149.2" r="2"/><circle class="dotk" cx="0.0" cy="185.6" r="2"/><circle class="dotk" cx="5.0" cy="173.5" r="2"/><text class="bv" x="0" y="142.2" text-anchor="middle">28</text></g><g data-condition="0" data-method="4" data-rate="32.00" data-detail="48 of 150 solved" data-ci="95% CI 25.1–39.8%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 25 steps away. 48 of 150 solved. 95% CI 25.1–39.8%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="125.5" width="18" height="100.5"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,226 V164.36 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="175.4" y2="145.5"/><circle class="dotk" cx="-5.0" cy="153.3" r="2"/><circle class="dotk" cx="0.0" cy="173.5" r="2"/><circle class="dotk" cx="5.0" cy="157.3" r="2"/><text class="bv" x="0" y="140.5" text-anchor="middle">32</text></g><g data-condition="0" data-method="5" role="img" aria-label="x-anchors-rel, 25 steps, not run" transform="translate(45.0,0)"></g><text class="tick" x="0" y="242" text-anchor="middle">25 steps</text></g><g class="result-set" data-label="50 steps" transform="translate(256.0,0)"><g data-condition="1" data-method="0" data-rate="31.33" data-detail="47 of 150 solved" data-ci="95% CI 24.5–39.1%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, goal 50 steps away. 47 of 150 solved. 95% CI 24.5–39.1%" transform="translate(-45.0,0)"><rect class="result-slot" x="-9.0" y="126.9" width="18" height="99.1"/><path class="m-cem bar" data-width="16" d="M-8.0,226 V165.71 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="176.6" y2="146.9"/><circle class="dotk" cx="-5.0" cy="157.3" r="2"/><circle class="dotk" cx="0.0" cy="165.4" r="2"/><circle class="dotk" cx="5.0" cy="165.4" r="2"/><text class="bv" x="0" y="141.9" text-anchor="middle">31</text></g><g data-condition="1" data-method="1" data-rate="26.67" data-detail="40 of 150 solved" data-ci="95% CI 20.2–34.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 50 steps away. 40 of 150 solved. 95% CI 20.2–34.3%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="136.8" width="18" height="89.2"/><path class="m-vcem bar" data-width="16" d="M-8.0,226 V175.13 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="185.1" y2="156.8"/><circle class="dotk" cx="-5.0" cy="169.4" r="2"/><circle class="dotk" cx="0.0" cy="173.5" r="2"/><circle class="dotk" cx="5.0" cy="173.5" r="2"/><text class="bv" x="0" y="151.8" text-anchor="middle">27</text></g><g data-condition="1" data-method="2" data-rate="32.67" data-detail="49 of 150 solved" data-ci="95% CI 25.7–40.5%" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, goal 50 steps away. 49 of 150 solved. 95% CI 25.7–40.5%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="124.1" width="18" height="101.9"/><path class="m-shrink bar" data-width="16" d="M-8.0,226 V163.01 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="174.1" y2="144.1"/><circle class="dotk" cx="-5.0" cy="153.3" r="2"/><circle class="dotk" cx="0.0" cy="169.4" r="2"/><circle class="dotk" cx="5.0" cy="157.3" r="2"/><text class="bv" x="0" y="139.1" text-anchor="middle">33</text></g><g data-condition="1" data-method="3" data-rate="16.67" data-detail="25 of 150 solved" data-ci="95% CI 11.6–23.4%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, goal 50 steps away. 25 of 150 solved. 95% CI 11.6–23.4%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="158.6" width="18" height="67.4"/><path class="m-vgd bar" data-width="16" d="M-8.0,226 V195.33 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="202.7" y2="178.6"/><circle class="dotk" cx="-5.0" cy="201.8" r="2"/><circle class="dotk" cx="0.0" cy="181.6" r="2"/><circle class="dotk" cx="5.0" cy="193.7" r="2"/><text class="bv" x="0" y="173.6" text-anchor="middle">17</text></g><g data-condition="1" data-method="4" data-rate="22.00" data-detail="33 of 150 solved" data-ci="95% CI 16.1–29.3%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 50 steps away. 33 of 150 solved. 95% CI 16.1–29.3%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="146.8" width="18" height="79.2"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,226 V184.56 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="193.4" y2="166.8"/><circle class="dotk" cx="-5.0" cy="193.7" r="2"/><circle class="dotk" cx="0.0" cy="177.5" r="2"/><circle class="dotk" cx="5.0" cy="173.5" r="2"/><text class="bv" x="0" y="161.8" text-anchor="middle">22</text></g><g data-condition="1" data-method="5" data-rate="35.33" data-detail="53 of 150 solved" data-ci="95% CI 28.1–43.3%" role="button" tabindex="-1" aria-label="Graph Anchors, diffusion-search&#x27;s report, goal 50 steps away. 53 of 150 solved. 95% CI 28.1–43.3%" transform="translate(45.0,0)"><rect class="result-slot" x="-9.0" y="118.6" width="18" height="107.4"/><path class="m-x-anchors-rel bar" data-width="16" d="M-8.0,226 V157.63 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="169.2" y2="138.6"/><circle class="dotk" cx="-5.0" cy="149.2" r="2"/><circle class="dotk" cx="0.0" cy="149.2" r="2"/><circle class="dotk" cx="5.0" cy="165.4" r="2"/><text class="bv" x="0" y="133.6" text-anchor="middle">35</text></g><text class="tick" x="0" y="242" text-anchor="middle">50 steps</text></g><g class="result-set" data-label="100 steps" transform="translate(396.0,0)"><g data-condition="2" data-method="0" data-rate="2.67" data-detail="4 of 150 solved" data-ci="95% CI 1.0–6.7%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, goal 100 steps away. 4 of 150 solved. 95% CI 1.0–6.7%" transform="translate(-45.0,0)"><rect class="result-slot" x="-9.0" y="182.0" width="18" height="44.0"/><path class="m-cem bar" data-width="16" d="M-8.0,226 V223.61 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="223.9" y2="212.6"/><circle class="dotk" cx="-5.0" cy="226.0" r="2"/><circle class="dotk" cx="0.0" cy="217.9" r="2"/><circle class="dotk" cx="5.0" cy="217.9" r="2"/><text class="bv" x="0" y="207.6" text-anchor="middle">3</text></g><g data-condition="2" data-method="1" data-rate="6.67" data-detail="10 of 150 solved" data-ci="95% CI 3.7–11.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, goal 100 steps away. 10 of 150 solved. 95% CI 3.7–11.8%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="182.0" width="18" height="44.0"/><path class="m-vcem bar" data-width="16" d="M-8.0,226 V215.53 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="218.6" y2="202.1"/><circle class="dotk" cx="-5.0" cy="209.8" r="2"/><circle class="dotk" cx="0.0" cy="209.8" r="2"/><circle class="dotk" cx="5.0" cy="217.9" r="2"/><text class="bv" x="0" y="197.1" text-anchor="middle">7</text></g><g data-condition="2" data-method="2" data-rate="8.00" data-detail="12 of 150 solved" data-ci="95% CI 4.6–13.5%" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, goal 100 steps away. 12 of 150 solved. 95% CI 4.6–13.5%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="175.7" width="18" height="50.3"/><path class="m-shrink bar" data-width="16" d="M-8.0,226 V212.84 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="216.6" y2="198.8"/><circle class="dotk" cx="-5.0" cy="209.8" r="2"/><circle class="dotk" cx="0.0" cy="222.0" r="2"/><circle class="dotk" cx="5.0" cy="197.7" r="2"/><text class="bv" x="0" y="190.7" text-anchor="middle">8</text></g><g data-condition="2" data-method="3" data-rate="6.67" data-detail="10 of 150 solved" data-ci="95% CI 3.7–11.8%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, goal 100 steps away. 10 of 150 solved. 95% CI 3.7–11.8%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="179.8" width="18" height="46.2"/><path class="m-vgd bar" data-width="16" d="M-8.0,226 V215.53 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="218.6" y2="202.1"/><circle class="dotk" cx="-5.0" cy="201.8" r="2"/><circle class="dotk" cx="0.0" cy="222.0" r="2"/><circle class="dotk" cx="5.0" cy="213.9" r="2"/><text class="bv" x="0" y="194.8" text-anchor="middle">7</text></g><g data-condition="2" data-method="4" data-rate="8.00" data-detail="12 of 150 solved" data-ci="95% CI 4.6–13.5%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, goal 100 steps away. 12 of 150 solved. 95% CI 4.6–13.5%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="167.6" width="18" height="58.4"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,226 V212.84 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="216.6" y2="198.8"/><circle class="dotk" cx="-5.0" cy="189.6" r="2"/><circle class="dotk" cx="0.0" cy="222.0" r="2"/><circle class="dotk" cx="5.0" cy="217.9" r="2"/><text class="bv" x="0" y="182.6" text-anchor="middle">8</text></g><g data-condition="2" data-method="5" data-rate="10.67" data-detail="16 of 150 solved" data-ci="95% CI 6.7–16.6%" role="button" tabindex="-1" aria-label="Graph Anchors, diffusion-search&#x27;s report, goal 100 steps away. 16 of 150 solved. 95% CI 6.7–16.6%" transform="translate(45.0,0)"><rect class="result-slot" x="-9.0" y="172.4" width="18" height="53.6"/><path class="m-x-anchors-rel bar" data-width="16" d="M-8.0,226 V207.45 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="212.5" y2="192.4"/><circle class="dotk" cx="-5.0" cy="209.8" r="2"/><circle class="dotk" cx="0.0" cy="201.8" r="2"/><circle class="dotk" cx="5.0" cy="201.8" r="2"/><text class="bv" x="0" y="187.4" text-anchor="middle">11</text></g><text class="tick" x="0" y="242" text-anchor="middle">100 steps</text></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><i class="sw m-shrink"></i>Shrinking-horizon planner</span><span class="lg"><i class="sw m-vgd"></i>Value inside the shrinking-horizon planner</span><span class="lg"><i class="sw m-vgd-ns"></i>Value inside the shrinking-horizon planner, rerun with the changed switch</span><span class="lg"><i class="sw m-x-anchors-rel"></i>Graph Anchors, run by diffusion-search (its report)</span></div>
 <figcaption>The figure draws LeWM's CEM, the value as CEM's cost, the shrinking-horizon planner without the value, the same planner with the value in its first runs and in the rerun, and Graph Anchors. Each bar pools 150 tasks, 50 for each of three seeds trained on random-walk data, and the number above it is its rate in percent. The whisker is the 95% Wilson interval of the pooled count, and the small circles mark the three seeds. The shrinking-horizon planner first ran with random-walk data on the first seed only, and a later stage, which fills the gaps in the tables, ran it on the other two. The hollow bars show Graph Anchors on the same three seeds, from the report of our sibling project <a href="https://github.com/proj-hsc/diffusion-search" target="_blank" rel="noopener">diffusion-search</a>, which gives its counts by seed at 50 and 100 steps. That run also covered 150 steps and goals from another episode, which this figure does not show.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#limits/fig-first" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
 <script data-outline-script>
-/* Each chart has one tab stop. Its numbers already live in the comparison rows. */
+/* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
+   The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
-  function attach(chart) {
-    const marks = Array.from(chart.querySelectorAll('[data-condition][data-method]'));
-    const panels = chart.querySelectorAll('.result-condition');
-    const pin = chart.querySelector('.result-comparison button');
-    if (!marks.length || !panels.length || !pin) return;
-    let active, pinned = false;
-    function show(mark, lock) {
-      if (active === mark && pinned === lock) return;
-      active = mark;
-      pinned = lock;
-      const {condition, method} = mark.dataset;
-      for (const point of marks) {
-        point.classList.toggle('current', point === mark);
-        point.setAttribute('tabindex', point === mark ? '0' : '-1');
-        point.setAttribute('aria-pressed', String(pinned && point === mark));
-      }
-      panels.forEach((panel, i) => panel.hidden = i !== +condition);
-      panels[condition].querySelectorAll('.result-row').forEach((row, i) =>
-        row.classList.toggle('current', i === +method));
-      pin.textContent = pinned ? 'Unpin' : 'Pin';
-      pin.setAttribute('aria-pressed', String(pinned));
+  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
+  const bounds = el => el.getBoundingClientRect();
+  const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
+
+  // Reserve a common readout height for plots sharing a row. This keeps their
+  // axes aligned even when only one needs its fixed line.
+  let dismiss;
+  document.addEventListener('result-open', () => dismiss?.());
+  const reserves = new WeakMap();
+  function align(chart, reserve) {
+    reserves.set(chart, reserve);
+    const grid = chart.parentElement;
+    if (!grid.matches('.panels,.mpgrid,.endp')) {
+      chart.style.paddingTop = reserve + 'px';
+      return;
     }
-    show(marks[0], false);
-    pin.addEventListener('click', () => show(active, !pinned));
-    chart.addEventListener('pointerover', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark && !pinned && e.pointerType !== 'touch') show(mark, false);
+    const row = all(grid, ':scope > [data-compare]').filter(c => Math.abs(bounds(c).top - bounds(chart).top) < 1);
+    const overhead = row.map(c => {
+      const plot = c.querySelector('svg.chart');
+      const offset = grid.matches('.two') ? bounds(plot.querySelector('.grid')).top - bounds(plot).top : 0;
+      return (c.querySelector('.result-picker')?.offsetHeight || 0) + offset;
     });
-    chart.addEventListener('click', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark) show(mark, !pinned || mark !== active);
+    const height = Math.max(...row.map((c, i) => (reserves.get(c) || 0) + overhead[i]));
+    row.forEach((c, i) => { c.style.paddingTop = (height - overhead[i]) + 'px'; });
+  }
+
+  function groupedBars(chart, svg, sets, refresh) {
+    const title = svg.querySelector(':scope > .ptitle');
+    const count = sets[0].querySelectorAll('[data-method]').length;
+    const picker = document.createElement('div');
+    picker.className = 'result-picker';
+    picker.hidden = true;
+    let chosen = 0;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Condition');
+    select.onchange = () => { chosen = select.selectedIndex; refresh(); };
+    const buttons = sets.map((set, i) => {
+      const label = set.dataset.label;
+      select.add(new Option(label, String(i)));
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => { chosen = i; refresh(); };
+      return button;
+    });
+    picker.append(...buttons, select);
+    chart.prepend(picker);
+
+    return available => {
+      for (const set of sets) {
+        set.style.display = '';
+        for (const t of all(set, '.tick')) t.style.display = '';
+      }
+      if (svg.dataset.limit && !svg.querySelector('.section-head')) available = Math.min(available, +svg.dataset.limit);
+      const labels = longest(all(svg, '.result-set .tick'));
+      const minPitch = Math.max(19, longest(all(svg, '.bv')) + 2);
+      const room = available - 52;
+      const target = matchMedia('(pointer:coarse)').matches ? Math.max(42, minPitch) : minPitch;
+      const split = sets.length > 1 && Math.max(labels + 8, count * target + 6) * sets.length > room;
+      picker.hidden = !split;
+      if (split) {
+        // Long condition names should not turn a short plot into a column of controls.
+        select.hidden = true;
+        for (const button of buttons) button.hidden = false;
+        const dropdown = sets.length > 4 || picker.offsetHeight > 2 * buttons[0].offsetHeight + 6;
+        if (dropdown) for (const button of buttons) button.hidden = true;
+        select.hidden = !dropdown;
+        select.selectedIndex = chosen;
+      }
+      const groups = split ? 1 : sets.length;
+      const width = Math.min(available, Math.max(250, 52 + groups * Math.max(count * 60 + 24, labels + 12),
+                                                title ? longest([title]) + 12 : 0));
+      const step = (width - 52) / groups;
+      const pitch = Math.max(minPitch, Math.min(60, (step - 12) / count, Math.max(target, Math.min(+svg.dataset.pitch + 10, step / (count + .9)))));
+      const barWidth = Math.min(pitch - 3, 48);
+      const box = svg.viewBox.baseVal;
+      if (!svg.dataset.height) svg.dataset.height = box.height;
+      box.width = width;
+      box.height = +svg.dataset.height - (split ? 16 : 0);
+      svg.style.width = width + 'px';
+      if (title) title.setAttribute('x', width / 2);
+      for (const grid of all(svg, '.grid')) grid.setAttribute('x2', width - 6);
+      sets.forEach((set, i) => {
+        buttons[i].setAttribute('aria-pressed', String(i === chosen));
+        set.style.display = split && i !== chosen ? 'none' : '';
+        const mid = 46 + step * ((split ? 0 : i) + .5);
+        set.setAttribute('transform', 'translate(' + mid + ',0)');
+        for (const t of all(set, '.tick')) t.style.display = split ? 'none' : '';
+        const section = set.querySelector('.section-head');
+        if (section) {
+          section.style.display = split ? 'none' : '';
+          for (const t of all(section,'text')) t.setAttribute('x', (+section.dataset.span-1)*step/2);
+          for (const line of all(section,'.divider')) {
+            line.setAttribute('x1',-step/2);
+            line.setAttribute('x2',-step/2);
+          }
+        }
+        all(set, '[data-method]').forEach((mark, j) => {
+          mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
+          for (const rect of all(mark, 'rect')) {
+            const w = rect.matches('.result-slot') ? pitch : barWidth;
+            rect.setAttribute('width', w);
+            rect.setAttribute('x', -w / 2);
+          }
+          const rounded = mark.querySelector('path.bar[data-width]');
+          if (rounded) rounded.setAttribute('transform','scale(' + barWidth / +rounded.dataset.width + ',1)');
+          const dots = all(mark, '.dotk');
+          dots.forEach((dot, k) => dot.setAttribute('cx',
+            (k - (dots.length - 1) / 2) * Math.min(8, (barWidth - 5) / Math.max(1, dots.length - 1))));
+        });
+      });
+    };
+  }
+
+  // All coordinates are relative to the plot. A tall bar must never push the tooltip
+  // over a neighboring number, above the title or outside a narrow excerpt.
+  function position(mark, plot, obstacles, width, height) {
+    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
+    const anchor = bounds(mark.querySelector('.bv') || mark);
+    const x = (glyph.left + glyph.right) / 2;
+    const y = Math.min(glyph.top, anchor.top);
+    const gap = 5;
+    // Try above the value first. Move up past nearby dots or numbers only if
+    // the detail stays near its mark. The fixed line handles the remaining cases.
+    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
+    const candidates = starts.map(a => [a, y-height-gap, true]);
+    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
+                    [x-width/2, glyph.bottom+7]);
+    let best, cost = Infinity;
+    for (const [start, top, above] of candidates) {
+      const a = Math.max(plot.left, Math.min(start, plot.right - width));
+      if (a + width > plot.right) continue;
+      let b = top;
+      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
+      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
+        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
+        if (!hit) {
+          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
+          if (score < cost) {
+            best = {x:a - plot.left, y:b - plot.top};
+            cost = score;
+          }
+          break;
+        }
+        if (!above) break;
+        b = hit.top - height - gap;
+      }
+    }
+    return best;
+  }
+
+  // This report also uses fixed viewBoxes for paired bars, lines and score grids.
+  // Apply the 12 px floor in screen units, including in narrow embedded figures.
+  function sizeLabels(svg) {
+    const scale = svg.getScreenCTM()?.a;
+    if (!scale) return;
+    const labels = all(svg, 'text');
+    for (const label of labels) label.style.fontSize = '';
+    const adjust = labels.filter(label => parseFloat(getComputedStyle(label).fontSize) * scale < 12);
+    for (const label of adjust) label.style.fontSize = 12 / scale + 'px';
+  }
+
+  function attach(chart) {
+    const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
+    if (!svg || !tip) return;
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const sets = all(svg, '.result-set');
+    const fit = sets.length && groupedBars(chart, svg, sets, layout);
+    const scroller = chart.closest('.pl-wrap,.end-scroll');
+    if (scroller) {
+      // The wide plot scrolls under its labels and readouts.
+      const follow = () => { tip.style.transform = 'translateX(' + scroller.scrollLeft + 'px)'; };
+      scroller.addEventListener('scroll', follow, {passive:true});
+      follow();
+    }
+    const marks = all(svg, '[data-condition][data-method][data-detail]');
+    const locations = new Map();
+    let active, visible = [], width = 0, tapped;
+    if (svg.matches('.vp')) {
+      const size = svg.viewBox.baseVal.width;
+      svg.style.maxWidth = size + 'px';
+      const panels = chart.closest('.vpanels');
+      if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
+        panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
+    }
+    function hide() {
+      active?.classList.remove('current');
+      active = tapped = null;
+      if (dismiss === hide) dismiss = null;
+      tip.hidden = true;
+      tip.style.left = tip.style.top = '';
+    }
+    function fill(mark, fixed) {
+      detail.textContent = mark.dataset.detail || '';
+      ci.textContent = mark.dataset.ci || '';
+      tip.classList.toggle('result-line', fixed);
+      tip.hidden = false;
+    }
+    function layout() {
+      width = chart.clientWidth;
+      if (!width) return;
+      hide();
+      if (fit) fit(width);
+      sizeLabels(svg);
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      const plot = bounds(svg.parentElement);
+      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
+        .filter(n => n.getClientRects().length).map(bounds);
+      // Allocate only the height the fixed line needs, once at layout time.
+      let reserve = 0;
+      locations.clear();
+      tip.style.visibility = 'hidden';
+      for (const mark of visible) {
+        let spot;
+        if (!chart.hasAttribute('data-dense')) {
+          fill(mark, false);
+          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
+        }
+        if (spot) locations.set(mark, spot);
+        else {
+          fill(mark, true);
+          reserve = Math.max(reserve, tip.offsetHeight + 3);
+        }
+      }
+      tip.hidden = true;
+      tip.style.visibility = '';
+      align(chart, reserve);
+    }
+    function show(mark) {
+      if (active === mark) return;
+      hide();
+      if (!mark?.dataset.detail) return;
+      document.dispatchEvent(new Event('result-open'));
+      dismiss = hide;
+      active = mark;
+      mark.classList.add('current');
+      const spot = locations.get(mark);
+      fill(mark, !spot);
+      const plot = bounds(svg.parentElement), box = bounds(chart);
+      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
+      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
+    }
+    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
+    chart.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'touch') show(target(e));
+    });
+    chart.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
+    });
+    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+    chart.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    chart.addEventListener('focusout', hide);
+    document.addEventListener('click', e => {
+      const mark = chart.contains(e.target) && target(e);
+      if (!mark || tapped === mark) hide();
+      else {
+        show(mark);
+        tapped = mark;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && active) hide();
     });
     chart.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        show(active, false);
-        return;
-      }
-      if (!marks.includes(e.target)) return;
+      const mark = target(e);
+      if (!mark) return;
       const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
       if (step) {
-        // Left and right change the condition. Up and down change the method.
         const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = marks.filter(mark => mark.dataset[key] === e.target.dataset[key]);
-        const choices = peers.length > 1 ? peers : marks;
-        const i = choices.indexOf(e.target);
-        show(choices[(i + step + choices.length) % choices.length], true);
-        active.focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        show(e.target, !pinned || active !== e.target);
-      } else return;
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
+      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
+      else return;
       e.preventDefault();
     });
+    layout();
+    new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
+    document.fonts.ready.then(layout);
   }
-  const start = () => document.querySelectorAll('[data-compare]').forEach(attach);
+  const start = () => {
+    document.querySelectorAll('[data-compare]').forEach(attach);
+    const observer = new ResizeObserver(entries => entries.forEach(e => sizeLabels(e.target)));
+    for (const svg of document.querySelectorAll('svg.chart')) {
+      if (!svg.closest('[data-compare]')) observer.observe(svg);
+    }
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

@@ -414,10 +414,10 @@ i.sw.m-vgd-near{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 /* ---- charts ---- */
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
-svg.chart .tick{fill:var(--muted);font-size:11px}
-svg.chart .axl{fill:var(--muted);font-size:11.5px}
+svg.chart .tick{fill:var(--muted);font-size:12px}
+svg.chart .axl{fill:var(--muted);font-size:12px}
 svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
-svg.chart .note{fill:var(--faint);font-size:11px;font-style:italic}
+svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
 svg.chart .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.2}
@@ -538,13 +538,13 @@ a.nextpage .nd{display:block;color:var(--muted)}
 svg.chart .dl{font-size:11.5px;font-weight:600;fill:var(--fg)}
 svg.chart .whc{stroke:var(--c);stroke-width:1.4;opacity:.8}
 svg.chart .ring{stroke:var(--bg);stroke-width:2}
-.panels.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.panels.two{grid-template-columns:minmax(0,496px) minmax(0,288px);justify-content:center}
 @media (max-width:640px){.panels.two{grid-template-columns:minmax(0,1fr)}}
 
 td.rowh{white-space:normal}
 td.rowh i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:.5em}
 @media (max-width:640px){
-.panels.two > svg.chart:not(.lines){max-width:300px;margin:0 auto}
+.panels.two > [data-compare]:last-child{width:100%;max-width:300px;margin:0 auto}
 svg.chart.lines .tick,svg.chart.lines .axl,svg.chart.lines .dl{font-size:13px}
 svg.chart.lines .ptitle{font-size:15px}
 }
@@ -563,8 +563,8 @@ table.sweep th{white-space:normal}
 .panels.narrow{grid-template-columns:minmax(0,340px);justify-content:center}
 
 /* ---- numbers printed on bars, "not run" marks, and the score grid ---- */
-svg.chart .bv{fill:var(--fg);font-size:10.5px;font-weight:650}
-svg.chart .nr{fill:var(--faint);font-size:10px;font-style:italic}
+svg.chart .bv{fill:var(--fg);font-size:12px;font-weight:650}
+svg.chart .nr{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .hit{fill:transparent}
 /* the score grid: each cell prints its rate and draws it on a scale from 0 to 100 */
 table.grid{width:auto}
@@ -630,32 +630,42 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Compare methods in the same condition. The readout fits beside a wide plot, below a narrow one. */
-[data-compare]{container-type:inline-size;min-width:0}
-.result-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px}
-@container (min-width:580px){
-  .result-layout{grid-template-columns:minmax(0,1fr) 215px;gap:18px}
-}
-[data-compare] [data-condition]{cursor:pointer;touch-action:manipulation}
+/* One fact at the mark, or a fixed line above a crowded plot. */
+[data-compare]{position:relative;min-width:0;align-self:start}
+.result-plot{min-width:0}
+.result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
-[data-compare] .current .result-slot{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1}
+[data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-comparison{min-width:0;font:13px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  padding:10px 12px;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px}
-.result-comparison button{float:right;margin:0 0 5px 5px;border:1px solid var(--border);border-radius:6px;
-  font:600 12px/1.3 var(--font-ui);cursor:pointer;background:var(--bg);color:var(--fg);padding:4px 8px}
-.result-comparison button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:currentColor}
-.result-row{clear:both;margin-top:9px}
-.result-row>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
-.result-row>div span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;
-  border-radius:2px;background:var(--c,var(--muted))}
-.result-row.current>div span{font-weight:700}
-.result-track{display:block;height:5px;border-radius:4px;background:var(--grid);margin:4px 0}
-.result-track i{display:block;height:100%;background:var(--c,var(--muted));border-radius:inherit}
-.result-row small{display:block;font-size:11.5px;color:var(--muted)}
-[data-compare] svg.chart :is(.dot,.hollow).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2.5}
-.plot-scroll{min-width:0;overflow-x:auto;padding-block:3px}
-.plot-scroll>svg.chart{min-width:var(--plot-width)}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
+.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
+  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
+  border-radius:8px;box-shadow:0 2px 8px #0001}
+.result-tip[hidden]{display:none}
+.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci:empty{display:none}
+.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  padding:0;border:0;background:none;box-shadow:none}
+.result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.result-picker[hidden],.result-picker [hidden]{display:none}
+.result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;overflow-wrap:anywhere}
+.result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+@media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
+.result-plot .divider{stroke:var(--grid)}
+.result-plot svg.chart{max-width:100%}
+[data-compare] .current:is(.dot,.pt,.own,.hit,.ck,.pk,.bar,.dotk,.seg,.df){stroke:var(--fg);stroke-width:1.4}
+@media (min-width:641px) and (max-width:915px){
+  .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+  .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
+}
+/* Keep table details outside clipped and horizontally scrolling cells. */
+.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -742,7 +752,7 @@ svg.chart .hm rect:hover{stroke:var(--fg);stroke-width:1.5;vector-effect:non-sca
 svg.chart .tedge{fill:none;stroke:var(--muted);stroke-width:1}
 /* six panels: .panels of shared.css gives three in a row on a wide page, two on a narrow one and one on a phone */
 .panels.dstats{gap:16px 18px}
-.panels.dstats > svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
+.panels.dstats svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
 .legend .lg.d-expert i.sw,.legend .lg.d-random i.sw{background:var(--c)}
 .legend svg.dmk{display:inline-block}
 .legend svg.dmk path{fill:var(--muted)}
@@ -770,8 +780,8 @@ svg.chart.eo .bv{font-size:11.5px}
 .vd-fail{color:var(--muted)}
 
 /* How failed episodes end (common/fig_ends.py): stacked horizontal bars, one row per planner. */
-.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.4rem 1rem}
-.endp.one{grid-template-columns:minmax(0,510px);justify-content:center}
+.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,408px),1fr));gap:.4rem 1rem;justify-items:center}
+.endp.one{grid-template-columns:minmax(0,436px);justify-content:center}
 .endp svg.chart .ptitle{text-anchor:start}
 .endp .elab{font-size:11.5px;fill:var(--fg)}
 .endp .esw{fill:var(--c)}
@@ -784,13 +794,15 @@ svg.chart.eo .bv{font-size:11.5px}
 .legend i.sw.e-off-sw{background:var(--warn)}
 .legend i.sw.e-placed-sw{background:var(--accent)}
 .legend i.sw.e-none-sw{background:var(--faint);opacity:.55}
-/* On a phone the chart keeps a readable size and scrolls inside its own box. */
-@media (max-width:640px){.endp,.endp.one{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.endp > svg.chart{min-width:470px}}
+/* Keep two-digit counts in their original segments. At phone width only the plot scrolls. */
+.end-scroll{width:100%;max-width:454px;container-type:inline-size;overflow-x:auto}
+.end-scroll [data-compare]{min-width:414px}
+.end-scroll .result-line{width:100cqw;right:auto}
 
 /* Push-T Pro, matched models. Keep the text legible independently of the bars. */
 .pro-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 36px;font:14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
 .pro-costs h4{font:650 16px/1.4 var(--font-ui);margin:0 0 12px}
-.pro-cost>div{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
+.pro-cost>div:first-child{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
 .pro-cost{margin-block:10px}
 .pro-costs .chart .dot{fill:var(--card);stroke:var(--fg);stroke-width:1}
 .pro-axis{position:relative;margin-inline:0.98%;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-5px}
@@ -956,6 +968,7 @@ svg.chart.more .rest{stroke:var(--muted)}
 table.grid .gv.wide{min-width:4.6em}
 /* a chart with many bars keeps its size on a phone and scrolls inside its own box */
 @media (max-width:640px){.panels.one.scrollx{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.panels.one.scrollx > svg.chart{min-width:450px}}
+.panels.one.pilots{grid-template-columns:minmax(0,410px)}
 
 /* The figure of the planners (common/fig_planners.py): when each planner plans, how far its plan reaches, what its cost reads.
    A row's bars wear the method's colour (--c, from shared.css). The three costs wear the colours the other figures give them:
@@ -1058,28 +1071,15 @@ svg.pl-toy{max-width:360px}
   .pl-rows{min-width:640px}
   .pl-hint{display:block}
   .pl-wrap{container-type:inline-size}
+  .pl-wrap .result-line{width:100cqw;right:auto}
   .pl-lab{position:sticky;left:0;max-width:100%;width:calc(100vw - 36px);width:100cqw}
   svg.pl-toy{max-width:340px}
 }
 
-/* fig_pro.py: the chart of the Push-T Pro planners by kind of task is one wide panel */
-.panels.kinds{grid-template-columns:minmax(0,600px);justify-content:center}
-@media (max-width:640px){.panels.kinds{overflow-x:auto;justify-content:start}.panels.kinds > svg.chart{min-width:500px}}
-.panels.kinds.wide{grid-template-columns:minmax(0,680px)}
-@media (max-width:640px){.panels.kinds.wide > svg.chart{min-width:600px}}
-#fig-play-kinds .panels{grid-template-columns:minmax(0,800px);overflow-x:auto;justify-content:safe center}
-#fig-play-kinds svg.chart{min-width:760px}
-/* A cut between groups can look like the end of a chart on touch screens. */
-figure:has(.panels.kinds){container-type:inline-size}
-@container (width < 760px){
-  #fig-play-kinds .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 600px){
-  .panels.kinds.wide + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 500px){
-  .panels.kinds + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
+/* Let the chart switch task groups when the labels would touch. */
+.panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
+.panels.kinds.wide{grid-template-columns:minmax(0,880px)}
+#fig-pro .panels.narrow{grid-template-columns:minmax(0,406px)}
 
 /* ---- the task-by-task figures (common/fig_tasks.py): the colours of the conditions and of the failure labels,
    in light and in dark mode ---- */
@@ -1131,7 +1131,7 @@ svg.chart.tf .pendc{fill:none;stroke:var(--c);stroke-width:1.4;stroke-dasharray:
 .legend i.pend-sw.tf-round{width:11px;height:11px;border-radius:50%}
 /* one chart alone keeps a readable width; six small panels make three columns, two on a tablet, one on a phone */
 .panels.tf-one{grid-template-columns:minmax(0,560px);justify-content:center}
-.panels.tf-six > svg.chart{max-width:330px;margin:0 auto}
+.panels.tf-six svg.chart{max-width:330px;margin:0 auto}
 /* a phone shrinks the wide panels, so their text grows to stay at 11 px or more on the screen */
 @media (max-width:640px){
 svg.chart.tf.up .tick,svg.chart.tf.up .axl,svg.chart.tf.up .rl,svg.chart.tf.up .cnt,svg.chart.tf.up .df,svg.chart.tf.up .note,svg.chart.tf.up .segt{font-size:13px}
@@ -1416,68 +1416,309 @@ try{
 <div class="origin">LeWM · Edges and arrival · Figure 1</div>
 <h1>The four configurations of the graph and two baselines, expert data</h1>
 <figure id="fig-four">
-<div class="panels"><div data-compare data-gloss-ignore><div class="result-layout"><svg class="chart" viewBox="0 0 338 300" role="group" aria-label="Near goals"><text class="ptitle" x="169.0" y="16" text-anchor="middle">Near goals</text><line class="grid" x1="52" x2="332" y1="236.0" y2="236.0"/><text class="tick" x="46" y="240.0" text-anchor="end">0</text><line class="grid" x1="52" x2="332" y1="185.5" y2="185.5"/><text class="tick" x="46" y="189.5" text-anchor="end">25</text><line class="grid" x1="52" x2="332" y1="135.0" y2="135.0"/><text class="tick" x="46" y="139.0" text-anchor="end">50</text><line class="grid" x1="52" x2="332" y1="84.5" y2="84.5"/><text class="tick" x="46" y="88.5" text-anchor="end">75</text><line class="grid" x1="52" x2="332" y1="34.0" y2="34.0"/><text class="tick" x="46" y="38.0" text-anchor="end">100</text><text class="axl" transform="translate(18,135) rotate(-90)" text-anchor="middle">% solved</text><g data-condition="0" data-method="0" data-rate="95.33" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM · expert data, goal 25 steps away: 143 of 150 (95%, 95% CI 91–98%) · per seed 49, 47, 47" aria-pressed="false"><rect class="result-slot" x="71.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M71.0,236 V46.4 q0,-3 3,-3 H84.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="79.0" x2="79.0" y1="52.8" y2="38.6"/><circle class="dotk" cx="74.0" cy="38.0" r="2"/><circle class="dotk" cx="79.0" cy="46.1" r="2"/><circle class="dotk" cx="84.0" cy="46.1" r="2"/><text class="bv" x="79.0" y="32.0" text-anchor="middle">95</text></g><g data-condition="0" data-method="1" data-rate="96.67" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost · expert data, goal 25 steps away: 145 of 150 (97%, 95% CI 92–99%) · per seed 50, 48, 47" aria-pressed="false"><rect class="result-slot" x="89.0" y="34" width="16" height="202"/><path class="m-ngc bar" d="M89.0,236 V43.7 q0,-3 3,-3 H102.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="97.0" x2="97.0" y1="49.3" y2="36.9"/><circle class="dotk" cx="92.0" cy="34.0" r="2"/><circle class="dotk" cx="97.0" cy="42.1" r="2"/><circle class="dotk" cx="102.0" cy="46.1" r="2"/><text class="bv" x="97.0" y="28.0" text-anchor="middle">97</text></g><g data-condition="0" data-method="2" data-rate="93.33" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost · expert data, goal 25 steps away: 140 of 150 (93%, 95% CI 88–96%) · per seed 48, 46, 46" aria-pressed="false"><rect class="result-slot" x="107.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M107.0,236 V50.5 q0,-3 3,-3 H120.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="115.0" x2="115.0" y1="57.9" y2="41.4"/><circle class="dotk" cx="110.0" cy="42.1" r="2"/><circle class="dotk" cx="115.0" cy="50.2" r="2"/><circle class="dotk" cx="120.0" cy="50.2" r="2"/><text class="bv" x="115.0" y="36.1" text-anchor="middle">93</text></g><g data-condition="0" data-method="3" data-rate="88.00" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, discount · expert data, goal 25 steps away: 132 of 150 (88%, 95% CI 82–92%) · per seed 44, 45, 43" aria-pressed="false"><rect class="result-slot" x="125.0" y="34" width="16" height="202"/><path class="m-vcem-disc bar" d="M125.0,236 V61.2 q0,-3 3,-3 H138.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="133.0" x2="133.0" y1="70.7" y2="49.6"/><circle class="dotk" cx="128.0" cy="58.2" r="2"/><circle class="dotk" cx="133.0" cy="54.2" r="2"/><circle class="dotk" cx="138.0" cy="62.3" r="2"/><text class="bv" x="133.0" y="45.6" text-anchor="middle">88</text></g><g data-condition="0" data-method="4" data-rate="94.67" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges · expert data, goal 25 steps away: 142 of 150 (95%, 95% CI 90–97%) · per seed 49, 46, 47" aria-pressed="false"><rect class="result-slot" x="143.0" y="34" width="16" height="202"/><path class="m-vcem-rec bar" d="M143.0,236 V47.8 q0,-3 3,-3 H156.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="151.0" x2="151.0" y1="54.5" y2="39.5"/><circle class="dotk" cx="146.0" cy="38.0" r="2"/><circle class="dotk" cx="151.0" cy="50.2" r="2"/><circle class="dotk" cx="156.0" cy="46.1" r="2"/><text class="bv" x="151.0" y="32.0" text-anchor="middle">95</text></g><g data-condition="0" data-method="5" data-rate="95.33" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, discount · expert data, goal 25 steps away: 143 of 150 (95%, 95% CI 91–98%) · per seed 49, 47, 47" aria-pressed="false"><rect class="result-slot" x="161.0" y="34" width="16" height="202"/><path class="m-vcem-rec-disc bar" d="M161.0,236 V46.4 q0,-3 3,-3 H174.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="169.0" x2="169.0" y1="52.8" y2="38.6"/><circle class="dotk" cx="164.0" cy="38.0" r="2"/><circle class="dotk" cx="169.0" cy="46.1" r="2"/><circle class="dotk" cx="174.0" cy="46.1" r="2"/><text class="bv" x="169.0" y="32.0" text-anchor="middle">95</text></g><text class="tick" x="125.0" y="252" text-anchor="middle">25 steps</text><g data-condition="1" data-method="0" data-rate="59.33" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM · expert data, goal 50 steps away: 89 of 150 (59%, 95% CI 51–67%) · per seed 29, 30, 30" aria-pressed="false"><rect class="result-slot" x="205.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M205.0,236 V119.1 q0,-3 3,-3 H218.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="213.0" x2="213.0" y1="132.3" y2="100.9"/><circle class="dotk" cx="208.0" cy="118.8" r="2"/><circle class="dotk" cx="213.0" cy="114.8" r="2"/><circle class="dotk" cx="218.0" cy="114.8" r="2"/><text class="bv" x="213.0" y="96.9" text-anchor="middle">59</text></g><g data-condition="1" data-method="1" data-rate="65.33" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost · expert data, goal 50 steps away: 98 of 150 (65%, 95% CI 57–72%) · per seed 32, 31, 35" aria-pressed="false"><rect class="result-slot" x="223.0" y="34" width="16" height="202"/><path class="m-ngc bar" d="M223.0,236 V107.0 q0,-3 3,-3 H236.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="231.0" x2="231.0" y1="120.0" y2="89.6"/><circle class="dotk" cx="226.0" cy="106.7" r="2"/><circle class="dotk" cx="231.0" cy="110.8" r="2"/><circle class="dotk" cx="236.0" cy="94.6" r="2"/><text class="bv" x="231.0" y="85.6" text-anchor="middle">65</text></g><g data-condition="1" data-method="2" data-rate="66.67" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost · expert data, goal 50 steps away: 100 of 150 (67%, 95% CI 59–74%) · per seed 31, 34, 35" aria-pressed="false"><rect class="result-slot" x="241.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M241.0,236 V104.3 q0,-3 3,-3 H254.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="249.0" x2="249.0" y1="117.2" y2="87.1"/><circle class="dotk" cx="244.0" cy="110.8" r="2"/><circle class="dotk" cx="249.0" cy="98.6" r="2"/><circle class="dotk" cx="254.0" cy="94.6" r="2"/><text class="bv" x="249.0" y="83.1" text-anchor="middle">67</text></g><g data-condition="1" data-method="3" data-rate="59.33" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, discount · expert data, goal 50 steps away: 89 of 150 (59%, 95% CI 51–67%) · per seed 28, 29, 32" aria-pressed="false"><rect class="result-slot" x="259.0" y="34" width="16" height="202"/><path class="m-vcem-disc bar" d="M259.0,236 V119.1 q0,-3 3,-3 H272.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="267.0" x2="267.0" y1="132.3" y2="100.9"/><circle class="dotk" cx="262.0" cy="122.9" r="2"/><circle class="dotk" cx="267.0" cy="118.8" r="2"/><circle class="dotk" cx="272.0" cy="106.7" r="2"/><text class="bv" x="267.0" y="96.9" text-anchor="middle">59</text></g><g data-condition="1" data-method="4" data-rate="57.33" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges · expert data, goal 50 steps away: 86 of 150 (57%, 95% CI 49–65%) · per seed 26, 31, 29" aria-pressed="false"><rect class="result-slot" x="277.0" y="34" width="16" height="202"/><path class="m-vcem-rec bar" d="M277.0,236 V123.2 q0,-3 3,-3 H290.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="285.0" x2="285.0" y1="136.3" y2="104.8"/><circle class="dotk" cx="280.0" cy="131.0" r="2"/><circle class="dotk" cx="285.0" cy="110.8" r="2"/><circle class="dotk" cx="290.0" cy="118.8" r="2"/><text class="bv" x="285.0" y="100.8" text-anchor="middle">57</text></g><g data-condition="1" data-method="5" data-rate="62.00" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, discount · expert data, goal 50 steps away: 93 of 150 (62%, 95% CI 54–69%) · per seed 30, 33, 30" aria-pressed="false"><rect class="result-slot" x="295.0" y="34" width="16" height="202"/><path class="m-vcem-rec-disc bar" d="M295.0,236 V113.8 q0,-3 3,-3 H308.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="303.0" x2="303.0" y1="126.9" y2="95.9"/><circle class="dotk" cx="298.0" cy="114.8" r="2"/><circle class="dotk" cx="303.0" cy="102.7" r="2"/><circle class="dotk" cx="308.0" cy="114.8" r="2"/><text class="bv" x="303.0" y="91.9" text-anchor="middle">62</text></g><text class="tick" x="259.0" y="252" text-anchor="middle">50 steps</text></svg><div class="result-comparison"><button type="button" aria-pressed="false">Pin</button><div aria-live="polite" aria-atomic="true"><div class="result-condition"><b>25 steps</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>95%</b></div><span class="result-track"><i style="width:95.33%"></i></span><small>143 of 150 · 95% CI 90.7–97.7% · by seed 98%, 94%, 94%</small></div><div class="result-row m-ngc"><div><span>NGC&#x27;s graph distance as CEM&#x27;s cost</span><b>97%</b></div><span class="result-track"><i style="width:96.67%"></i></span><small>145 of 150 · 95% CI 92.4–98.6% · by seed 100%, 96%, 94%</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>93%</b></div><span class="result-track"><i style="width:93.33%"></i></span><small>140 of 150 · 95% CI 88.2–96.3% · by seed 96%, 92%, 92%</small></div><div class="result-row m-vcem-disc"><div><span>Value as CEM&#x27;s cost, discount</span><b>88%</b></div><span class="result-track"><i style="width:88.00%"></i></span><small>132 of 150 · 95% CI 81.8–92.3% · by seed 88%, 90%, 86%</small></div><div class="result-row m-vcem-rec"><div><span>Value as CEM&#x27;s cost, recorded edges</span><b>95%</b></div><span class="result-track"><i style="width:94.67%"></i></span><small>142 of 150 · 95% CI 89.8–97.3% · by seed 98%, 92%, 94%</small></div><div class="result-row m-vcem-rec-disc"><div><span>Value as CEM&#x27;s cost, recorded edges, discount</span><b>95%</b></div><span class="result-track"><i style="width:95.33%"></i></span><small>143 of 150 · 95% CI 90.7–97.7% · by seed 98%, 94%, 94%</small></div></div><div class="result-condition" hidden><b>50 steps</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>59%</b></div><span class="result-track"><i style="width:59.33%"></i></span><small>89 of 150 · 95% CI 51.3–66.9% · by seed 58%, 60%, 60%</small></div><div class="result-row m-ngc"><div><span>NGC&#x27;s graph distance as CEM&#x27;s cost</span><b>65%</b></div><span class="result-track"><i style="width:65.33%"></i></span><small>98 of 150 · 95% CI 57.4–72.5% · by seed 64%, 62%, 70%</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>67%</b></div><span class="result-track"><i style="width:66.67%"></i></span><small>100 of 150 · 95% CI 58.8–73.7% · by seed 62%, 68%, 70%</small></div><div class="result-row m-vcem-disc"><div><span>Value as CEM&#x27;s cost, discount</span><b>59%</b></div><span class="result-track"><i style="width:59.33%"></i></span><small>89 of 150 · 95% CI 51.3–66.9% · by seed 56%, 58%, 64%</small></div><div class="result-row m-vcem-rec"><div><span>Value as CEM&#x27;s cost, recorded edges</span><b>57%</b></div><span class="result-track"><i style="width:57.33%"></i></span><small>86 of 150 · 95% CI 49.3–65.0% · by seed 52%, 62%, 58%</small></div><div class="result-row m-vcem-rec-disc"><div><span>Value as CEM&#x27;s cost, recorded edges, discount</span><b>62%</b></div><span class="result-track"><i style="width:62.00%"></i></span><small>93 of 150 · 95% CI 54.0–69.4% · by seed 60%, 66%, 60%</small></div></div></div></div></div></div><div data-compare data-gloss-ignore><div class="result-layout"><svg class="chart" viewBox="0 0 338 300" role="group" aria-label="Far goals"><text class="ptitle" x="169.0" y="16" text-anchor="middle">Far goals</text><line class="grid" x1="52" x2="332" y1="236.0" y2="236.0"/><text class="tick" x="46" y="240.0" text-anchor="end">0</text><line class="grid" x1="52" x2="332" y1="185.5" y2="185.5"/><text class="tick" x="46" y="189.5" text-anchor="end">25</text><line class="grid" x1="52" x2="332" y1="135.0" y2="135.0"/><text class="tick" x="46" y="139.0" text-anchor="end">50</text><line class="grid" x1="52" x2="332" y1="84.5" y2="84.5"/><text class="tick" x="46" y="88.5" text-anchor="end">75</text><line class="grid" x1="52" x2="332" y1="34.0" y2="34.0"/><text class="tick" x="46" y="38.0" text-anchor="end">100</text><text class="axl" transform="translate(18,135) rotate(-90)" text-anchor="middle">% solved</text><g data-condition="0" data-method="0" data-rate="15.33" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM · expert data, goal 100 steps away: 23 of 150 (15%, 95% CI 10–22%) · per seed 8, 7, 8" aria-pressed="false"><rect class="result-slot" x="71.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M71.0,236 V208.0 q0,-3 3,-3 H84.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="79.0" x2="79.0" y1="214.9" y2="191.6"/><circle class="dotk" cx="74.0" cy="203.7" r="2"/><circle class="dotk" cx="79.0" cy="207.7" r="2"/><circle class="dotk" cx="84.0" cy="203.7" r="2"/><text class="bv" x="79.0" y="187.6" text-anchor="middle">15</text></g><g data-condition="0" data-method="1" data-rate="20.67" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost · expert data, goal 100 steps away: 31 of 150 (21%, 95% CI 15–28%) · per seed 12, 9, 10" aria-pressed="false"><rect class="result-slot" x="89.0" y="34" width="16" height="202"/><path class="m-ngc bar" d="M89.0,236 V197.3 q0,-3 3,-3 H102.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="97.0" x2="97.0" y1="205.8" y2="179.8"/><circle class="dotk" cx="92.0" cy="187.5" r="2"/><circle class="dotk" cx="97.0" cy="199.6" r="2"/><circle class="dotk" cx="102.0" cy="195.6" r="2"/><text class="bv" x="97.0" y="175.8" text-anchor="middle">21</text></g><g data-condition="0" data-method="2" data-rate="36.00" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost · expert data, goal 100 steps away: 54 of 150 (36%, 95% CI 29–44%) · per seed 21, 17, 16" aria-pressed="false"><rect class="result-slot" x="107.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M107.0,236 V166.3 q0,-3 3,-3 H120.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="115.0" x2="115.0" y1="177.9" y2="147.2"/><circle class="dotk" cx="110.0" cy="151.2" r="2"/><circle class="dotk" cx="115.0" cy="167.3" r="2"/><circle class="dotk" cx="120.0" cy="171.4" r="2"/><text class="bv" x="115.0" y="143.2" text-anchor="middle">36</text></g><g data-condition="0" data-method="3" data-rate="34.67" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, discount · expert data, goal 100 steps away: 52 of 150 (35%, 95% CI 28–43%) · per seed 18, 21, 13" aria-pressed="false"><rect class="result-slot" x="125.0" y="34" width="16" height="202"/><path class="m-vcem-disc bar" d="M125.0,236 V169.0 q0,-3 3,-3 H138.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="133.0" x2="133.0" y1="180.4" y2="150.0"/><circle class="dotk" cx="128.0" cy="163.3" r="2"/><circle class="dotk" cx="133.0" cy="151.2" r="2"/><circle class="dotk" cx="138.0" cy="183.5" r="2"/><text class="bv" x="133.0" y="145.2" text-anchor="middle">35</text></g><g data-condition="0" data-method="4" data-rate="20.67" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges · expert data, goal 100 steps away: 31 of 150 (21%, 95% CI 15–28%) · per seed 14, 7, 10" aria-pressed="false"><rect class="result-slot" x="143.0" y="34" width="16" height="202"/><path class="m-vcem-rec bar" d="M143.0,236 V197.3 q0,-3 3,-3 H156.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="151.0" x2="151.0" y1="205.8" y2="179.8"/><circle class="dotk" cx="146.0" cy="179.4" r="2"/><circle class="dotk" cx="151.0" cy="207.7" r="2"/><circle class="dotk" cx="156.0" cy="195.6" r="2"/><text class="bv" x="151.0" y="173.4" text-anchor="middle">21</text></g><g data-condition="0" data-method="5" data-rate="25.33" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, discount · expert data, goal 100 steps away: 38 of 150 (25%, 95% CI 19–33%) · per seed 13, 10, 15" aria-pressed="false"><rect class="result-slot" x="161.0" y="34" width="16" height="202"/><path class="m-vcem-rec-disc bar" d="M161.0,236 V187.8 q0,-3 3,-3 H174.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="169.0" x2="169.0" y1="197.5" y2="169.6"/><circle class="dotk" cx="164.0" cy="183.5" r="2"/><circle class="dotk" cx="169.0" cy="195.6" r="2"/><circle class="dotk" cx="174.0" cy="175.4" r="2"/><text class="bv" x="169.0" y="165.6" text-anchor="middle">25</text></g><text class="tick" x="125.0" y="252" text-anchor="middle">100 steps</text><g data-condition="1" data-method="0" data-rate="6.00" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM · expert data, goal from another episode: 9 of 150 (6%, 95% CI 3–11%) · per seed 2, 4, 3" aria-pressed="false"><rect class="result-slot" x="205.0" y="34" width="16" height="202"/><path class="m-cem bar" d="M205.0,236 V226.9 q0,-3 3,-3 H218.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="213.0" x2="213.0" y1="229.6" y2="213.8"/><circle class="dotk" cx="208.0" cy="227.9" r="2"/><circle class="dotk" cx="213.0" cy="219.8" r="2"/><circle class="dotk" cx="218.0" cy="223.9" r="2"/><text class="bv" x="213.0" y="209.8" text-anchor="middle">6</text></g><g data-condition="1" data-method="1" data-rate="14.67" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost · expert data, goal from another episode: 22 of 150 (15%, 95% CI 10–21%) · per seed 9, 6, 7" aria-pressed="false"><rect class="result-slot" x="223.0" y="34" width="16" height="202"/><path class="m-ngc bar" d="M223.0,236 V209.4 q0,-3 3,-3 H236.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="231.0" x2="231.0" y1="216.0" y2="193.2"/><circle class="dotk" cx="226.0" cy="199.6" r="2"/><circle class="dotk" cx="231.0" cy="211.8" r="2"/><circle class="dotk" cx="236.0" cy="207.7" r="2"/><text class="bv" x="231.0" y="189.2" text-anchor="middle">15</text></g><g data-condition="1" data-method="2" data-rate="28.67" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost · expert data, goal from another episode: 43 of 150 (29%, 95% CI 22–36%) · per seed 13, 17, 13" aria-pressed="false"><rect class="result-slot" x="241.0" y="34" width="16" height="202"/><path class="m-vcem bar" d="M241.0,236 V181.1 q0,-3 3,-3 H254.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="249.0" x2="249.0" y1="191.5" y2="162.5"/><circle class="dotk" cx="244.0" cy="183.5" r="2"/><circle class="dotk" cx="249.0" cy="167.3" r="2"/><circle class="dotk" cx="254.0" cy="183.5" r="2"/><text class="bv" x="249.0" y="158.5" text-anchor="middle">29</text></g><g data-condition="1" data-method="3" data-rate="20.67" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, discount · expert data, goal from another episode: 31 of 150 (21%, 95% CI 15–28%) · per seed 13, 9, 9" aria-pressed="false"><rect class="result-slot" x="259.0" y="34" width="16" height="202"/><path class="m-vcem-disc bar" d="M259.0,236 V197.3 q0,-3 3,-3 H272.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="267.0" x2="267.0" y1="205.8" y2="179.8"/><circle class="dotk" cx="262.0" cy="183.5" r="2"/><circle class="dotk" cx="267.0" cy="199.6" r="2"/><circle class="dotk" cx="272.0" cy="199.6" r="2"/><text class="bv" x="267.0" y="175.8" text-anchor="middle">21</text></g><g data-condition="1" data-method="4" data-rate="11.33" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges · expert data, goal from another episode: 17 of 150 (11%, 95% CI 7–17%) · per seed 5, 4, 8" aria-pressed="false"><rect class="result-slot" x="277.0" y="34" width="16" height="202"/><path class="m-vcem-rec bar" d="M277.0,236 V216.1 q0,-3 3,-3 H290.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="285.0" x2="285.0" y1="221.5" y2="200.9"/><circle class="dotk" cx="280.0" cy="215.8" r="2"/><circle class="dotk" cx="285.0" cy="219.8" r="2"/><circle class="dotk" cx="290.0" cy="203.7" r="2"/><text class="bv" x="285.0" y="196.9" text-anchor="middle">11</text></g><g data-condition="1" data-method="5" data-rate="17.33" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, discount · expert data, goal from another episode: 26 of 150 (17%, 95% CI 12–24%) · per seed 6, 8, 12" aria-pressed="false"><rect class="result-slot" x="295.0" y="34" width="16" height="202"/><path class="m-vcem-rec-disc bar" d="M295.0,236 V204.0 q0,-3 3,-3 H308.0 q3,0 3,3 V236 Z"/><line class="wh2" x1="303.0" x2="303.0" y1="211.5" y2="187.1"/><circle class="dotk" cx="298.0" cy="211.8" r="2"/><circle class="dotk" cx="303.0" cy="203.7" r="2"/><circle class="dotk" cx="308.0" cy="187.5" r="2"/><text class="bv" x="303.0" y="181.5" text-anchor="middle">17</text></g><text class="tick" x="259.0" y="252" text-anchor="middle">another</text><text class="tick" x="259.0" y="265" text-anchor="middle">episode</text></svg><div class="result-comparison"><button type="button" aria-pressed="false">Pin</button><div aria-live="polite" aria-atomic="true"><div class="result-condition"><b>100 steps</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>15%</b></div><span class="result-track"><i style="width:15.33%"></i></span><small>23 of 150 · 95% CI 10.4–22.0% · by seed 16%, 14%, 16%</small></div><div class="result-row m-ngc"><div><span>NGC&#x27;s graph distance as CEM&#x27;s cost</span><b>21%</b></div><span class="result-track"><i style="width:20.67%"></i></span><small>31 of 150 · 95% CI 15.0–27.8% · by seed 24%, 18%, 20%</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>36%</b></div><span class="result-track"><i style="width:36.00%"></i></span><small>54 of 150 · 95% CI 28.8–43.9% · by seed 42%, 34%, 32%</small></div><div class="result-row m-vcem-disc"><div><span>Value as CEM&#x27;s cost, discount</span><b>35%</b></div><span class="result-track"><i style="width:34.67%"></i></span><small>52 of 150 · 95% CI 27.5–42.6% · by seed 36%, 42%, 26%</small></div><div class="result-row m-vcem-rec"><div><span>Value as CEM&#x27;s cost, recorded edges</span><b>21%</b></div><span class="result-track"><i style="width:20.67%"></i></span><small>31 of 150 · 95% CI 15.0–27.8% · by seed 28%, 14%, 20%</small></div><div class="result-row m-vcem-rec-disc"><div><span>Value as CEM&#x27;s cost, recorded edges, discount</span><b>25%</b></div><span class="result-track"><i style="width:25.33%"></i></span><small>38 of 150 · 95% CI 19.0–32.8% · by seed 26%, 20%, 30%</small></div></div><div class="result-condition" hidden><b>another episode</b><div class="result-row m-cem"><div><span>LeWM&#x27;s CEM</span><b>6%</b></div><span class="result-track"><i style="width:6.00%"></i></span><small>9 of 150 · 95% CI 3.2–11.0% · by seed 4%, 8%, 6%</small></div><div class="result-row m-ngc"><div><span>NGC&#x27;s graph distance as CEM&#x27;s cost</span><b>15%</b></div><span class="result-track"><i style="width:14.67%"></i></span><small>22 of 150 · 95% CI 9.9–21.2% · by seed 18%, 12%, 14%</small></div><div class="result-row m-vcem"><div><span>Value as CEM&#x27;s cost</span><b>29%</b></div><span class="result-track"><i style="width:28.67%"></i></span><small>43 of 150 · 95% CI 22.0–36.4% · by seed 26%, 34%, 26%</small></div><div class="result-row m-vcem-disc"><div><span>Value as CEM&#x27;s cost, discount</span><b>21%</b></div><span class="result-track"><i style="width:20.67%"></i></span><small>31 of 150 · 95% CI 15.0–27.8% · by seed 26%, 18%, 18%</small></div><div class="result-row m-vcem-rec"><div><span>Value as CEM&#x27;s cost, recorded edges</span><b>11%</b></div><span class="result-track"><i style="width:11.33%"></i></span><small>17 of 150 · 95% CI 7.2–17.4% · by seed 10%, 8%, 16%</small></div><div class="result-row m-vcem-rec-disc"><div><span>Value as CEM&#x27;s cost, recorded edges, discount</span><b>17%</b></div><span class="result-track"><i style="width:17.33%"></i></span><small>26 of 150 · 95% CI 12.1–24.2% · by seed 12%, 16%, 24%</small></div></div></div></div></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-ngc"></i>NGC&#x27;s graph distance as CEM&#x27;s cost</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><i class="sw m-vcem-disc"></i>Value as CEM&#x27;s cost, discount</span><span class="lg"><i class="sw m-vcem-rec"></i>Value as CEM&#x27;s cost, recorded edges</span><span class="lg"><i class="sw m-vcem-rec-disc"></i>Value as CEM&#x27;s cost, recorded edges, discount</span></div>
-<figcaption>Each bar pools 150 tasks, 50 for each of three seeds, and the number above it is its rate in percent. The whisker is the 95% Wilson interval of the <a class="gl" href="https://hadivafaii.github.io/results-lewm-value-iter.html#glossary/g-pooled" data-doc="glossary" data-frag="g-pooled" target="_blank" rel="noopener" data-gloss-auto="">pooled count</a>, and the small circles mark the three seeds. The two baselines use no value: LeWM's CEM, and <a class="gl" href="https://hadivafaii.github.io/results-lewm-value-iter.html#glossary/g-ngc" data-doc="glossary" data-frag="g-ngc" target="_blank" rel="noopener" data-gloss-auto="">NGC</a>'s graph distance as CEM's cost, the published control of the <a href="https://hadivafaii.github.io/results-lewm-value-iter.html#far" data-doc="far" data-frag="" class="pub" target="_blank" rel="noopener">previous tab</a>. Hover or tap a bar to compare counts at that setting.</figcaption>
+<div class="panels"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 338 268" role="group" aria-label="Near goals" data-pitch="18" data-limit="450"><text class="ptitle" x="169.0" y="16" text-anchor="middle">Near goals</text><line class="grid" x1="46" x2="332" y1="244.0" y2="244.0"/><text class="tick" x="40" y="248.0" text-anchor="end">0</text><line class="grid" x1="46" x2="332" y1="193.5" y2="193.5"/><text class="tick" x="40" y="197.5" text-anchor="end">25</text><line class="grid" x1="46" x2="332" y1="143.0" y2="143.0"/><text class="tick" x="40" y="147.0" text-anchor="end">50</text><line class="grid" x1="46" x2="332" y1="92.5" y2="92.5"/><text class="tick" x="40" y="96.5" text-anchor="end">75</text><line class="grid" x1="46" x2="332" y1="42.0" y2="42.0"/><text class="tick" x="40" y="46.0" text-anchor="end">100</text><text class="axl" transform="translate(15,143) rotate(-90)" text-anchor="middle">% solved</text><g class="result-set" data-label="25 steps" transform="translate(117.5,0)"><g data-condition="0" data-method="0" data-rate="95.33" data-detail="143 of 150 solved" data-ci="95% CI 90.7–97.7%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, expert data, goal 25 steps away. 143 of 150 solved. 95% CI 90.7–97.7%" transform="translate(-45.0,0)"><rect class="result-slot" x="-9.0" y="24.0" width="18" height="220.0"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V54.43 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="60.8" y2="46.6"/><circle class="dotk" cx="-5.0" cy="46.0" r="2"/><circle class="dotk" cx="0.0" cy="54.1" r="2"/><circle class="dotk" cx="5.0" cy="54.1" r="2"/><text class="bv" x="0" y="39.0" text-anchor="middle">95</text></g><g data-condition="0" data-method="1" data-rate="96.67" data-detail="145 of 150 solved" data-ci="95% CI 92.4–98.6%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, expert data, goal 25 steps away. 145 of 150 solved. 95% CI 92.4–98.6%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="20.0" width="18" height="224.0"/><path class="m-ngc bar" data-width="16" d="M-8.0,244 V51.73 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="57.3" y2="44.9"/><circle class="dotk" cx="-5.0" cy="42.0" r="2"/><circle class="dotk" cx="0.0" cy="50.1" r="2"/><circle class="dotk" cx="5.0" cy="54.1" r="2"/><text class="bv" x="0" y="35.0" text-anchor="middle">97</text></g><g data-condition="0" data-method="2" data-rate="93.33" data-detail="140 of 150 solved" data-ci="95% CI 88.2–96.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, expert data, goal 25 steps away. 140 of 150 solved. 95% CI 88.2–96.3%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="28.1" width="18" height="215.9"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V58.47 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="65.9" y2="49.4"/><circle class="dotk" cx="-5.0" cy="50.1" r="2"/><circle class="dotk" cx="0.0" cy="58.2" r="2"/><circle class="dotk" cx="5.0" cy="58.2" r="2"/><text class="bv" x="0" y="43.1" text-anchor="middle">93</text></g><g data-condition="0" data-method="3" data-rate="88.00" data-detail="132 of 150 solved" data-ci="95% CI 81.8–92.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, discount, expert data, goal 25 steps away. 132 of 150 solved. 95% CI 81.8–92.3%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="37.6" width="18" height="206.4"/><path class="m-vcem-disc bar" data-width="16" d="M-8.0,244 V69.24 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="78.7" y2="57.6"/><circle class="dotk" cx="-5.0" cy="66.2" r="2"/><circle class="dotk" cx="0.0" cy="62.2" r="2"/><circle class="dotk" cx="5.0" cy="70.3" r="2"/><text class="bv" x="0" y="52.6" text-anchor="middle">88</text></g><g data-condition="0" data-method="4" data-rate="94.67" data-detail="142 of 150 solved" data-ci="95% CI 89.8–97.3%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, expert data, goal 25 steps away. 142 of 150 solved. 95% CI 89.8–97.3%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="24.0" width="18" height="220.0"/><path class="m-vcem-rec bar" data-width="16" d="M-8.0,244 V55.77 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="62.5" y2="47.5"/><circle class="dotk" cx="-5.0" cy="46.0" r="2"/><circle class="dotk" cx="0.0" cy="58.2" r="2"/><circle class="dotk" cx="5.0" cy="54.1" r="2"/><text class="bv" x="0" y="39.0" text-anchor="middle">95</text></g><g data-condition="0" data-method="5" data-rate="95.33" data-detail="143 of 150 solved" data-ci="95% CI 90.7–97.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, discount, expert data, goal 25 steps away. 143 of 150 solved. 95% CI 90.7–97.7%" transform="translate(45.0,0)"><rect class="result-slot" x="-9.0" y="24.0" width="18" height="220.0"/><path class="m-vcem-rec-disc bar" data-width="16" d="M-8.0,244 V54.43 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="60.8" y2="46.6"/><circle class="dotk" cx="-5.0" cy="46.0" r="2"/><circle class="dotk" cx="0.0" cy="54.1" r="2"/><circle class="dotk" cx="5.0" cy="54.1" r="2"/><text class="bv" x="0" y="39.0" text-anchor="middle">95</text></g><text class="tick" x="0" y="260" text-anchor="middle">25 steps</text></g><g class="result-set" data-label="50 steps" transform="translate(260.5,0)"><g data-condition="1" data-method="0" data-rate="59.33" data-detail="89 of 150 solved" data-ci="95% CI 51.3–66.9%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, expert data, goal 50 steps away. 89 of 150 solved. 95% CI 51.3–66.9%" transform="translate(-45.0,0)"><rect class="result-slot" x="-9.0" y="88.9" width="18" height="155.1"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V127.15 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="140.3" y2="108.9"/><circle class="dotk" cx="-5.0" cy="126.8" r="2"/><circle class="dotk" cx="0.0" cy="122.8" r="2"/><circle class="dotk" cx="5.0" cy="122.8" r="2"/><text class="bv" x="0" y="103.9" text-anchor="middle">59</text></g><g data-condition="1" data-method="1" data-rate="65.33" data-detail="98 of 150 solved" data-ci="95% CI 57.4–72.5%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, expert data, goal 50 steps away. 98 of 150 solved. 95% CI 57.4–72.5%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="77.6" width="18" height="166.4"/><path class="m-ngc bar" data-width="16" d="M-8.0,244 V115.03 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="128.0" y2="97.6"/><circle class="dotk" cx="-5.0" cy="114.7" r="2"/><circle class="dotk" cx="0.0" cy="118.8" r="2"/><circle class="dotk" cx="5.0" cy="102.6" r="2"/><text class="bv" x="0" y="92.6" text-anchor="middle">65</text></g><g data-condition="1" data-method="2" data-rate="66.67" data-detail="100 of 150 solved" data-ci="95% CI 58.8–73.7%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, expert data, goal 50 steps away. 100 of 150 solved. 95% CI 58.8–73.7%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="75.1" width="18" height="168.9"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V112.33 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="125.2" y2="95.1"/><circle class="dotk" cx="-5.0" cy="118.8" r="2"/><circle class="dotk" cx="0.0" cy="106.6" r="2"/><circle class="dotk" cx="5.0" cy="102.6" r="2"/><text class="bv" x="0" y="90.1" text-anchor="middle">67</text></g><g data-condition="1" data-method="3" data-rate="59.33" data-detail="89 of 150 solved" data-ci="95% CI 51.3–66.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, discount, expert data, goal 50 steps away. 89 of 150 solved. 95% CI 51.3–66.9%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="88.9" width="18" height="155.1"/><path class="m-vcem-disc bar" data-width="16" d="M-8.0,244 V127.15 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="140.3" y2="108.9"/><circle class="dotk" cx="-5.0" cy="130.9" r="2"/><circle class="dotk" cx="0.0" cy="126.8" r="2"/><circle class="dotk" cx="5.0" cy="114.7" r="2"/><text class="bv" x="0" y="103.9" text-anchor="middle">59</text></g><g data-condition="1" data-method="4" data-rate="57.33" data-detail="86 of 150 solved" data-ci="95% CI 49.3–65.0%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, expert data, goal 50 steps away. 86 of 150 solved. 95% CI 49.3–65.0%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="92.8" width="18" height="151.2"/><path class="m-vcem-rec bar" data-width="16" d="M-8.0,244 V131.19 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="144.3" y2="112.8"/><circle class="dotk" cx="-5.0" cy="139.0" r="2"/><circle class="dotk" cx="0.0" cy="118.8" r="2"/><circle class="dotk" cx="5.0" cy="126.8" r="2"/><text class="bv" x="0" y="107.8" text-anchor="middle">57</text></g><g data-condition="1" data-method="5" data-rate="62.00" data-detail="93 of 150 solved" data-ci="95% CI 54.0–69.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, discount, expert data, goal 50 steps away. 93 of 150 solved. 95% CI 54.0–69.4%" transform="translate(45.0,0)"><rect class="result-slot" x="-9.0" y="83.9" width="18" height="160.1"/><path class="m-vcem-rec-disc bar" data-width="16" d="M-8.0,244 V121.76 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="134.9" y2="103.9"/><circle class="dotk" cx="-5.0" cy="122.8" r="2"/><circle class="dotk" cx="0.0" cy="110.7" r="2"/><circle class="dotk" cx="5.0" cy="122.8" r="2"/><text class="bv" x="0" y="98.9" text-anchor="middle">62</text></g><text class="tick" x="0" y="260" text-anchor="middle">50 steps</text></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 338 284" role="group" aria-label="Far goals" data-pitch="18" data-limit="450"><text class="ptitle" x="169.0" y="16" text-anchor="middle">Far goals</text><line class="grid" x1="46" x2="332" y1="244.0" y2="244.0"/><text class="tick" x="40" y="248.0" text-anchor="end">0</text><line class="grid" x1="46" x2="332" y1="193.5" y2="193.5"/><text class="tick" x="40" y="197.5" text-anchor="end">25</text><line class="grid" x1="46" x2="332" y1="143.0" y2="143.0"/><text class="tick" x="40" y="147.0" text-anchor="end">50</text><line class="grid" x1="46" x2="332" y1="92.5" y2="92.5"/><text class="tick" x="40" y="96.5" text-anchor="end">75</text><line class="grid" x1="46" x2="332" y1="42.0" y2="42.0"/><text class="tick" x="40" y="46.0" text-anchor="end">100</text><text class="axl" transform="translate(15,143) rotate(-90)" text-anchor="middle">% solved</text><g class="result-set" data-label="100 steps" transform="translate(117.5,0)"><g data-condition="0" data-method="0" data-rate="15.33" data-detail="23 of 150 solved" data-ci="95% CI 10.4–22.0%" role="button" tabindex="0" aria-label="LeWM&#x27;s CEM, expert data, goal 100 steps away. 23 of 150 solved. 95% CI 10.4–22.0%" transform="translate(-45.0,0)"><rect class="result-slot" x="-9.0" y="179.6" width="18" height="64.4"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V216.03 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="222.9" y2="199.6"/><circle class="dotk" cx="-5.0" cy="211.7" r="2"/><circle class="dotk" cx="0.0" cy="215.7" r="2"/><circle class="dotk" cx="5.0" cy="211.7" r="2"/><text class="bv" x="0" y="194.6" text-anchor="middle">15</text></g><g data-condition="0" data-method="1" data-rate="20.67" data-detail="31 of 150 solved" data-ci="95% CI 15.0–27.8%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, expert data, goal 100 steps away. 31 of 150 solved. 95% CI 15.0–27.8%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="167.8" width="18" height="76.2"/><path class="m-ngc bar" data-width="16" d="M-8.0,244 V205.25 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="213.8" y2="187.8"/><circle class="dotk" cx="-5.0" cy="195.5" r="2"/><circle class="dotk" cx="0.0" cy="207.6" r="2"/><circle class="dotk" cx="5.0" cy="203.6" r="2"/><text class="bv" x="0" y="182.8" text-anchor="middle">21</text></g><g data-condition="0" data-method="2" data-rate="36.00" data-detail="54 of 150 solved" data-ci="95% CI 28.8–43.9%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, expert data, goal 100 steps away. 54 of 150 solved. 95% CI 28.8–43.9%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="135.2" width="18" height="108.8"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V174.28 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="185.9" y2="155.2"/><circle class="dotk" cx="-5.0" cy="159.2" r="2"/><circle class="dotk" cx="0.0" cy="175.3" r="2"/><circle class="dotk" cx="5.0" cy="179.4" r="2"/><text class="bv" x="0" y="150.2" text-anchor="middle">36</text></g><g data-condition="0" data-method="3" data-rate="34.67" data-detail="52 of 150 solved" data-ci="95% CI 27.5–42.6%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, discount, expert data, goal 100 steps away. 52 of 150 solved. 95% CI 27.5–42.6%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="137.2" width="18" height="106.8"/><path class="m-vcem-disc bar" data-width="16" d="M-8.0,244 V176.97 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="188.4" y2="158.0"/><circle class="dotk" cx="-5.0" cy="171.3" r="2"/><circle class="dotk" cx="0.0" cy="159.2" r="2"/><circle class="dotk" cx="5.0" cy="191.5" r="2"/><text class="bv" x="0" y="152.2" text-anchor="middle">35</text></g><g data-condition="0" data-method="4" data-rate="20.67" data-detail="31 of 150 solved" data-ci="95% CI 15.0–27.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, expert data, goal 100 steps away. 31 of 150 solved. 95% CI 15.0–27.8%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="165.4" width="18" height="78.6"/><path class="m-vcem-rec bar" data-width="16" d="M-8.0,244 V205.25 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="213.8" y2="187.8"/><circle class="dotk" cx="-5.0" cy="187.4" r="2"/><circle class="dotk" cx="0.0" cy="215.7" r="2"/><circle class="dotk" cx="5.0" cy="203.6" r="2"/><text class="bv" x="0" y="180.4" text-anchor="middle">21</text></g><g data-condition="0" data-method="5" data-rate="25.33" data-detail="38 of 150 solved" data-ci="95% CI 19.0–32.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, discount, expert data, goal 100 steps away. 38 of 150 solved. 95% CI 19.0–32.8%" transform="translate(45.0,0)"><rect class="result-slot" x="-9.0" y="157.6" width="18" height="86.4"/><path class="m-vcem-rec-disc bar" data-width="16" d="M-8.0,244 V195.83 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="205.5" y2="177.6"/><circle class="dotk" cx="-5.0" cy="191.5" r="2"/><circle class="dotk" cx="0.0" cy="203.6" r="2"/><circle class="dotk" cx="5.0" cy="183.4" r="2"/><text class="bv" x="0" y="172.6" text-anchor="middle">25</text></g><text class="tick" x="0" y="260" text-anchor="middle">100 steps</text></g><g class="result-set" data-label="another episode" transform="translate(260.5,0)"><g data-condition="1" data-method="0" data-rate="6.00" data-detail="9 of 150 solved" data-ci="95% CI 3.2–11.0%" role="button" tabindex="-1" aria-label="LeWM&#x27;s CEM, expert data, goal from another episode. 9 of 150 solved. 95% CI 3.2–11.0%" transform="translate(-45.0,0)"><rect class="result-slot" x="-9.0" y="200.0" width="18" height="44.0"/><path class="m-cem bar" data-width="16" d="M-8.0,244 V234.88 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="237.6" y2="221.8"/><circle class="dotk" cx="-5.0" cy="235.9" r="2"/><circle class="dotk" cx="0.0" cy="227.8" r="2"/><circle class="dotk" cx="5.0" cy="231.9" r="2"/><text class="bv" x="0" y="216.8" text-anchor="middle">6</text></g><g data-condition="1" data-method="1" data-rate="14.67" data-detail="22 of 150 solved" data-ci="95% CI 9.9–21.2%" role="button" tabindex="-1" aria-label="NGC&#x27;s graph distance as CEM&#x27;s cost, expert data, goal from another episode. 22 of 150 solved. 95% CI 9.9–21.2%" transform="translate(-27.0,0)"><rect class="result-slot" x="-9.0" y="181.2" width="18" height="62.8"/><path class="m-ngc bar" data-width="16" d="M-8.0,244 V217.37 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="224.0" y2="201.2"/><circle class="dotk" cx="-5.0" cy="207.6" r="2"/><circle class="dotk" cx="0.0" cy="219.8" r="2"/><circle class="dotk" cx="5.0" cy="215.7" r="2"/><text class="bv" x="0" y="196.2" text-anchor="middle">15</text></g><g data-condition="1" data-method="2" data-rate="28.67" data-detail="43 of 150 solved" data-ci="95% CI 22.0–36.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, expert data, goal from another episode. 43 of 150 solved. 95% CI 22.0–36.4%" transform="translate(-9.0,0)"><rect class="result-slot" x="-9.0" y="150.5" width="18" height="93.5"/><path class="m-vcem bar" data-width="16" d="M-8.0,244 V189.09 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="199.5" y2="170.5"/><circle class="dotk" cx="-5.0" cy="191.5" r="2"/><circle class="dotk" cx="0.0" cy="175.3" r="2"/><circle class="dotk" cx="5.0" cy="191.5" r="2"/><text class="bv" x="0" y="165.5" text-anchor="middle">29</text></g><g data-condition="1" data-method="3" data-rate="20.67" data-detail="31 of 150 solved" data-ci="95% CI 15.0–27.8%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, discount, expert data, goal from another episode. 31 of 150 solved. 95% CI 15.0–27.8%" transform="translate(9.0,0)"><rect class="result-slot" x="-9.0" y="167.8" width="18" height="76.2"/><path class="m-vcem-disc bar" data-width="16" d="M-8.0,244 V205.25 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="213.8" y2="187.8"/><circle class="dotk" cx="-5.0" cy="191.5" r="2"/><circle class="dotk" cx="0.0" cy="207.6" r="2"/><circle class="dotk" cx="5.0" cy="207.6" r="2"/><text class="bv" x="0" y="182.8" text-anchor="middle">21</text></g><g data-condition="1" data-method="4" data-rate="11.33" data-detail="17 of 150 solved" data-ci="95% CI 7.2–17.4%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, expert data, goal from another episode. 17 of 150 solved. 95% CI 7.2–17.4%" transform="translate(27.0,0)"><rect class="result-slot" x="-9.0" y="188.9" width="18" height="55.1"/><path class="m-vcem-rec bar" data-width="16" d="M-8.0,244 V224.11 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="229.5" y2="208.9"/><circle class="dotk" cx="-5.0" cy="223.8" r="2"/><circle class="dotk" cx="0.0" cy="227.8" r="2"/><circle class="dotk" cx="5.0" cy="211.7" r="2"/><text class="bv" x="0" y="203.9" text-anchor="middle">11</text></g><g data-condition="1" data-method="5" data-rate="17.33" data-detail="26 of 150 solved" data-ci="95% CI 12.1–24.2%" role="button" tabindex="-1" aria-label="Value as CEM&#x27;s cost, recorded edges, discount, expert data, goal from another episode. 26 of 150 solved. 95% CI 12.1–24.2%" transform="translate(45.0,0)"><rect class="result-slot" x="-9.0" y="173.5" width="18" height="70.5"/><path class="m-vcem-rec-disc bar" data-width="16" d="M-8.0,244 V211.99 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V244 Z"/><line class="wh2" x1="0" x2="0" y1="219.5" y2="195.1"/><circle class="dotk" cx="-5.0" cy="219.8" r="2"/><circle class="dotk" cx="0.0" cy="211.7" r="2"/><circle class="dotk" cx="5.0" cy="195.5" r="2"/><text class="bv" x="0" y="188.5" text-anchor="middle">17</text></g><text class="tick" x="0" y="260" text-anchor="middle">another</text><text class="tick" x="0" y="276" text-anchor="middle">episode</text></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg"><i class="sw m-cem"></i>LeWM&#x27;s CEM</span><span class="lg"><i class="sw m-ngc"></i>NGC&#x27;s graph distance as CEM&#x27;s cost</span><span class="lg"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</span><span class="lg"><i class="sw m-vcem-disc"></i>Value as CEM&#x27;s cost, discount</span><span class="lg"><i class="sw m-vcem-rec"></i>Value as CEM&#x27;s cost, recorded edges</span><span class="lg"><i class="sw m-vcem-rec-disc"></i>Value as CEM&#x27;s cost, recorded edges, discount</span></div>
+<figcaption>Each bar pools 150 tasks, 50 for each of three seeds, and the number above it is its rate in percent. The whisker is the 95% Wilson interval of the <a class="gl" href="https://hadivafaii.github.io/results-lewm-value-iter.html#glossary/g-pooled" data-doc="glossary" data-frag="g-pooled" target="_blank" rel="noopener" data-gloss-auto="">pooled count</a>, and the small circles mark the three seeds. The two baselines use no value: LeWM's CEM, and <a class="gl" href="https://hadivafaii.github.io/results-lewm-value-iter.html#glossary/g-ngc" data-doc="glossary" data-frag="g-ngc" target="_blank" rel="noopener" data-gloss-auto="">NGC</a>'s graph distance as CEM's cost, the published control of the <a href="https://hadivafaii.github.io/results-lewm-value-iter.html#far" data-doc="far" data-frag="" class="pub" target="_blank" rel="noopener">previous tab</a>. Hover or tap a bar for its count and interval.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#edges/fig-four" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
 <script data-outline-script>
-/* Each chart has one tab stop. Its numbers already live in the comparison rows. */
+/* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
+   The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
-  function attach(chart) {
-    const marks = Array.from(chart.querySelectorAll('[data-condition][data-method]'));
-    const panels = chart.querySelectorAll('.result-condition');
-    const pin = chart.querySelector('.result-comparison button');
-    if (!marks.length || !panels.length || !pin) return;
-    let active, pinned = false;
-    function show(mark, lock) {
-      if (active === mark && pinned === lock) return;
-      active = mark;
-      pinned = lock;
-      const {condition, method} = mark.dataset;
-      for (const point of marks) {
-        point.classList.toggle('current', point === mark);
-        point.setAttribute('tabindex', point === mark ? '0' : '-1');
-        point.setAttribute('aria-pressed', String(pinned && point === mark));
-      }
-      panels.forEach((panel, i) => panel.hidden = i !== +condition);
-      panels[condition].querySelectorAll('.result-row').forEach((row, i) =>
-        row.classList.toggle('current', i === +method));
-      pin.textContent = pinned ? 'Unpin' : 'Pin';
-      pin.setAttribute('aria-pressed', String(pinned));
+  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
+  const bounds = el => el.getBoundingClientRect();
+  const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
+
+  // Reserve a common readout height for plots sharing a row. This keeps their
+  // axes aligned even when only one needs its fixed line.
+  let dismiss;
+  document.addEventListener('result-open', () => dismiss?.());
+  const reserves = new WeakMap();
+  function align(chart, reserve) {
+    reserves.set(chart, reserve);
+    const grid = chart.parentElement;
+    if (!grid.matches('.panels,.mpgrid,.endp')) {
+      chart.style.paddingTop = reserve + 'px';
+      return;
     }
-    show(marks[0], false);
-    pin.addEventListener('click', () => show(active, !pinned));
-    chart.addEventListener('pointerover', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark && !pinned && e.pointerType !== 'touch') show(mark, false);
+    const row = all(grid, ':scope > [data-compare]').filter(c => Math.abs(bounds(c).top - bounds(chart).top) < 1);
+    const overhead = row.map(c => {
+      const plot = c.querySelector('svg.chart');
+      const offset = grid.matches('.two') ? bounds(plot.querySelector('.grid')).top - bounds(plot).top : 0;
+      return (c.querySelector('.result-picker')?.offsetHeight || 0) + offset;
     });
-    chart.addEventListener('click', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark) show(mark, !pinned || mark !== active);
+    const height = Math.max(...row.map((c, i) => (reserves.get(c) || 0) + overhead[i]));
+    row.forEach((c, i) => { c.style.paddingTop = (height - overhead[i]) + 'px'; });
+  }
+
+  function groupedBars(chart, svg, sets, refresh) {
+    const title = svg.querySelector(':scope > .ptitle');
+    const count = sets[0].querySelectorAll('[data-method]').length;
+    const picker = document.createElement('div');
+    picker.className = 'result-picker';
+    picker.hidden = true;
+    let chosen = 0;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Condition');
+    select.onchange = () => { chosen = select.selectedIndex; refresh(); };
+    const buttons = sets.map((set, i) => {
+      const label = set.dataset.label;
+      select.add(new Option(label, String(i)));
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => { chosen = i; refresh(); };
+      return button;
+    });
+    picker.append(...buttons, select);
+    chart.prepend(picker);
+
+    return available => {
+      for (const set of sets) {
+        set.style.display = '';
+        for (const t of all(set, '.tick')) t.style.display = '';
+      }
+      if (svg.dataset.limit && !svg.querySelector('.section-head')) available = Math.min(available, +svg.dataset.limit);
+      const labels = longest(all(svg, '.result-set .tick'));
+      const minPitch = Math.max(19, longest(all(svg, '.bv')) + 2);
+      const room = available - 52;
+      const target = matchMedia('(pointer:coarse)').matches ? Math.max(42, minPitch) : minPitch;
+      const split = sets.length > 1 && Math.max(labels + 8, count * target + 6) * sets.length > room;
+      picker.hidden = !split;
+      if (split) {
+        // Long condition names should not turn a short plot into a column of controls.
+        select.hidden = true;
+        for (const button of buttons) button.hidden = false;
+        const dropdown = sets.length > 4 || picker.offsetHeight > 2 * buttons[0].offsetHeight + 6;
+        if (dropdown) for (const button of buttons) button.hidden = true;
+        select.hidden = !dropdown;
+        select.selectedIndex = chosen;
+      }
+      const groups = split ? 1 : sets.length;
+      const width = Math.min(available, Math.max(250, 52 + groups * Math.max(count * 60 + 24, labels + 12),
+                                                title ? longest([title]) + 12 : 0));
+      const step = (width - 52) / groups;
+      const pitch = Math.max(minPitch, Math.min(60, (step - 12) / count, Math.max(target, Math.min(+svg.dataset.pitch + 10, step / (count + .9)))));
+      const barWidth = Math.min(pitch - 3, 48);
+      const box = svg.viewBox.baseVal;
+      if (!svg.dataset.height) svg.dataset.height = box.height;
+      box.width = width;
+      box.height = +svg.dataset.height - (split ? 16 : 0);
+      svg.style.width = width + 'px';
+      if (title) title.setAttribute('x', width / 2);
+      for (const grid of all(svg, '.grid')) grid.setAttribute('x2', width - 6);
+      sets.forEach((set, i) => {
+        buttons[i].setAttribute('aria-pressed', String(i === chosen));
+        set.style.display = split && i !== chosen ? 'none' : '';
+        const mid = 46 + step * ((split ? 0 : i) + .5);
+        set.setAttribute('transform', 'translate(' + mid + ',0)');
+        for (const t of all(set, '.tick')) t.style.display = split ? 'none' : '';
+        const section = set.querySelector('.section-head');
+        if (section) {
+          section.style.display = split ? 'none' : '';
+          for (const t of all(section,'text')) t.setAttribute('x', (+section.dataset.span-1)*step/2);
+          for (const line of all(section,'.divider')) {
+            line.setAttribute('x1',-step/2);
+            line.setAttribute('x2',-step/2);
+          }
+        }
+        all(set, '[data-method]').forEach((mark, j) => {
+          mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
+          for (const rect of all(mark, 'rect')) {
+            const w = rect.matches('.result-slot') ? pitch : barWidth;
+            rect.setAttribute('width', w);
+            rect.setAttribute('x', -w / 2);
+          }
+          const rounded = mark.querySelector('path.bar[data-width]');
+          if (rounded) rounded.setAttribute('transform','scale(' + barWidth / +rounded.dataset.width + ',1)');
+          const dots = all(mark, '.dotk');
+          dots.forEach((dot, k) => dot.setAttribute('cx',
+            (k - (dots.length - 1) / 2) * Math.min(8, (barWidth - 5) / Math.max(1, dots.length - 1))));
+        });
+      });
+    };
+  }
+
+  // All coordinates are relative to the plot. A tall bar must never push the tooltip
+  // over a neighboring number, above the title or outside a narrow excerpt.
+  function position(mark, plot, obstacles, width, height) {
+    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
+    const anchor = bounds(mark.querySelector('.bv') || mark);
+    const x = (glyph.left + glyph.right) / 2;
+    const y = Math.min(glyph.top, anchor.top);
+    const gap = 5;
+    // Try above the value first. Move up past nearby dots or numbers only if
+    // the detail stays near its mark. The fixed line handles the remaining cases.
+    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
+    const candidates = starts.map(a => [a, y-height-gap, true]);
+    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
+                    [x-width/2, glyph.bottom+7]);
+    let best, cost = Infinity;
+    for (const [start, top, above] of candidates) {
+      const a = Math.max(plot.left, Math.min(start, plot.right - width));
+      if (a + width > plot.right) continue;
+      let b = top;
+      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
+      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
+        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
+        if (!hit) {
+          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
+          if (score < cost) {
+            best = {x:a - plot.left, y:b - plot.top};
+            cost = score;
+          }
+          break;
+        }
+        if (!above) break;
+        b = hit.top - height - gap;
+      }
+    }
+    return best;
+  }
+
+  // This report also uses fixed viewBoxes for paired bars, lines and score grids.
+  // Apply the 12 px floor in screen units, including in narrow embedded figures.
+  function sizeLabels(svg) {
+    const scale = svg.getScreenCTM()?.a;
+    if (!scale) return;
+    const labels = all(svg, 'text');
+    for (const label of labels) label.style.fontSize = '';
+    const adjust = labels.filter(label => parseFloat(getComputedStyle(label).fontSize) * scale < 12);
+    for (const label of adjust) label.style.fontSize = 12 / scale + 'px';
+  }
+
+  function attach(chart) {
+    const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
+    if (!svg || !tip) return;
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const sets = all(svg, '.result-set');
+    const fit = sets.length && groupedBars(chart, svg, sets, layout);
+    const scroller = chart.closest('.pl-wrap,.end-scroll');
+    if (scroller) {
+      // The wide plot scrolls under its labels and readouts.
+      const follow = () => { tip.style.transform = 'translateX(' + scroller.scrollLeft + 'px)'; };
+      scroller.addEventListener('scroll', follow, {passive:true});
+      follow();
+    }
+    const marks = all(svg, '[data-condition][data-method][data-detail]');
+    const locations = new Map();
+    let active, visible = [], width = 0, tapped;
+    if (svg.matches('.vp')) {
+      const size = svg.viewBox.baseVal.width;
+      svg.style.maxWidth = size + 'px';
+      const panels = chart.closest('.vpanels');
+      if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
+        panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
+    }
+    function hide() {
+      active?.classList.remove('current');
+      active = tapped = null;
+      if (dismiss === hide) dismiss = null;
+      tip.hidden = true;
+      tip.style.left = tip.style.top = '';
+    }
+    function fill(mark, fixed) {
+      detail.textContent = mark.dataset.detail || '';
+      ci.textContent = mark.dataset.ci || '';
+      tip.classList.toggle('result-line', fixed);
+      tip.hidden = false;
+    }
+    function layout() {
+      width = chart.clientWidth;
+      if (!width) return;
+      hide();
+      if (fit) fit(width);
+      sizeLabels(svg);
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      const plot = bounds(svg.parentElement);
+      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
+        .filter(n => n.getClientRects().length).map(bounds);
+      // Allocate only the height the fixed line needs, once at layout time.
+      let reserve = 0;
+      locations.clear();
+      tip.style.visibility = 'hidden';
+      for (const mark of visible) {
+        let spot;
+        if (!chart.hasAttribute('data-dense')) {
+          fill(mark, false);
+          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
+        }
+        if (spot) locations.set(mark, spot);
+        else {
+          fill(mark, true);
+          reserve = Math.max(reserve, tip.offsetHeight + 3);
+        }
+      }
+      tip.hidden = true;
+      tip.style.visibility = '';
+      align(chart, reserve);
+    }
+    function show(mark) {
+      if (active === mark) return;
+      hide();
+      if (!mark?.dataset.detail) return;
+      document.dispatchEvent(new Event('result-open'));
+      dismiss = hide;
+      active = mark;
+      mark.classList.add('current');
+      const spot = locations.get(mark);
+      fill(mark, !spot);
+      const plot = bounds(svg.parentElement), box = bounds(chart);
+      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
+      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
+    }
+    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
+    chart.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'touch') show(target(e));
+    });
+    chart.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
+    });
+    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+    chart.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    chart.addEventListener('focusout', hide);
+    document.addEventListener('click', e => {
+      const mark = chart.contains(e.target) && target(e);
+      if (!mark || tapped === mark) hide();
+      else {
+        show(mark);
+        tapped = mark;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && active) hide();
     });
     chart.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        show(active, false);
-        return;
-      }
-      if (!marks.includes(e.target)) return;
+      const mark = target(e);
+      if (!mark) return;
       const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
       if (step) {
-        // Left and right change the condition. Up and down change the method.
         const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = marks.filter(mark => mark.dataset[key] === e.target.dataset[key]);
-        const choices = peers.length > 1 ? peers : marks;
-        const i = choices.indexOf(e.target);
-        show(choices[(i + step + choices.length) % choices.length], true);
-        active.focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        show(e.target, !pinned || active !== e.target);
-      } else return;
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
+      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
+      else return;
       e.preventDefault();
     });
+    layout();
+    new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
+    document.fonts.ready.then(layout);
   }
-  const start = () => document.querySelectorAll('[data-compare]').forEach(attach);
+  const start = () => {
+    document.querySelectorAll('[data-compare]').forEach(attach);
+    const observer = new ResizeObserver(entries => entries.forEach(e => sizeLabels(e.target)));
+    for (const svg of document.querySelectorAll('svg.chart')) {
+      if (!svg.closest('[data-compare]')) observer.observe(svg);
+    }
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

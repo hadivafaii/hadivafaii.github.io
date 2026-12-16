@@ -455,16 +455,14 @@ img.px{image-rendering:pixelated}
 .pa{--c:var(--pa)}.pb{--c:var(--pb)}.pc{--c:var(--pc)}.bk0{--c:var(--m-dwm)}.bk1{--c:var(--k1)}
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 /* Keep values above both the bar and any seed dots or confidence interval. */
-svg.chart .bv{font:600 10.5px var(--font-ui);font-variant-numeric:tabular-nums;fill:var(--fg);stroke:var(--bg);stroke-width:3;paint-order:stroke;pointer-events:none}
-.chart-scroll{min-width:0;overflow-x:auto}
-.chart-scroll > svg.chart{min-width:var(--plot-min)}
+svg.chart .bv{font:600 12px var(--font-ui);font-variant-numeric:tabular-nums;fill:var(--fg);stroke:var(--bg);stroke-width:3;paint-order:stroke;pointer-events:none}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
-svg.chart .tick{fill:var(--muted);font-size:11px}
-svg.chart .axl{fill:var(--muted);font-size:11.5px}
+svg.chart .tick{fill:var(--muted);font-size:12px}
+svg.chart .axl{fill:var(--muted);font-size:12px}
 svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
-svg.chart .note{fill:var(--faint);font-size:11px;font-style:italic}
+svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .rowl{fill:var(--fg);font-size:12.5px}
-svg.chart .val{fill:var(--muted);font-size:11.5px}
+svg.chart .val{fill:var(--muted);font-size:12px}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh{stroke:var(--c);stroke-width:1.6;opacity:.55}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
@@ -543,7 +541,7 @@ table.matrix tbody th a{color:var(--fg)}
 /* a result block: the logic line that opens it */
 p.why{margin-top:1.6em}
 .shape{font-family:var(--font-mono);font-size:.88em;white-space:nowrap}
-.pending-tag{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border:1px dashed var(--faint);border-radius:4px;padding:0 5px}
+.pending-tag{font-family:var(--font-ui);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border:1px dashed var(--faint);border-radius:4px;padding:0 5px}
 /* study map: the two groups of planners */
 .flow .f-grp{fill:var(--card);stroke:var(--faint);stroke-width:1.2;stroke-dasharray:4 4;marker-end:none}
 .flow .f-spine{fill:none;stroke:var(--faint);stroke-width:1.6;marker-end:none}
@@ -560,7 +558,7 @@ figure.vid video,.clip2 video,figure video.solo{width:auto;max-width:100%;margin
 details.tech{border:1px solid var(--border);border-left:4px solid var(--doc);border-radius:10px;padding:8px 16px;margin:1.1em 0;background:var(--card)}
 details.tech > summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;padding:4px 0}
 details.tech > summary::marker{color:var(--doc)}
-details.tech > summary .tg{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--doc);margin-right:.6em}
+details.tech > summary .tg{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--doc);margin-right:.6em}
 details.tech[open] > summary{margin-bottom:6px}
 details.tech table.spec th[scope="row"]{min-width:10ch}
 /* the interim conclusion and the link to the next tab */
@@ -589,30 +587,39 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Compare methods in the same condition. The readout fits beside a wide plot, below a narrow one. */
-[data-compare]{container-type:inline-size;min-width:0}
-.result-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px}
-@container (min-width:580px){
-  .result-layout{grid-template-columns:minmax(0,1fr) 215px;gap:18px}
-}
-[data-compare] [data-condition]{cursor:pointer;touch-action:manipulation}
+/* One fact at the mark, or a fixed line above a crowded plot. */
+[data-compare]{position:relative;min-width:0;align-self:start}
+.result-plot{min-width:0}
+.result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
-[data-compare] .current .result-slot{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1}
+[data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-comparison{min-width:0;font:13px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  padding:10px 12px;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px}
-.result-comparison button{float:right;margin:0 0 5px 5px;border:1px solid var(--border);border-radius:6px;
-  font:600 12px/1.3 var(--font-ui);cursor:pointer;background:var(--bg);color:var(--fg);padding:4px 8px}
-.result-comparison button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:currentColor}
-.result-row{clear:both;margin-top:9px}
-.result-row>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
-.result-row>div span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;
-  border-radius:2px;background:var(--c,var(--muted))}
-.result-row.current>div span{font-weight:700}
-.result-track{display:block;height:5px;border-radius:4px;background:var(--grid);margin:4px 0}
-.result-track i{display:block;height:100%;background:var(--c,var(--muted));border-radius:inherit}
-.result-row small:not([hidden]){display:block;white-space:pre-line;font-size:11.5px;color:var(--muted)}
-[data-compare] svg.chart :is(.dot,.hollow).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2.5}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
+.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
+  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
+  border-radius:8px;box-shadow:0 2px 8px #0001}
+.result-tip[hidden]{display:none}
+.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci:empty{display:none}
+.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  padding:0;border:0;background:none;box-shadow:none}
+.result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.result-picker[hidden],.result-picker [hidden]{display:none}
+.result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;overflow-wrap:anywhere}
+.result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+@media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
+
+[data-compare] svg.chart :is(.dot,.hollow,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
+svg.chart :is(.wh,.wh2,.hl,.ln:not([data-detail])){pointer-events:none}
+svg.chart .bar.current{opacity:.75}
+svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke}
+
+[data-compare] g[data-condition]:has(.bar):focus-visible{outline:none}
+[data-compare] g[data-condition]:focus-visible>.bar{stroke:var(--fg);stroke-width:1.5}
+[data-compare] svg.chart .ln[data-detail].current{stroke-width:3}
 
 /* a short list beside one small figure; the figure floats right, and on a narrow screen it comes first, centred */
 .box.interim::after{content:"";display:block;clear:both}
@@ -637,30 +644,14 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
   .box.interim .ic-fig>.kit-copy-link{left:32px!important}
 }
 
-/* One optional readout for the exact values in charts, tables and the summary matrix. */
-[data-mark]{cursor:pointer}
-[data-mark]:focus-visible,[data-mark].mark-current{outline:2px solid var(--fg);outline-offset:1px}
-.mark-detail{
-  position:fixed;z-index:2147483600;inset:auto 0 max(12px,env(safe-area-inset-bottom));
-  box-sizing:border-box;width:min(34rem,calc(100% - 24px));margin:auto;
-  background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:12px;
-  box-shadow:0 3px 18px #0003;font:14px/1.45 var(--font-ui);
-}
-.mark-detail.above{top:calc(64px + env(safe-area-inset-top,0px));bottom:auto}
-.mark-detail header{display:flex;align-items:center;padding:0 4px 0 14px;gap:2px}
-.mark-detail span{margin-right:auto;color:var(--muted);font-size:13px}
-.mark-detail button{
-  background:none;border:0;border-radius:6px;min-width:44px;min-height:44px;
-  color:var(--doc);font:600 14px var(--font-ui);cursor:pointer;
-}
-.mark-detail button:focus-visible{outline:2px solid currentColor}
-.mark-detail button:hover{background:var(--card)}
-.mark-detail output{display:block;padding:0 14px 12px;max-height:28vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-line}
-@media print{.mark-detail{display:none}[data-mark].mark-current{outline:none}}
+[data-fact]{cursor:pointer}
+[data-fact]:focus-visible,[data-fact].mark-current{outline:2px solid var(--fg);outline-offset:1px}
+.mark-detail{position:fixed;z-index:2147483600;max-width:calc(100vw - 16px)}
+@media print{.mark-detail{display:none}[data-fact].mark-current{outline:none}}
 /* A soft edge cues sideways scrolling only where a plot or table continues. */
-:is(.chart-scroll,.tblwrap).more-right{mask-image:linear-gradient(to left,transparent,#000 20px)}
-:is(.chart-scroll,.tblwrap).more-left{mask-image:linear-gradient(to right,transparent,#000 20px)}
-:is(.chart-scroll,.tblwrap).more-left.more-right{mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.tblwrap.more-right{mask-image:linear-gradient(to left,transparent,#000 20px)}
+.tblwrap.more-left{mask-image:linear-gradient(to right,transparent,#000 20px)}
+.tblwrap.more-left.more-right{mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
 
 /* Reserve the upper margin for zoom so the control never covers a paper label. */
 .paper-panel{display:block;position:relative;margin-inline:auto}
@@ -1010,99 +1001,74 @@ try{
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/fig-object-stills" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script>
-/* Keep native hover titles. Each chart or table adds just one tab stop. */
-(function(){
-  'use strict';
-  const groups = new Map();
-  for(const group of document.querySelectorAll('svg.chart,table,.cost-marks')){
-    if(group.closest('[data-compare]')) continue;
-    const chart = group.matches('svg');
-    const items = chart ? Array.from(group.querySelectorAll('title'), title => title.parentElement)
-                        : Array.from(group.querySelectorAll('.sq[title],td[title],th[title],.cost-dot[title]'));
-    const marks = items.filter(mark => mark !== group && mark.closest('svg.chart,table,.cost-marks') === group &&
-      !mark.closest('a,button') && !mark.querySelector('a,button'));
-    if(!marks.length) continue;
-    if(chart && group.getAttribute('role') === 'img') group.setAttribute('role','group');
-    groups.set(group, marks);
-    marks.forEach((mark, i) => {
-      mark.dataset.mark = i;
-      mark.setAttribute('tabindex', i ? '-1' : '0');
-      if(chart || mark.matches('.sq,.cost-dot')){
-        mark.setAttribute('role','button');
-        mark.setAttribute('aria-label', value(mark));
-      }
-      mark.setAttribute('aria-description','Arrow keys browse values. Enter shows details. Escape closes.');
-    });
-  }
-  if(!groups.size) return;
-
-  function value(mark){
-    return mark.getAttribute('title') ?? mark.querySelector('title').textContent;
-  }
-  const panel = document.createElement('div');
-  panel.className = 'mark-detail';
-  panel.hidden = true;
-  panel.innerHTML = '<header><span></span><button type="button" aria-label="Previous value">←</button>' +
-    '<button type="button" aria-label="Next value">→</button><button type="button">Close</button></header><output></output>';
-  document.body.append(panel);
-  const [prev, next, close] = panel.querySelectorAll('button');
-  const output = panel.querySelector('output');
-  let current;
+<script data-outline-script data-table-facts>
+/* One compact readout for the counts tables and HTML figures. Arrow keys
+   move through the individual marks without adding a tab stop for every cell. */
+(() => {
+  const tip = document.createElement('div');
+  tip.className = 'result-tip mark-detail';
+  tip.hidden = true;
+  tip.setAttribute('aria-hidden','true');
+  tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+  document.body.append(tip);
+  let active, tapped;
   function hide(){
-    if(!current) return;
-    current.classList.remove('mark-current');
-    panel.hidden = true;
-    current = null;
+    active?.classList.remove('mark-current');
+    active = tapped = null;
+    tip.hidden = true;
   }
   function show(mark){
-    const marks = groups.get(mark.closest('svg.chart,table,.cost-marks'));
-    hide();
-    marks.find(item => item.tabIndex === 0).setAttribute('tabindex', '-1');
-    mark.setAttribute('tabindex', '0');
-    current = mark;
+    if(active === mark) return;
+    document.dispatchEvent(new Event('result-open'));
+    active = mark;
     mark.classList.add('mark-current');
-    mark.focus({preventScroll:true});
-    const box = mark.getBoundingClientRect();
-    panel.classList.toggle('above', box.top + box.height / 2 > innerHeight / 2);
-    panel.querySelector('span').textContent = 'Value ' + (+mark.dataset.mark + 1) + ' of ' + marks.length;
-    prev.hidden = next.hidden = marks.length === 1;
-    panel.hidden = false;
-    output.textContent = value(mark);
-    output.scrollTop = 0;
+    tip.firstElementChild.textContent = mark.dataset.fact;
+    tip.lastElementChild.textContent = mark.dataset.ci || '';
+    tip.hidden = false;
+    const b = mark.getBoundingClientRect();
+    const x = Math.min(innerWidth-tip.offsetWidth-8,(b.left+b.right-tip.offsetWidth)/2);
+    const y = b.top-tip.offsetHeight-7;
+    tip.style.left = Math.max(8,x) + 'px';
+    tip.style.top = (y > 48 ? y : b.bottom+7) + 'px';
   }
-  function move(mark, step){
-    const marks = groups.get(mark.closest('svg.chart,table,.cost-marks'));
-    const target = marks[(+mark.dataset.mark + step + marks.length) % marks.length];
-    target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-    show(target);
+  for(const group of document.querySelectorAll('table,.cost-marks')){
+    const marks = Array.from(group.querySelectorAll('[data-fact],th[title]'));
+    for(const [i,mark] of marks.entries()){
+      if(!mark.dataset.fact) {
+        mark.dataset.fact = mark.title;
+        mark.removeAttribute('title');
+      }
+      mark.tabIndex = i ? -1 : 0;
+      mark.setAttribute('aria-description',[mark.dataset.fact,mark.dataset.ci].filter(Boolean).join('. '));
+      if(mark.matches('.sq,.cost-dot')){
+        mark.setAttribute('role','button');
+        mark.setAttribute('aria-label',mark.dataset.fact);
+      }
+      mark.addEventListener('pointerenter', e=>{ if(e.pointerType !== 'touch') show(mark); });
+      mark.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch' && mark===active) hide(); });
+      mark.addEventListener('focus', ()=>{
+        for(const value of marks) value.tabIndex = value === mark ? 0 : -1;
+        show(mark);
+      });
+      mark.addEventListener('blur', hide);
+      mark.addEventListener('keydown', e=>{
+        const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+        if(step) marks[(i+step+marks.length)%marks.length].focus();
+        else if(e.key === 'Enter' || e.key === ' ') mark===active ? hide() : show(mark);
+        else return;
+        e.preventDefault();
+      });
+    }
   }
-  prev.onclick = () => move(current, -1);
-  next.onclick = () => move(current, 1);
-  close.onclick = () => { current.focus({preventScroll:true}); hide(); };
-  document.addEventListener('click', event => {
-    if(panel.contains(event.target)) return;
-    const mark = event.target.closest('[data-mark]');
-    if(mark && mark !== current) show(mark);
-    else hide();
+  document.addEventListener('result-open', hide);
+  document.addEventListener('click', e=>{
+    const mark = e.target.closest('[data-fact]');
+    if(!mark || tapped === mark) hide();
+    else {show(mark); tapped = mark;}
   });
-  document.addEventListener('keydown', event => {
-    if(event.key === 'Escape' && current){ close.click(); return; }
-    if(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const mark = event.target.closest('[data-mark]');
-    if(!mark) return;
-    const key = event.key;
-    if(key === 'Enter' || key === ' ') show(mark);
-    else if(key === 'ArrowLeft' || key === 'ArrowUp') move(mark, -1);
-    else if(key === 'ArrowRight' || key === 'ArrowDown') move(mark, 1);
-    else if(current && output.scrollHeight > output.clientHeight && (key === 'PageDown' || key === 'PageUp')){
-      output.scrollTop += (key === 'PageDown' ? 1 : -1) * (output.clientHeight - 22);
-    }else return;
-    event.preventDefault();
-  });
-  document.addEventListener('focusin', event => {
-    if(event.target !== current && !panel.contains(event.target)) hide();
-  });
+  document.addEventListener('keydown', e=>{if(e.key === 'Escape') hide();});
+  document.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
   if(window.frameElement) new MutationObserver(hide).observe(window.frameElement, {attributes:true, attributeFilter:['inert']});
 })();
 
@@ -1110,7 +1076,7 @@ try{
 (function(){
   'use strict';
   if(!window.ResizeObserver) return;
-  const boxes = document.querySelectorAll('.chart-scroll,.tblwrap');
+  const boxes = document.querySelectorAll('.tblwrap');
   function edges(box){
     box.classList.toggle('more-left', box.scrollLeft > 1);
     box.classList.toggle('more-right', box.scrollWidth - box.clientWidth - box.scrollLeft > 1);
@@ -1122,69 +1088,398 @@ try{
   }
 })();
 </script><script data-outline-script>
-/* Each chart has one tab stop. Its numbers already live in the comparison rows. */
+/* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
+   The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
-  function attach(chart) {
-    const marks = Array.from(chart.querySelectorAll('[data-condition][data-method]'));
-    const panels = chart.querySelectorAll('.result-condition');
-    const pin = chart.querySelector('.result-comparison button');
-    if (!marks.length || !panels.length || !pin) return;
-    let active, pinned = false;
-    function show(mark, lock) {
-      if (active === mark && pinned === lock) return;
-      active = mark;
-      pinned = lock;
-      const {condition, method} = mark.dataset;
-      for (const point of marks) {
-        point.classList.toggle('current', point === mark);
-        point.setAttribute('tabindex', point === mark ? '0' : '-1');
-        point.setAttribute('aria-pressed', String(pinned && point === mark));
+  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
+  const bounds = el => el.getBoundingClientRect();
+  const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
+
+  function groupedBars(chart, svg, sets, refresh) {
+    const titles = all(svg, '.ptitle'), xlabel = svg.querySelector('.xlabel');
+    const count = sets[0].querySelectorAll(':scope > [data-method]').length;
+    const picker = document.createElement('div');
+    picker.className = 'result-picker';
+    picker.hidden = true;
+    let chosen = 0;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Condition');
+    select.onchange = () => { chosen = select.selectedIndex; refresh(); };
+    const buttons = sets.map((set, i) => {
+      const label = set.dataset.label;
+      select.add(new Option(label, String(i)));
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => { chosen = i; refresh(); };
+      return button;
+    });
+    picker.append(...buttons, select);
+    chart.prepend(picker);
+
+    return available => {
+      for (const set of sets) {
+        set.style.display = '';
+        for (const t of all(set, '.tick')) t.style.display = '';
       }
-      panels.forEach((panel, i) => panel.hidden = i !== +condition);
-      panels[condition].querySelectorAll('.result-row').forEach((row, i) => {
-        row.classList.toggle('current', i === +method);
-        // A hollow dot selects one additional model. Keep the other methods on their solid dot.
-        const index = i === +method ? Number(mark.dataset.point || 0) : 0;
-        row.querySelectorAll('small[data-score]').forEach((record, j) => {
-          record.hidden = j !== index;
-          if (record.hidden) return;
-          row.querySelector('b').textContent = record.dataset.score;
-          row.querySelector('.result-track i').style.width = record.dataset.rate + '%';
+      if (svg.dataset.limit) available = Math.min(available, +svg.dataset.limit);
+      const labels = longest(all(svg, '.result-set .tick'));
+      const coarse = matchMedia('(pointer:coarse)').matches;
+      const steps = sets.map(set => Math.max(longest(all(set,'.tick')) + 12,
+        count * Math.max(coarse ? 42 : 20, longest(all(set,'.bv')) + 4) + 10));
+      const required = steps.reduce((a,b) => a+b,0);
+      const split = sets.length > 1 && required > available - 52;
+      picker.hidden = !split;
+      if (split) {
+        // Long condition names should not turn a short plot into a column of controls.
+        select.hidden = true;
+        for (const button of buttons) button.hidden = false;
+        const dropdown = sets.length > 4 || picker.offsetHeight > 2 * buttons[0].offsetHeight + 6;
+        if (dropdown) for (const button of buttons) button.hidden = true;
+        select.hidden = !dropdown;
+        select.selectedIndex = chosen;
+      }
+      const groups = split ? 1 : sets.length;
+      const width = Math.min(available, Math.max(250, 52 + groups * Math.max(count * 60 + 24, labels + 12),
+                                                longest(titles) + 12, xlabel ? longest([xlabel]) + 54 : 0));
+      const extra = (width - 52 - required) / groups;
+      let left = 46;
+      const box = svg.viewBox.baseVal;
+      if (!svg.dataset.height) svg.dataset.height = box.height;
+      box.width = width;
+      box.height = +svg.dataset.height - (split ? 16 : 0);
+      svg.style.width = width + 'px';
+      for (const title of titles) title.setAttribute('x', width / 2);
+      if (xlabel) {
+        const center = (width + Math.max(0, Math.min(40, width - longest([xlabel]) - 4))) / 2;
+        xlabel.setAttribute('x', center);
+        xlabel.setAttribute('y', box.height - 8);
+      }
+      for (const grid of all(svg, '.grid,.ref')) grid.setAttribute('x2', width - 6);
+      sets.forEach((set, i) => {
+        buttons[i].setAttribute('aria-pressed', String(i === chosen));
+        set.style.display = split && i !== chosen ? 'none' : '';
+        const step = split ? width - 52 : steps[i] + extra;
+        const pitch = Math.min(60, (step - 10) / count, Math.max(20, (steps[i] - 10) / count, step / (count + .9)));
+        const barWidth = Math.min(pitch - 3, 48);
+        const mid = left + step / 2;
+        if (!split) left += step;
+        set.setAttribute('transform', 'translate(' + mid + ',0)');
+        for (const t of all(set, '.tick')) t.style.display = split ? 'none' : '';
+        all(set, ':scope > [data-method]').forEach((mark, j) => {
+          mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
+          for (const rect of all(mark, 'rect')) {
+            const w = rect.matches('.result-slot') ? pitch : barWidth;
+            rect.setAttribute('width', w);
+            rect.setAttribute('x', -w / 2);
+          }
+          const dots = all(mark, '.dotk');
+          dots.forEach((dot, k) => dot.setAttribute('cx',
+            (k - (dots.length - 1) / 2) * Math.min(8, (barWidth - 5) / Math.max(1, dots.length - 1))));
         });
       });
-      pin.textContent = pinned ? 'Unpin' : 'Pin';
-      pin.setAttribute('aria-pressed', String(pinned));
+    };
+  }
+
+  // All coordinates are relative to the plot. A tall bar must never push the tooltip
+  // over a neighboring number, above the title or outside a narrow excerpt.
+  function position(mark, plot, obstacles, width, height) {
+    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
+    const anchor = bounds(mark.querySelector('.bv') || mark);
+    const x = (glyph.left + glyph.right) / 2;
+    const y = Math.min(glyph.top, anchor.top);
+    const gap = 5;
+    // Try above the value first. Move up past nearby dots or numbers only if
+    // the detail stays near its mark. The fixed line handles the remaining cases.
+    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
+    const candidates = starts.map(a => [a, y-height-gap, true]);
+    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
+                    [x-width/2, glyph.bottom+7]);
+    let best, cost = Infinity;
+    for (const [start, top, above] of candidates) {
+      const a = Math.max(plot.left, Math.min(start, plot.right - width));
+      if (a + width > plot.right) continue;
+      let b = top;
+      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
+      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
+        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
+        if (!hit) {
+          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
+          if (score < cost) {
+            best = {x:a - plot.left, y:b - plot.top};
+            cost = score;
+          }
+          break;
+        }
+        if (!above) break;
+        b = hit.top - height - gap;
+      }
     }
-    show(marks.find(point => !point.dataset.point) || marks[0], false);
-    pin.addEventListener('click', () => show(active, !pinned));
-    chart.addEventListener('pointerover', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark && !pinned && e.pointerType !== 'touch') show(mark, false);
+    return best;
+  }
+
+  // Reflow custom horizontal bars rather than shrinking the row labels with the SVG.
+  function horizontalBars(svg) {
+    const box = svg.viewBox.baseVal, natural = box.width;
+    const grid = all(svg, '.grid'), labels = all(svg, '.rowl');
+    const start = +grid[0].getAttribute('x1'), span = +grid.at(-1).getAttribute('x1') - start;
+    const bars = all(svg, 'rect').map(el => ({el, y:+el.getAttribute('y'),
+      x:(+el.getAttribute('x') - start) / span, width:+el.getAttribute('width') / span}));
+    const rows = labels.map((label, i) => {
+      const y = +label.getAttribute('y'), next = labels[i+1];
+      const marks = bars.filter(bar => bar.y > y - 18 && (!next || bar.y < +next.getAttribute('y') - 18));
+      return {label, text:label.textContent, y, marks};
     });
-    chart.addEventListener('click', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark) show(mark, !pinned || mark !== active);
+    const values = all(svg, '.val').map(el => ({el, x:(+el.getAttribute('x') - start - 5) / span}));
+    return width => {
+      width = Math.min(width, natural + 120);
+      const stacked = width < natural;
+      const x = stacked ? 10 : start, end = width - (values.length ? longest(values.map(v=>v.el)) + 12 : 16);
+      const sx = f => x + f * (end - x);
+      let y = 6, index = 0;
+      for (const row of rows) {
+        const {label, text, marks} = row;
+        label.setAttribute('text-anchor', stacked ? 'start' : 'end');
+        label.setAttribute('x', stacked ? 5 : start - 8);
+        label.setAttribute('y', y + 14);
+        label.textContent = text;
+        if (stacked) {
+          if (label.getComputedTextLength() > width - 10) {
+            const split = text.lastIndexOf(' ', text.length * .66);
+            label.textContent = text.slice(0, split);
+            const second = document.createElementNS(svg.namespaceURI,'tspan');
+            second.textContent = text.slice(split + 1);
+            second.setAttribute('x',5);
+            second.setAttribute('dy',16);
+            label.append(second);
+            y += 16;
+          }
+          y += 20;
+        }
+        for (const {el, x, width} of marks) {
+          el.setAttribute('x', sx(x));
+          el.setAttribute('width', Math.max(1, width * (end - (stacked ? 10 : start))));
+          el.setAttribute('y', y + (20 - (+el.getAttribute('height'))) / 2);
+        }
+        if (values.length && marks.length) {
+          const value = values[index++];
+          value.el.setAttribute('x', sx(value.x) + 5);
+          value.el.setAttribute('y', y + 14);
+        }
+        if (!stacked || marks.length) y += 25;
+        else y += 4;
+      }
+      grid.forEach((line,i) => {
+        line.setAttribute('x1',sx(i / (grid.length - 1)));
+        line.setAttribute('x2',line.getAttribute('x1'));
+        line.setAttribute('y2', y - 3);
+        line.style.display = stacked ? 'none' : '';
+      });
+      all(svg, '.tick').forEach((tick,i) => {
+        tick.setAttribute('x',sx(i / (grid.length - 1)));
+        tick.setAttribute('y',y+12);
+      });
+      const axis = svg.querySelector('.axl');
+      if (axis) {
+        axis.setAttribute('x',(x + end)/2);
+        axis.setAttribute('y',y+30);
+      }
+      box.width = width;
+      box.height = y + (axis ? 38 : 20);
+      svg.style.width = width + 'px';
+    };
+  }
+
+  // Keep the original coordinates of lines, points and whiskers. Only labels that
+  // would shrink below 12 px need to grow. Long axis labels can wrap on a phone.
+  function customPlot(svg) {
+    const schedule = svg.querySelector('.schedule');
+    if (schedule) return width => {
+      schedule.setAttribute('width', width - (width < 540 ? 109 : 122));
+      schedule.setAttribute('x',width < 540 ? 48 : 56);
+    };
+    if (svg.querySelector('.rowl') && svg.querySelector('.bar')) return horizontalBars(svg);
+    const box = svg.viewBox.baseVal;
+    const labels = all(svg, 'text');
+    const {height, width:natural} = box;
+    const axis = svg.querySelector('[data-wrap]');
+    const title = axis?.textContent;
+    return width => {
+      const narrow = axis && width < natural;
+      const margin = narrow ? Math.max(0, 56 * (natural / width - 1)) : 0;
+      const scale = Math.max(1, (natural + margin) / width);
+      for (const label of labels) {
+        if (!label.dataset.size) label.dataset.size = parseFloat(getComputedStyle(label).fontSize);
+        label.style.fontSize = Math.max(+label.dataset.size, 12 * scale) + 'px';
+      }
+      // Stagger the accuracy ticks only when the neighboring percentages would touch.
+      if (svg.querySelector('.probe-label')) {
+        const ticks = all(svg, '.tick');
+        const extra = longest(ticks) + 5 > (+ticks[1].getAttribute('x') - +ticks[0].getAttribute('x')) ? 16 * scale : 0;
+        ticks.forEach((tick, i)=>tick.setAttribute('y',266 + (i % 2) * extra));
+        svg.querySelectorAll('.probe-axis')[1].setAttribute('y',286 + extra);
+        box.height = height + extra;
+      }
+      if (!axis) return;
+      box.x = -margin;
+      box.y = 0;
+      box.width = natural + margin;
+      box.height = height;
+      axis.textContent = title;
+      const side = svg.querySelector('.axl[transform],.axl[data-rotate]');
+      if (!side.dataset.rotate) side.dataset.rotate = side.getAttribute('transform');
+      if (narrow && side.getComputedTextLength() > height - 36) {
+        side.removeAttribute('transform');
+        side.setAttribute('x',(natural-margin)/2);
+        side.setAttribute('y',-4*scale);
+        box.y = -20 * scale;
+        box.height -= box.y;
+      } else {
+        side.setAttribute('transform', side.dataset.rotate);
+        side.setAttribute('x',0);
+        side.setAttribute('y',-margin + 12*(scale - 1));
+      }
+      const verticalTicks = all(svg, '.tick[text-anchor="end"]');
+      for (const tick of verticalTicks) tick.setAttribute('x', 56 - 6*scale);
+      for (const tick of all(svg, '.tick[text-anchor="middle"]')) {
+        if (!tick.dataset.y) tick.dataset.y = tick.getAttribute('y');
+        tick.setAttribute('y',+tick.dataset.y + 15 * (scale - 1));
+      }
+      if (!axis.dataset.y) axis.dataset.y = axis.getAttribute('y');
+      axis.setAttribute('y', +axis.dataset.y + 34 * (scale - 1));
+      axis.setAttribute('x', narrow ? (natural-margin)/2 : (natural + 36)/2);
+      box.height += 48 * (scale - 1);
+      if (axis.getComputedTextLength() > box.width - 12) {
+        const second = document.createElementNS(svg.namespaceURI,'tspan');
+        axis.textContent = axis.dataset.wrap;
+        second.textContent = title.slice(axis.dataset.wrap.length);
+        second.setAttribute('x',axis.getAttribute('x'));
+        second.setAttribute('dy',16 * scale);
+        axis.append(second);
+        box.height += 16 * scale;
+      }
+    };
+  }
+
+  function attach(chart) {
+    const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
+    if (!svg || !tip) return;
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const sets = all(svg, '.result-set');
+    const fit = sets.length ? groupedBars(chart, svg, sets, layout) : customPlot(svg);
+    const marks = all(svg, '[data-condition][data-method][data-detail]');
+    const locations = new Map();
+    let active, visible = [], width = 0, tapped;
+    if (svg.matches('.vp')) {
+      const size = svg.viewBox.baseVal.width;
+      svg.style.maxWidth = size + 'px';
+      const panels = chart.closest('.vpanels');
+      if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
+        panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
+    }
+    function hide() {
+      active?.classList.remove('current');
+      active = tapped = null;
+      tip.hidden = true;
+      tip.style.left = tip.style.top = '';
+    }
+    function fill(mark, fixed) {
+      detail.textContent = mark.dataset.detail || '';
+      ci.textContent = mark.dataset.ci || '';
+      tip.classList.toggle('result-line', fixed);
+      tip.hidden = false;
+    }
+    function layout() {
+      width = chart.clientWidth;
+      if (!width) return;
+      hide();
+      if (fit) fit(width);
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      const plot = bounds(svg.parentElement);
+      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh,.wh2,.ref,.ln,.diag,path,polygon')
+        .filter(n => n.getClientRects().length).map(bounds);
+      // Allocate only the height the fixed line needs, once at layout time.
+      let reserve = 0;
+      locations.clear();
+      tip.style.visibility = 'hidden';
+      for (const mark of visible) {
+        let spot;
+        if (!chart.hasAttribute('data-dense') && !(svg.querySelector('[data-wrap]') && svg.viewBox.baseVal.width > width)) {
+          fill(mark, false);
+          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
+        }
+        if (spot) locations.set(mark, spot);
+        else {
+          fill(mark, true);
+          reserve = Math.max(reserve, tip.offsetHeight + 3);
+        }
+      }
+      tip.hidden = true;
+      tip.style.visibility = '';
+      chart.dataset.space = reserve;
+      const panels = chart.closest('.panels');
+      const peers = panels ? all(panels,'[data-compare]') : [chart];
+      const space = Math.max(...peers.map(panel=>+panel.dataset.space || 0));
+      for (const peer of peers) peer.style.paddingTop = space + 'px';
+    }
+    function show(mark) {
+      if (active === mark) return;
+      hide();
+      if (!mark?.dataset.detail) return;
+      document.dispatchEvent(new Event('result-open'));
+      active = mark;
+      mark.classList.add('current');
+      const spot = locations.get(mark);
+      fill(mark, !spot);
+      const plot = bounds(svg.parentElement), box = bounds(chart);
+      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
+      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
+    }
+    document.addEventListener('result-open', hide);
+    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
+    chart.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'touch') show(target(e));
+    });
+    chart.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
+    });
+    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+    chart.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    chart.addEventListener('focusout', hide);
+    document.addEventListener('click', e => {
+      const mark = chart.contains(e.target) && target(e);
+      if (!mark || tapped === mark) hide();
+      else {
+        show(mark);
+        tapped = mark;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && active) hide();
     });
     chart.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        show(active, false);
-        return;
-      }
-      if (!marks.includes(e.target)) return;
+      const mark = target(e);
+      if (!mark) return;
       const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
       if (step) {
-        // Left and right change the condition. Up and down change the method.
         const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = marks.filter(mark => mark.dataset[key] === e.target.dataset[key]);
-        const choices = peers.length > 1 ? peers : marks;
-        const i = choices.indexOf(e.target);
-        show(choices[(i + step + choices.length) % choices.length], true);
-        active.focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        show(e.target, !pinned || active !== e.target);
-      } else return;
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
+      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
+      else return;
       e.preventDefault();
     });
+    layout();
+    new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
+    document.fonts.ready.then(layout);
   }
   const start = () => document.querySelectorAll('[data-compare]').forEach(attach);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

@@ -414,10 +414,10 @@ i.sw.m-vgd-near{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 /* ---- charts ---- */
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
-svg.chart .tick{fill:var(--muted);font-size:11px}
-svg.chart .axl{fill:var(--muted);font-size:11.5px}
+svg.chart .tick{fill:var(--muted);font-size:12px}
+svg.chart .axl{fill:var(--muted);font-size:12px}
 svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
-svg.chart .note{fill:var(--faint);font-size:11px;font-style:italic}
+svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
 svg.chart .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.2}
@@ -538,13 +538,13 @@ a.nextpage .nd{display:block;color:var(--muted)}
 svg.chart .dl{font-size:11.5px;font-weight:600;fill:var(--fg)}
 svg.chart .whc{stroke:var(--c);stroke-width:1.4;opacity:.8}
 svg.chart .ring{stroke:var(--bg);stroke-width:2}
-.panels.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.panels.two{grid-template-columns:minmax(0,496px) minmax(0,288px);justify-content:center}
 @media (max-width:640px){.panels.two{grid-template-columns:minmax(0,1fr)}}
 
 td.rowh{white-space:normal}
 td.rowh i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:.5em}
 @media (max-width:640px){
-.panels.two > svg.chart:not(.lines){max-width:300px;margin:0 auto}
+.panels.two > [data-compare]:last-child{width:100%;max-width:300px;margin:0 auto}
 svg.chart.lines .tick,svg.chart.lines .axl,svg.chart.lines .dl{font-size:13px}
 svg.chart.lines .ptitle{font-size:15px}
 }
@@ -563,8 +563,8 @@ table.sweep th{white-space:normal}
 .panels.narrow{grid-template-columns:minmax(0,340px);justify-content:center}
 
 /* ---- numbers printed on bars, "not run" marks, and the score grid ---- */
-svg.chart .bv{fill:var(--fg);font-size:10.5px;font-weight:650}
-svg.chart .nr{fill:var(--faint);font-size:10px;font-style:italic}
+svg.chart .bv{fill:var(--fg);font-size:12px;font-weight:650}
+svg.chart .nr{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .hit{fill:transparent}
 /* the score grid: each cell prints its rate and draws it on a scale from 0 to 100 */
 table.grid{width:auto}
@@ -630,32 +630,42 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Compare methods in the same condition. The readout fits beside a wide plot, below a narrow one. */
-[data-compare]{container-type:inline-size;min-width:0}
-.result-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px}
-@container (min-width:580px){
-  .result-layout{grid-template-columns:minmax(0,1fr) 215px;gap:18px}
-}
-[data-compare] [data-condition]{cursor:pointer;touch-action:manipulation}
+/* One fact at the mark, or a fixed line above a crowded plot. */
+[data-compare]{position:relative;min-width:0;align-self:start}
+.result-plot{min-width:0}
+.result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
-[data-compare] .current .result-slot{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1}
+[data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-comparison{min-width:0;font:13px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  padding:10px 12px;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px}
-.result-comparison button{float:right;margin:0 0 5px 5px;border:1px solid var(--border);border-radius:6px;
-  font:600 12px/1.3 var(--font-ui);cursor:pointer;background:var(--bg);color:var(--fg);padding:4px 8px}
-.result-comparison button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:currentColor}
-.result-row{clear:both;margin-top:9px}
-.result-row>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
-.result-row>div span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;
-  border-radius:2px;background:var(--c,var(--muted))}
-.result-row.current>div span{font-weight:700}
-.result-track{display:block;height:5px;border-radius:4px;background:var(--grid);margin:4px 0}
-.result-track i{display:block;height:100%;background:var(--c,var(--muted));border-radius:inherit}
-.result-row small{display:block;font-size:11.5px;color:var(--muted)}
-[data-compare] svg.chart :is(.dot,.hollow).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2.5}
-.plot-scroll{min-width:0;overflow-x:auto;padding-block:3px}
-.plot-scroll>svg.chart{min-width:var(--plot-width)}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
+.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
+  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
+  border-radius:8px;box-shadow:0 2px 8px #0001}
+.result-tip[hidden]{display:none}
+.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci:empty{display:none}
+.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  padding:0;border:0;background:none;box-shadow:none}
+.result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.result-picker[hidden],.result-picker [hidden]{display:none}
+.result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;overflow-wrap:anywhere}
+.result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+@media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
+.result-plot .divider{stroke:var(--grid)}
+.result-plot svg.chart{max-width:100%}
+[data-compare] .current:is(.dot,.pt,.own,.hit,.ck,.pk,.bar,.dotk,.seg,.df){stroke:var(--fg);stroke-width:1.4}
+@media (min-width:641px) and (max-width:915px){
+  .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+  .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
+}
+/* Keep table details outside clipped and horizontally scrolling cells. */
+.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -742,7 +752,7 @@ svg.chart .hm rect:hover{stroke:var(--fg);stroke-width:1.5;vector-effect:non-sca
 svg.chart .tedge{fill:none;stroke:var(--muted);stroke-width:1}
 /* six panels: .panels of shared.css gives three in a row on a wide page, two on a narrow one and one on a phone */
 .panels.dstats{gap:16px 18px}
-.panels.dstats > svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
+.panels.dstats svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
 .legend .lg.d-expert i.sw,.legend .lg.d-random i.sw{background:var(--c)}
 .legend svg.dmk{display:inline-block}
 .legend svg.dmk path{fill:var(--muted)}
@@ -770,8 +780,8 @@ svg.chart.eo .bv{font-size:11.5px}
 .vd-fail{color:var(--muted)}
 
 /* How failed episodes end (common/fig_ends.py): stacked horizontal bars, one row per planner. */
-.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.4rem 1rem}
-.endp.one{grid-template-columns:minmax(0,510px);justify-content:center}
+.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,408px),1fr));gap:.4rem 1rem;justify-items:center}
+.endp.one{grid-template-columns:minmax(0,436px);justify-content:center}
 .endp svg.chart .ptitle{text-anchor:start}
 .endp .elab{font-size:11.5px;fill:var(--fg)}
 .endp .esw{fill:var(--c)}
@@ -784,13 +794,15 @@ svg.chart.eo .bv{font-size:11.5px}
 .legend i.sw.e-off-sw{background:var(--warn)}
 .legend i.sw.e-placed-sw{background:var(--accent)}
 .legend i.sw.e-none-sw{background:var(--faint);opacity:.55}
-/* On a phone the chart keeps a readable size and scrolls inside its own box. */
-@media (max-width:640px){.endp,.endp.one{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.endp > svg.chart{min-width:470px}}
+/* Keep two-digit counts in their original segments. At phone width only the plot scrolls. */
+.end-scroll{width:100%;max-width:454px;container-type:inline-size;overflow-x:auto}
+.end-scroll [data-compare]{min-width:414px}
+.end-scroll .result-line{width:100cqw;right:auto}
 
 /* Push-T Pro, matched models. Keep the text legible independently of the bars. */
 .pro-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 36px;font:14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
 .pro-costs h4{font:650 16px/1.4 var(--font-ui);margin:0 0 12px}
-.pro-cost>div{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
+.pro-cost>div:first-child{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
 .pro-cost{margin-block:10px}
 .pro-costs .chart .dot{fill:var(--card);stroke:var(--fg);stroke-width:1}
 .pro-axis{position:relative;margin-inline:0.98%;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-5px}
@@ -956,6 +968,7 @@ svg.chart.more .rest{stroke:var(--muted)}
 table.grid .gv.wide{min-width:4.6em}
 /* a chart with many bars keeps its size on a phone and scrolls inside its own box */
 @media (max-width:640px){.panels.one.scrollx{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.panels.one.scrollx > svg.chart{min-width:450px}}
+.panels.one.pilots{grid-template-columns:minmax(0,410px)}
 
 /* The figure of the planners (common/fig_planners.py): when each planner plans, how far its plan reaches, what its cost reads.
    A row's bars wear the method's colour (--c, from shared.css). The three costs wear the colours the other figures give them:
@@ -1058,28 +1071,15 @@ svg.pl-toy{max-width:360px}
   .pl-rows{min-width:640px}
   .pl-hint{display:block}
   .pl-wrap{container-type:inline-size}
+  .pl-wrap .result-line{width:100cqw;right:auto}
   .pl-lab{position:sticky;left:0;max-width:100%;width:calc(100vw - 36px);width:100cqw}
   svg.pl-toy{max-width:340px}
 }
 
-/* fig_pro.py: the chart of the Push-T Pro planners by kind of task is one wide panel */
-.panels.kinds{grid-template-columns:minmax(0,600px);justify-content:center}
-@media (max-width:640px){.panels.kinds{overflow-x:auto;justify-content:start}.panels.kinds > svg.chart{min-width:500px}}
-.panels.kinds.wide{grid-template-columns:minmax(0,680px)}
-@media (max-width:640px){.panels.kinds.wide > svg.chart{min-width:600px}}
-#fig-play-kinds .panels{grid-template-columns:minmax(0,800px);overflow-x:auto;justify-content:safe center}
-#fig-play-kinds svg.chart{min-width:760px}
-/* A cut between groups can look like the end of a chart on touch screens. */
-figure:has(.panels.kinds){container-type:inline-size}
-@container (width < 760px){
-  #fig-play-kinds .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 600px){
-  .panels.kinds.wide + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 500px){
-  .panels.kinds + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
+/* Let the chart switch task groups when the labels would touch. */
+.panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
+.panels.kinds.wide{grid-template-columns:minmax(0,880px)}
+#fig-pro .panels.narrow{grid-template-columns:minmax(0,406px)}
 
 /* ---- the task-by-task figures (common/fig_tasks.py): the colours of the conditions and of the failure labels,
    in light and in dark mode ---- */
@@ -1131,7 +1131,7 @@ svg.chart.tf .pendc{fill:none;stroke:var(--c);stroke-width:1.4;stroke-dasharray:
 .legend i.pend-sw.tf-round{width:11px;height:11px;border-radius:50%}
 /* one chart alone keeps a readable width; six small panels make three columns, two on a tablet, one on a phone */
 .panels.tf-one{grid-template-columns:minmax(0,560px);justify-content:center}
-.panels.tf-six > svg.chart{max-width:330px;margin:0 auto}
+.panels.tf-six svg.chart{max-width:330px;margin:0 auto}
 /* a phone shrinks the wide panels, so their text grows to stay at 11 px or more on the screen */
 @media (max-width:640px){
 svg.chart.tf.up .tick,svg.chart.tf.up .axl,svg.chart.tf.up .rl,svg.chart.tf.up .cnt,svg.chart.tf.up .df,svg.chart.tf.up .note,svg.chart.tf.up .segt{font-size:13px}
@@ -1417,11 +1417,74 @@ try{
 <h1>Graph Anchors with our three seeds, one setting changed at a time, expert data</h1>
 <div class="tblwrap"><table class="tbl grid sweep" id="tab-sweep-anchors">
 <caption>The shaded row uses the contact setting of the matched test. Its anchor lies <span class="cn" data-n="anchors span steps">10</span> recorded steps ahead, a jump costs <span class="cn" data-n="anchors jump cost steps">15</span> recorded steps, and each sampled frame has up to <span class="cn" data-n="anchors knn">10</span> neighbors. The cells are built as in Table 5.</caption>
-<colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup><thead><tr><th scope="col" rowspan="2"><span class="table-label">Setting of Graph Anchors</span></th><th scope="colgroup" colspan="4"><span class="table-label">Goal distance (steps)</span></th><th scope="col" rowspan="2" title="goal from another episode"><span class="table-label">Other episode</span></th></tr><tr><th scope="col"><span class="table-label">25</span></th><th scope="col"><span class="table-label">50</span></th><th scope="col"><span class="table-label">100</span></th><th scope="col"><span class="table-label">150</span></th></tr></thead><tbody><tr class=dflt><td class="rowh">Contact setting <span class="rd">default</span></td><td class="gc" title="Graph Anchors with our LeWM seeds · expert data, goal 25 steps away: 138 of 150 (92%, 95% CI 87–95%) · per seed 48, 44, 46"><span class="gv">92</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="92.0" height="8"/><line class="iv" x1="86.5" x2="95.4" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors with our LeWM seeds · expert data, goal 50 steps away: 133 of 150 (89%, 95% CI 83–93%) · per seed 43, 46, 44"><span class="gv">89</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="88.7" height="8"/><line class="iv" x1="82.6" x2="92.8" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors with our LeWM seeds · expert data, goal 100 steps away: 124 of 150 (83%, 95% CI 76–88%) · per seed 45, 39, 40"><span class="gv">83</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="82.7" height="8"/><line class="iv" x1="75.8" x2="87.9" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors with our LeWM seeds · expert data, goal 150 steps away: 113 of 150 (75%, 95% CI 68–82%) · per seed 41, 37, 35"><span class="gv">75</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="75.3" height="8"/><line class="iv" x1="67.9" x2="81.5" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors with our LeWM seeds · expert data, goal from another episode: 62 of 150 (41%, 95% CI 34–49%) · per seed 21, 20, 21"><span class="gv">41</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="41.3" height="8"/><line class="iv" x1="33.8" x2="49.3" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr><tr><td class="rowh">Anchor 5 recorded steps ahead</td><td class="gc" title="Graph Anchors, anchor 5 recorded steps ahead · expert data, goal 25 steps away: 139 of 150 (93%, 95% CI 87–96%) · per seed 48, 44, 47"><span class="gv">93</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="92.7" height="8"/><line class="iv" x1="87.3" x2="95.9" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, anchor 5 recorded steps ahead · expert data, goal 50 steps away: 121 of 150 (81%, 95% CI 74–86%) · per seed 37, 41, 43"><span class="gv">81</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="80.7" height="8"/><line class="iv" x1="73.6" x2="86.2" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" title="Graph Anchors, anchor 5 recorded steps ahead · expert data, goal 100 steps away: 126 of 150 (84%, 95% CI 77–89%) · per seed 44, 43, 39"><span class="gv">84</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="84.0" height="8"/><line class="iv" x1="77.3" x2="89.0" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, anchor 5 recorded steps ahead · expert data, goal 150 steps away: 109 of 150 (73%, 95% CI 65–79%) · per seed 35, 39, 35"><span class="gv">73</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="72.7" height="8"/><line class="iv" x1="65.0" x2="79.2" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, anchor 5 recorded steps ahead · expert data, goal from another episode: 43 of 150 (29%, 95% CI 22–36%) · per seed 16, 15, 12"><span class="gv">29</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="28.7" height="8"/><line class="iv" x1="22.0" x2="36.4" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td></tr><tr><td class="rowh">Anchor 20 recorded steps ahead</td><td class="gc" title="Graph Anchors, anchor 20 recorded steps ahead · expert data, goal 25 steps away: 129 of 150 (86%, 95% CI 80–91%) · per seed 44, 43, 42"><span class="gv">86</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="86.0" height="8"/><line class="iv" x1="79.5" x2="90.7" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" title="Graph Anchors, anchor 20 recorded steps ahead · expert data, goal 50 steps away: 122 of 150 (81%, 95% CI 74–87%) · per seed 39, 41, 42"><span class="gv">81</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="81.3" height="8"/><line class="iv" x1="74.3" x2="86.8" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" title="Graph Anchors, anchor 20 recorded steps ahead · expert data, goal 100 steps away: 114 of 150 (76%, 95% CI 69–82%) · per seed 38, 38, 38"><span class="gv">76</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="76.0" height="8"/><line class="iv" x1="68.6" x2="82.1" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" title="Graph Anchors, anchor 20 recorded steps ahead · expert data, goal 150 steps away: 96 of 150 (64%, 95% CI 56–71%) · per seed 32, 31, 33"><span class="gv">64</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="64.0" height="8"/><line class="iv" x1="56.1" x2="71.2" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" title="Graph Anchors, anchor 20 recorded steps ahead · expert data, goal from another episode: 53 of 150 (35%, 95% CI 28–43%) · per seed 18, 18, 17"><span class="gv">35</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="35.3" height="8"/><line class="iv" x1="28.1" x2="43.3" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr><tr><td class="rowh">A jump costs as much as 5 recorded steps</td><td class="gc" title="Graph Anchors, a jump costs as much as 5 recorded steps · expert data, goal 25 steps away: 137 of 150 (91%, 95% CI 86–95%) · per seed 48, 46, 43"><span class="gv">91</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="91.3" height="8"/><line class="iv" x1="85.7" x2="94.9" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, a jump costs as much as 5 recorded steps · expert data, goal 50 steps away: 118 of 150 (79%, 95% CI 71–84%) · per seed 43, 39, 36"><span class="gv">79</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="78.7" height="8"/><line class="iv" x1="71.4" x2="84.5" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" title="Graph Anchors, a jump costs as much as 5 recorded steps · expert data, goal 100 steps away: 77 of 150 (51%, 95% CI 43–59%) · per seed 23, 26, 28"><span class="gv">51</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="51.3" height="8"/><line class="iv" x1="43.4" x2="59.2" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" title="Graph Anchors, a jump costs as much as 5 recorded steps · expert data, goal 150 steps away: 84 of 150 (56%, 95% CI 48–64%) · per seed 26, 29, 29"><span class="gv">56</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="56.0" height="8"/><line class="iv" x1="48.0" x2="63.7" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" title="Graph Anchors, a jump costs as much as 5 recorded steps · expert data, goal from another episode: 34 of 150 (23%, 95% CI 17–30%) · per seed 10, 14, 10"><span class="gv">23</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="22.7" height="8"/><line class="iv" x1="16.7" x2="30.0" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td></tr><tr><td class="rowh">A jump costs as much as 50 recorded steps</td><td class="gc" title="Graph Anchors, a jump costs as much as 50 recorded steps · expert data, goal 25 steps away: 136 of 150 (91%, 95% CI 85–94%) · per seed 46, 45, 45"><span class="gv">91</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="90.7" height="8"/><line class="iv" x1="84.9" x2="94.4" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, a jump costs as much as 50 recorded steps · expert data, goal 50 steps away: 129 of 150 (86%, 95% CI 80–91%) · per seed 43, 43, 43"><span class="gv">86</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="86.0" height="8"/><line class="iv" x1="79.5" x2="90.7" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, a jump costs as much as 50 recorded steps · expert data, goal 100 steps away: 127 of 150 (85%, 95% CI 78–90%) · per seed 47, 40, 40"><span class="gv">85</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="84.7" height="8"/><line class="iv" x1="78.0" x2="89.6" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, a jump costs as much as 50 recorded steps · expert data, goal 150 steps away: 121 of 150 (81%, 95% CI 74–86%) · per seed 44, 36, 41"><span class="gv">81</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="80.7" height="8"/><line class="iv" x1="73.6" x2="86.2" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, a jump costs as much as 50 recorded steps · expert data, goal from another episode: 55 of 150 (37%, 95% CI 29–45%) · per seed 21, 17, 17"><span class="gv">37</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="36.7" height="8"/><line class="iv" x1="29.4" x2="44.6" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr><tr><td class="rowh">5 neighbors per frame</td><td class="gc" title="Graph Anchors, 5 neighbors per frame · expert data, goal 25 steps away: 142 of 150 (95%, 95% CI 90–97%) · per seed 48, 48, 46"><span class="gv">95</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="94.7" height="8"/><line class="iv" x1="89.8" x2="97.3" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, 5 neighbors per frame · expert data, goal 50 steps away: 133 of 150 (89%, 95% CI 83–93%) · per seed 44, 44, 45"><span class="gv">89</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="88.7" height="8"/><line class="iv" x1="82.6" x2="92.8" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, 5 neighbors per frame · expert data, goal 100 steps away: 118 of 150 (79%, 95% CI 71–84%) · per seed 40, 37, 41"><span class="gv">79</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="78.7" height="8"/><line class="iv" x1="71.4" x2="84.5" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, 5 neighbors per frame · expert data, goal 150 steps away: 114 of 150 (76%, 95% CI 69–82%) · per seed 42, 37, 35"><span class="gv">76</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="76.0" height="8"/><line class="iv" x1="68.6" x2="82.1" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, 5 neighbors per frame · expert data, goal from another episode: 61 of 150 (41%, 95% CI 33–49%) · per seed 21, 20, 20"><span class="gv">41</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="40.7" height="8"/><line class="iv" x1="33.1" x2="48.7" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr><tr><td class="rowh">20 neighbors per frame</td><td class="gc" title="Graph Anchors, 20 neighbors per frame · expert data, goal 25 steps away: 140 of 150 (93%, 95% CI 88–96%) · per seed 48, 46, 46"><span class="gv">93</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="93.3" height="8"/><line class="iv" x1="88.2" x2="96.3" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, 20 neighbors per frame · expert data, goal 50 steps away: 131 of 150 (87%, 95% CI 81–92%) · per seed 42, 43, 46"><span class="gv">87</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="87.3" height="8"/><line class="iv" x1="81.1" x2="91.7" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, 20 neighbors per frame · expert data, goal 100 steps away: 124 of 150 (83%, 95% CI 76–88%) · per seed 41, 42, 41"><span class="gv">83</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="82.7" height="8"/><line class="iv" x1="75.8" x2="87.9" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, 20 neighbors per frame · expert data, goal 150 steps away: 111 of 150 (74%, 95% CI 66–80%) · per seed 36, 35, 40"><span class="gv">74</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="74.0" height="8"/><line class="iv" x1="66.4" x2="80.4" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" title="Graph Anchors, 20 neighbors per frame · expert data, goal from another episode: 60 of 150 (40%, 95% CI 33–48%) · per seed 23, 22, 15"><span class="gv">40</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="40.0" height="8"/><line class="iv" x1="32.5" x2="48.0" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr></tbody>
+<colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup><thead><tr><th scope="col" rowspan="2"><span class="table-label">Setting of Graph Anchors</span></th><th scope="colgroup" colspan="4"><span class="table-label">Goal distance (steps)</span></th><th scope="col" rowspan="2" title="goal from another episode"><span class="table-label">Other episode</span></th></tr><tr><th scope="col"><span class="table-label">25</span></th><th scope="col"><span class="table-label">50</span></th><th scope="col"><span class="table-label">100</span></th><th scope="col"><span class="table-label">150</span></th></tr></thead><tbody><tr class=dflt><td class="rowh">Contact setting <span class="rd">default</span></td><td class="gc" data-fact="138 of 150 solved" data-ci="95% CI 86.5–95.4%"><span class="gv">92</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="92.0" height="8"/><line class="iv" x1="86.5" x2="95.4" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" data-fact="133 of 150 solved" data-ci="95% CI 82.6–92.8%"><span class="gv">89</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="88.7" height="8"/><line class="iv" x1="82.6" x2="92.8" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="124 of 150 solved" data-ci="95% CI 75.8–87.9%"><span class="gv">83</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="82.7" height="8"/><line class="iv" x1="75.8" x2="87.9" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="113 of 150 solved" data-ci="95% CI 67.9–81.5%"><span class="gv">75</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="75.3" height="8"/><line class="iv" x1="67.9" x2="81.5" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" data-fact="62 of 150 solved" data-ci="95% CI 33.8–49.3%"><span class="gv">41</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="41.3" height="8"/><line class="iv" x1="33.8" x2="49.3" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr><tr><td class="rowh">Anchor 5 recorded steps ahead</td><td class="gc" data-fact="139 of 150 solved" data-ci="95% CI 87.3–95.9%"><span class="gv">93</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="92.7" height="8"/><line class="iv" x1="87.3" x2="95.9" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" data-fact="121 of 150 solved" data-ci="95% CI 73.6–86.2%"><span class="gv">81</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="80.7" height="8"/><line class="iv" x1="73.6" x2="86.2" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" data-fact="126 of 150 solved" data-ci="95% CI 77.3–89.0%"><span class="gv">84</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="84.0" height="8"/><line class="iv" x1="77.3" x2="89.0" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="109 of 150 solved" data-ci="95% CI 65.0–79.2%"><span class="gv">73</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="72.7" height="8"/><line class="iv" x1="65.0" x2="79.2" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" data-fact="43 of 150 solved" data-ci="95% CI 22.0–36.4%"><span class="gv">29</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="28.7" height="8"/><line class="iv" x1="22.0" x2="36.4" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td></tr><tr><td class="rowh">Anchor 20 recorded steps ahead</td><td class="gc" data-fact="129 of 150 solved" data-ci="95% CI 79.5–90.7%"><span class="gv">86</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="86.0" height="8"/><line class="iv" x1="79.5" x2="90.7" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" data-fact="122 of 150 solved" data-ci="95% CI 74.3–86.8%"><span class="gv">81</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="81.3" height="8"/><line class="iv" x1="74.3" x2="86.8" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" data-fact="114 of 150 solved" data-ci="95% CI 68.6–82.1%"><span class="gv">76</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="76.0" height="8"/><line class="iv" x1="68.6" x2="82.1" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" data-fact="96 of 150 solved" data-ci="95% CI 56.1–71.2%"><span class="gv">64</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="64.0" height="8"/><line class="iv" x1="56.1" x2="71.2" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" data-fact="53 of 150 solved" data-ci="95% CI 28.1–43.3%"><span class="gv">35</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="35.3" height="8"/><line class="iv" x1="28.1" x2="43.3" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr><tr><td class="rowh">A jump costs as much as 5 recorded steps</td><td class="gc" data-fact="137 of 150 solved" data-ci="95% CI 85.7–94.9%"><span class="gv">91</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="91.3" height="8"/><line class="iv" x1="85.7" x2="94.9" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" data-fact="118 of 150 solved" data-ci="95% CI 71.4–84.5%"><span class="gv">79</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="78.7" height="8"/><line class="iv" x1="71.4" x2="84.5" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" data-fact="77 of 150 solved" data-ci="95% CI 43.4–59.2%"><span class="gv">51</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="51.3" height="8"/><line class="iv" x1="43.4" x2="59.2" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" data-fact="84 of 150 solved" data-ci="95% CI 48.0–63.7%"><span class="gv">56</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="56.0" height="8"/><line class="iv" x1="48.0" x2="63.7" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td><td class="gc" data-fact="34 of 150 solved" data-ci="95% CI 16.7–30.0%"><span class="gv">23</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="22.7" height="8"/><line class="iv" x1="16.7" x2="30.0" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg><span class="gm" title="behind the default">▼</span></td></tr><tr><td class="rowh">A jump costs as much as 50 recorded steps</td><td class="gc" data-fact="136 of 150 solved" data-ci="95% CI 84.9–94.4%"><span class="gv">91</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="90.7" height="8"/><line class="iv" x1="84.9" x2="94.4" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" data-fact="129 of 150 solved" data-ci="95% CI 79.5–90.7%"><span class="gv">86</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="86.0" height="8"/><line class="iv" x1="79.5" x2="90.7" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="127 of 150 solved" data-ci="95% CI 78.0–89.6%"><span class="gv">85</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="84.7" height="8"/><line class="iv" x1="78.0" x2="89.6" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="121 of 150 solved" data-ci="95% CI 73.6–86.2%"><span class="gv">81</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="80.7" height="8"/><line class="iv" x1="73.6" x2="86.2" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" data-fact="55 of 150 solved" data-ci="95% CI 29.4–44.6%"><span class="gv">37</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="36.7" height="8"/><line class="iv" x1="29.4" x2="44.6" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr><tr><td class="rowh">5 neighbors per frame</td><td class="gc" data-fact="142 of 150 solved" data-ci="95% CI 89.8–97.3%"><span class="gv">95</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="94.7" height="8"/><line class="iv" x1="89.8" x2="97.3" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" data-fact="133 of 150 solved" data-ci="95% CI 82.6–92.8%"><span class="gv">89</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="88.7" height="8"/><line class="iv" x1="82.6" x2="92.8" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="118 of 150 solved" data-ci="95% CI 71.4–84.5%"><span class="gv">79</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="78.7" height="8"/><line class="iv" x1="71.4" x2="84.5" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="114 of 150 solved" data-ci="95% CI 68.6–82.1%"><span class="gv">76</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="76.0" height="8"/><line class="iv" x1="68.6" x2="82.1" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" data-fact="61 of 150 solved" data-ci="95% CI 33.1–48.7%"><span class="gv">41</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="40.7" height="8"/><line class="iv" x1="33.1" x2="48.7" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr><tr><td class="rowh">20 neighbors per frame</td><td class="gc" data-fact="140 of 150 solved" data-ci="95% CI 88.2–96.3%"><span class="gv">93</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="93.3" height="8"/><line class="iv" x1="88.2" x2="96.3" y1="6" y2="6"/><line class="ref" x1="92.0" x2="92.0" y1="0" y2="12"/></svg></td><td class="gc" data-fact="131 of 150 solved" data-ci="95% CI 81.1–91.7%"><span class="gv">87</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="87.3" height="8"/><line class="iv" x1="81.1" x2="91.7" y1="6" y2="6"/><line class="ref" x1="88.7" x2="88.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="124 of 150 solved" data-ci="95% CI 75.8–87.9%"><span class="gv">83</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="82.7" height="8"/><line class="iv" x1="75.8" x2="87.9" y1="6" y2="6"/><line class="ref" x1="82.7" x2="82.7" y1="0" y2="12"/></svg></td><td class="gc" data-fact="111 of 150 solved" data-ci="95% CI 66.4–80.4%"><span class="gv">74</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="74.0" height="8"/><line class="iv" x1="66.4" x2="80.4" y1="6" y2="6"/><line class="ref" x1="75.3" x2="75.3" y1="0" y2="12"/></svg></td><td class="gc" data-fact="60 of 150 solved" data-ci="95% CI 32.5–48.0%"><span class="gv">40</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="40.0" height="8"/><line class="iv" x1="32.5" x2="48.0" y1="6" y2="6"/><line class="ref" x1="41.3" x2="41.3" y1="0" y2="12"/></svg></td></tr></tbody>
 </table></div>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#limits/tab-sweep-anchors" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>
-
+<script data-outline-script data-table-facts>
+/* One compact readout for the counts tables. Arrow keys
+   move through the individual marks without adding a tab stop for every cell. */
+(() => {
+  const tip = document.createElement('div');
+  tip.className = 'result-tip mark-detail';
+  tip.hidden = true;
+  tip.setAttribute('aria-hidden','true');
+  tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+  document.body.append(tip);
+  let active, tapped;
+  function hide(){
+    active?.classList.remove('mark-current');
+    active = tapped = null;
+    tip.hidden = true;
+  }
+  function show(mark){
+    if(active === mark) return;
+    document.dispatchEvent(new Event('result-open'));
+    active = mark;
+    mark.classList.add('mark-current');
+    tip.firstElementChild.textContent = mark.dataset.fact;
+    tip.lastElementChild.textContent = mark.dataset.ci || '';
+    tip.hidden = false;
+    tip.style.left = '0px';
+    const b = mark.getBoundingClientRect();
+    const x = Math.min(innerWidth-tip.offsetWidth-8,(b.left+b.right-tip.offsetWidth)/2);
+    const y = b.top-tip.offsetHeight-7;
+    tip.style.left = Math.max(8,x) + 'px';
+    tip.style.top = (y > 48 ? y : b.bottom+7) + 'px';
+  }
+  for(const group of document.querySelectorAll('table')){
+    const marks = Array.from(group.querySelectorAll('[data-fact]'));
+    for(const [i,mark] of marks.entries()){
+      mark.tabIndex = i ? -1 : 0;
+      mark.setAttribute('aria-description',[mark.dataset.fact,mark.dataset.ci].filter(Boolean).join('. '));
+      mark.addEventListener('pointerenter', e=>{ if(e.pointerType !== 'touch') show(mark); });
+      mark.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch' && mark===active) hide(); });
+      mark.addEventListener('focus', ()=>{
+        for(const value of marks) value.tabIndex = value === mark ? 0 : -1;
+        show(mark);
+      });
+      mark.addEventListener('blur', hide);
+      mark.addEventListener('keydown', e=>{
+        const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+        if(step) marks[(i+step+marks.length)%marks.length].focus();
+        else if(e.key === 'Enter' || e.key === ' ') mark===active ? hide() : show(mark);
+        else return;
+        e.preventDefault();
+      });
+    }
+  }
+  document.addEventListener('result-open', hide);
+  document.addEventListener('click', e=>{
+    const mark = e.target.closest('[data-fact]');
+    if(!mark || tapped === mark) hide();
+    else {show(mark); tapped = mark;}
+  });
+  document.addEventListener('keydown', e=>{if(e.key === 'Escape') hide();});
+  document.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
+  if(window.frameElement) new MutationObserver(hide).observe(window.frameElement, {attributes:true, attributeFilter:['inert']});
+})();
+</script>
 <a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
 <style>
 #site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}

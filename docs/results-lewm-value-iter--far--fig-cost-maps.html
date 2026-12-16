@@ -414,10 +414,10 @@ i.sw.m-vgd-near{background:none!important;box-shadow:inset 0 0 0 2px var(--c)}
 /* ---- charts ---- */
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
-svg.chart .tick{fill:var(--muted);font-size:11px}
-svg.chart .axl{fill:var(--muted);font-size:11.5px}
+svg.chart .tick{fill:var(--muted);font-size:12px}
+svg.chart .axl{fill:var(--muted);font-size:12px}
 svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
-svg.chart .note{fill:var(--faint);font-size:11px;font-style:italic}
+svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
 svg.chart .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.2}
@@ -538,13 +538,13 @@ a.nextpage .nd{display:block;color:var(--muted)}
 svg.chart .dl{font-size:11.5px;font-weight:600;fill:var(--fg)}
 svg.chart .whc{stroke:var(--c);stroke-width:1.4;opacity:.8}
 svg.chart .ring{stroke:var(--bg);stroke-width:2}
-.panels.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.panels.two{grid-template-columns:minmax(0,496px) minmax(0,288px);justify-content:center}
 @media (max-width:640px){.panels.two{grid-template-columns:minmax(0,1fr)}}
 
 td.rowh{white-space:normal}
 td.rowh i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:.5em}
 @media (max-width:640px){
-.panels.two > svg.chart:not(.lines){max-width:300px;margin:0 auto}
+.panels.two > [data-compare]:last-child{width:100%;max-width:300px;margin:0 auto}
 svg.chart.lines .tick,svg.chart.lines .axl,svg.chart.lines .dl{font-size:13px}
 svg.chart.lines .ptitle{font-size:15px}
 }
@@ -563,8 +563,8 @@ table.sweep th{white-space:normal}
 .panels.narrow{grid-template-columns:minmax(0,340px);justify-content:center}
 
 /* ---- numbers printed on bars, "not run" marks, and the score grid ---- */
-svg.chart .bv{fill:var(--fg);font-size:10.5px;font-weight:650}
-svg.chart .nr{fill:var(--faint);font-size:10px;font-style:italic}
+svg.chart .bv{fill:var(--fg);font-size:12px;font-weight:650}
+svg.chart .nr{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .hit{fill:transparent}
 /* the score grid: each cell prints its rate and draws it on a scale from 0 to 100 */
 table.grid{width:auto}
@@ -630,32 +630,42 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
 /* Internal section links and badges follow the same motion preference as the cards. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Compare methods in the same condition. The readout fits beside a wide plot, below a narrow one. */
-[data-compare]{container-type:inline-size;min-width:0}
-.result-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px}
-@container (min-width:580px){
-  .result-layout{grid-template-columns:minmax(0,1fr) 215px;gap:18px}
-}
-[data-compare] [data-condition]{cursor:pointer;touch-action:manipulation}
+/* One fact at the mark, or a fixed line above a crowded plot. */
+[data-compare]{position:relative;min-width:0;align-self:start}
+.result-plot{min-width:0}
+.result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
-[data-compare] .current .result-slot{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1}
+[data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-comparison{min-width:0;font:13px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  padding:10px 12px;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:10px}
-.result-comparison button{float:right;margin:0 0 5px 5px;border:1px solid var(--border);border-radius:6px;
-  font:600 12px/1.3 var(--font-ui);cursor:pointer;background:var(--bg);color:var(--fg);padding:4px 8px}
-.result-comparison button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:currentColor}
-.result-row{clear:both;margin-top:9px}
-.result-row>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline}
-.result-row>div span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;
-  border-radius:2px;background:var(--c,var(--muted))}
-.result-row.current>div span{font-weight:700}
-.result-track{display:block;height:5px;border-radius:4px;background:var(--grid);margin:4px 0}
-.result-track i{display:block;height:100%;background:var(--c,var(--muted));border-radius:inherit}
-.result-row small{display:block;font-size:11.5px;color:var(--muted)}
-[data-compare] svg.chart :is(.dot,.hollow).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2.5}
-.plot-scroll{min-width:0;overflow-x:auto;padding-block:3px}
-.plot-scroll>svg.chart{min-width:var(--plot-width)}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
+.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
+  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
+  border-radius:8px;box-shadow:0 2px 8px #0001}
+.result-tip[hidden]{display:none}
+.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci:empty{display:none}
+.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  padding:0;border:0;background:none;box-shadow:none}
+.result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.result-picker[hidden],.result-picker [hidden]{display:none}
+.result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;overflow-wrap:anywhere}
+.result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+@media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
+.result-plot .divider{stroke:var(--grid)}
+.result-plot svg.chart{max-width:100%}
+[data-compare] .current:is(.dot,.pt,.own,.hit,.ck,.pk,.bar,.dotk,.seg,.df){stroke:var(--fg);stroke-width:1.4}
+@media (min-width:641px) and (max-width:915px){
+  .panels:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+  .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
+}
+/* Keep table details outside clipped and horizontally scrolling cells. */
+.mark-detail{position:fixed;z-index:40;max-width:calc(100vw - 16px)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].mark-current{text-decoration:underline;text-underline-offset:2px}
 
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
@@ -742,7 +752,7 @@ svg.chart .hm rect:hover{stroke:var(--fg);stroke-width:1.5;vector-effect:non-sca
 svg.chart .tedge{fill:none;stroke:var(--muted);stroke-width:1}
 /* six panels: .panels of shared.css gives three in a row on a wide page, two on a narrow one and one on a phone */
 .panels.dstats{gap:16px 18px}
-.panels.dstats > svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
+.panels.dstats svg.chart{max-width:400px;margin-left:auto;margin-right:auto}
 .legend .lg.d-expert i.sw,.legend .lg.d-random i.sw{background:var(--c)}
 .legend svg.dmk{display:inline-block}
 .legend svg.dmk path{fill:var(--muted)}
@@ -770,8 +780,8 @@ svg.chart.eo .bv{font-size:11.5px}
 .vd-fail{color:var(--muted)}
 
 /* How failed episodes end (common/fig_ends.py): stacked horizontal bars, one row per planner. */
-.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.4rem 1rem}
-.endp.one{grid-template-columns:minmax(0,510px);justify-content:center}
+.endp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,408px),1fr));gap:.4rem 1rem;justify-items:center}
+.endp.one{grid-template-columns:minmax(0,436px);justify-content:center}
 .endp svg.chart .ptitle{text-anchor:start}
 .endp .elab{font-size:11.5px;fill:var(--fg)}
 .endp .esw{fill:var(--c)}
@@ -784,13 +794,15 @@ svg.chart.eo .bv{font-size:11.5px}
 .legend i.sw.e-off-sw{background:var(--warn)}
 .legend i.sw.e-placed-sw{background:var(--accent)}
 .legend i.sw.e-none-sw{background:var(--faint);opacity:.55}
-/* On a phone the chart keeps a readable size and scrolls inside its own box. */
-@media (max-width:640px){.endp,.endp.one{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.endp > svg.chart{min-width:470px}}
+/* Keep two-digit counts in their original segments. At phone width only the plot scrolls. */
+.end-scroll{width:100%;max-width:454px;container-type:inline-size;overflow-x:auto}
+.end-scroll [data-compare]{min-width:414px}
+.end-scroll .result-line{width:100cqw;right:auto}
 
 /* Push-T Pro, matched models. Keep the text legible independently of the bars. */
 .pro-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 36px;font:14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
 .pro-costs h4{font:650 16px/1.4 var(--font-ui);margin:0 0 12px}
-.pro-cost>div{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
+.pro-cost>div:first-child{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
 .pro-cost{margin-block:10px}
 .pro-costs .chart .dot{fill:var(--card);stroke:var(--fg);stroke-width:1}
 .pro-axis{position:relative;margin-inline:0.98%;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-5px}
@@ -956,6 +968,7 @@ svg.chart.more .rest{stroke:var(--muted)}
 table.grid .gv.wide{min-width:4.6em}
 /* a chart with many bars keeps its size on a phone and scrolls inside its own box */
 @media (max-width:640px){.panels.one.scrollx{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-content:start}.panels.one.scrollx > svg.chart{min-width:450px}}
+.panels.one.pilots{grid-template-columns:minmax(0,410px)}
 
 /* The figure of the planners (common/fig_planners.py): when each planner plans, how far its plan reaches, what its cost reads.
    A row's bars wear the method's colour (--c, from shared.css). The three costs wear the colours the other figures give them:
@@ -1058,28 +1071,15 @@ svg.pl-toy{max-width:360px}
   .pl-rows{min-width:640px}
   .pl-hint{display:block}
   .pl-wrap{container-type:inline-size}
+  .pl-wrap .result-line{width:100cqw;right:auto}
   .pl-lab{position:sticky;left:0;max-width:100%;width:calc(100vw - 36px);width:100cqw}
   svg.pl-toy{max-width:340px}
 }
 
-/* fig_pro.py: the chart of the Push-T Pro planners by kind of task is one wide panel */
-.panels.kinds{grid-template-columns:minmax(0,600px);justify-content:center}
-@media (max-width:640px){.panels.kinds{overflow-x:auto;justify-content:start}.panels.kinds > svg.chart{min-width:500px}}
-.panels.kinds.wide{grid-template-columns:minmax(0,680px)}
-@media (max-width:640px){.panels.kinds.wide > svg.chart{min-width:600px}}
-#fig-play-kinds .panels{grid-template-columns:minmax(0,800px);overflow-x:auto;justify-content:safe center}
-#fig-play-kinds svg.chart{min-width:760px}
-/* A cut between groups can look like the end of a chart on touch screens. */
-figure:has(.panels.kinds){container-type:inline-size}
-@container (width < 760px){
-  #fig-play-kinds .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 600px){
-  .panels.kinds.wide + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
-@container (width < 500px){
-  .panels.kinds + .legend::before{content:"Scroll sideways to see all groups →";flex-basis:100%}
-}
+/* Let the chart switch task groups when the labels would touch. */
+.panels.kinds{grid-template-columns:minmax(0,660px);justify-content:center}
+.panels.kinds.wide{grid-template-columns:minmax(0,880px)}
+#fig-pro .panels.narrow{grid-template-columns:minmax(0,406px)}
 
 /* ---- the task-by-task figures (common/fig_tasks.py): the colours of the conditions and of the failure labels,
    in light and in dark mode ---- */
@@ -1131,7 +1131,7 @@ svg.chart.tf .pendc{fill:none;stroke:var(--c);stroke-width:1.4;stroke-dasharray:
 .legend i.pend-sw.tf-round{width:11px;height:11px;border-radius:50%}
 /* one chart alone keeps a readable width; six small panels make three columns, two on a tablet, one on a phone */
 .panels.tf-one{grid-template-columns:minmax(0,560px);justify-content:center}
-.panels.tf-six > svg.chart{max-width:330px;margin:0 auto}
+.panels.tf-six svg.chart{max-width:330px;margin:0 auto}
 /* a phone shrinks the wide panels, so their text grows to stay at 11 px or more on the screen */
 @media (max-width:640px){
 svg.chart.tf.up .tick,svg.chart.tf.up .axl,svg.chart.tf.up .rl,svg.chart.tf.up .cnt,svg.chart.tf.up .df,svg.chart.tf.up .note,svg.chart.tf.up .segt{font-size:13px}
@@ -1416,68 +1416,309 @@ try{
 <div class="origin">LeWM · Far goals · Figure 5</div>
 <h1>Five costs over the table at the start of two tasks</h1>
 <figure id="fig-cost-maps">
-<div class="maphead">Task 9, goal 100 steps away <span>· solved with the value as CEM's cost, not by LeWM's CEM</span></div><div class="maprow"><svg viewBox="0 0 200 235" role="img" aria-label="LeWM's latent distance: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">LeWM's latent distance</text><text class="mr" x="1" y="29">17.7 to 18.5 </text><image href="data:image/png;base64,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" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>LeWM's latent distance: 17.7 (bright) to 18.5 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 41.4,124.6 45.2,128.9 48.0,131.2 54.4,131.0 62.5,131.5 71.1,132.8 64.6,136.1 62.8,130.4 65.5,125.2 67.3,128.1 71.4,129.7 76.2,127.5 81.3,123.3"/><polyline class="path2" points="39.2,123.7 41.4,124.6 45.2,128.9 48.0,131.2 54.4,131.0 62.5,131.5 71.1,132.8 64.6,136.1 62.8,130.4 65.5,125.2 67.3,128.1 71.4,129.7 76.2,127.5 81.3,123.3"><title>The pusher's first 13 steps under LeWM's CEM (not solved)</title></polyline><circle class="pe" cx="81.3" cy="123.3" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M75.1,161.2 l8,8 M83.1,161.2 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="NGC's graph distance: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">NGC's graph distance</text><text class="mr" x="1" y="29">80.7 to 104 </text><image href="data:image/png;base64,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" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>NGC's graph distance: 80.7 (bright) to 104 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 46.7,124.8 56.3,126.7"/><polyline class="path2" points="39.2,123.7 46.7,124.8 56.3,126.7"><title>The pusher's first 2 steps under NGC's graph distance as CEM's cost (not solved)</title></polyline><circle class="pe" cx="56.3" cy="126.7" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M89.0,133.3 l8,8 M97.0,133.3 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="the value with edges from the predictor: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">Value, predictor's edges</text><text class="mr" x="1" y="29">91.4 to 132 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACXElEQVR42s2YP0gbURzHv2cO1JhSEYUqRrSIeHYJXUpExwqCqOAmhRqh3QrSwUFxTIaikr1DHVyFVN2EoihKdBEcdAgorXCRkJCUBlr88zrIxbvc5d2/d39+092Rd++T7/d93/3uuI1MhEw2/YGZ6tn+ALeqzsqgy7GvrsAJydIjYKocQqocgt/qfO45eAAwa7FbpVDQTzYLyRKEZMn6GmRVfR9PNOHkxW1kIkQ6sWK1XqK1IGpVYKBPdY2Xn6TKIUOQgfYMBwD3Yi9R3TB0CwB4OX3KRGW++oIepAQnHQ/v5BSQ9SNXzu+DtUIjh5Nq/+0yxwJEy15qSKohteDkldvtQG63g3mQFCGpVVO9pzXh+hdXVeM7E4dM1DO0zdDghsa/aP6564VBd57FNDgAONic51rP7rxpFvTg5JB2gkGzl9mT5CL+mTNrsx4YFXArH7ENGRQJCrEoCrGovRTPHr9XLfQH8jjX2ps1xaTd63Fy9W6RaqmU6qCovG3LtyNTyhmyeCY9U5lldO8TkSBpY4IiUcEBQCEWNQ2nqyAA3Px99tRA/npROdZS8vXsChW+LZ1nk+I6jqjgAEAIZxV2m4Fj1ixUQ6r6tXC2omT3epy0/Gjw30uTEM4q1PQdYCWZDqunC9je+JvZRFYCAgB8WuzS/VFXc9Gz9xZDFv8sNnuiHjXFRiDrHYazHZJ/E0V/p5gG2ZbO21aPWbtVDckCzPQaNALZuXDvP4sVTWoi4G9AJyA9/XjkGSBLFR1TkBWkoxZfJwKWQOVjuFffl4hb68nKNsS7ueDlyhiF/Q/5KMxXjjgFxAAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>the value with edges from the predictor: 91.4 (bright) to 132 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 38.7,120.7 37.3,119.3 35.6,114.2"/><polyline class="path2" points="39.2,123.7 38.7,120.7 37.3,119.3 35.6,114.2"><title>The pusher's first 3 steps under the value as CEM's cost (solved at step 184)</title></polyline><circle class="pe" cx="35.6" cy="114.2" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M10.0,40.4 l8,8 M18.0,40.4 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="the value with edges from the recorded data: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">Value, recorded edges</text><text class="mr" x="1" y="29">48.5 to 68.7 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACFUlEQVR42uWYwUvCUBzHf2/u0KW7SjCI6lqU4UDQU9C9EKO8CULSJfCvWEcVhG4VRdCtQ9DJPKRYUMcogi7qXYIg5dfBZpvu6fb29lr0BXGOzX32/f7e722PZBppDBAEJ7qqLYIoSSwnrauPQuDClW/AHhLoIQG/qZkAkAEAnEYsSiYH/RRzuNL/MNcgL83v1S3hjCKZRnqQL0vUk0a0FQRN75vRkX2y8UcPiS3IcuSYAABk73aQ1hfmc3UuLsvDOyZB6nD6du6+Zzr4KfLpfR+kDRojnK7iyimX/mQVr6WDNCet4Iy6rC/3o4W6uJlEb+Dj4JSShjocAMBzMcrNPVtt5nD1iAq3NrVtWawskEyA4+AAAK4/TsjC/oOnvVJmhTNCKrCEPAeG66eZYb3t5onTmO3AUQHLM7euIYNVAp2UCp2U6urmiVLQRuJ53Sj3p77Qi+mialLD2nl+bPRKqf9/war5sOmzmiPn7LWZ1twAXr8RNamNrbdglYzAAQB0UqpjOFs1qBQ0HHaZBhndOkAhj/yzF1nTt65WnA7pBRy1BicpdPOzjQH7U7HURTEvTa242U3fvdWxuPcrgI4u1EV/A/raQVb3hAC6gXMN2I6h/yOmQUpddO0et4iHIXmAca/Bdgy5uebZIGkm/kCb4Q35Pxs1TxclL1dHfR9xM8EGajxHErXW7ATUuIgpg+BFcdpKKk1fUQ3CtE981BIAAAAASUVORK5CYII=" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>the value with edges from the recorded data: 48.5 (bright) to 68.7 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 37.8,120.5 36.6,121.6 34.4,121.4 33.8,119.6 34.3,114.5 33.8,111.4 33.5,106.9 31.4,104.5 30.4,98.9 37.5,96.8 44.5,97.9 48.0,100.8 53.0,100.3"/><polyline class="path2" points="39.2,123.7 37.8,120.5 36.6,121.6 34.4,121.4 33.8,119.6 34.3,114.5 33.8,111.4 33.5,106.9 31.4,104.5 30.4,98.9 37.5,96.8 44.5,97.9 48.0,100.8 53.0,100.3"><title>The pusher's first 13 steps under the value as CEM's cost, recorded edges (not solved)</title></polyline><circle class="pe" cx="53.0" cy="100.3" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M28.6,114.7 l8,8 M36.6,114.7 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="Graph Anchors' path length: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">Graph Anchors' path</text><text class="mr" x="1" y="29">115 to 195 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAADPUlEQVR42tWXz08TQRTHv7v9tQXiomWVFKiiCVTlYhqJCYGT0Yt6kZMkJujBeJSDMXrpwYMHUf8CTniTcPBKNCHUGKMHE9TIRajBAEtTGjBuu23XQ5myLTuzs3WXxpc02e68nf3s982b90ZIjE8a0lYJVhbK6MhHAghldAQyv2FrahYlVYWb5gcArd0HaauEn1fLNYM9rwMAwAVX+roEn6LAbRPJhdbus3Qg0JuDEWwORtiQLqtXVVAd1m3hiJHrjg+ZGvW8MpHHyeoD7NR0DZCmnp2ZFfQUkNdRHdZxbeItACB+58uBKejndbx9fgEAsHNlGy8vTAkA0D+TNACgZ9RDBcWc39ED368nBfN1YOEQfGf6PAMUTjx/agBAWS4yHcOyVgNntstnHxp6pLX6327fdJL1VfmIkjRQGhwArF7qAAAc/fQHAKBHWpmQ9YqzgPcliZjzV39SOggpHUT61gMq3EVh1DDDNWKsJWKbxUvJCVu4zhfv9o2ZQ84LaQVKBSzLRSYcAMwZrwQAKA+fcy0pCKhPUeBTFDogK6z1kPlIpanYSITdoVSzbAWDOdHRfKnZ+wJZhxuJcBW04c1cOcwGfDw27XjON/OPahTPnZJcqdmWgN+0KBZXokb9/cT4pOEE0tNafDrYUgPZP5M0to8LGLj3zHD6Ep5ekhZmS8C5tThurowAAMbe3zJIzQ3mKuN9SWtI2v1/UpCWEOntI7i7dAMfV2PVewWZDhObemJosYL7tZi8qCDvnUd6BtZqO+vFTsvM1mIFSOkgCFhY1iq94nQL9RjhqI9Us3u12G5rIR9A/AicGazepK0S2lI/uLYT2rhlr7WeiuLY0C8mKG+btjPUS4c0bciW8GqWr6OuDznzKLAbXreqCRVwPRW1naMgl2vWLg1uZ6jX+zMJy/LptuacSdZTUSifKw1sFypKrY6IDYWWuRYbVZDAma1rvmzdVY+InigokupQD2YFZwfpWYjNkPJykevBk7N56/W42xt60izwwrEslNGZ6/BAspgFQcbtfBxnMa96Tl5s9m009KK8XHQltDywoYwOPd5t60t89Hg3/G6GltecQIoHDdeUUtd0wGap918o+BfO8z9+MmHytwAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>Graph Anchors' path length: 115 (bright) to 195 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 42.7,117.9 45.2,114.5"/><polyline class="path2" points="39.2,123.7 42.7,117.9 45.2,114.5"><title>The pusher's first 2 steps under Graph Anchors (solved at step 79)</title></polyline><circle class="pe" cx="45.2" cy="114.5" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M33.3,124.0 l8,8 M41.3,124.0 l-8,8"><title>The position with the lowest cost</title></path></svg></div><div class="maphead">Task 1, goal from another episode <span>· solved by neither</span></div><div class="maprow"><svg viewBox="0 0 200 235" role="img" aria-label="LeWM's latent distance: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">LeWM's latent distance</text><text class="mr" x="1" y="29">18.2 to 21.3 </text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAIkUlEQVR42o2YTastVxGGn6q1uvc+9yMBJWoG6kQlqBPB/Af/g0QyceAomBszSEDBgSCaM/EnBMf+CHHgxyiDiBqCBiSCIje555y9d3evKge1Vn/sc65JQ9O9u3t3v6vqraq3Sl586ZeuEwCIgRRHHHDQyfEEOjpSAPe4byDuzJvX3xbPAIiDC7c3kXhG6k2tr2i/66H0cUNdBEvxERdwBUtx9Hp9s6nEPZG457GoDQDiXeLLPgNaL0zXwBdwLhLvFEHFw2KWKyARSr+A8CRYFqZ7imeZQa5f6kkWC6ytU4G6gNjZIhSw+o3VYuf3aFi6WlDwapnShasRwfJqsYPHC1bg5nNWLl+D0zvO1/fT2buEjZtdhWy5PQBSpPILXJ00CpYcpfprkurz+gZzUEHMcQRR3/rMOOPa2rIrcI0WKsFblXlB2ToWUmdgCpcogrkjJlA55hlkqFRAEMDXIJurqkU9SRxlOa4tOl+TM4ta+y/kFghWPyICUionRdASIMXC9Z4iKNpKEWIBKrNxxcOia0utgWysKHdEuzaLQm7c8wwyxR/EampJ4JNUggvp5FgWRJnTTnu7s6SoWGz1qG95tQ4edBtMjaOuT+Gg94uVIEJdBIoLOjnW1WsmqDiUxaW0VGLVurOvV6xc50aVTfC0tOSrQBF3MhLubCCbaZNE0OgYKUJMsOyISM1rhCWtBU/lTr3vWW4lbT9P2GvLaX1ctu7PrnGx9OBdzUUpSKpTtaYKpYc0EoBLJHMt8QXN8WmdWuJuaSdQtVOxrYU2KaVxVBqGOM9iYH2swJLHi4osbs9QCGBFBNda6ibBvH50rLmzlkvX7e+Fh35nkNwuh+tiU4GUnWM7eO/NR+LZsc6xDGUX+/gApnsw3hfG+8J0X+JeB2UnsffLbt1ShTzHQi3Hb+vq9cR8XJ9bboVDwsWtzL3/o0cC8N4bcfzaTy7dFXwXibu48LcfvyoAL7xx6WJCGiAdQ0yINc6CT7UOWxMTq7jxJSigRv3M03qu9X/f/OGlWw/v/vzVu4zNV3966dY75cL5+yuv3XrmhTcvXQdIQ5RDLcFBHYOHAXzl3VXgfNLmAjkfnCHLUx9qFvvy2z+785XDs053JVgP+UYqH70KBEFSyDakBY/cEjXnFt0A1AG6609ezj9eeuPOVUyfHfGcyddRErQHHVooRmR7daHIIipaEG3A+rbU46D9ldF/7Hzr+299CqPf3tK9iXLfKD2UfdWSiQgSXQKg6csQBE3O1bQjq2Kxuu4Kubsx0ijsHwfIshfe+dWr8mnA/eBP3/Xf/vPEk0mZAL9WxBVPkFLw0CepPAx+Ys16Mrt0SUm+WLKlmXQw0jHk+v6x0V0533h0+YnW/PMHz/tz/RM+9/CKh88coDds70z7aBMsgXWRXsKKtca2irUSCS5nEmwudZC7j0+Uiy70muRqWuXrr1/68Kzz3puP7rRmwnmYjjx/7yMeHy5Iu0IxsFFCnc1fBa28MhdEas9jdffVDmCLKnIBlcnQscRHj0YanDQ43ZOngysffsWfWMeDdGSnhV2eePjggPSG7QzrnLJ3rIscO+9d1OiZa6nm4DPurbcsp5F0GNCLHtvnWGkn/PHt157Kw3eGIx9Mn8Fc6LTQpVigZqMIWO9IETw7XmQWwtLqMkuUiy1CoZVJVsI9y+EEqrVBcVJS8o0+lXu//uuL/v448pfj8/xnfMDj4WKbuGRpmjxVDhqQKzhfd1OVA7ZNLTNwQL7zxVccd9j1+K7D9j3DcxdM95Tf/eb1jRVf/v3LbggXaeTjcc/N1PHf430+Ouy5OfYMNx0MioyKHhSdIJ0EqeVPJ5bKYk30Vjm3LosroZH9cABNSClIKagI6abDJfPt773lN58X3v1FpJ0/fPgl7u+GGfBpzBQXjseOacgzOBlrainb+rtu9OFMcZ+J1nbMlLKS7AbDSDqMIEIaMruPot4evlC4+pdzJZCeGaJqqFGKYqcULzCB1hmuZNP80bmPXiJYNAQC7kub0JKAQ/ZxgmKITAHSHU0JgIt/KzpldFDydaJcwPjAKdf7iEqpNbYl1aOGqwrIBFrCkueWk1VJa52CIwithq+i2Icx+oOUkKrB5HhCk9JVQakloZMyPCOkY2g/68G6SMqtXDV+4bLlmq2E6yZQFtdHC8rcTrT7OdoDQXKORnyawHrkcEK6RL4ecQkRKY9DuIoJfoSyX3VgadWWTqtq0IKBRXatpf/CN0FrqZNSVblD9mnEiyLTFCDdQQ7IbodcH1F3ck0bZZ/Qomht3suplrAmENJ5f7uAw7fyX+4IHq908TynSXL0tgU049OEqMIw4qJIl+E0kUTq9KAW/UkpXajp0reWQZaSllctpK4sYnfzcDNYOnP/PB7yZl6z4OQ4wNgFYED7jA4F8S54OQjTRQ0CWXhmeQHSBMK53D8HcltKLwG0zK8sfGFDnfOkBKcTYob4Dr0SPCVSEmRyrFOkxEjOOplXXLroS0L7+abXXvPSzxr686BplMh39gLuoXzdcTNkKjAVBNDDiKuQiuGaMZRkDiiWINWe1guUfjVMsrPxR22KZuCrxqpRAu4CaAWKhJXHCUqJczPouyq1wLtEBjwp5SKBGUlh2iuUiPoIOLC0DIluuXw1w2mWbXJsw8GNBc0RcXwYoOuQISoLo9QKUaefxfFdiiqwS3gSMha5tIDk4KEUr/Oe1SxGV3K/RXCtQDNoeQpA3PACkhTGEZKG26cJkiLHAboMdbaY6jw5xrpaR3E658UGxGXJl9NOUPdl8upLQ9U/MYYHGo37/+1LPYZFmIerRaNeq0IpsYAS3tKx4CpotG6R3FHEfJ4YzEraoz9xZRl8roTDeE/n6nI3QKkPiIBW681yuoQV3XHVeIaCW4BRiXKZsDqcF1JxrG/D8qVaNIGq5lhaavDMU4P/ASsvNg3/jABEAAAAAElFTkSuQmCC" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>LeWM's latent distance: 18.2 (bright) to 21.3 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polyline class="path" points="42.2,108.0 40.7,110.0 42.6,112.6 45.4,115.5 46.2,115.5 51.0,117.5 54.5,123.3"/><polyline class="path2" points="42.2,108.0 40.7,110.0 42.6,112.6 45.4,115.5 46.2,115.5 51.0,117.5 54.5,123.3"><title>The pusher's first 6 steps under LeWM's CEM (not solved)</title></polyline><circle class="pe" cx="54.5" cy="123.3" r="2.2"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M65.8,138.0 l8,8 M73.8,138.0 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="NGC's graph distance: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">NGC's graph distance</text><text class="mr" x="1" y="29">51.8 to 87.9 </text><image href="data:image/png;base64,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" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>NGC's graph distance: 51.8 (bright) to 87.9 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M70.4,128.7 l8,8 M78.4,128.7 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="the value with edges from the predictor: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">Value, predictor's edges</text><text class="mr" x="1" y="29">91.2 to 120 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACKElEQVR42s3YT0sbQRgG8GfWgSKEgBJKsaaJoRDqqdeaUzRCEHpQ+wVKBK8lVDwVaQWhrQQ/gOI3qAdBBPVoTj20l5RcYmpF9xBiWGxJYZfx0g2b/eeOzezsc9oks5sf7/tmsgkxrp4y/MvWdRpRyc7uHACAWIHWyMSaOABQvBa9GWlKx/kCZSFLrw+CA2Ug7RX0nEHZc2lCKSIWzwpe6DeeJ43TGC70G4zTGFcVj14+x+z+t94xT84XxvDkyyWoH8yMdc12PQcAWMqeeqL8HvOG/Pz1iPGcUPy67Hgu9fa3sJYHBh7/yfSON2uzrmtEQBVeXNhxAFNJlUQFBwDK/NqKA5dKqiSVVIkbrpStkh/z70lYQDKTW2cAcHL6zvVNd+pTzIqzv/5sb41JncFStkrcYGYefxoKdwb9oDKQPaDZ6vtGFLKvgjO5dTa1+DkwtPDiQ99a/WFcfIuH1S6CIO240GdwcrXCJlcrDJLjChxWuwCA2scykVk93wp64SJRwSjM3p3A/PSGA1KcKDOqdnwvyFrtgQJ9b/nz0xvswVkLh2eVvnZTtQPW7oRSwTt/k/ydSKCIMldbWasNkhgVAyTV7wAA6/eC7nOBoXhcKJLaYbwxNE0oUhlEGwxNg6FpYu4HC+SVkG3DWtX/qaIi6tM3qKoqorcJQ9OgN5rRBfZ2gkbzXtDQgFZopIG8SClAnpZL//vNjqSZNPRGEzSTllvBwGBENCb0FhNd2kHDo+nGAAAAAElFTkSuQmCC" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>the value with edges from the predictor: 91.2 (bright) to 120 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polyline class="path" points="42.2,108.0 39.2,118.1 37.7,126.5"/><polyline class="path2" points="42.2,108.0 39.2,118.1 37.7,126.5"><title>The pusher's first 2 steps under the value as CEM's cost (not solved)</title></polyline><circle class="pe" cx="37.7" cy="126.5" r="2.2"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M5.4,40.4 l8,8 M13.4,40.4 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="the value with edges from the recorded data: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">Value, recorded edges</text><text class="mr" x="1" y="29">31.6 to 54.6 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACBUlEQVR42s3Yv0sCYRgH8O97nVnXVEs4ZSgYFNGgFA1BEBm4Bm0OQWNLUwQ5Sg3d1F/g3NLQkATRIkE1Rg4G1nJu4aD5+20w5Ty96970vXufRV/u5fjc89z76vuQjZ0zit8Yv32GaCHrB7VoGKJhJbMLeqyQQFGQ0l8T3EZKdibVomHXoBIEj+4qJtR8EiXt67VomGl1V2MReG+eut9ZwnvzhGosAtkKNggvKQoAoFUum6KsxkPtg/+BAsD35uLIS9t5MNtAT7pd2pYBBwCT96/coBILTohV/HB7TETBAYA8kf9CxT/dg+t8bpHdviV0R68ISsD2VJw6ksH83iwKq+N9metiTMbpUoqkSyni+kZ9R6+IEaqPwv6KGL8kbiG7wFBCHeqd4oXsyWAoodKl61Pb0OXD3ocqznv4l7j+Mg07SCPO8XewqQVpUws6gmAG1l/a++KYL0fczJ5lBs1wwv9hdTJ7lsDA+UUfZC6VpMVIxfKG2poMbufiQciGr4qP+ElPuYuRCjyfXucP7gMnaF7MpZJMZdXWZPgeG3yA/ss3phu8Hy1wRUp6GCsOAAJqluv7OJJjZ0DNWkKHCRKdOeCybehLP0ypuR3cR5VV7p2FgJqFksmJ3/pQMrl/QR3vzbAiXWkesSBd627ZLbkMl8OILK8HoWRyKK8HxewPGsEyBI0O9Ac+M7xkvm4JNAAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>the value with edges from the recorded data: 31.6 (bright) to 54.6 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polyline class="path" points="42.2,108.0 40.0,113.6 40.4,120.7"/><polyline class="path2" points="42.2,108.0 40.0,113.6 40.4,120.7"><title>The pusher's first 2 steps under the value as CEM's cost, recorded edges (not solved)</title></polyline><circle class="pe" cx="40.4" cy="120.7" r="2.2"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M33.3,133.3 l8,8 M41.3,133.3 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="Graph Anchors' path length: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">Graph Anchors' path</text><text class="mr" x="1" y="29">175 to 235 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAADCklEQVR42s2YP2hTQRzHv+81kIRYhzYNIbGaIUMsJSghYIx0sB3M4CCO0g4uDjoIghSFDgVFpNqlDs66K3TIEhexRiylIhJB6hBsMCRpLYbSFJOeg30vl0vuvXfvT+oPHuQu9+4+73v3+93vTppKzRNQ5iptw4qVM6Oa/zf8klB/Mmw0PTgzpgLuBT0AgGZ4CM3wkHBH9UQITphL+eEtN0x14BSY7hQbUZGF81VazinYL9U8NSLkLKqCtbjPlkWvp2LDLwl5ssyDU+oUyHJmFPVEyJB6dk61THeqeDIABLM/HA0fltagq7SNeiIEX6WF3cCAWr811tl8uNDs2Sn9jpUg3aGg0imtIjuQssBpYPrRmuKdGDGvINuhnbGNBmv4D+CpiW1eMq0YAKy8uiuZhVFULF39g50YMa0abVL6ymPCg7t08jZhneTT8zsSAMTuP+05euP0XrtQdWvEQ2NKSlOpeVKL+9SBWaOznVx+rqsNC2oEUGSadVvm8nNSLj8nsUvBkI3sc7z5wP6tjrc2E5e/dJSTx4sAgNXfp/5VRIGV/Jj1QM1bU2ZMhbMrUCsBVHEYo57c+hklM0X9dulUAd9+BXonHu8C2gpuXjzWVZnMzhIjcEZV4MEBwOCFiriTVLcGkczOEiOgTlsXYGmiXbWaeSSJqmdm/WmpKNNuT++nPDjWbgXfmJ5e4wqO7KsBVi+IXvtwnfSC7AUqAsdTUeYF0cjLB4QHN1OcUB+emlaVUwHpFErN76puoOpGZHGBRBYXNB1lqTyJpfKkWl5bHrcNDgCkMzeeEDbloh2F3rLS0e/cjtaWxw2HDs0DGRMX5V7Jafgts1ceKsrbsmg4ZRC9ACyUbtFwWkp6ajKGC82u1J97gqMzG9Hj6VdvZz5IQ/o/73a9wGYzNOSJh++xee98RxkANl6ctTdh1bsGYSG9rz/qDmAVUuiAYPb+xlZAuyGi0+v9U1D5ANGPsAJp+gKzX5DyUa8xZ6+Az8UdV1HutyLR6XVd0Oiz9mbh+h+ndePmwNEpKDrdfwFGiTxinRnQKQAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>Graph Anchors' path length: 175 (bright) to 235 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polyline class="path" points="42.2,108.0 35.7,109.7 31.0,113.2 27.5,116.4 24.9,117.5 21.8,118.2 16.8,119.9 12.8,122.8 8.8,128.5 9.3,132.1 10.7,135.3 16.2,136.7"/><polyline class="path2" points="42.2,108.0 35.7,109.7 31.0,113.2 27.5,116.4 24.9,117.5 21.8,118.2 16.8,119.9 12.8,122.8 8.8,128.5 9.3,132.1 10.7,135.3 16.2,136.7"><title>The pusher's first 11 steps under Graph Anchors (not solved)</title></polyline><circle class="pe" cx="16.2" cy="136.7" r="2.2"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M75.1,124.0 l8,8 M83.1,124.0 l-8,8"><title>The position with the lowest cost</title></path></svg></div><div class="legend"><span class="lg">cost: low <i class="mapramp" style="background:linear-gradient(90deg,#fde725,#5ec962,#21918c,#3b528b,#440154)"></i> high</span><span class="lg"><i class="sw grey-sw"></i>no route</span><span class="lg"><svg class="k" viewBox="0 0 26 12"><path d="M1,6 H25" stroke="currentColor" stroke-width="1.4"/></svg>block at the start</span><span class="lg"><svg class="k" viewBox="0 0 26 12"><path d="M1,6 H25" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"/></svg>block at the goal</span><span class="lg"><svg class="k" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="#e11d48"/></svg>pusher at the start, and its first steps</span><span class="lg"><svg class="k" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="#e11d48" stroke-width="1.8"/></svg>pusher in the goal frame</span><span class="lg"><svg class="k" viewBox="0 0 12 12"><path d="M2,2 l8,8 M10,2 l-8,8" stroke="currentColor" stroke-width="1.6"/></svg>lowest cost</span></div>
+<div class="maphead">Task 9, goal 100 steps away <span>· solved with the value as CEM's cost, not by LeWM's CEM</span></div><div class="maprow"><svg viewBox="0 0 200 235" role="img" aria-label="LeWM's latent distance: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">LeWM's latent distance</text><text class="mr" x="1" y="29">17.7 to 18.5 </text><image href="data:image/png;base64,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" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>17.7 (bright) to 18.5 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 41.4,124.6 45.2,128.9 48.0,131.2 54.4,131.0 62.5,131.5 71.1,132.8 64.6,136.1 62.8,130.4 65.5,125.2 67.3,128.1 71.4,129.7 76.2,127.5 81.3,123.3"/><polyline class="path2" points="39.2,123.7 41.4,124.6 45.2,128.9 48.0,131.2 54.4,131.0 62.5,131.5 71.1,132.8 64.6,136.1 62.8,130.4 65.5,125.2 67.3,128.1 71.4,129.7 76.2,127.5 81.3,123.3"><title>First 13 steps · not solved</title></polyline><circle class="pe" cx="81.3" cy="123.3" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M75.1,161.2 l8,8 M83.1,161.2 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="NGC's graph distance: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">NGC's graph distance</text><text class="mr" x="1" y="29">80.7 to 104 </text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAKA0lEQVR42pWZbahlZRXHf2s9e59z7p2Z5k1EZdR0hryalhqaoPQCCuJIJaRoQRCYBRGJYfWt+pKEmYFREJHR10ItiGSilBgThHQmR1PJ97cxcxznzr33nLOfZ60+PM/e+5w7juCGzd7nnP3yf/7r7b/WkXNv/olrA+IODprAFVzAgwD583Vf+SsAQYx2++Lmxwjl/Mo7vw1O3gExkPLZFTyAJPAKMEDLjQ7bdr9KpUaTAiKOilNrwl1QD/kmlwJG+pd0xwKs1kgtiVoSX96yj4EItQhBpL9WmN+kB+ihXXg+nrD7FVxBxVEckfwQcyG5EtTQ9oFe5YeJl9V6eVn5fagNAUfFqCWhMyRcfueteOivLe/BAlhdAGkP9OTdL+EhAzt590touUELe+6ClhVXAFZlk1gluIAm75kU+NJX7yfg1NoA8IVNT6OiBISEg8Dqx1YB2PDIYr5Xe1Dt+alXvdAx1J7nBUkGaSDiVGKdqStvnSj1VjEEjU77W2Ytdqv83dFd3PXrzzG5cCVfcNFRgsDo4Y2dNTqQAmde9VzHSPs8c8UK5eaFejXMhWEVMRfMhcpaEJ4fpq3fGIg5HoSRNNSSOl9MriAQKkM1B427cORDsfM7McHFERMWq2kPYoYGgGj5WeaKSTatIVRiIFBZnX0maTYzAtqA1cI1Nz7IYpjMBYpi3P7bzyMKIRhBLQevC1Q9Sy0eLwHQ+pe5zDHX+h8YSgbaWhFA0eyDNnS8gjSANMrOfO+vPoW5kko4KEYQ56kf3iL/vu0WGVSRQZWo1KhDQoZ5pzYYlL1yFkLDQmgYamQYIguhYaCRUWgYaL5/EPJRxRhoRHEGGpGdt93hYjkgxEGiIAlCk5kMY+eGr+9hc1gjYNy0tHfOVhff/x1PpizWTU4LhZFoirvkI/DR7a+RvGVOOyaTS8fa1ELnCi27svNHd7jPpAaJ+TyMBY1QrWSQNoD9P//WekcC4BuPXu8vrWztgihawMjgkilnbznYvbQNjuRCLAHQFICz97VAKy+5zmd8J4N1WBPSKFeA44ED+ODofywtvA7AgZUdrKWaiVXs3PAmY6sBqCUxsQpzofFAJRDEM4NWgkM0VzNxKjWiKVXOU96DSwIp+6DV2cz7f3F8cHc/fYmP9G1CWeJlH3iGsdes2JCJ1SjOqg1yJZJEEgWDhFKRgEAlVkxqJSy8M3GFlKTcRl3IqaGwzpO333JccL986jLfEo6wJawykobGA41XjL3mcFrkMIs0ns02lIiq03ggqOVrCQxKfk0uYNCU6hFLYFZdOZOcmjQKYtkHn/nB8cEB3LS0Vx54fpefFFaoC4OrHjhsQxKZERVHkzGxmlpSl0fVHXXPZpSU04lmDFaqSskcOWqxokBacN9/b3Dt9ukz/iMjcbaoskmFTZrYohNGkmt3wAg4izqlLuljvSrqcyHrqk1J2JBB5jQDOuV9bWecelBWXzvdAYI1JElskClJlYSwasNsWhwrwCZe5eqkkEypNGEmmT2HhFBpyn7ZarcwFsKaUDTB+9oWT3lRKgJDqRgJjCQyKOWxljhjcusCJogRsK6MVuWo4oSyq8Q2IQvS5ARdrcIFN91xDO8X/fm7/l4gB6c8JxOPjAsDUw9dEt6k42Ly4z/CXDvTtoGj2ggSBZ1kNS0RNr0aqVad87/Wg1y653teqXHFA998T5ArbjNyQDtGxl7P+xi5RteasoKWVNj17vd8bwIt1UOnRShU0inq0392u5/2m9tcNUdcY4FL99z6riCnr53pAXjHasZeFRWnNB4Yybv7TWrFgR8bk0Ec1ZgrhZSjRkejZ8ARMIEkTMY1K5MBh9dGLI+H7HnurDmQ6fVdvuZTEnDEhyzbAislOFozH9+0UpTOsddVrVDQJgPa+vSUtKBo4zCU3AJEJTa5bqZaufnDfyO58tiLO3ybRkYiHLUxyxYxYNlGjG1A44GpV53YTa2EajXlTJppGVScSlNXp6vWxHhhLxmWlDB1hsuGThUXxaloaiVWpcATOGwjzCcMJTEokTr2wEnhCPua02g8cGBlB2ctHiQhRbr1gsGQTjl3KgaZY7LSGdNKAmkMDbkmugrbHodD5wlJBFLAVVm1AWMbMJKGqShTV0YkzIWxV0wJLNsIc6WZAdUdy/7uyTms+y6BJEesZ1LMCZNEtWYsvhlz8EwFXRN0TbnrL1dyMG7mcNrAobSRZRvxZtrAf9NGDtsiyzbinbjIO2mB5WbE3kO7cu21qtTrUCRXFsPm0onitC5YKo0ZnMSSsJMRVg2vFLFcE7Wpsx4rbSMOR9OIZZ3QeJirsS1LjQeePHIS0QMXb32BxkPHWg4cOQZcnGGv1YzaTgPmVLU52hgSHYnGqXtWsoiIkhN6hLvvuYJDcSMrNmTZRrwVN3I4LbKcFhh71oNLm95gmgJjqzvmWnC9gJ3v7Fq13Z7LBTdmya/FDzc/vYxEA3fQ4ifu4M7LV23rpVlZzLU3PJinDRoxV+575SNZqpfovOiEF+capvU5bzYN9YJWu+8qTa2KaU1tGaBZ3yxbBnjK31fwoLxx8UJu0i9/gz2vL3XTDgfG0xpV48ITX6XWlEVrkV3rk7F1Ju+TdePapZhusjA3h0kZDOZIE3GV0qv0nf2Jj45xEfzxrYVRYXrzW7xx4MTORycnHMxyqUyjajGacjT6/ne2aWpmWk7FiZ61Ys9ecsQMkkFK4I6MG7xpoJ6ppWUkIskhCI4z+Ol2PnCG4Cp4gP0vn8t51z5J40oQJxYGTPSYKrKe0dm+uBJ3ZiUXKZs3R7B1bMYd2zt/7MZqeSSAaAaZpZ6D5BnPv35/TjdUuuCaA93iwjqBmmaDpgCL1kp+730QJ4MrIGlBtkMeKy+nH4vk6M9Mbn4+C4K3dw2yepd+BPfofed2fc+Fnz3QSau23Zztp1t/VXHk49f/2MX7ZC3mbNp/sGPSY4QYoYl4SniMpIvOzkCD9M2WzgfAobOG3diNMhPMTVk/Fjn3M0+tSzEyn26QEiSt2aAH55790EpL6jPTqX88Dm7YJ87PZl437IQ8wjORuaGmay6rFNBP/GEpL8Bh6epnusb+2T/tZOfuZzEX5JLrbvfW/yTlerzxny+BO54sj7lizOcp4YVJLB0rmz55QTepBTi0NCzsSZc/Oybbz9Ip2K6Tmx2CzqWZDNTnwaVyl1nvjzOqeZ23M4OP7U+MOXTOqPPR2QzQstiye9rVz3eB8fofT+++r8Rnxr0t1nXgvJjc3cvgUMGPZVD37sMvPX9+RG3ts7377CK00/d2QS/fewZtJ1qPnTjK/q1dFUmOmLP4yAs9OC9BYn1Uu/nxGQTkoX3IQ/u66rPtwGqfxsquxZXmvvferGkgXSrT2b8NcpzHUntn0kxr8vexycP7c9lM1oOZ+5vCO7XUDg2w8ldFCRxJ8H/cAltcI2/vKAAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>80.7 (bright) to 104 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 46.7,124.8 56.3,126.7"/><polyline class="path2" points="39.2,123.7 46.7,124.8 56.3,126.7"><title>First 2 steps · not solved</title></polyline><circle class="pe" cx="56.3" cy="126.7" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M89.0,133.3 l8,8 M97.0,133.3 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="the value with edges from the predictor: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">Value, predictor's edges</text><text class="mr" x="1" y="29">91.4 to 132 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACXElEQVR42s2YP0gbURzHv2cO1JhSEYUqRrSIeHYJXUpExwqCqOAmhRqh3QrSwUFxTIaikr1DHVyFVN2EoihKdBEcdAgorXCRkJCUBlr88zrIxbvc5d2/d39+092Rd++T7/d93/3uuI1MhEw2/YGZ6tn+ALeqzsqgy7GvrsAJydIjYKocQqocgt/qfO45eAAwa7FbpVDQTzYLyRKEZMn6GmRVfR9PNOHkxW1kIkQ6sWK1XqK1IGpVYKBPdY2Xn6TKIUOQgfYMBwD3Yi9R3TB0CwB4OX3KRGW++oIepAQnHQ/v5BSQ9SNXzu+DtUIjh5Nq/+0yxwJEy15qSKohteDkldvtQG63g3mQFCGpVVO9pzXh+hdXVeM7E4dM1DO0zdDghsa/aP6564VBd57FNDgAONic51rP7rxpFvTg5JB2gkGzl9mT5CL+mTNrsx4YFXArH7ENGRQJCrEoCrGovRTPHr9XLfQH8jjX2ps1xaTd63Fy9W6RaqmU6qCovG3LtyNTyhmyeCY9U5lldO8TkSBpY4IiUcEBQCEWNQ2nqyAA3Px99tRA/npROdZS8vXsChW+LZ1nk+I6jqjgAEAIZxV2m4Fj1ixUQ6r6tXC2omT3epy0/Gjw30uTEM4q1PQdYCWZDqunC9je+JvZRFYCAgB8WuzS/VFXc9Gz9xZDFv8sNnuiHjXFRiDrHYazHZJ/E0V/p5gG2ZbO21aPWbtVDckCzPQaNALZuXDvP4sVTWoi4G9AJyA9/XjkGSBLFR1TkBWkoxZfJwKWQOVjuFffl4hb68nKNsS7ueDlyhiF/Q/5KMxXjjgFxAAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>91.4 (bright) to 132 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 38.7,120.7 37.3,119.3 35.6,114.2"/><polyline class="path2" points="39.2,123.7 38.7,120.7 37.3,119.3 35.6,114.2"><title>First 3 steps · solved at step 184</title></polyline><circle class="pe" cx="35.6" cy="114.2" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M10.0,40.4 l8,8 M18.0,40.4 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="the value with edges from the recorded data: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">Value, recorded edges</text><text class="mr" x="1" y="29">48.5 to 68.7 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACFUlEQVR42uWYwUvCUBzHf2/u0KW7SjCI6lqU4UDQU9C9EKO8CULSJfCvWEcVhG4VRdCtQ9DJPKRYUMcogi7qXYIg5dfBZpvu6fb29lr0BXGOzX32/f7e722PZBppDBAEJ7qqLYIoSSwnrauPQuDClW/AHhLoIQG/qZkAkAEAnEYsSiYH/RRzuNL/MNcgL83v1S3hjCKZRnqQL0vUk0a0FQRN75vRkX2y8UcPiS3IcuSYAABk73aQ1hfmc3UuLsvDOyZB6nD6du6+Zzr4KfLpfR+kDRojnK7iyimX/mQVr6WDNCet4Iy6rC/3o4W6uJlEb+Dj4JSShjocAMBzMcrNPVtt5nD1iAq3NrVtWawskEyA4+AAAK4/TsjC/oOnvVJmhTNCKrCEPAeG66eZYb3t5onTmO3AUQHLM7euIYNVAp2UCp2U6urmiVLQRuJ53Sj3p77Qi+mialLD2nl+bPRKqf9/war5sOmzmiPn7LWZ1twAXr8RNamNrbdglYzAAQB0UqpjOFs1qBQ0HHaZBhndOkAhj/yzF1nTt65WnA7pBRy1BicpdPOzjQH7U7HURTEvTa242U3fvdWxuPcrgI4u1EV/A/raQVb3hAC6gXMN2I6h/yOmQUpddO0et4iHIXmAca/Bdgy5uebZIGkm/kCb4Q35Pxs1TxclL1dHfR9xM8EGajxHErXW7ATUuIgpg+BFcdpKKk1fUQ3CtE981BIAAAAASUVORK5CYII=" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>48.5 (bright) to 68.7 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 37.8,120.5 36.6,121.6 34.4,121.4 33.8,119.6 34.3,114.5 33.8,111.4 33.5,106.9 31.4,104.5 30.4,98.9 37.5,96.8 44.5,97.9 48.0,100.8 53.0,100.3"/><polyline class="path2" points="39.2,123.7 37.8,120.5 36.6,121.6 34.4,121.4 33.8,119.6 34.3,114.5 33.8,111.4 33.5,106.9 31.4,104.5 30.4,98.9 37.5,96.8 44.5,97.9 48.0,100.8 53.0,100.3"><title>First 13 steps · not solved</title></polyline><circle class="pe" cx="53.0" cy="100.3" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M28.6,114.7 l8,8 M36.6,114.7 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="Graph Anchors' path length: the cost of every pusher position, goal 100 steps away, task 9"><text class="mt" x="1" y="15">Graph Anchors' path</text><text class="mr" x="1" y="29">115 to 195 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAADPUlEQVR42tWXz08TQRTHv7v9tQXiomWVFKiiCVTlYhqJCYGT0Yt6kZMkJujBeJSDMXrpwYMHUf8CTniTcPBKNCHUGKMHE9TIRajBAEtTGjBuu23XQ5myLTuzs3WXxpc02e68nf3s982b90ZIjE8a0lYJVhbK6MhHAghldAQyv2FrahYlVYWb5gcArd0HaauEn1fLNYM9rwMAwAVX+roEn6LAbRPJhdbus3Qg0JuDEWwORtiQLqtXVVAd1m3hiJHrjg+ZGvW8MpHHyeoD7NR0DZCmnp2ZFfQUkNdRHdZxbeItACB+58uBKejndbx9fgEAsHNlGy8vTAkA0D+TNACgZ9RDBcWc39ED368nBfN1YOEQfGf6PAMUTjx/agBAWS4yHcOyVgNntstnHxp6pLX6327fdJL1VfmIkjRQGhwArF7qAAAc/fQHAKBHWpmQ9YqzgPcliZjzV39SOggpHUT61gMq3EVh1DDDNWKsJWKbxUvJCVu4zhfv9o2ZQ84LaQVKBSzLRSYcAMwZrwQAKA+fcy0pCKhPUeBTFDogK6z1kPlIpanYSITdoVSzbAWDOdHRfKnZ+wJZhxuJcBW04c1cOcwGfDw27XjON/OPahTPnZJcqdmWgN+0KBZXokb9/cT4pOEE0tNafDrYUgPZP5M0to8LGLj3zHD6Ep5ekhZmS8C5tThurowAAMbe3zJIzQ3mKuN9SWtI2v1/UpCWEOntI7i7dAMfV2PVewWZDhObemJosYL7tZi8qCDvnUd6BtZqO+vFTsvM1mIFSOkgCFhY1iq94nQL9RjhqI9Us3u12G5rIR9A/AicGazepK0S2lI/uLYT2rhlr7WeiuLY0C8mKG+btjPUS4c0bciW8GqWr6OuDznzKLAbXreqCRVwPRW1naMgl2vWLg1uZ6jX+zMJy/LptuacSdZTUSifKw1sFypKrY6IDYWWuRYbVZDAma1rvmzdVY+InigokupQD2YFZwfpWYjNkPJykevBk7N56/W42xt60izwwrEslNGZ6/BAspgFQcbtfBxnMa96Tl5s9m009KK8XHQltDywoYwOPd5t60t89Hg3/G6GltecQIoHDdeUUtd0wGap918o+BfO8z9+MmHytwAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>115 (bright) to 195 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="goal2" points="84.9,121.9 118.3,154.8 110.0,163.2 97.5,150.8 72.8,175.8 64.5,167.6 89.2,142.6 76.7,130.2"/><polygon class="blk" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polygon class="blk2" points="39.1,115.7 71.0,81.3 79.6,89.3 67.6,102.2 93.4,126.1 85.5,134.7 59.7,110.8 47.7,123.7"/><polyline class="path" points="39.2,123.7 42.7,117.9 45.2,114.5"/><polyline class="path2" points="39.2,123.7 42.7,117.9 45.2,114.5"><title>First 2 steps · solved at step 79</title></polyline><circle class="pe" cx="45.2" cy="114.5" r="2.2"/><circle class="pg0" cx="102.0" cy="171.5" r="5"/><circle class="pg" cx="102.0" cy="171.5" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="39.2" cy="123.7" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M33.3,124.0 l8,8 M41.3,124.0 l-8,8"><title>The position with the lowest cost</title></path></svg></div><div class="maphead">Task 1, goal from another episode <span>· solved by neither</span></div><div class="maprow"><svg viewBox="0 0 200 235" role="img" aria-label="LeWM's latent distance: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">LeWM's latent distance</text><text class="mr" x="1" y="29">18.2 to 21.3 </text><image href="data:image/png;base64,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" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>18.2 (bright) to 21.3 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polyline class="path" points="42.2,108.0 40.7,110.0 42.6,112.6 45.4,115.5 46.2,115.5 51.0,117.5 54.5,123.3"/><polyline class="path2" points="42.2,108.0 40.7,110.0 42.6,112.6 45.4,115.5 46.2,115.5 51.0,117.5 54.5,123.3"><title>First 6 steps · not solved</title></polyline><circle class="pe" cx="54.5" cy="123.3" r="2.2"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M65.8,138.0 l8,8 M73.8,138.0 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="NGC's graph distance: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">NGC's graph distance</text><text class="mr" x="1" y="29">51.8 to 87.9 </text><image href="data:image/png;base64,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" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>51.8 (bright) to 87.9 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M70.4,128.7 l8,8 M78.4,128.7 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="the value with edges from the predictor: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">Value, predictor's edges</text><text class="mr" x="1" y="29">91.2 to 120 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACKElEQVR42s3YT0sbQRgG8GfWgSKEgBJKsaaJoRDqqdeaUzRCEHpQ+wVKBK8lVDwVaQWhrQQ/gOI3qAdBBPVoTj20l5RcYmpF9xBiWGxJYZfx0g2b/eeOzezsc9oks5sf7/tmsgkxrp4y/MvWdRpRyc7uHACAWIHWyMSaOABQvBa9GWlKx/kCZSFLrw+CA2Ug7RX0nEHZc2lCKSIWzwpe6DeeJ43TGC70G4zTGFcVj14+x+z+t94xT84XxvDkyyWoH8yMdc12PQcAWMqeeqL8HvOG/Pz1iPGcUPy67Hgu9fa3sJYHBh7/yfSON2uzrmtEQBVeXNhxAFNJlUQFBwDK/NqKA5dKqiSVVIkbrpStkh/z70lYQDKTW2cAcHL6zvVNd+pTzIqzv/5sb41JncFStkrcYGYefxoKdwb9oDKQPaDZ6vtGFLKvgjO5dTa1+DkwtPDiQ99a/WFcfIuH1S6CIO240GdwcrXCJlcrDJLjChxWuwCA2scykVk93wp64SJRwSjM3p3A/PSGA1KcKDOqdnwvyFrtgQJ9b/nz0xvswVkLh2eVvnZTtQPW7oRSwTt/k/ydSKCIMldbWasNkhgVAyTV7wAA6/eC7nOBoXhcKJLaYbwxNE0oUhlEGwxNg6FpYu4HC+SVkG3DWtX/qaIi6tM3qKoqorcJQ9OgN5rRBfZ2gkbzXtDQgFZopIG8SClAnpZL//vNjqSZNPRGEzSTllvBwGBENCb0FhNd2kHDo+nGAAAAAElFTkSuQmCC" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>91.2 (bright) to 120 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polyline class="path" points="42.2,108.0 39.2,118.1 37.7,126.5"/><polyline class="path2" points="42.2,108.0 39.2,118.1 37.7,126.5"><title>First 2 steps · not solved</title></polyline><circle class="pe" cx="37.7" cy="126.5" r="2.2"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M5.4,40.4 l8,8 M13.4,40.4 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="the value with edges from the recorded data: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">Value, recorded edges</text><text class="mr" x="1" y="29">31.6 to 54.6 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACBUlEQVR42s3Yv0sCYRgH8O97nVnXVEs4ZSgYFNGgFA1BEBm4Bm0OQWNLUwQ5Sg3d1F/g3NLQkATRIkE1Rg4G1nJu4aD5+20w5Ty96970vXufRV/u5fjc89z76vuQjZ0zit8Yv32GaCHrB7VoGKJhJbMLeqyQQFGQ0l8T3EZKdibVomHXoBIEj+4qJtR8EiXt67VomGl1V2MReG+eut9ZwnvzhGosAtkKNggvKQoAoFUum6KsxkPtg/+BAsD35uLIS9t5MNtAT7pd2pYBBwCT96/coBILTohV/HB7TETBAYA8kf9CxT/dg+t8bpHdviV0R68ISsD2VJw6ksH83iwKq+N9metiTMbpUoqkSyni+kZ9R6+IEaqPwv6KGL8kbiG7wFBCHeqd4oXsyWAoodKl61Pb0OXD3ocqznv4l7j+Mg07SCPO8XewqQVpUws6gmAG1l/a++KYL0fczJ5lBs1wwv9hdTJ7lsDA+UUfZC6VpMVIxfKG2poMbufiQciGr4qP+ElPuYuRCjyfXucP7gMnaF7MpZJMZdXWZPgeG3yA/ss3phu8Hy1wRUp6GCsOAAJqluv7OJJjZ0DNWkKHCRKdOeCybehLP0ypuR3cR5VV7p2FgJqFksmJ3/pQMrl/QR3vzbAiXWkesSBd627ZLbkMl8OILK8HoWRyKK8HxewPGsEyBI0O9Ac+M7xkvm4JNAAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>31.6 (bright) to 54.6 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polyline class="path" points="42.2,108.0 40.0,113.6 40.4,120.7"/><polyline class="path2" points="42.2,108.0 40.0,113.6 40.4,120.7"><title>First 2 steps · not solved</title></polyline><circle class="pe" cx="40.4" cy="120.7" r="2.2"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M33.3,133.3 l8,8 M41.3,133.3 l-8,8"><title>The position with the lowest cost</title></path></svg><svg viewBox="0 0 200 235" role="img" aria-label="Graph Anchors' path length: the cost of every pusher position, goal from another episode, task 1"><text class="mt" x="1" y="15">Graph Anchors' path</text><text class="mr" x="1" y="29">175 to 235 steps</text><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAADCklEQVR42s2YP2hTQRzHv+81kIRYhzYNIbGaIUMsJSghYIx0sB3M4CCO0g4uDjoIghSFDgVFpNqlDs66K3TIEhexRiylIhJB6hBsMCRpLYbSFJOeg30vl0vuvXfvT+oPHuQu9+4+73v3+93vTppKzRNQ5iptw4qVM6Oa/zf8klB/Mmw0PTgzpgLuBT0AgGZ4CM3wkHBH9UQITphL+eEtN0x14BSY7hQbUZGF81VazinYL9U8NSLkLKqCtbjPlkWvp2LDLwl5ssyDU+oUyHJmFPVEyJB6dk61THeqeDIABLM/HA0fltagq7SNeiIEX6WF3cCAWr811tl8uNDs2Sn9jpUg3aGg0imtIjuQssBpYPrRmuKdGDGvINuhnbGNBmv4D+CpiW1eMq0YAKy8uiuZhVFULF39g50YMa0abVL6ymPCg7t08jZhneTT8zsSAMTuP+05euP0XrtQdWvEQ2NKSlOpeVKL+9SBWaOznVx+rqsNC2oEUGSadVvm8nNSLj8nsUvBkI3sc7z5wP6tjrc2E5e/dJSTx4sAgNXfp/5VRIGV/Jj1QM1bU2ZMhbMrUCsBVHEYo57c+hklM0X9dulUAd9+BXonHu8C2gpuXjzWVZnMzhIjcEZV4MEBwOCFiriTVLcGkczOEiOgTlsXYGmiXbWaeSSJqmdm/WmpKNNuT++nPDjWbgXfmJ5e4wqO7KsBVi+IXvtwnfSC7AUqAsdTUeYF0cjLB4QHN1OcUB+emlaVUwHpFErN76puoOpGZHGBRBYXNB1lqTyJpfKkWl5bHrcNDgCkMzeeEDbloh2F3rLS0e/cjtaWxw2HDs0DGRMX5V7Jafgts1ceKsrbsmg4ZRC9ACyUbtFwWkp6ajKGC82u1J97gqMzG9Hj6VdvZz5IQ/o/73a9wGYzNOSJh++xee98RxkANl6ctTdh1bsGYSG9rz/qDmAVUuiAYPb+xlZAuyGi0+v9U1D5ANGPsAJp+gKzX5DyUa8xZ6+Az8UdV1HutyLR6XVd0Oiz9mbh+h+ndePmwNEpKDrdfwFGiTxinRnQKQAAAABJRU5ErkJggg==" x="7.1" y="42.1" width="185.9" height="185.9" preserveAspectRatio="none"><title>175 (bright) to 235 or more (dark)</title></image><rect class="frame" x="0" y="35" width="200" height="200"/><polygon class="goal" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="goal2" points="56.3,133.9 89.2,100.5 97.5,108.7 85.2,121.2 110.2,145.9 102.0,154.2 77.0,129.5 64.6,142.1"/><polygon class="blk" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polygon class="blk2" points="76.9,115.1 52.9,155.3 42.8,149.3 51.8,134.2 21.7,116.1 27.7,106.1 57.8,124.1 66.9,109.1"/><polyline class="path" points="42.2,108.0 35.7,109.7 31.0,113.2 27.5,116.4 24.9,117.5 21.8,118.2 16.8,119.9 12.8,122.8 8.8,128.5 9.3,132.1 10.7,135.3 16.2,136.7"/><polyline class="path2" points="42.2,108.0 35.7,109.7 31.0,113.2 27.5,116.4 24.9,117.5 21.8,118.2 16.8,119.9 12.8,122.8 8.8,128.5 9.3,132.1 10.7,135.3 16.2,136.7"><title>First 11 steps · not solved</title></polyline><circle class="pe" cx="16.2" cy="136.7" r="2.2"/><circle class="pg0" cx="117.0" cy="130.9" r="5"/><circle class="pg" cx="117.0" cy="130.9" r="5"><title>The pusher in the goal frame</title></circle><circle class="p0" cx="42.2" cy="108.0" r="4"><title>The pusher at the start</title></circle><path class="mn" d="M75.1,124.0 l8,8 M83.1,124.0 l-8,8"><title>The position with the lowest cost</title></path></svg></div><div class="legend"><span class="lg">cost: low <i class="mapramp" style="background:linear-gradient(90deg,#fde725,#5ec962,#21918c,#3b528b,#440154)"></i> high</span><span class="lg"><i class="sw grey-sw"></i>no route</span><span class="lg"><svg class="k" viewBox="0 0 26 12"><path d="M1,6 H25" stroke="currentColor" stroke-width="1.4"/></svg>block at the start</span><span class="lg"><svg class="k" viewBox="0 0 26 12"><path d="M1,6 H25" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"/></svg>block at the goal</span><span class="lg"><svg class="k" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="#e11d48"/></svg>pusher at the start, and its first steps</span><span class="lg"><svg class="k" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="#e11d48" stroke-width="1.8"/></svg>pusher in the goal frame</span><span class="lg"><svg class="k" viewBox="0 0 12 12"><path d="M2,2 l8,8 M10,2 l-8,8" stroke="currentColor" stroke-width="1.6"/></svg>lowest cost</span></div>
 <figcaption>Each small map gives one cost for every pusher position, with the block at its start pose. Yellow is a low cost and dark blue a high one, and each map has its own scale, printed above it. The solid outline is the block at the start and the dashed outline is the block in the goal frame. The red dot marks the pusher's starting position. Where the planner for that cost or graph ran, the red line traces its path on the first seed. The line ends when the block has moved <span class="cn" data-n="cost maps path moved">8</span> length units, or after <span class="cn" data-n="cost maps path cap">60</span> steps. Graph Anchors uses its path to choose an anchor and does not score pusher positions by it. The red ring is the pusher in the goal frame, and the cross marks the lowest cost. The maps show the value under the <a class="gl" href="https://hadivafaii.github.io/results-lewm-value-iter.html#glossary/g-discount-rule" data-doc="glossary" data-frag="g-discount-rule" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">discount rule</a>, as a number of steps. The path on a value map comes from the planner with the <a class="gl" href="https://hadivafaii.github.io/results-lewm-value-iter.html#glossary/g-steps-left-rule" data-doc="glossary" data-frag="g-steps-left-rule" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">steps-left rule</a>, which uses the same graph. The top row shows task <span class="cn" data-n="replay 100 task">9</span> at 100 steps, from Figure 4. The bottom row shows task <span class="cn" data-n="replay other task">1</span> with a goal from another episode.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#far/fig-cost-maps" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
 <script data-outline-script>
-/* Each chart has one tab stop. Its numbers already live in the comparison rows. */
+/* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
+   The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
-  function attach(chart) {
-    const marks = Array.from(chart.querySelectorAll('[data-condition][data-method]'));
-    const panels = chart.querySelectorAll('.result-condition');
-    const pin = chart.querySelector('.result-comparison button');
-    if (!marks.length || !panels.length || !pin) return;
-    let active, pinned = false;
-    function show(mark, lock) {
-      if (active === mark && pinned === lock) return;
-      active = mark;
-      pinned = lock;
-      const {condition, method} = mark.dataset;
-      for (const point of marks) {
-        point.classList.toggle('current', point === mark);
-        point.setAttribute('tabindex', point === mark ? '0' : '-1');
-        point.setAttribute('aria-pressed', String(pinned && point === mark));
-      }
-      panels.forEach((panel, i) => panel.hidden = i !== +condition);
-      panels[condition].querySelectorAll('.result-row').forEach((row, i) =>
-        row.classList.toggle('current', i === +method));
-      pin.textContent = pinned ? 'Unpin' : 'Pin';
-      pin.setAttribute('aria-pressed', String(pinned));
+  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
+  const bounds = el => el.getBoundingClientRect();
+  const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
+
+  // Reserve a common readout height for plots sharing a row. This keeps their
+  // axes aligned even when only one needs its fixed line.
+  let dismiss;
+  document.addEventListener('result-open', () => dismiss?.());
+  const reserves = new WeakMap();
+  function align(chart, reserve) {
+    reserves.set(chart, reserve);
+    const grid = chart.parentElement;
+    if (!grid.matches('.panels,.mpgrid,.endp')) {
+      chart.style.paddingTop = reserve + 'px';
+      return;
     }
-    show(marks[0], false);
-    pin.addEventListener('click', () => show(active, !pinned));
-    chart.addEventListener('pointerover', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark && !pinned && e.pointerType !== 'touch') show(mark, false);
+    const row = all(grid, ':scope > [data-compare]').filter(c => Math.abs(bounds(c).top - bounds(chart).top) < 1);
+    const overhead = row.map(c => {
+      const plot = c.querySelector('svg.chart');
+      const offset = grid.matches('.two') ? bounds(plot.querySelector('.grid')).top - bounds(plot).top : 0;
+      return (c.querySelector('.result-picker')?.offsetHeight || 0) + offset;
     });
-    chart.addEventListener('click', e => {
-      const mark = e.target.closest('[data-condition][data-method]');
-      if (mark) show(mark, !pinned || mark !== active);
+    const height = Math.max(...row.map((c, i) => (reserves.get(c) || 0) + overhead[i]));
+    row.forEach((c, i) => { c.style.paddingTop = (height - overhead[i]) + 'px'; });
+  }
+
+  function groupedBars(chart, svg, sets, refresh) {
+    const title = svg.querySelector(':scope > .ptitle');
+    const count = sets[0].querySelectorAll('[data-method]').length;
+    const picker = document.createElement('div');
+    picker.className = 'result-picker';
+    picker.hidden = true;
+    let chosen = 0;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Condition');
+    select.onchange = () => { chosen = select.selectedIndex; refresh(); };
+    const buttons = sets.map((set, i) => {
+      const label = set.dataset.label;
+      select.add(new Option(label, String(i)));
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => { chosen = i; refresh(); };
+      return button;
+    });
+    picker.append(...buttons, select);
+    chart.prepend(picker);
+
+    return available => {
+      for (const set of sets) {
+        set.style.display = '';
+        for (const t of all(set, '.tick')) t.style.display = '';
+      }
+      if (svg.dataset.limit && !svg.querySelector('.section-head')) available = Math.min(available, +svg.dataset.limit);
+      const labels = longest(all(svg, '.result-set .tick'));
+      const minPitch = Math.max(19, longest(all(svg, '.bv')) + 2);
+      const room = available - 52;
+      const target = matchMedia('(pointer:coarse)').matches ? Math.max(42, minPitch) : minPitch;
+      const split = sets.length > 1 && Math.max(labels + 8, count * target + 6) * sets.length > room;
+      picker.hidden = !split;
+      if (split) {
+        // Long condition names should not turn a short plot into a column of controls.
+        select.hidden = true;
+        for (const button of buttons) button.hidden = false;
+        const dropdown = sets.length > 4 || picker.offsetHeight > 2 * buttons[0].offsetHeight + 6;
+        if (dropdown) for (const button of buttons) button.hidden = true;
+        select.hidden = !dropdown;
+        select.selectedIndex = chosen;
+      }
+      const groups = split ? 1 : sets.length;
+      const width = Math.min(available, Math.max(250, 52 + groups * Math.max(count * 60 + 24, labels + 12),
+                                                title ? longest([title]) + 12 : 0));
+      const step = (width - 52) / groups;
+      const pitch = Math.max(minPitch, Math.min(60, (step - 12) / count, Math.max(target, Math.min(+svg.dataset.pitch + 10, step / (count + .9)))));
+      const barWidth = Math.min(pitch - 3, 48);
+      const box = svg.viewBox.baseVal;
+      if (!svg.dataset.height) svg.dataset.height = box.height;
+      box.width = width;
+      box.height = +svg.dataset.height - (split ? 16 : 0);
+      svg.style.width = width + 'px';
+      if (title) title.setAttribute('x', width / 2);
+      for (const grid of all(svg, '.grid')) grid.setAttribute('x2', width - 6);
+      sets.forEach((set, i) => {
+        buttons[i].setAttribute('aria-pressed', String(i === chosen));
+        set.style.display = split && i !== chosen ? 'none' : '';
+        const mid = 46 + step * ((split ? 0 : i) + .5);
+        set.setAttribute('transform', 'translate(' + mid + ',0)');
+        for (const t of all(set, '.tick')) t.style.display = split ? 'none' : '';
+        const section = set.querySelector('.section-head');
+        if (section) {
+          section.style.display = split ? 'none' : '';
+          for (const t of all(section,'text')) t.setAttribute('x', (+section.dataset.span-1)*step/2);
+          for (const line of all(section,'.divider')) {
+            line.setAttribute('x1',-step/2);
+            line.setAttribute('x2',-step/2);
+          }
+        }
+        all(set, '[data-method]').forEach((mark, j) => {
+          mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
+          for (const rect of all(mark, 'rect')) {
+            const w = rect.matches('.result-slot') ? pitch : barWidth;
+            rect.setAttribute('width', w);
+            rect.setAttribute('x', -w / 2);
+          }
+          const rounded = mark.querySelector('path.bar[data-width]');
+          if (rounded) rounded.setAttribute('transform','scale(' + barWidth / +rounded.dataset.width + ',1)');
+          const dots = all(mark, '.dotk');
+          dots.forEach((dot, k) => dot.setAttribute('cx',
+            (k - (dots.length - 1) / 2) * Math.min(8, (barWidth - 5) / Math.max(1, dots.length - 1))));
+        });
+      });
+    };
+  }
+
+  // All coordinates are relative to the plot. A tall bar must never push the tooltip
+  // over a neighboring number, above the title or outside a narrow excerpt.
+  function position(mark, plot, obstacles, width, height) {
+    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
+    const anchor = bounds(mark.querySelector('.bv') || mark);
+    const x = (glyph.left + glyph.right) / 2;
+    const y = Math.min(glyph.top, anchor.top);
+    const gap = 5;
+    // Try above the value first. Move up past nearby dots or numbers only if
+    // the detail stays near its mark. The fixed line handles the remaining cases.
+    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
+    const candidates = starts.map(a => [a, y-height-gap, true]);
+    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
+                    [x-width/2, glyph.bottom+7]);
+    let best, cost = Infinity;
+    for (const [start, top, above] of candidates) {
+      const a = Math.max(plot.left, Math.min(start, plot.right - width));
+      if (a + width > plot.right) continue;
+      let b = top;
+      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
+      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
+        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
+        if (!hit) {
+          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
+          if (score < cost) {
+            best = {x:a - plot.left, y:b - plot.top};
+            cost = score;
+          }
+          break;
+        }
+        if (!above) break;
+        b = hit.top - height - gap;
+      }
+    }
+    return best;
+  }
+
+  // This report also uses fixed viewBoxes for paired bars, lines and score grids.
+  // Apply the 12 px floor in screen units, including in narrow embedded figures.
+  function sizeLabels(svg) {
+    const scale = svg.getScreenCTM()?.a;
+    if (!scale) return;
+    const labels = all(svg, 'text');
+    for (const label of labels) label.style.fontSize = '';
+    const adjust = labels.filter(label => parseFloat(getComputedStyle(label).fontSize) * scale < 12);
+    for (const label of adjust) label.style.fontSize = 12 / scale + 'px';
+  }
+
+  function attach(chart) {
+    const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
+    if (!svg || !tip) return;
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const sets = all(svg, '.result-set');
+    const fit = sets.length && groupedBars(chart, svg, sets, layout);
+    const scroller = chart.closest('.pl-wrap,.end-scroll');
+    if (scroller) {
+      // The wide plot scrolls under its labels and readouts.
+      const follow = () => { tip.style.transform = 'translateX(' + scroller.scrollLeft + 'px)'; };
+      scroller.addEventListener('scroll', follow, {passive:true});
+      follow();
+    }
+    const marks = all(svg, '[data-condition][data-method][data-detail]');
+    const locations = new Map();
+    let active, visible = [], width = 0, tapped;
+    if (svg.matches('.vp')) {
+      const size = svg.viewBox.baseVal.width;
+      svg.style.maxWidth = size + 'px';
+      const panels = chart.closest('.vpanels');
+      if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
+        panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
+    }
+    function hide() {
+      active?.classList.remove('current');
+      active = tapped = null;
+      if (dismiss === hide) dismiss = null;
+      tip.hidden = true;
+      tip.style.left = tip.style.top = '';
+    }
+    function fill(mark, fixed) {
+      detail.textContent = mark.dataset.detail || '';
+      ci.textContent = mark.dataset.ci || '';
+      tip.classList.toggle('result-line', fixed);
+      tip.hidden = false;
+    }
+    function layout() {
+      width = chart.clientWidth;
+      if (!width) return;
+      hide();
+      if (fit) fit(width);
+      sizeLabels(svg);
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      const plot = bounds(svg.parentElement);
+      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh2,.ln,.diag,path,polygon')
+        .filter(n => n.getClientRects().length).map(bounds);
+      // Allocate only the height the fixed line needs, once at layout time.
+      let reserve = 0;
+      locations.clear();
+      tip.style.visibility = 'hidden';
+      for (const mark of visible) {
+        let spot;
+        if (!chart.hasAttribute('data-dense')) {
+          fill(mark, false);
+          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
+        }
+        if (spot) locations.set(mark, spot);
+        else {
+          fill(mark, true);
+          reserve = Math.max(reserve, tip.offsetHeight + 3);
+        }
+      }
+      tip.hidden = true;
+      tip.style.visibility = '';
+      align(chart, reserve);
+    }
+    function show(mark) {
+      if (active === mark) return;
+      hide();
+      if (!mark?.dataset.detail) return;
+      document.dispatchEvent(new Event('result-open'));
+      dismiss = hide;
+      active = mark;
+      mark.classList.add('current');
+      const spot = locations.get(mark);
+      fill(mark, !spot);
+      const plot = bounds(svg.parentElement), box = bounds(chart);
+      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
+      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
+    }
+    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
+    chart.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'touch') show(target(e));
+    });
+    chart.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
+    });
+    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+    chart.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    chart.addEventListener('focusout', hide);
+    document.addEventListener('click', e => {
+      const mark = chart.contains(e.target) && target(e);
+      if (!mark || tapped === mark) hide();
+      else {
+        show(mark);
+        tapped = mark;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && active) hide();
     });
     chart.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        show(active, false);
-        return;
-      }
-      if (!marks.includes(e.target)) return;
+      const mark = target(e);
+      if (!mark) return;
       const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
       if (step) {
-        // Left and right change the condition. Up and down change the method.
         const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = marks.filter(mark => mark.dataset[key] === e.target.dataset[key]);
-        const choices = peers.length > 1 ? peers : marks;
-        const i = choices.indexOf(e.target);
-        show(choices[(i + step + choices.length) % choices.length], true);
-        active.focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        show(e.target, !pinned || active !== e.target);
-      } else return;
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
+      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
+      else return;
       e.preventDefault();
     });
+    layout();
+    new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
+    document.fonts.ready.then(layout);
   }
-  const start = () => document.querySelectorAll('[data-compare]').forEach(attach);
+  const start = () => {
+    document.querySelectorAll('[data-compare]').forEach(attach);
+    const observer = new ResizeObserver(entries => entries.forEach(e => sizeLabels(e.target)));
+    for (const svg of document.querySelectorAll('svg.chart')) {
+      if (!svg.closest('[data-compare]')) observer.observe(svg);
+    }
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
