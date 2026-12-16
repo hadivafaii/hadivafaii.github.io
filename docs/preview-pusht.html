@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Push-T · Planning success by goal distance</title>
+<meta name="description" content="At 100 steps, the planner solved 54 of 150 trials with graph value. Compare all three costs at four distances.">
+<meta property="og:title" content="Push-T · Planning success by goal distance">
+<meta property="og:description" content="At 100 steps, the planner solved 54 of 150 trials with graph value. Compare all three costs at four distances.">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://hadivafaii.github.io/preview-pusht.png"><meta property="og:image:alt" content="Push-T · Planning success by goal distance">
+<meta property="og:image:width" content="600"><meta property="og:image:height" content="440">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+<style>:root{--ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--book:Charter,"Iowan Old Style",Georgia,serif;
+--paper:#fbfaf7;--surface:#fff;--ink:#192435;--muted:#566478;--line:#dedfdc;--tint:#f3f4f3;--blue:#224eae;--soft:#ecf2ff;--link:#2f5bd3;--accent:#2759c3;--olive:#167259;--lav:#835295;--rust:#aa4a25;--pale:#e0e8f6;--m0:#626b78;--m1:#16834a;--m2:#2674d2;--drop:0 1px 4px #23325006,0 9px 25px #23325005;--dark:0;color-scheme:light}
+:root[data-theme=dark]{--paper:#14171e;--surface:#1c212b;--ink:#f0f2f8;--muted:#b0b9ca;--line:#393f4c;--tint:#252b36;--blue:#a6c3ff;--soft:#233759;--link:#86a8ff;--accent:#8aafff;--olive:#6bcaa5;--lav:#d8a5e9;--rust:#ffac84;--pale:#36455b;--m0:#bcc3cf;--m1:#56c988;--m2:#72b2ff;--drop:none;--dark:1;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 var(--book);-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.15em}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.14;text-wrap:balance;letter-spacing:-.025em}
+button,a,input,textarea{touch-action:manipulation}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+button:disabled{opacity:.45;cursor:default}
+::selection{background:var(--pale)}
+[hidden]{display:none!important}
+.sub,.hint,.dim{color:var(--muted)}
+.sub,.hint,.out,.tag,.series,.plot,.scroll,.source{font-family:var(--ui)}
+.tag{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
+.hint,.source,.out{font-size:13px;line-height:1.55}
+.pl{color:var(--link);font-weight:570}
+.out:after,.source:after{content:"↗";font-size:.83em;vertical-align:.12em;margin-left:.23em;display:inline-block}
+.m0{--c:var(--m0)}.m1{--c:var(--m1)}.m2{--c:var(--m2)}
+.plot{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:clamp(15px,2vw,30px);align-items:center;font-variant-numeric:tabular-nums;container-type:normal}
+.graph,.canvas{min-width:0}
+.legend{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 17px}
+.series,.method,.methodrow>div:first-child{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.32}
+.series{padding:5px 0;border-bottom:2px solid transparent;font-weight:530}
+.series:hover,.series[aria-pressed=true]{border-color:var(--c)}
+.sym{display:inline-block;background:var(--c);width:9px;height:9px;flex-shrink:0}
+.sym.m0{border-radius:100%}.sym.m1{border-radius:1px}.sym.m2{width:8px;height:8px;transform:rotate(45deg)}
+svg.chart{display:block;width:100%;overflow:visible;cursor:crosshair;font:12px var(--ui);color:var(--muted);user-select:none;touch-action:pan-y}
+.chart text{fill:currentColor}.chart .gridline{stroke:var(--line)}.chart .axis{font-weight:550}
+.chart .tick.active{fill:var(--blue);font-weight:760}
+.cursor{stroke:var(--muted);stroke-dasharray:3 4;opacity:.7}
+.trace{stroke:var(--c);stroke-linejoin:round;stroke-width:2.5;fill:none}
+.range{stroke:var(--c);stroke-width:1.3;fill:none}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:1.4}
+.halo{fill:none;stroke-width:1.6}
+.pt.on .halo,.pt:focus-visible .halo,.pt.related .halo{fill:var(--c);fill-opacity:.15}
+.pt.on .halo,.pt:focus-visible .halo{stroke:var(--c)}
+.pt:focus-visible{outline:none}.pt:focus-visible .halo{stroke:var(--ink);stroke-dasharray:3 2}
+.readout{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);line-height:1.4;align-self:center;font-size:13px;min-height:264px}
+.readhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:11px;border-bottom:1px solid var(--line);font-size:16px;font-weight:665;letter-spacing:-.02em}
+.pin{font:550 12px var(--ui);padding:4px 9px;letter-spacing:0;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px}
+.pin:hover,.pin[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.methodrow{margin-top:12px}
+.methodrow b{margin-left:auto;font-size:15px}
+.methodrow small,.ends{font-size:11.5px;color:var(--muted)}
+.track,.ciBand{height:5px;border-radius:4px;background:var(--line);overflow:hidden;margin:5px 0 3px}
+.track i,.ciBand div{display:block;background:var(--c);height:100%;border-radius:4px}
+.methodrow.selected>div:first-child{font-weight:670}
+.method{margin:15px 0 6px;font-weight:600}.large{font:700 44px/1.05 var(--book);letter-spacing:-.03em}
+.solved{margin:3px 0 16px;color:var(--muted)}.ci{font-size:12px}
+.ci b{float:right}.ciBand{position:relative;overflow:visible;margin:12px 0 8px}
+.ciBand div,.ciBand i{position:absolute}.ciBand i{height:11px;width:3px;top:-3px;transform:translate(-50%);background:var(--ink)}
+.ends,.seeds>div{display:flex;align-items:center;justify-content:space-between}
+.seeds>div{gap:9px;margin:7px 0;font-size:12px}.seeds .track{flex:1}
+.scroll{overflow:auto;overscroll-behavior-inline:contain;font-size:14px;line-height:1.38;max-width:100%;border-block:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;vertical-align:middle}
+tr+tr>*{border-top:1px solid var(--line)}
+thead th{color:var(--muted);background:var(--tint);font-weight:600;font-size:13px;border-bottom:1px solid var(--line)}
+tbody th{font-weight:500}th:first-child,.left{text-align:left}
+thead th[colspan]{text-align:center}td{white-space:nowrap}
+td strong{font-weight:795;color:var(--ink)}td u{text-underline-offset:3px;text-decoration-color:var(--muted);text-decoration-thickness:1px}
+td small,th small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+tbody tr:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.paired .dim{font-size:.85em}
+@media(max-width:650px){
+.plot{grid-template-columns:minmax(0,1fr);gap:18px}.legend{gap:5px 14px;margin-bottom:10px}
+.series{font-size:12px;gap:5px}.readout{min-height:0;padding:12px 15px}
+.readhead{font-size:14px;padding-bottom:7px}.methodrow{margin-top:8px;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;column-gap:12px}
+.methodrow small{text-align:right;font-size:11px}.methodrow .track{grid-column:1/-1;grid-row:2;height:3px}.methodrow b{font-size:13px}
+.methodrow>div:first-child{font-size:12px;gap:5px}.method{margin:8px 0}.large{display:inline-block;font-size:27px;vertical-align:middle}.solved{display:inline-block;margin:0 0 0 10px}
+.ci,.seeds{margin-top:10px}.seeds>div{margin:4px 0}
+.scroll{font-size:13px}th,td{padding:9px 8px}thead th{font-size:12px}
+}
+@media(max-width:550px){
+.methodrow{grid-template-columns:auto auto;gap:0 6px}
+.methodrow small{white-space:nowrap;font-size:10.5px}.methodrow b{padding-left:4px}
+}
+@media(max-width:345px){
+.methodrow{display:block}.methodrow small{font-size:11px}
+}
+</style><style>body{background:var(--surface)}
+main{max-width:950px;padding:clamp(15px,3.8vw,38px);margin:auto}
+h1{font-size:clamp(21px,3.25vw,31px);margin:6px 0 12px}h2{font-size:20px;margin-bottom:6px}
+article{padding-top:15px;border-top:1px solid var(--line);margin:16px 0}
+p,.scroll{margin:10px 0}.hint{font-size:12px}.out{display:inline-block;margin-top:2px;font-weight:600}
+.plot{grid-template-columns:minmax(0,1fr) 190px;gap:16px}.legend{margin-bottom:8px;gap:12px}
+.series{font-size:12px;gap:6px}.readout{padding:10px 13px;min-height:0}.methodrow{margin-top:9px}.methodrow small{font-size:11px}
+@media(max-width:550px){
+.plot{grid-template-columns:minmax(0,1fr)}.legend{gap:11px}
+th,td{padding:9px 5px}.scroll{font-size:12px}h1{font-size:22px}
+}
+@media(min-width:551px) and (max-width:650px){.methodrow{display:block}}
+@media(max-width:365px){.series{font-size:11px}.legend{gap:7px}}
+main{padding:16px 20px 12px} h1{font-size:clamp(20px,3.25vw,25px);margin:4px 0 8px}
+@media(max-width:550px){main{padding-inline:10px}}
+#tab-optimizer{font-size:13px;text-align:left}#tab-optimizer td,#tab-optimizer th{white-space:normal;vertical-align:top;text-align:left;padding:7px 8px}
+#tab-optimizer th[scope=row]{min-width:115px}
+#tab-optimizer td:nth-child(2){width:35%}
+@media(max-width:480px){
+#tab-optimizer,#tab-optimizer tbody{display:block}
+#tab-optimizer thead{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+#tab-optimizer tbody tr{display:block;padding:8px 0;border-top:1px solid var(--line)}
+#tab-optimizer tbody tr>*{display:block;width:auto!important;border:0;padding:2px 0}
+#tab-optimizer tbody td:nth-child(2){color:var(--muted)}
+}
+/* Leave the entire frame available for the excerpt in an embed. */
+html.embedded #site-home{display:none}
+html.embedded main{padding-block:9px}
+html.embedded .hint{margin:7px 0}
+@media(max-width:1060px){
+  html:not(.embedded) main{padding-top:calc(68px + env(safe-area-inset-top,0px))}
+  html:not(.embedded) #site-home{position:absolute}
+}
+</style>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script></head>
+<body><main><div class="tag">LeWM · Figure 1 · Same episode</div><h1>Planning success by goal distance</h1><div id="graph"></div><p class="hint">Hover or tap a point. Each rate covers 50 Push-T tasks and three random seeds. Whiskers show 95% Wilson intervals.</p><a class="out" href="https://hadivafaii.github.io/results-lewm-value-iter.html#far/fig-distance" target="_blank" rel="noopener">Open the original figure</a></main>
+<script>function matchTheme(){let t;try{t=localStorage.getItem('html-maker.theme')}catch{}document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}matchTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',matchTheme);</script><script>const points=[{"d":25,"k":143,"n":150,"lo":91,"hi":98,"m":0},{"d":50,"k":89,"n":150,"lo":51,"hi":67,"m":0},{"d":100,"k":23,"n":150,"lo":10,"hi":22,"m":0},{"d":150,"k":15,"n":150,"lo":6,"hi":16,"m":0},{"d":25,"k":145,"n":150,"lo":92,"hi":99,"m":1},{"d":50,"k":98,"n":150,"lo":57,"hi":72,"m":1},{"d":100,"k":31,"n":150,"lo":15,"hi":28,"m":1},{"d":150,"k":22,"n":150,"lo":10,"hi":21,"m":1},{"d":25,"k":140,"n":150,"lo":88,"hi":96,"m":2},{"d":50,"k":100,"n":150,"lo":59,"hi":74,"m":2},{"d":100,"k":54,"n":150,"lo":29,"hi":44,"m":2},{"d":150,"k":62,"n":150,"lo":34,"hi":49,"m":2}];
+const methods = ["LeWM", "NGC distance", "Graph value"];
+const steps = [...new Set(points.map(p=>p.d))];
+const rate = p=> Math.round(p.k*100/p.n)+"%";
+const by = (m,i)=>points.find(p=>p.m===m && p.d===steps[i]);
+const legendMark = m=>'<i aria-hidden="true" class="sym m'+m+'"></i>';
+const sample = p=>p.k+' of '+p.n+' solved';
+const interval = p=>p.lo+'–'+p.hi+'%';
+const scale = (i,a,b)=>a+(steps[i]-25)/125*(b-a);
+const at = (m,i)=>steps.length*m+i;
+function plot(host,state){
+  host.innerHTML='<div class="plot compact"><div class="graph"><div class="legend" aria-label="Select a method">'+methods.map((name,m)=>'<button class="series" data-m="'+m+'">'+legendMark(m)+name+'</button>').join('')+
+    '</div><div class="canvas"><svg class="chart" role="group" aria-label="Push-T success rates by distance to the goal. Use the arrow keys to move between points."></svg></div></div><div class="readout" aria-live="polite" aria-atomic="true"></div></div>';
+  const svg = host.querySelector('svg.chart'), detail=host.querySelector('.readout'), legend=host.querySelector('.legend');
+  const {min,max,abs,round}=Math;
+  let x,y,w,h,pts;
+  const circle = (p,i)=> {
+    const rx=x(i)+(p.m-1)*6,ry=y(p.k*100/p.n);
+    const tip=methods[p.m]+', '+p.d+' steps. '+sample(p)+', '+rate(p)+'. 95% Wilson interval '+interval(p)+'.';
+    const shape=[ '<circle r="4.5"/>', '<rect x="-4.35" y="-4.35" width="8.7" height="8.7" rx="1"/>', '<path d="M0 -6 L6 0 0 6 -6 0Z"/>' ][p.m];
+    return '<g class="pt m'+p.m+'" tabindex="-1" role="button" aria-label="'+tip+'" data-idx="'+at(p.m,i)+'" transform="translate('+rx+' '+ry+')">'+
+      '<path class="range" d="M-3 '+(y(p.hi)-ry)+'h6m-3 0V'+(y(p.lo)-ry)+'m-3 0h6"/><circle r="10" class="halo"/><g class="dot">'+shape+'</g><circle r="12" fill="transparent"/></g>';
+  };
+  function render(){
+    w=max(225,round(svg.getBoundingClientRect().width));
+    h=188;
+    if(pts && svg.getAttribute("viewBox")==='0 0 '+w+' '+h)return;
+    svg.setAttribute("viewBox",'0 0 '+w+' '+h);
+    const edge=39,top=28,bottom=h-48,end=w-22;
+    y=p=>bottom-(bottom-top)*p/100;
+    x=i=>scale(i,edge+14,end-2);
+    const txt=(x1,y1,s,a='middle',cls='')=>'<text x="'+x1+'" y="'+y1+'" text-anchor="'+a+'" class="'+cls+'">'+s+'</text>';
+    svg.innerHTML=txt(0,12,"Solved (%)","start","axis")+
+      [0,25,50,75,100].map(v=>'<line x1="'+edge+'" x2="'+(end+16)+'" y1="'+y(v)+'" y2="'+y(v)+'" class="gridline"/>'+txt(edge-9,y(v)+4,v,'end')).join('')+
+      '<path class="cursor" d="M0 '+(top-6)+'V'+bottom+'"/>'+
+      steps.map((d,i)=>txt(x(i),bottom+20,d,'middle','tick')).join('')+
+      txt((edge+end)/2,h-3,"Steps to the goal",'middle','axis')+
+      methods.map((s,m)=>'<path class="trace m'+m+'" d="'+steps.map((d,i)=>(i?'L':'M')+(x(i)+(m-1)*6)+' '+y(100*by(m,i).k/by(m,i).n)).join(' ')+'"/>').join('')+
+      points.map(p=>circle(p,steps.indexOf(p.d))).join('');
+    pts=svg.querySelectorAll('.pt');
+    paint();
+  }
+  function paint(){
+    const {m,i,locked}=state, p=by(m,i);
+    svg.querySelector('.cursor').setAttribute('transform','translate('+x(i)+' 0)');
+    svg.querySelectorAll('.tick').forEach((t,j)=>t.classList.toggle('active',i===j));
+    pts.forEach((el,j)=>{
+      const on=j===at(m,i);
+      el.classList.toggle('on',on);
+      el.classList.toggle('related',j%4===i);
+      el.setAttribute('tabindex',on?'0':'-1');
+      el.setAttribute('aria-pressed',String(locked && on));
+    });
+    legend.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(m===j)));
+    const head='<div class="readhead"><span>'+p.d+' steps</span><button class="pin" aria-label="'+(locked?'Unpin point':'Pin point')+'" aria-pressed="'+locked+'">'+(locked?'Unpin':'Pin')+'</button></div>';
+    const body='<div class="compare">'+methods.map((name,j)=>{
+        const a=by(j,i);
+        return '<div class="methodrow m'+j+(j===m?' selected':'')+'"><div>'+legendMark(j)+name+'<b>'+rate(a)+'</b></div><div class="track"><i style="width:'+rate(a)+'"></i></div><small>'+a.k+' / '+a.n+' · 95% CI '+interval(a)+'</small></div>';
+      }).join('')+'</div>';
+    const focus=detail.querySelector('.pin')===document.activeElement;
+    detail.innerHTML=head+body;
+    if(focus)detail.querySelector('.pin').focus({preventScroll:true});
+    detail.querySelector('.pin').onclick=()=>{state.locked=!state.locked;paint()};
+  }
+  function select(m,i,locked=state.locked,focus=false){
+    if(m!==state.m||i!==state.i||locked!==state.locked){
+      Object.assign(state,{m,i,locked});paint();
+    }
+    if(focus)pts[at(m,i)].focus({preventScroll:true});
+  }
+  function locate(e){
+    const rect=svg.getBoundingClientRect(),px=(e.clientX-rect.left)*w/rect.width,py=(e.clientY-rect.top)*h/rect.height;
+    const closest=(list,fn)=>list.reduce((a,b)=>fn(a)<=fn(b)?a:b);
+    const i=closest([0,1,2,3],j=>abs(px-x(j)));
+    const m=closest([0,1,2],j=>Math.hypot(px-(x(i)+(j-1)*6),py-y(100*by(j,i).k/by(j,i).n)));
+    return {m,i};
+  }
+  svg.addEventListener('pointermove',e=>{
+    if(state.locked || e.pointerType==='touch')return;
+    const {m,i}=locate(e);select(m,i);
+  });
+  svg.addEventListener('click',e=>{
+    const {m,i}=locate(e);
+    select(m,i,!(state.locked&&m===state.m&&i===state.i));
+  });
+  legend.onclick=e=>{const b=e.target.closest('button');if(b)select(Number(b.dataset.m),state.i,true)};
+  svg.onkeydown=e=>{
+    const {i,m}=state;
+    switch(e.key){
+      case 'ArrowRight': select(m,min(3,i+1),true,true); break;
+      case 'ArrowLeft': select(m,max(0,i-1),true,true); break;
+      case 'ArrowUp': select((m+2)%3,i,true,true);break;
+      case 'ArrowDown': select((m+1)%3,i,true,true);break;
+      case 'Escape': select(m,i,false,true);break;
+      case 'Enter': case ' ':select(m,i,!state.locked,true);break;
+      default:return;
+    } e.preventDefault();
+  };
+  render();
+  const observer=new ResizeObserver(render);observer.observe(svg.parentNode);
+  return ()=>observer.disconnect();
+}
+
+plot(document.getElementById("graph"),{m:2,i:2,locked:false});</script><a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
+<style>
+#site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
+#site-home:hover,#site-home:focus-visible{color:#1d1d1f}
+#site-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #site-home{background:#26282d;color:#9a9fa8}:root:not([data-theme="light"]) #site-home:hover{color:#e8e6e1}}
+:root[data-theme="dark"] #site-home{background:#26282d;color:#9a9fa8}
+:root[data-theme="dark"] #site-home:hover{color:#e8e6e1}
+/* Older kits place the theme button at the top and open its menu downward. */
+#kit-theme-control{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#kit-theme-options{top:auto;bottom:calc(100% + 6px)}
+/* Keep both corners clear of the glossary. On phones save the width for reading. */
+@media (min-width:641px),(orientation:landscape){
+  iframe.kit-overlay,.gloss-sheet .gloss{max-width:calc(100vw - 130px - 2 * env(safe-area-inset-left,0px))}
+}
+@media (max-width:640px) and (orientation:portrait){
+  iframe.kit-overlay,.gloss-sheet .gloss{
+    --edge:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+    max-height:calc(100vh - 130px - 2 * var(--edge));
+    max-height:calc(100dvh - 130px - 2 * var(--edge))
+  }
+}
+@media print{#site-home{display:none}}
+</style>
+</body></html>
