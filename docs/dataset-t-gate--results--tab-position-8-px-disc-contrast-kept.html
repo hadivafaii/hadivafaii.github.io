@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>T-Gate introduction · 8 px disc, contrast kept (%)</title>
-<meta name="description" content="Down / right · 0 · 1 · 2 · 3 · 4 · 5 · 6 · 7" data-kit-preview="">
+<meta name="description" content="Rows show the shift down in pixels and columns show the shift right. A dot marks a misplaced or misshapen disc." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="T-Gate introduction · 8 px disc, contrast kept (%)" data-kit-preview="">
-<meta property="og:description" content="Down / right · 0 · 1 · 2 · 3 · 4 · 5 · 6 · 7" data-kit-preview="">
+<meta property="og:description" content="Rows show the shift down in pixels and columns show the shift right. A dot marks a misplaced or misshapen disc." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/dataset-t-gate--results--tab-position-8-px-disc-contrast-kept.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/dataset-t-gate--results--tab-position-8-px-disc-contrast-kept.png" data-kit-preview="">
 <meta property="og:image:alt" content="T-Gate introduction · 8 px disc, contrast kept (%)" data-kit-preview="">
@@ -926,26 +926,58 @@ a.nextpage .nd{display:block;color:var(--muted)}
   .tg-legend>div{display:grid}
 }
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
 [data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+.lg.is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.legend i.sw.line-key{flex:none;width:20px;height:8px;border-radius:0;
+  background:radial-gradient(circle at center,var(--c) 3px,transparent 3.5px),
+             linear-gradient(var(--c),var(--c)) center / 100% 2px no-repeat}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci-label{font-size:10px;font-style:italic;opacity:.74;white-space:nowrap}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+@media(max-width:900px){.in-site .table-readout{top:calc(64px + env(safe-area-inset-top,0px))}}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{text-decoration:underline;text-underline-offset:2px}
 
-.result-line{justify-content:center}
-[data-compare] .current :is(.dot,.dot2,.hm,.bar1,.bar2){stroke:var(--fg);stroke-width:1.6}
-.tg-strip .current b,.tbl.probe .current{text-decoration:underline;text-underline-offset:2px}
+[data-compare] .current :is(.dot,.bar1,.bar2,.hm){stroke:var(--fg);stroke-width:1.6}
+[data-compare] .current .dot2{stroke-width:3}
+.result-swatch{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 18%,transparent)}
+.tg-strip .current{box-shadow:inset 0 0 0 2px var(--fg)}
+.tg-strip .current.edge b{outline:1px solid var(--fg);outline-offset:1px}
+[data-compare]:has(.tg-strip .current[data-series=miss]) .result-swatch{
+  background-image:repeating-linear-gradient(120deg,transparent 0 4px,color-mix(in srgb,var(--doc) 48%,var(--card)) 4px 5px)}
+.key.legend .lg{display:inline-flex;align-items:center}
+.key.paths i{height:2px;border-radius:0;width:20px}
+.key.histogram i{height:10px;width:14px;border-radius:2px}
+.key.lines i{width:20px;height:10px;border:0;border-radius:0;
+  background:radial-gradient(circle,var(--inside) 2.5px,var(--line) 3px 4px,transparent 4.5px),
+             linear-gradient(var(--stem),var(--stem)) center / 100% 2px no-repeat}
+.key.lines .k1{--line:var(--accent);--inside:var(--accent);--stem:var(--accent)}
+.key.lines .k2{--line:var(--muted);--inside:var(--card);--stem:var(--faint)}
+.path.current{opacity:1;stroke-width:4}
 .cue-bar.current{outline:2px solid var(--accent);outline-offset:2px}
 .cue-bar{position:relative}
 .cue-bar::after{content:"";position:absolute;inset:-6px 0}
@@ -961,7 +993,7 @@ a.nextpage .nd{display:block;color:var(--muted)}
 @container (max-width:430px){.svgbox .lengths .ax{font-size:14px}}
 @container (max-width:369px){.svgbox .lengths .ax{font-size:16.5px}}
 @container (max-width:313px){.svgbox .lengths .ax{font-size:18px}}
-/* Match baselines when only some panels in the row need the fallback line. */
+/* Align the plots when an interval wraps in one panel. */
 .runs > div{display:flex;flex-direction:column}
 .runs .svgbox{flex:1;display:grid;align-items:end}
 .runs .svgbox > [data-compare]{align-self:end}
@@ -1000,7 +1032,7 @@ try{
 <body><main class="excerpt">
 <div class="origin">T-Gate introduction · Table</div>
 <h1>8 px disc, contrast kept (%)</h1>
-<div class="tblwrap"><table class="tbl compact alignment" id="tab-position-8-px-disc-contrast-kept" aria-label="8 px disc, contrast kept (%)"><caption>8 px disc, contrast kept (%)</caption><thead><tr><th scope="col">Down / right</th><th class="num" scope="col">0</th><th class="num" scope="col">1</th><th class="num" scope="col">2</th><th class="num" scope="col">3</th><th class="num" scope="col">4</th><th class="num" scope="col">5</th><th class="num" scope="col">6</th><th class="num" scope="col">7</th></tr></thead><tbody><tr><th scope="row"><span class="row-label">0</span></th><td class="num">100.0</td><td class="num">94.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">86.5 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">63.2</td><td class="num">55.0</td><td class="num">16.9</td><td class="num">86.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">94.8 <span aria-label="misplaced or misshapen disc" role="img">●</span></td></tr><tr><th scope="row"><span class="row-label">1</span></th><td class="num">94.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">90.8 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">71.9 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">18.7</td><td class="num">28.6</td><td class="num">19.9</td><td class="num">83.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">91.0 <span aria-label="misplaced or misshapen disc" role="img">●</span></td></tr><tr><th scope="row"><span class="row-label">2</span></th><td class="num">85.8 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">82.1 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">4.8</td><td class="num">10.8</td><td class="num">8.4</td><td class="num">8.3</td><td class="num">50.7</td><td class="num">83.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td></tr><tr><th scope="row"><span class="row-label">3</span></th><td class="num">40.8</td><td class="num">11.7</td><td class="num">4.8</td><td class="num">9.0</td><td class="num">11.7</td><td class="num">5.6</td><td class="num">9.2</td><td class="num">26.4</td></tr><tr><th scope="row"><span class="row-label">4</span></th><td class="num">25.0</td><td class="num">17.5</td><td class="num">12.7</td><td class="num">19.0</td><td class="num">20.3</td><td class="num">15.6</td><td class="num">21.0</td><td class="num">19.1</td></tr><tr><th scope="row"><span class="row-label">5</span></th><td class="num">12.3</td><td class="num">7.1</td><td class="num">8.3</td><td class="num">11.9</td><td class="num">11.6</td><td class="num">12.1</td><td class="num">15.6</td><td class="num">13.5</td></tr><tr><th scope="row"><span class="row-label">6</span></th><td class="num">4.8</td><td class="num">34.4</td><td class="num">10.8</td><td class="num">5.9</td><td class="num">4.3</td><td class="num">6.4</td><td class="num">6.4</td><td class="num">9.6</td></tr><tr><th scope="row"><span class="row-label">7</span></th><td class="num">94.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">91.0 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">83.9 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">30.8</td><td class="num">7.3</td><td class="num">5.1</td><td class="num">7.8</td><td class="num">71.8</td></tr></tbody></table></div>
+<div class="tblwrap"><table class="tbl compact alignment" id="tab-position-8-px-disc-contrast-kept" data-outline-description="Rows show the shift down in pixels and columns show the shift right. A dot marks a misplaced or misshapen disc." aria-label="8 px disc, contrast kept (%)"><caption>8 px disc, contrast kept (%)</caption><thead><tr><th scope="col">Down / right</th><th class="num" scope="col">0</th><th class="num" scope="col">1</th><th class="num" scope="col">2</th><th class="num" scope="col">3</th><th class="num" scope="col">4</th><th class="num" scope="col">5</th><th class="num" scope="col">6</th><th class="num" scope="col">7</th></tr></thead><tbody><tr><th scope="row"><span class="row-label">0</span></th><td class="num">100.0</td><td class="num">94.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">86.5 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">63.2</td><td class="num">55.0</td><td class="num">16.9</td><td class="num">86.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">94.8 <span aria-label="misplaced or misshapen disc" role="img">●</span></td></tr><tr><th scope="row"><span class="row-label">1</span></th><td class="num">94.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">90.8 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">71.9 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">18.7</td><td class="num">28.6</td><td class="num">19.9</td><td class="num">83.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">91.0 <span aria-label="misplaced or misshapen disc" role="img">●</span></td></tr><tr><th scope="row"><span class="row-label">2</span></th><td class="num">85.8 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">82.1 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">4.8</td><td class="num">10.8</td><td class="num">8.4</td><td class="num">8.3</td><td class="num">50.7</td><td class="num">83.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td></tr><tr><th scope="row"><span class="row-label">3</span></th><td class="num">40.8</td><td class="num">11.7</td><td class="num">4.8</td><td class="num">9.0</td><td class="num">11.7</td><td class="num">5.6</td><td class="num">9.2</td><td class="num">26.4</td></tr><tr><th scope="row"><span class="row-label">4</span></th><td class="num">25.0</td><td class="num">17.5</td><td class="num">12.7</td><td class="num">19.0</td><td class="num">20.3</td><td class="num">15.6</td><td class="num">21.0</td><td class="num">19.1</td></tr><tr><th scope="row"><span class="row-label">5</span></th><td class="num">12.3</td><td class="num">7.1</td><td class="num">8.3</td><td class="num">11.9</td><td class="num">11.6</td><td class="num">12.1</td><td class="num">15.6</td><td class="num">13.5</td></tr><tr><th scope="row"><span class="row-label">6</span></th><td class="num">4.8</td><td class="num">34.4</td><td class="num">10.8</td><td class="num">5.9</td><td class="num">4.3</td><td class="num">6.4</td><td class="num">6.4</td><td class="num">9.6</td></tr><tr><th scope="row"><span class="row-label">7</span></th><td class="num">94.7 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">91.0 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">83.9 <span aria-label="misplaced or misshapen disc" role="img">●</span></td><td class="num">30.8</td><td class="num">7.3</td><td class="num">5.1</td><td class="num">7.8</td><td class="num">71.8</td></tr></tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/dataset-t-gate.html#results/tab-position-8-px-disc-contrast-kept" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>
 

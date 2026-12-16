@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Sunday research meeting, Nov 29, 2026 · From images to actions</title>
-<meta name="description" content="The two planners in green run separate CEM searches. Each method executes 25 actions (blue) before replanning. Select a box for details or a chapter number to jump to the discussion." data-kit-preview="">
+<title>Sunday research meeting, Nov 29, 2026 · How four methods choose the next 25 actions</title>
+<meta name="description" content="Compare how LeWM, a diffusion world model, a video planner and Diffusion Policy choose the next 25 actions." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Sunday research meeting, Nov 29, 2026 · From images to actions" data-kit-preview="">
-<meta property="og:description" content="The two planners in green run separate CEM searches. Each method executes 25 actions (blue) before replanning. Select a box for details or a chapter number to jump to the discussion." data-kit-preview="">
+<meta property="og:title" content="Sunday research meeting, Nov 29, 2026 · How four methods choose the next 25 actions" data-kit-preview="">
+<meta property="og:description" content="Compare how LeWM, a diffusion world model, a video planner and Diffusion Policy choose the next 25 actions." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas--action-map.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas--action-map.png" data-kit-preview="">
-<meta property="og:image:alt" content="Sunday research meeting, Nov 29, 2026 · From images to actions" data-kit-preview="">
+<meta property="og:image:alt" content="Sunday research meeting, Nov 29, 2026 · How four methods choose the next 25 actions" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style id="page-css">
 :root{
@@ -791,6 +791,65 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+</style><style data-outline-style="" id="meeting-layout">
+#page-root .meta, #page-root .todo-head, #page-root .au {color:var(--muted)}
+:is(#page-root,.excerpt) .ga-card {text-decoration:none}
+:is(#page-root,.excerpt) .ga-f {text-wrap:pretty}
+:is(#page-root,.excerpt) .ga-k, #page-root p {text-wrap:pretty}
+:is(#page-root,.excerpt) .paper.voice h4 {font-weight:650}
+#page-root .todo-box:disabled {pointer-events:none}
+#page-root .todo-row.done .todo-text {color:var(--muted)}
+#page-root .todo-ref, #page-root .todo-row.done .todo-who {color:var(--muted)}
+@media (prefers-reduced-motion:reduce) {html:has(#meeting-layout) {scroll-behavior:auto}}
+:is(#page-root,.excerpt) .ga-card:hover .ga-h {color:var(--accent)}
+:is(#page-root,.excerpt) .ga-k b {font-weight:600}
+:is(#page-root,.excerpt) .ga-h, #page-root h1, #page-root h2 {text-wrap:balance}
+:is(#page-root,.excerpt) .tbl .lab {font:600 14px/1.45 var(--font-ui)}
+:is(#page-root,.excerpt) .tbl .lab small, :is(#page-root,.excerpt) .tbl .au {display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+:is(#page-root,.excerpt) .tbl.idx .lab {width:12em}
+:is(#page-root,.excerpt) .scores td {white-space:nowrap;font-variant-numeric:tabular-nums}
+:is(#page-root,.excerpt) .scores .lab {width:30%}
+#page-root .todo:not(:has(.todo-new)) + .todo-hint .local-help {display:none}
+#page-root .todo:has(.todo-new) + .todo-hint .host-help {display:none}
+#page-root .todo-box:disabled::before, #page-root .todo-box:disabled::after {opacity:0}
+#page-root .done .todo-box:disabled::before, #page-root .done .todo-box:disabled::after {opacity:1}
+@media(max-width:700px){
+  :is(#page-root,.excerpt) .tbl.stack, :is(#page-root,.excerpt) .tbl.stack caption, :is(#page-root,.excerpt) .tbl.stack tbody {display:block}
+  :is(#page-root,.excerpt) .tbl.stack th.lab {display:block;width:auto;border:0;padding:0 0 4px}
+  :is(#page-root,.excerpt) .tbl.stack th.lab small {display:inline;margin-left:.5em}
+  :is(#page-root,.excerpt) .tbl.idx .lab a {font-size:1em}
+  :is(#page-root,.excerpt) .scores tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px}
+  :is(#page-root,.excerpt) .scores th.lab {grid-column:1/-1}
+  :is(#page-root,.excerpt) .scores td[data-h]::before {content:attr(data-h);display:block}
+}
+#action-map .fn {font-size:clamp(14px,calc(var(--k) * 16.5px),19px)}
+#action-map {container-type:inline-size;scroll-margin-top:12px}
+#action-map .fn-b {text-wrap:balance;scroll-margin-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#action-map [data-id="dp"] .fn-b {padding-top:.78em}
+#action-map .fn-b:hover {border-width:1.5px;box-shadow:inset 0 0 0 1px var(--muted)}
+#action-map .fn-b .ns {font-size:max(12px,.82em)}
+#action-map .fn-b.active {box-shadow:inset 0 0 0 2px var(--accent);border-color:var(--accent)}
+#action-map .fn.fwd .fn-b.active {box-shadow:inset 0 0 0 2px var(--fwd);border-color:var(--fwd)}
+#action-map .fn:not(.hl) .fn-b.active {background:var(--card)}
+#action-map .fn-b.active:focus-visible {outline-width:3px}
+:is(#action-map,.excerpt) .fails {display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+#action-map .pcard {scroll-margin-block:12px calc(76px + env(safe-area-inset-bottom,0px))}
+#action-map .pc-close {min-height:32px}
+#action-map .badge {font-size:max(13px,.78em)}
+#action-map .badge::before {content:"";position:absolute;inset:-6px;border-radius:50%}
+#action-map .badge:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@container (width < 570px){
+  #action-map .flow {max-width:405px;margin-inline:auto}
+}
+@media (scripting:none){
+  #action-map .flow, #action-map figcaption, #action-map .pc-close {display:none}
+  #action-map .pcard[hidden] {display:block!important}
+}
+@media print {
+  #action-map .flow {break-inside:avoid}
+  #action-map .pcard {display:block!important;break-inside:avoid}
+  #action-map .pc-close {display:none}
+}
 </style>
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -824,8 +883,8 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Sunday research meeting, Nov 29, 2026 · Figure</div>
-<h1>From images to actions</h1>
-<figure class="map" id="action-map">
+<h1>How four methods choose the next 25 actions</h1>
+<figure class="map" id="action-map" data-outline-title="How four methods choose the next 25 actions" data-outline-description="Compare how LeWM, a diffusion world model, a video planner and Diffusion Policy choose the next 25 actions.">
 <div class="flow" role="group" aria-label="LeWM and the diffusion world model each use CEM to search over actions. The video planner infers actions from generated frames. Diffusion Policy generates actions directly. All four execute 25 actions before replanning.">
   <script type="application/json" class="flow-spec">{"id":"actions","layouts":[{"min":570,"w":752,"h":308,"nodes":{"lewm":[5,15,151,92],"dwm":[172,15,199,92],"vp":[387,15,164,92],"dp":[567,15,180,92],"cem":[63,142,237,67],"idm":[366,142,206,67],"act":[230,241,246,62]},"labels":{},"edges":[["M100,107 V140","line"],["M264,107 V140","line"],["M469,107 V140","line"],["M270,209 V239","line"],["M436,209 V239","line"],["M657,107 V272 H478","line"]]},{"min":0,"w":346,"h":475,"nodes":{"lewm":[4,5,151,78],"dwm":[167,5,175,78],"vp":[4,380,164,90],"dp":[180,380,162,90],"cem":[68,110,210,61],"idm":[4,281,199,76],"act":[62,195,222,61]},"labels":{},"edges":[["M93,83 V108","line"],["M241,83 V108","line"],["M103,380 V359","line"],["M173,171 V193","line"],["M103,281 V258","line"],["M261,380 V258","line"]]}]}</script>
   <svg class="wires" aria-hidden="true"></svg>
@@ -839,37 +898,37 @@ try{
 </div>
 <figcaption>From images to actions. The two planners in green run separate CEM searches. Each method executes 25 actions (blue) before replanning. Select a box for details or a chapter number to jump to the discussion.</figcaption>
 <div class="map-cards">
-<section class="pcard fwd" id="pc-lewm" role="region" aria-label="LeWM" tabindex="-1" hidden="">
+<section class="pcard fwd" id="pc-lewm" role="region" aria-label="LeWM" tabindex="-1" hidden="" data-outline-title="How LeWM scores an action sequence" data-outline-description="LeWM compares predicted features of the final frame with features of the goal image.">
 <header><h4>LeWM</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>LeWM uses a <a class="gl" href="https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html#g-jepa" data-gloss-auto="" data-repeat="" target="_blank" rel="noopener">JEPA</a> to predict the features of the final frame for each candidate action sequence. It scores the sequence by the squared distance between the predicted features and those of the goal image.</p>
 <p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/lewm" target="_blank" rel="noopener">How LeWM predicts features</a><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM paper</a></p>
 </section>
-<section class="pcard fwd" id="pc-dwm" role="region" aria-label="Diffusion world model" tabindex="-1" hidden="">
+<section class="pcard fwd" id="pc-dwm" role="region" aria-label="Diffusion world model" tabindex="-1" hidden="" data-outline-title="How the diffusion world model scores a plan" data-outline-description="The model predicts the scene five steps at a time and compares the final image with the goal.">
 <header><h4>Diffusion world model</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The model predicts how each candidate sequence changes the scene, five steps at a time. It decodes the final prediction and measures the mean squared difference between that image and the goal, pixel by pixel.</p>
 <p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/dwm" target="_blank" rel="noopener">How the model scores a plan</a></p>
 </section>
-<section class="pcard" id="pc-vp" role="region" aria-label="Video planner" tabindex="-1" hidden="">
+<section class="pcard" id="pc-vp" role="region" aria-label="Video planner" tabindex="-1" hidden="" data-outline-title="What the video planner predicts" data-outline-description="Five frames spaced five steps apart cover the next 25 steps, even when the goal is 100 steps away.">
 <header><h4>Video planner</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>Given recent frames and the goal image, the planner generates five frames spaced five steps apart. Even with a goal 100 steps away, the video covers only the next 25 steps. The planner skips the search over actions.</p>
 <p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/vp" target="_blank" rel="noopener">How the planner learns from video</a></p>
 </section>
-<section class="pcard" id="pc-dp" role="region" aria-label="Diffusion Policy" tabindex="-1" hidden="">
+<section class="pcard" id="pc-dp" role="region" aria-label="Diffusion Policy" tabindex="-1" hidden="" data-outline-title="How Diffusion Policy chooses actions" data-outline-description="Given recent frames and the goal image, the policy generates 28 actions and the agent executes the first 25.">
 <header><h4>Diffusion Policy</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The policy learns to imitate the recorded actions. Given recent frames and the goal image, it turns noise into a sequence of 28 actions. The agent executes the first 25.</p>
 <p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/dp" target="_blank" rel="noopener">How the policy uses the goal image</a><a class="pl" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy paper</a></p>
 </section>
-<section class="pcard" id="pc-cem" role="region" aria-label="CEM search" tabindex="-1" hidden="">
+<section class="pcard" id="pc-cem" role="region" aria-label="CEM search" tabindex="-1" hidden="" data-outline-title="How CEM searches for an action sequence" data-outline-description="In each round, the planner scores 300 sequences and uses the best 30 to sample the next set.">
 <header><h4>CEM search</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>LeWM and the diffusion world model use the same search algorithm. In each round, CEM scores 300 action sequences and fits a new distribution to the 30 with the lowest cost. The mean of the final distribution gives the plan.</p>
 <p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/lewm" target="_blank" rel="noopener">How CEM updates the plan</a></p>
 </section>
-<section class="pcard" id="pc-idm" role="region" aria-label="Inverse dynamics" tabindex="-1" hidden="">
+<section class="pcard" id="pc-idm" role="region" aria-label="Inverse dynamics" tabindex="-1" hidden="" data-outline-title="How inverse dynamics turns video into actions" data-outline-description="A second network estimates which actions move the agent between successive frames.">
 <header><h4>Inverse dynamics</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>A second network estimates which five actions would take the agent from the current frame to the first generated frame. It repeats this for each successive pair of frames in the video.</p>
 <p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/idm" target="_blank" rel="noopener">How the network learns to infer actions</a></p>
 </section>
-<section class="pcard" id="pc-act" role="region" aria-label="Next 25 actions" tabindex="-1" hidden="">
+<section class="pcard" id="pc-act" role="region" aria-label="Next 25 actions" tabindex="-1" hidden="" data-outline-title="When the agent can change course" data-outline-description="The simulator runs 25 actions before the agent can use a new observation to revise the plan.">
 <header><h4>Next 25 actions</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The simulator applies one action per step. The agent follows the plan for 25 steps before it can use a new observation to change course. That interval stays the same even when the goal is 100 steps away.</p>
 <p class="fails"><a class="pub" style="--pub-light:#5f6670;--pub-dark:#b4bac2" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/planners" target="_blank" rel="noopener">When the four methods replan</a></p>

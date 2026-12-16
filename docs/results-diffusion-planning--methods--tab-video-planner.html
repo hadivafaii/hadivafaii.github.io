@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Diffusion · Methods · Training and sampling settings for the video planner</title>
-<meta name="description" content="Table from Diffusion against JEPA. Open the table to see the details in context." data-kit-preview="">
+<meta name="description" content="These settings describe how the Push-T video planner learns from recorded frames and generates future ones." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="Diffusion · Methods · Training and sampling settings for the video planner" data-kit-preview="">
-<meta property="og:description" content="Table from Diffusion against JEPA. Open the table to see the details in context." data-kit-preview="">
+<meta property="og:description" content="These settings describe how the Push-T video planner learns from recorded frames and generates future ones." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-diffusion-planning--methods--tab-video-planner.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-diffusion-planning--methods--tab-video-planner.png" data-kit-preview="">
 <meta property="og:image:alt" content="Diffusion · Methods · Training and sampling settings for the video planner" data-kit-preview="">
@@ -473,7 +473,6 @@ svg.chart .dotk{fill:var(--bg);stroke:var(--fg);stroke-width:1}
 svg.chart .pend{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:2 2}
 svg.chart .diag{stroke:var(--faint);stroke-width:1.4;stroke-dasharray:5 4}
 svg.chart .ref{stroke:var(--c);stroke-width:1.6;stroke-dasharray:6 4}
-svg.chart rect.bar:hover,svg.chart .dot:hover{opacity:.75}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 18px;align-items:start}
 /* panel grids: lay out by count so no row is left with one panel (4 -> 2x2, 3 -> one row) */
 .panels:has(> :nth-child(4):last-child),.clip2:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -587,7 +586,7 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -595,16 +594,51 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 [data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
-[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.lg.is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.legend i.sw.line-key{flex:none;width:20px;height:8px;border-radius:0;
+  background:radial-gradient(circle at center,var(--c) 3px,transparent 3.5px),
+             linear-gradient(var(--c),var(--c)) center / 100% 2px no-repeat}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci-label{font-size:10px;font-style:italic;opacity:.74;white-space:nowrap}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+@media(max-width:900px){.in-site .table-readout{top:calc(64px + env(safe-area-inset-top,0px))}}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current.cost-dot{outline-offset:3px}
+.finding-chart .success-mark{font-variant-numeric:tabular-nums}
+.finding-chart .lg.is-pinned,.chart .rowl.is-pinned{text-decoration:underline}
+[data-compare] .probe-mark.current > *{stroke:var(--fg);stroke-width:2.5}
+[data-compare] .probe-range.current,[data-compare] :is(.ref,.chance).current{stroke-width:3}
+[data-compare] .heat.current{stroke:var(--fg);stroke-width:2}
+.legend .lg{min-width:0;overflow-wrap:anywhere}
+.legend i.sq-key,.legend i.diamond-key{display:inline-block;width:9px;height:9px;background:var(--c)}
+.legend i.diamond-key{transform:rotate(45deg)}
+.legend i.empty-key{background:none;border:1.5px solid var(--c)}
+.legend i.ln-sw.point-key{position:relative}
+.legend i.ln-sw.point-key::after{content:"";position:absolute;top:-5px;left:7px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.legend i.ln-sw.point-key.dash::after{background:var(--bg);border:1.5px solid var(--c)}
+.legend i.gradient-key{width:36px;height:10px;background:linear-gradient(to right,var(--heat0),var(--heat1));border:1px solid var(--border)}
+.legend i.dashed-key{border-top-style:dashed}
+.sweep-item .legend{justify-content:center;gap:5px 12px}
+.sweep-item .legend .lg{gap:4px}
+@media print{.table-readout,[data-compare] .result-tip{display:none}}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -612,7 +646,8 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 .result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
 @media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
 
-[data-compare] svg.chart :is(.dot,.hollow,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
+[data-compare] svg.chart .hollow.current{stroke-width:3}
+[data-compare] svg.chart :is(.dot,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
 svg.chart :is(.wh,.wh2,.hl,.ln:not([data-detail])){pointer-events:none}
 svg.chart .bar.current{opacity:.75}
 svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke}
@@ -621,10 +656,6 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
 [data-compare] g[data-condition]:focus-visible>.bar{stroke:var(--fg);stroke-width:1.5}
 [data-compare] svg.chart .ln[data-detail].current{stroke-width:3}
 
-[data-fact]{cursor:pointer}
-[data-fact]:focus-visible,[data-fact].mark-current{outline:2px solid var(--fg);outline-offset:1px}
-.mark-detail{position:fixed;z-index:2147483600;max-width:calc(100vw - 16px)}
-@media print{.mark-detail{display:none}[data-fact].mark-current{outline:none}}
 /* A soft edge cues sideways scrolling only where a plot or table continues. */
 .tblwrap.more-right{mask-image:linear-gradient(to left,transparent,#000 20px)}
 .tblwrap.more-left{mask-image:linear-gradient(to right,transparent,#000 20px)}
@@ -1013,7 +1044,7 @@ try{
 <body><main class="excerpt">
 <div class="origin">Diffusion · Methods · Table 8</div>
 <h1>Training and sampling settings for the video planner</h1>
-<div class="tblwrap"><table class="tbl spec" id="tab-video-planner">
+<div class="tblwrap"><table class="tbl spec" id="tab-video-planner" data-outline-description="These settings describe how the Push-T video planner learns from recorded frames and generates future ones.">
 <caption></caption>
 
 <tbody>

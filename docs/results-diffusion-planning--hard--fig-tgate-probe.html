@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Diffusion · Hard tests · Accuracy and number of correct predictions out of 1,600 held-out images</title>
-<meta name="description" content="The last two rows summarize the three LeWM training seeds." data-kit-preview="">
+<title>Diffusion · Hard tests · How well a linear readout finds the blocked gate</title>
+<meta name="description" content="A probe predicts the blocked gate from a single frame. The test compares raw pixels and features from the planners." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Diffusion · Hard tests · Accuracy and number of correct predictions out of 1,600 held-out images" data-kit-preview="">
-<meta property="og:description" content="The last two rows summarize the three LeWM training seeds." data-kit-preview="">
+<meta property="og:title" content="Diffusion · Hard tests · How well a linear readout finds the blocked gate" data-kit-preview="">
+<meta property="og:description" content="A probe predicts the blocked gate from a single frame. The test compares raw pixels and features from the planners." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-diffusion-planning--hard--fig-tgate-probe.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-diffusion-planning--hard--fig-tgate-probe.png" data-kit-preview="">
-<meta property="og:image:alt" content="Diffusion · Hard tests · Accuracy and number of correct predictions out of 1,600 held-out images" data-kit-preview="">
+<meta property="og:image:alt" content="Diffusion · Hard tests · How well a linear readout finds the blocked gate" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -473,7 +473,6 @@ svg.chart .dotk{fill:var(--bg);stroke:var(--fg);stroke-width:1}
 svg.chart .pend{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:2 2}
 svg.chart .diag{stroke:var(--faint);stroke-width:1.4;stroke-dasharray:5 4}
 svg.chart .ref{stroke:var(--c);stroke-width:1.6;stroke-dasharray:6 4}
-svg.chart rect.bar:hover,svg.chart .dot:hover{opacity:.75}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 18px;align-items:start}
 /* panel grids: lay out by count so no row is left with one panel (4 -> 2x2, 3 -> one row) */
 .panels:has(> :nth-child(4):last-child),.clip2:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -587,7 +586,7 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -595,16 +594,51 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 [data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
-[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.lg.is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.legend i.sw.line-key{flex:none;width:20px;height:8px;border-radius:0;
+  background:radial-gradient(circle at center,var(--c) 3px,transparent 3.5px),
+             linear-gradient(var(--c),var(--c)) center / 100% 2px no-repeat}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci-label{font-size:10px;font-style:italic;opacity:.74;white-space:nowrap}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+@media(max-width:900px){.in-site .table-readout{top:calc(64px + env(safe-area-inset-top,0px))}}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current.cost-dot{outline-offset:3px}
+.finding-chart .success-mark{font-variant-numeric:tabular-nums}
+.finding-chart .lg.is-pinned,.chart .rowl.is-pinned{text-decoration:underline}
+[data-compare] .probe-mark.current > *{stroke:var(--fg);stroke-width:2.5}
+[data-compare] .probe-range.current,[data-compare] :is(.ref,.chance).current{stroke-width:3}
+[data-compare] .heat.current{stroke:var(--fg);stroke-width:2}
+.legend .lg{min-width:0;overflow-wrap:anywhere}
+.legend i.sq-key,.legend i.diamond-key{display:inline-block;width:9px;height:9px;background:var(--c)}
+.legend i.diamond-key{transform:rotate(45deg)}
+.legend i.empty-key{background:none;border:1.5px solid var(--c)}
+.legend i.ln-sw.point-key{position:relative}
+.legend i.ln-sw.point-key::after{content:"";position:absolute;top:-5px;left:7px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.legend i.ln-sw.point-key.dash::after{background:var(--bg);border:1.5px solid var(--c)}
+.legend i.gradient-key{width:36px;height:10px;background:linear-gradient(to right,var(--heat0),var(--heat1));border:1px solid var(--border)}
+.legend i.dashed-key{border-top-style:dashed}
+.sweep-item .legend{justify-content:center;gap:5px 12px}
+.sweep-item .legend .lg{gap:4px}
+@media print{.table-readout,[data-compare] .result-tip{display:none}}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -612,7 +646,8 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 .result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
 @media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
 
-[data-compare] svg.chart :is(.dot,.hollow,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
+[data-compare] svg.chart .hollow.current{stroke-width:3}
+[data-compare] svg.chart :is(.dot,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
 svg.chart :is(.wh,.wh2,.hl,.ln:not([data-detail])){pointer-events:none}
 svg.chart .bar.current{opacity:.75}
 svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke}
@@ -644,10 +679,6 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
   .box.interim .ic-fig>.kit-copy-link{left:32px!important}
 }
 
-[data-fact]{cursor:pointer}
-[data-fact]:focus-visible,[data-fact].mark-current{outline:2px solid var(--fg);outline-offset:1px}
-.mark-detail{position:fixed;z-index:2147483600;max-width:calc(100vw - 16px)}
-@media print{.mark-detail{display:none}[data-fact].mark-current{outline:none}}
 /* A soft edge cues sideways scrolling only where a plot or table continues. */
 .tblwrap.more-right{mask-image:linear-gradient(to left,transparent,#000 20px)}
 .tblwrap.more-left{mask-image:linear-gradient(to right,transparent,#000 20px)}
@@ -986,83 +1017,247 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">Diffusion · Hard tests · Figure</div>
-<h1>Accuracy and number of correct predictions out of 1,600 held-out images</h1>
-<figure id="fig-tgate-probe">
-<div class="probe-plots panels"><div data-compare data-gloss-ignore data-dense><div class="result-plot"><section class="probe-panel"><h4>LeWM training seeds</h4><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 314 292" role="group" aria-label="LeWM training seeds. Linear probe accuracy by blocker size. Exact values follow in a table."><line class="chance" x1="112.0" x2="112.0" y1="17" y2="248"/><text class="tick" x="112.0" y="266" text-anchor="middle">50%</text><line class="grid" x1="148.0" x2="148.0" y1="17" y2="248"/><text class="tick" x="148.0" y="266" text-anchor="middle">60%</text><line class="grid" x1="184.0" x2="184.0" y1="17" y2="248"/><text class="tick" x="184.0" y="266" text-anchor="middle">70%</text><line class="grid" x1="220.0" x2="220.0" y1="17" y2="248"/><text class="tick" x="220.0" y="266" text-anchor="middle">80%</text><line class="grid" x1="256.0" x2="256.0" y1="17" y2="248"/><text class="tick" x="256.0" y="266" text-anchor="middle">90%</text><line class="grid" x1="292.0" x2="292.0" y1="17" y2="248"/><text class="tick" x="292.0" y="266" text-anchor="middle">100%</text><text class="probe-label" x="2" y="15">Blocker</text><text class="probe-axis" x="112" y="15" text-anchor="middle">chance</text><text class="probe-axis" x="202.0" y="286" text-anchor="middle">Correctly classified frames</text><text class="probe-label" x="100" y="33" text-anchor="end">1 px</text><text class="probe-axis" x="100" y="53" text-anchor="end">4 changed</text><path data-condition="r1" data-method="range" data-detail="Range 57.3–100.0%" role="button" tabindex="-1" aria-label="1 px. Range 57.3–100.0%" class="probe-range" d="M138.32 37H292.00 M138.32 33v8 M292.00 33v8"/><g data-condition="r1" data-method="mean" data-detail="Mean 81.6%" role="button" tabindex="-1" aria-label="1 px. Mean 81.6%" class="probe-mark m-lewm filled" transform="translate(225.62,37.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="r1" data-method="0" data-rate="87.38" data-detail="1,398 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3072, 1 px, 87.4%. 1,398 of 1,600 correct" class="probe-mark m-lewm" transform="translate(246.55,28.00)"><circle r="4"/></g><g data-condition="r1" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3073, 1 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-lewm" transform="translate(292.00,37.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r1" data-method="2" data-rate="57.31" data-detail="917 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3074, 1 px, 57.3%. 917 of 1,600 correct" class="probe-mark m-lewm" transform="translate(138.32,46.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><text class="probe-label" x="100" y="81" text-anchor="end">2 px</text><text class="probe-axis" x="100" y="101" text-anchor="end">16 changed</text><path data-condition="r2" data-method="range" data-detail="Range 66.1–100.0%" role="button" tabindex="-1" aria-label="2 px. Range 66.1–100.0%" class="probe-range" d="M170.05 85H292.00 M170.05 81v8 M292.00 81v8"/><g data-condition="r2" data-method="mean" data-detail="Mean 87.4%" role="button" tabindex="-1" aria-label="2 px. Mean 87.4%" class="probe-mark m-lewm filled" transform="translate(246.62,85.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="r2" data-method="0" data-rate="96.06" data-detail="1,537 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3072, 2 px, 96.1%. 1,537 of 1,600 correct" class="probe-mark m-lewm" transform="translate(277.82,76.00)"><circle r="4"/></g><g data-condition="r2" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3073, 2 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-lewm" transform="translate(292.00,85.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r2" data-method="2" data-rate="66.12" data-detail="1,058 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3074, 2 px, 66.1%. 1,058 of 1,600 correct" class="probe-mark m-lewm" transform="translate(170.05,94.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><text class="probe-label" x="100" y="129" text-anchor="end">4 px</text><text class="probe-axis" x="100" y="149" text-anchor="end">52 changed</text><path data-condition="r4" data-method="range" data-detail="Range 62.9–99.9%" role="button" tabindex="-1" aria-label="4 px. Range 62.9–99.9%" class="probe-range" d="M158.35 133H291.55 M158.35 129v8 M291.55 129v8"/><g data-condition="r4" data-method="mean" data-detail="Mean 75.8%" role="button" tabindex="-1" aria-label="4 px. Mean 75.8%" class="probe-mark m-lewm filled" transform="translate(204.93,133.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="r4" data-method="0" data-rate="62.88" data-detail="1,006 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3072, 4 px, 62.9%. 1,006 of 1,600 correct" class="probe-mark m-lewm" transform="translate(158.35,124.00)"><circle r="4"/></g><g data-condition="r4" data-method="1" data-rate="99.88" data-detail="1,598 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3073, 4 px, 99.9%. 1,598 of 1,600 correct" class="probe-mark m-lewm" transform="translate(291.55,133.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r4" data-method="2" data-rate="64.69" data-detail="1,035 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3074, 4 px, 64.7%. 1,035 of 1,600 correct" class="probe-mark m-lewm" transform="translate(164.88,142.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><text class="probe-label" x="100" y="177" text-anchor="end">8 px</text><text class="probe-axis" x="100" y="197" text-anchor="end">204 changed</text><path data-condition="r8" data-method="range" data-detail="Range 68.6–99.9%" role="button" tabindex="-1" aria-label="8 px. Range 68.6–99.9%" class="probe-range" d="M179.05 181H291.77 M179.05 177v8 M291.77 177v8"/><g data-condition="r8" data-method="mean" data-detail="Mean 79.9%" role="button" tabindex="-1" aria-label="8 px. Mean 79.9%" class="probe-mark m-lewm filled" transform="translate(219.62,181.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="r8" data-method="0" data-rate="68.62" data-detail="1,098 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3072, 8 px, 68.6%. 1,098 of 1,600 correct" class="probe-mark m-lewm" transform="translate(179.05,172.00)"><circle r="4"/></g><g data-condition="r8" data-method="1" data-rate="99.94" data-detail="1,599 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3073, 8 px, 99.9%. 1,599 of 1,600 correct" class="probe-mark m-lewm" transform="translate(291.77,181.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r8" data-method="2" data-rate="71.12" data-detail="1,138 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3074, 8 px, 71.1%. 1,138 of 1,600 correct" class="probe-mark m-lewm" transform="translate(188.05,190.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><text class="probe-label" x="100" y="225" text-anchor="end">wall</text><text class="probe-axis" x="100" y="245" text-anchor="end">882 changed</text><path data-condition="wall" data-method="range" data-detail="Range 57.1–99.6%" role="button" tabindex="-1" aria-label="wall. Range 57.1–99.6%" class="probe-range" d="M137.43 229H290.65 M137.43 225v8 M290.65 225v8"/><g data-condition="wall" data-method="mean" data-detail="Mean 73.4%" role="button" tabindex="-1" aria-label="wall. Mean 73.4%" class="probe-mark m-lewm filled" transform="translate(196.15,229.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="wall" data-method="0" data-rate="63.44" data-detail="1,015 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3072, wall, 63.4%. 1,015 of 1,600 correct" class="probe-mark m-lewm" transform="translate(160.38,220.00)"><circle r="4"/></g><g data-condition="wall" data-method="1" data-rate="99.62" data-detail="1,594 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3073, wall, 99.6%. 1,594 of 1,600 correct" class="probe-mark m-lewm" transform="translate(290.65,229.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="wall" data-method="2" data-rate="57.06" data-detail="913 of 1,600 correct" role="button" tabindex="-1" aria-label="LeWM seed 3074, wall, 57.1%. 913 of 1,600 correct" class="probe-mark m-lewm" transform="translate(137.43,238.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="probe-keys"><span><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-lewm" transform="translate(7.00,7.00)"><circle r="4"/></g></svg>Seed 3072</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-lewm" transform="translate(7.00,7.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g></svg>Seed 3073</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-lewm" transform="translate(7.00,7.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g></svg>Seed 3074</span><span><svg class="probe-range-key" viewBox="0 0 26 14" aria-hidden="true"><path class="probe-range" d="M2 7h22 M2 4v6 M24 4v6"/><g  class="probe-mark m-lewm filled" transform="translate(13.00,7.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g></svg>Mean and range</span></div></section></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore data-dense><div class="result-plot"><section class="probe-panel"><h4>Raw pixels and diffusion features</h4><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 314 292" role="group" aria-label="Raw pixels and diffusion features. Linear probe accuracy by blocker size. Exact values follow in a table."><line class="chance" x1="112.0" x2="112.0" y1="17" y2="248"/><text class="tick" x="112.0" y="266" text-anchor="middle">50%</text><line class="grid" x1="148.0" x2="148.0" y1="17" y2="248"/><text class="tick" x="148.0" y="266" text-anchor="middle">60%</text><line class="grid" x1="184.0" x2="184.0" y1="17" y2="248"/><text class="tick" x="184.0" y="266" text-anchor="middle">70%</text><line class="grid" x1="220.0" x2="220.0" y1="17" y2="248"/><text class="tick" x="220.0" y="266" text-anchor="middle">80%</text><line class="grid" x1="256.0" x2="256.0" y1="17" y2="248"/><text class="tick" x="256.0" y="266" text-anchor="middle">90%</text><line class="grid" x1="292.0" x2="292.0" y1="17" y2="248"/><text class="tick" x="292.0" y="266" text-anchor="middle">100%</text><text class="probe-label" x="2" y="15">Blocker</text><text class="probe-axis" x="112" y="15" text-anchor="middle">chance</text><text class="probe-axis" x="202.0" y="286" text-anchor="middle">Correctly classified frames</text><text class="probe-label" x="100" y="33" text-anchor="end">1 px</text><text class="probe-axis" x="100" y="53" text-anchor="end">4 changed</text><g data-condition="r1" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Raw pixels, 1 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,23.50)"><circle r="4"/></g><g data-condition="r1" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, 1 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,32.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r1" data-method="2" data-rate="92.88" data-detail="1,486 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, 1 px, 92.9%. 1,486 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(266.35,41.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="r1" data-method="3" data-rate="68.81" data-detail="1,101 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, 1 px, 68.8%. 1,101 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(179.72,50.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g><text class="probe-label" x="100" y="81" text-anchor="end">2 px</text><text class="probe-axis" x="100" y="101" text-anchor="end">16 changed</text><g data-condition="r2" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Raw pixels, 2 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,71.50)"><circle r="4"/></g><g data-condition="r2" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, 2 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,80.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r2" data-method="2" data-rate="97.19" data-detail="1,555 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, 2 px, 97.2%. 1,555 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(281.88,89.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="r2" data-method="3" data-rate="75.25" data-detail="1,204 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, 2 px, 75.2%. 1,204 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(202.90,98.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g><text class="probe-label" x="100" y="129" text-anchor="end">4 px</text><text class="probe-axis" x="100" y="149" text-anchor="end">52 changed</text><g data-condition="r4" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Raw pixels, 4 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,119.50)"><circle r="4"/></g><g data-condition="r4" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, 4 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,128.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r4" data-method="2" data-rate="97.25" data-detail="1,556 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, 4 px, 97.2%. 1,556 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(282.10,137.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="r4" data-method="3" data-rate="75.75" data-detail="1,212 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, 4 px, 75.8%. 1,212 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(204.70,146.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g><text class="probe-label" x="100" y="177" text-anchor="end">8 px</text><text class="probe-axis" x="100" y="197" text-anchor="end">204 changed</text><g data-condition="r8" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Raw pixels, 8 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,167.50)"><circle r="4"/></g><g data-condition="r8" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, 8 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,176.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r8" data-method="2" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, 8 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(292.00,185.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="r8" data-method="3" data-rate="83.88" data-detail="1,342 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, 8 px, 83.9%. 1,342 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(233.95,194.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g><text class="probe-label" x="100" y="225" text-anchor="end">wall</text><text class="probe-axis" x="100" y="245" text-anchor="end">882 changed</text><g data-condition="wall" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Raw pixels, wall, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,215.50)"><circle r="4"/></g><g data-condition="wall" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, wall, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,224.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="wall" data-method="2" data-rate="100.00" data-detail="1,600 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, wall, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(292.00,233.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="wall" data-method="3" data-rate="97.62" data-detail="1,562 of 1,600 correct" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, wall, 97.6%. 1,562 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(283.45,242.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="probe-keys"><span><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-ctl filled" transform="translate(7.00,7.00)"><circle r="4"/></g></svg>Raw pixels</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-vp filled" transform="translate(7.00,7.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g></svg>Autoencoder latent</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-dwm filled" transform="translate(7.00,7.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g></svg>Denoiser layer 6</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-dwm filled" transform="translate(7.00,7.00)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g></svg>Denoiser layer 12</span></div></section></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><details class="more probe-values"><summary>Exact probe results</summary><div class="tblwrap"><table class="tbl full compact" id="tab-probe"><caption><b class="fn">Table 2.</b> Accuracy and number of correct predictions out of 1,600 held-out images. The last two rows summarize the three LeWM training seeds.</caption><thead><tr><th scope="col">Representation</th><th scope="col" class="num">1 px</th><th scope="col" class="num">2 px</th><th scope="col" class="num">4 px</th><th scope="col" class="num">8 px</th><th scope="col" class="num">wall</th></tr></thead><tbody><tr><th scope="row">LeWM seed 3072</th><td>87.4% <small>(1,398)</small></td><td>96.1% <small>(1,537)</small></td><td>62.9% <small>(1,006)</small></td><td>68.6% <small>(1,098)</small></td><td>63.4% <small>(1,015)</small></td></tr><tr><th scope="row">LeWM seed 3073</th><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>99.9% <small>(1,598)</small></td><td>99.9% <small>(1,599)</small></td><td>99.6% <small>(1,594)</small></td></tr><tr><th scope="row">LeWM seed 3074</th><td>57.3% <small>(917)</small></td><td>66.1% <small>(1,058)</small></td><td>64.7% <small>(1,035)</small></td><td>71.1% <small>(1,138)</small></td><td>57.1% <small>(913)</small></td></tr><tr><th scope="row">Raw pixels</th><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td></tr><tr><th scope="row">Diffusion autoencoder latent</th><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td></tr><tr><th scope="row">Denoiser features, layer 6</th><td>92.9% <small>(1,486)</small></td><td>97.2% <small>(1,555)</small></td><td>97.2% <small>(1,556)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td></tr><tr><th scope="row">Denoiser features, layer 12</th><td>68.8% <small>(1,101)</small></td><td>75.2% <small>(1,204)</small></td><td>75.8% <small>(1,212)</small></td><td>83.9% <small>(1,342)</small></td><td>97.6% <small>(1,562)</small></td></tr><tr><th scope="row">LeWM mean</th><td>81.6%</td><td>87.4%</td><td>75.8%</td><td>79.9%</td><td>73.4%</td></tr><tr><th scope="row">LeWM minimum–maximum</th><td>57.3–100.0%</td><td>66.1–100.0%</td><td>62.9–99.9%</td><td>68.6–99.9%</td><td>57.1–99.6%</td></tr></tbody></table></div></details>
-<figcaption><b class="fn">Figure 20. How well a linear readout finds the blocked gate.</b> For each disc radius and the solid wall, every probe tries to identify the blocked gate in the same <span class="cn" data-n="probe test frames">1,600</span> held-out frames. Chance accuracy is 50%. Below each blocker label is the number of pixels it changes in a frame 224 pixels across. In the LeWM panel, open symbols show individual training seeds, the diamond marks their mean and the whisker spans their minimum and maximum. The diffusion panel compares raw pixels, the shared autoencoder latent and two denoiser layers. Raw pixels and the latent both reach 100% at every size. For layers 6 and 12, we average the features over the frame before fitting the probe.</figcaption>
+<div class="origin">Diffusion · Hard tests · Figure 20</div>
+<h1>How well a linear readout finds the blocked gate</h1>
+<figure id="fig-tgate-probe" data-outline-description="A probe predicts the blocked gate from a single frame. The test compares raw pixels and features from the planners." data-outline-title="How well a linear readout finds the blocked gate">
+<div class="probe-plots panels"><section class="probe-panel" data-legend-scope><h4>LeWM training seeds</h4><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 314 292" role="group" aria-label="LeWM training seeds. Linear probe accuracy by blocker size. Exact values follow in a table."><line class="chance" x1="112.0" x2="112.0" y1="17" y2="248"/><text class="tick" x="112.0" y="266" text-anchor="middle">50%</text><line class="grid" x1="148.0" x2="148.0" y1="17" y2="248"/><text class="tick" x="148.0" y="266" text-anchor="middle">60%</text><line class="grid" x1="184.0" x2="184.0" y1="17" y2="248"/><text class="tick" x="184.0" y="266" text-anchor="middle">70%</text><line class="grid" x1="220.0" x2="220.0" y1="17" y2="248"/><text class="tick" x="220.0" y="266" text-anchor="middle">80%</text><line class="grid" x1="256.0" x2="256.0" y1="17" y2="248"/><text class="tick" x="256.0" y="266" text-anchor="middle">90%</text><line class="grid" x1="292.0" x2="292.0" y1="17" y2="248"/><text class="tick" x="292.0" y="266" text-anchor="middle">100%</text><text class="probe-label" x="2" y="15">Blocker</text><text class="probe-axis" x="112" y="15" text-anchor="middle">chance</text><text class="probe-axis" x="202.0" y="286" text-anchor="middle">Correctly classified frames</text><text class="probe-label" x="100" y="33" text-anchor="end">1 px</text><text class="probe-axis" x="100" y="53" text-anchor="end">4 changed</text><path data-condition="r1" data-method="range" data-detail="Range 57.3–100.0%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="1 px. Range 57.3–100.0%" class="probe-range" d="M138.32 37H292.00 M138.32 33v8 M292.00 33v8"/><g data-condition="r1" data-method="mean" data-detail="Mean 81.6%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="1 px. Mean 81.6%" class="probe-mark m-lewm filled" transform="translate(225.62,37.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="r1" data-method="0" data-rate="87.38" data-detail="1,398 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3072, 1 px, 87.4%. 1,398 of 1,600 correct" class="probe-mark m-lewm" transform="translate(246.55,28.00)"><circle r="4"/></g><g data-condition="r1" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3073, 1 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-lewm" transform="translate(292.00,37.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r1" data-method="2" data-rate="57.31" data-detail="917 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3074, 1 px, 57.3%. 917 of 1,600 correct" class="probe-mark m-lewm" transform="translate(138.32,46.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><text class="probe-label" x="100" y="81" text-anchor="end">2 px</text><text class="probe-axis" x="100" y="101" text-anchor="end">16 changed</text><path data-condition="r2" data-method="range" data-detail="Range 66.1–100.0%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="2 px. Range 66.1–100.0%" class="probe-range" d="M170.05 85H292.00 M170.05 81v8 M292.00 81v8"/><g data-condition="r2" data-method="mean" data-detail="Mean 87.4%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="2 px. Mean 87.4%" class="probe-mark m-lewm filled" transform="translate(246.62,85.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="r2" data-method="0" data-rate="96.06" data-detail="1,537 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3072, 2 px, 96.1%. 1,537 of 1,600 correct" class="probe-mark m-lewm" transform="translate(277.82,76.00)"><circle r="4"/></g><g data-condition="r2" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3073, 2 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-lewm" transform="translate(292.00,85.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r2" data-method="2" data-rate="66.12" data-detail="1,058 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3074, 2 px, 66.1%. 1,058 of 1,600 correct" class="probe-mark m-lewm" transform="translate(170.05,94.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><text class="probe-label" x="100" y="129" text-anchor="end">4 px</text><text class="probe-axis" x="100" y="149" text-anchor="end">52 changed</text><path data-condition="r4" data-method="range" data-detail="Range 62.9–99.9%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="4 px. Range 62.9–99.9%" class="probe-range" d="M158.35 133H291.55 M158.35 129v8 M291.55 129v8"/><g data-condition="r4" data-method="mean" data-detail="Mean 75.8%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="4 px. Mean 75.8%" class="probe-mark m-lewm filled" transform="translate(204.93,133.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="r4" data-method="0" data-rate="62.88" data-detail="1,006 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3072, 4 px, 62.9%. 1,006 of 1,600 correct" class="probe-mark m-lewm" transform="translate(158.35,124.00)"><circle r="4"/></g><g data-condition="r4" data-method="1" data-rate="99.88" data-detail="1,598 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3073, 4 px, 99.9%. 1,598 of 1,600 correct" class="probe-mark m-lewm" transform="translate(291.55,133.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r4" data-method="2" data-rate="64.69" data-detail="1,035 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3074, 4 px, 64.7%. 1,035 of 1,600 correct" class="probe-mark m-lewm" transform="translate(164.88,142.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><text class="probe-label" x="100" y="177" text-anchor="end">8 px</text><text class="probe-axis" x="100" y="197" text-anchor="end">204 changed</text><path data-condition="r8" data-method="range" data-detail="Range 68.6–99.9%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="8 px. Range 68.6–99.9%" class="probe-range" d="M179.05 181H291.77 M179.05 177v8 M291.77 177v8"/><g data-condition="r8" data-method="mean" data-detail="Mean 79.9%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="8 px. Mean 79.9%" class="probe-mark m-lewm filled" transform="translate(219.62,181.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="r8" data-method="0" data-rate="68.62" data-detail="1,098 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3072, 8 px, 68.6%. 1,098 of 1,600 correct" class="probe-mark m-lewm" transform="translate(179.05,172.00)"><circle r="4"/></g><g data-condition="r8" data-method="1" data-rate="99.94" data-detail="1,599 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3073, 8 px, 99.9%. 1,599 of 1,600 correct" class="probe-mark m-lewm" transform="translate(291.77,181.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r8" data-method="2" data-rate="71.12" data-detail="1,138 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3074, 8 px, 71.1%. 1,138 of 1,600 correct" class="probe-mark m-lewm" transform="translate(188.05,190.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><text class="probe-label" x="100" y="225" text-anchor="end">wall</text><text class="probe-axis" x="100" y="245" text-anchor="end">882 changed</text><path data-condition="wall" data-method="range" data-detail="Range 57.1–99.6%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="wall. Range 57.1–99.6%" class="probe-range" d="M137.43 229H290.65 M137.43 225v8 M290.65 225v8"/><g data-condition="wall" data-method="mean" data-detail="Mean 73.4%" data-series="probe-summary" data-swatch="var(--m-lewm)" role="button" tabindex="-1" aria-label="wall. Mean 73.4%" class="probe-mark m-lewm filled" transform="translate(196.15,229.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g><g data-condition="wall" data-method="0" data-rate="63.44" data-detail="1,015 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3072, wall, 63.4%. 1,015 of 1,600 correct" class="probe-mark m-lewm" transform="translate(160.38,220.00)"><circle r="4"/></g><g data-condition="wall" data-method="1" data-rate="99.62" data-detail="1,594 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3073, wall, 99.6%. 1,594 of 1,600 correct" class="probe-mark m-lewm" transform="translate(290.65,229.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="wall" data-method="2" data-rate="57.06" data-detail="913 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="LeWM seed 3074, wall, 57.1%. 913 of 1,600 correct" class="probe-mark m-lewm" transform="translate(137.43,238.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="probe-keys"><span class="lg" data-series="probe-circle"><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-lewm" transform="translate(7.00,7.00)"><circle r="4"/></g></svg>Seed 3072</span><span class="lg" data-series="probe-square"><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-lewm" transform="translate(7.00,7.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g></svg>Seed 3073</span><span class="lg" data-series="probe-triangle"><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-lewm" transform="translate(7.00,7.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g></svg>Seed 3074</span><span class="lg" data-series="probe-summary"><svg class="probe-range-key" viewBox="0 0 26 14" aria-hidden="true"><path class="probe-range" d="M2 7h22 M2 4v6 M24 4v6"/><g  class="probe-mark m-lewm filled" transform="translate(13.00,7.00)"><path d="M0 -5 5 0 0 5 -5 0Z"/></g></svg>Mean and range</span></div></section><section class="probe-panel" data-legend-scope><h4>Raw pixels and diffusion features</h4><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 314 292" role="group" aria-label="Raw pixels and diffusion features. Linear probe accuracy by blocker size. Exact values follow in a table."><line class="chance" x1="112.0" x2="112.0" y1="17" y2="248"/><text class="tick" x="112.0" y="266" text-anchor="middle">50%</text><line class="grid" x1="148.0" x2="148.0" y1="17" y2="248"/><text class="tick" x="148.0" y="266" text-anchor="middle">60%</text><line class="grid" x1="184.0" x2="184.0" y1="17" y2="248"/><text class="tick" x="184.0" y="266" text-anchor="middle">70%</text><line class="grid" x1="220.0" x2="220.0" y1="17" y2="248"/><text class="tick" x="220.0" y="266" text-anchor="middle">80%</text><line class="grid" x1="256.0" x2="256.0" y1="17" y2="248"/><text class="tick" x="256.0" y="266" text-anchor="middle">90%</text><line class="grid" x1="292.0" x2="292.0" y1="17" y2="248"/><text class="tick" x="292.0" y="266" text-anchor="middle">100%</text><text class="probe-label" x="2" y="15">Blocker</text><text class="probe-axis" x="112" y="15" text-anchor="middle">chance</text><text class="probe-axis" x="202.0" y="286" text-anchor="middle">Correctly classified frames</text><text class="probe-label" x="100" y="33" text-anchor="end">1 px</text><text class="probe-axis" x="100" y="53" text-anchor="end">4 changed</text><g data-condition="r1" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Raw pixels, 1 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,23.50)"><circle r="4"/></g><g data-condition="r1" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, 1 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,32.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r1" data-method="2" data-rate="92.88" data-detail="1,486 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, 1 px, 92.9%. 1,486 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(266.35,41.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="r1" data-method="3" data-rate="68.81" data-detail="1,101 of 1,600 correct" data-series="probe-inverted" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, 1 px, 68.8%. 1,101 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(179.72,50.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g><text class="probe-label" x="100" y="81" text-anchor="end">2 px</text><text class="probe-axis" x="100" y="101" text-anchor="end">16 changed</text><g data-condition="r2" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Raw pixels, 2 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,71.50)"><circle r="4"/></g><g data-condition="r2" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, 2 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,80.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r2" data-method="2" data-rate="97.19" data-detail="1,555 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, 2 px, 97.2%. 1,555 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(281.88,89.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="r2" data-method="3" data-rate="75.25" data-detail="1,204 of 1,600 correct" data-series="probe-inverted" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, 2 px, 75.2%. 1,204 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(202.90,98.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g><text class="probe-label" x="100" y="129" text-anchor="end">4 px</text><text class="probe-axis" x="100" y="149" text-anchor="end">52 changed</text><g data-condition="r4" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Raw pixels, 4 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,119.50)"><circle r="4"/></g><g data-condition="r4" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, 4 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,128.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r4" data-method="2" data-rate="97.25" data-detail="1,556 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, 4 px, 97.2%. 1,556 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(282.10,137.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="r4" data-method="3" data-rate="75.75" data-detail="1,212 of 1,600 correct" data-series="probe-inverted" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, 4 px, 75.8%. 1,212 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(204.70,146.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g><text class="probe-label" x="100" y="177" text-anchor="end">8 px</text><text class="probe-axis" x="100" y="197" text-anchor="end">204 changed</text><g data-condition="r8" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Raw pixels, 8 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,167.50)"><circle r="4"/></g><g data-condition="r8" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, 8 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,176.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="r8" data-method="2" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, 8 px, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(292.00,185.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="r8" data-method="3" data-rate="83.88" data-detail="1,342 of 1,600 correct" data-series="probe-inverted" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, 8 px, 83.9%. 1,342 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(233.95,194.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g><text class="probe-label" x="100" y="225" text-anchor="end">wall</text><text class="probe-axis" x="100" y="245" text-anchor="end">882 changed</text><g data-condition="wall" data-method="0" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-circle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Raw pixels, wall, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-ctl filled" transform="translate(292.00,215.50)"><circle r="4"/></g><g data-condition="wall" data-method="1" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-square" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Diffusion autoencoder latent, wall, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-vp filled" transform="translate(292.00,224.50)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g><g data-condition="wall" data-method="2" data-rate="100.00" data-detail="1,600 of 1,600 correct" data-series="probe-triangle" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 6, wall, 100.0%. 1,600 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(292.00,233.50)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g><g data-condition="wall" data-method="3" data-rate="97.62" data-detail="1,562 of 1,600 correct" data-series="probe-inverted" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="Denoiser features, layer 12, wall, 97.6%. 1,562 of 1,600 correct" class="probe-mark m-dwm filled" transform="translate(283.45,242.50)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="probe-keys"><span class="lg" data-series="probe-circle"><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-ctl filled" transform="translate(7.00,7.00)"><circle r="4"/></g></svg>Raw pixels</span><span class="lg" data-series="probe-square"><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-vp filled" transform="translate(7.00,7.00)"><rect x="-3.5" y="-3.5" width="7" height="7"/></g></svg>Autoencoder latent</span><span class="lg" data-series="probe-triangle"><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-dwm filled" transform="translate(7.00,7.00)"><path d="M0 -4.4 4.4 3.4 -4.4 3.4Z"/></g></svg>Denoiser layer 6</span><span class="lg" data-series="probe-inverted"><svg viewBox="0 0 14 14" aria-hidden="true"><g  class="probe-mark m-dwm filled" transform="translate(7.00,7.00)"><path d="M0 4.4 4.4 -3.4 -4.4 -3.4Z"/></g></svg>Denoiser layer 12</span></div></section></div><details class="more probe-values"><summary>Exact probe results</summary><div class="tblwrap"><table class="tbl full compact" id="tab-probe"><caption><b class="fn">Table 2.</b> Accuracy and number of correct predictions out of 1,600 held-out images. The last two rows summarize the three LeWM training seeds.</caption><thead><tr><th scope="col">Representation</th><th scope="col" class="num">1 px</th><th scope="col" class="num">2 px</th><th scope="col" class="num">4 px</th><th scope="col" class="num">8 px</th><th scope="col" class="num">wall</th></tr></thead><tbody><tr><th scope="row">LeWM seed 3072</th><td>87.4% <small>(1,398)</small></td><td>96.1% <small>(1,537)</small></td><td>62.9% <small>(1,006)</small></td><td>68.6% <small>(1,098)</small></td><td>63.4% <small>(1,015)</small></td></tr><tr><th scope="row">LeWM seed 3073</th><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>99.9% <small>(1,598)</small></td><td>99.9% <small>(1,599)</small></td><td>99.6% <small>(1,594)</small></td></tr><tr><th scope="row">LeWM seed 3074</th><td>57.3% <small>(917)</small></td><td>66.1% <small>(1,058)</small></td><td>64.7% <small>(1,035)</small></td><td>71.1% <small>(1,138)</small></td><td>57.1% <small>(913)</small></td></tr><tr><th scope="row">Raw pixels</th><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td></tr><tr><th scope="row">Diffusion autoencoder latent</th><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td></tr><tr><th scope="row">Denoiser features, layer 6</th><td>92.9% <small>(1,486)</small></td><td>97.2% <small>(1,555)</small></td><td>97.2% <small>(1,556)</small></td><td>100.0% <small>(1,600)</small></td><td>100.0% <small>(1,600)</small></td></tr><tr><th scope="row">Denoiser features, layer 12</th><td>68.8% <small>(1,101)</small></td><td>75.2% <small>(1,204)</small></td><td>75.8% <small>(1,212)</small></td><td>83.9% <small>(1,342)</small></td><td>97.6% <small>(1,562)</small></td></tr><tr><th scope="row">LeWM mean</th><td>81.6%</td><td>87.4%</td><td>75.8%</td><td>79.9%</td><td>73.4%</td></tr><tr><th scope="row">LeWM minimum–maximum</th><td>57.3–100.0%</td><td>66.1–100.0%</td><td>62.9–99.9%</td><td>68.6–99.9%</td><td>57.1–99.6%</td></tr></tbody></table></div></details>
+<figcaption>For each disc radius and the solid wall, every probe tries to identify the blocked gate in the same <span class="cn" data-n="probe test frames">1,600</span> held-out frames. Chance accuracy is 50%. Below each blocker label is the number of pixels it changes in a frame 224 pixels across. In the LeWM panel, open symbols show individual training seeds, the diamond marks their mean and the whisker spans their minimum and maximum. The diffusion panel compares raw pixels, the shared autoencoder latent and two denoiser layers. Raw pixels and the latent both reach 100% at every size. For layers 6 and 12, we average the features over the frame before fitting the probe.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/fig-tgate-probe" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script data-table-facts>
-/* One compact readout for the counts tables and HTML figures. Arrow keys
-   move through the individual marks without adding a tab stop for every cell. */
-(() => {
-  const tip = document.createElement('div');
-  tip.className = 'result-tip mark-detail';
-  tip.hidden = true;
-  tip.setAttribute('aria-hidden','true');
-  tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
-  document.body.append(tip);
-  let active, tapped;
-  function hide(){
-    active?.classList.remove('mark-current');
-    active = tapped = null;
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip, keys} = selected;
+    for (const key of keys) key.classList.remove('is-pinned');
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
     tip.hidden = true;
-  }
-  function show(mark){
-    if(active === mark) return;
-    document.dispatchEvent(new Event('result-open'));
-    active = mark;
-    mark.classList.add('mark-current');
-    tip.firstElementChild.textContent = mark.dataset.fact;
-    tip.lastElementChild.textContent = mark.dataset.ci || '';
-    tip.hidden = false;
-    const b = mark.getBoundingClientRect();
-    const x = Math.min(innerWidth-tip.offsetWidth-8,(b.left+b.right-tip.offsetWidth)/2);
-    const y = b.top-tip.offsetHeight-7;
-    tip.style.left = Math.max(8,x) + 'px';
-    tip.style.top = (y > 48 ? y : b.bottom+7) + 'px';
-  }
-  for(const group of document.querySelectorAll('table,.cost-marks')){
-    const marks = Array.from(group.querySelectorAll('[data-fact],th[title]'));
-    for(const [i,mark] of marks.entries()){
-      if(!mark.dataset.fact) {
-        mark.dataset.fact = mark.title;
-        mark.removeAttribute('title');
+    selected = null;
+  };
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.toggle('is-hollow', mark.matches('.cost-dot:not(.learned),.v-none,.probe-mark:not(.filled)'));
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    if (mark.matches('.sq')) {
+      const style = getComputedStyle(mark);
+      chip.style.backgroundColor = mark.matches('.v-none') ? style.borderColor : style.backgroundColor;
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
       }
-      mark.tabIndex = i ? -1 : 0;
-      mark.setAttribute('aria-description',[mark.dataset.fact,mark.dataset.ci].filter(Boolean).join('. '));
-      if(mark.matches('.sq,.cost-dot')){
-        mark.setAttribute('role','button');
-        mark.setAttribute('aria-label',mark.dataset.fact);
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  // Resolve series inside one figure. Two methods may use the same color,
+  // and a paired comparison may refer to both entries.
+  function seriesOf(node) {
+    if (node.dataset.series) return node.dataset.series.split(/\s+/);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function legendKeys(root) {
+    const scope = root.closest('[data-legend-scope],figure,.ic-fig');
+    const keys = new Map();
+    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
+      for (const id of seriesOf(item)) keys.set(id, item);
+    }
+    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+  }
+
+  function bind(root, tip, selector) {
+    const keysFor = legendKeys(root);
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const prefix = document.createElement('span');
+    prefix.className = 'result-ci-label';
+    prefix.textContent = '95% CI';
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
       }
-      mark.addEventListener('pointerenter', e=>{ if(e.pointerType !== 'touch') show(mark); });
-      mark.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch' && mark===active) hide(); });
-      mark.addEventListener('focus', ()=>{
-        for(const value of marks) value.tabIndex = value === mark ? 0 : -1;
-        show(mark);
-      });
-      mark.addEventListener('blur', hide);
-      mark.addEventListener('keydown', e=>{
-        const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
-        if(step) marks[(i+step+marks.length)%marks.length].focus();
-        else if(e.key === 'Enter' || e.key === ' ') mark===active ? hide() : show(mark);
-        else return;
-        e.preventDefault();
-      });
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      const interval = mark.dataset.ci || '';
+      if (interval.startsWith('95% CI ')) ci.replaceChildren(prefix, interval.slice(prefix.textContent.length));
+      else ci.textContent = interval;
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.matches('.sq') && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      clear();
+      fill(mark);
+      paint(mark);
+      const keys = pin ? keysFor(mark) : [];
+      for (const key of keys) key.classList.add('is-pinned');
+      selected = {mark, tip, keys, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table,.cost-marks')) {
+      for (const header of table.querySelectorAll('th[title]')) {
+        header.dataset.fact = header.title;
+        header.removeAttribute('title');
+      }
+      if (!table.querySelector('[data-fact]')) continue;
+      for (const mark of table.querySelectorAll('[data-fact]')) {
+        mark.tabIndex = -1;
+        if (mark.matches('.sq,.cost-dot')) {
+          mark.setAttribute('role','button');
+          if (!mark.hasAttribute('aria-label')) mark.setAttribute('aria-label', mark.dataset.fact);
+        }
+      }
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
     }
   }
-  document.addEventListener('result-open', hide);
-  document.addEventListener('click', e=>{
-    const mark = e.target.closest('[data-fact]');
-    if(!mark || tapped === mark) hide();
-    else {show(mark); tapped = mark;}
-  });
-  document.addEventListener('keydown', e=>{if(e.key === 'Escape') hide();});
-  document.addEventListener('scroll', hide, true);
-  window.addEventListener('resize', hide);
-  if(window.frameElement) new MutationObserver(hide).observe(window.frameElement, {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
 })();
 
 /* Show the direction of any data still outside the viewport, including on touch screens. */
@@ -1085,7 +1280,6 @@ try{
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
-  const bounds = el => el.getBoundingClientRect();
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
   function groupedBars(chart, svg, sets, refresh) {
@@ -1172,43 +1366,6 @@ try{
         });
       });
     };
-  }
-
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
-    const anchor = bounds(mark.querySelector('.bv') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = Math.min(glyph.top, anchor.top);
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
-      }
-    }
-    return best;
   }
 
   // Reflow custom horizontal bars rather than shrinking the row labels with the SVG.
@@ -1357,12 +1514,10 @@ try{
   function attach(chart) {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
-    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
     const sets = all(svg, '.result-set');
     const fit = sets.length ? groupedBars(chart, svg, sets, layout) : customPlot(svg);
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
     if (svg.matches('.vp')) {
       const size = svg.viewBox.baseVal.width;
       svg.style.maxWidth = size + 'px';
@@ -1370,106 +1525,16 @@ try{
       if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
-    function hide() {
-      active?.classList.remove('current');
-      active = tapped = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
-    }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
-      tip.hidden = false;
-    }
     function layout() {
       width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      if (fit) fit(width);
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh,.wh2,.ref,.ln,.diag,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense') && !(svg.querySelector('[data-wrap]') && svg.viewBox.baseVal.width > width)) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      chart.dataset.space = reserve;
+      if (width && fit) fit(width);
+      chart.dataset.space = measure();
+      // Keep neighboring axes aligned when the optional CI wraps.
       const panels = chart.closest('.panels');
-      const peers = panels ? all(panels,'[data-compare]') : [chart];
-      const space = Math.max(...peers.map(panel=>+panel.dataset.space || 0));
+      const peers = panels ? all(panels, '[data-compare]') : [chart];
+      const space = Math.max(...peers.map(panel => +panel.dataset.space || 0));
       for (const peer of peers) peer.style.paddingTop = space + 'px';
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      document.dispatchEvent(new Event('result-open'));
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
-    }
-    document.addEventListener('result-open', hide);
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
-    });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
-      const mark = target(e);
-      if (!mark) return;
-      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
-      show(mark);
-    });
-    chart.addEventListener('focusout', hide);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
-      const mark = target(e);
-      if (!mark) return;
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
-        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
-        const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
-      e.preventDefault();
-    });
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

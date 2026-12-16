@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Sunday research meeting, Nov 22, 2026 · Success, cost and time on Robocurve</title>
-<meta name="description" content="System · Success · Cost per attempt · Minutes" data-kit-preview="">
+<title>Sunday research meeting, Nov 22, 2026 · The cost of letting a model write its own tools</title>
+<meta name="description" content="GPT-6.2 Astra solved 97.3% of Robocurve tasks as a coding agent and 65.7% when choosing actions directly." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Sunday research meeting, Nov 22, 2026 · Success, cost and time on Robocurve" data-kit-preview="">
-<meta property="og:description" content="System · Success · Cost per attempt · Minutes" data-kit-preview="">
+<meta property="og:title" content="Sunday research meeting, Nov 22, 2026 · The cost of letting a model write its own tools" data-kit-preview="">
+<meta property="og:description" content="GPT-6.2 Astra solved 97.3% of Robocurve tasks as a coding agent and 65.7% when choosing actions directly." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas--tab-robocurve.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas--tab-robocurve.png" data-kit-preview="">
-<meta property="og:image:alt" content="Sunday research meeting, Nov 22, 2026 · Success, cost and time on Robocurve" data-kit-preview="">
+<meta property="og:image:alt" content="Sunday research meeting, Nov 22, 2026 · The cost of letting a model write its own tools" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style id="page-css">
 :root{
@@ -791,6 +791,137 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+</style><style data-outline-style="" id="meeting-layout">
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header.top .meta,.todo-head,.tbl.idx .au,.todo-row.done .todo-who,.todo-row.done .todo-ref{color:var(--muted)}
+header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
+.gist,.todo-text,.paper.voice p{text-wrap:pretty}
+.ga-card:hover .ga-h{color:var(--accent)}
+.ga-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.todo-row button.todo-box:disabled{pointer-events:none}
+.file-hint,.todo:has(.todo-new) + .todo-hint .web-hint{display:none}
+.todo:has(.todo-new) + .todo-hint .file-hint{display:inline}
+.tbl.compact .num{white-space:nowrap}
+.tbl.compact .row-label{max-inline-size:24ch;text-wrap:balance}
+.tbl.compact th[scope="row"]{font-weight:600}
+.tblwrap:focus-visible{outline:2px solid var(--doc);outline-offset:2px}
+.tbl.robots td.num{white-space:nowrap}
+@media (max-width:700px){
+  .tbl.robots td.num{text-align:left}
+  .tbl.stack.idx td.lab{width:auto}
+  .tbl.stack.idx td.lk{white-space:normal}
+  .tbl.stack.idx .au{display:inline-block;margin-left:.45em}
+}
+@media (min-width:701px){
+  .tbl.stack th:first-child{min-width:7.5em}
+  .tbl.stack.idx td.lab{width:13em}
+}
+@media (min-width:901px) and (max-width:1070px){
+  .tbl.robots td.num{white-space:normal}
+}
+@media (max-width:520px){
+  .tbl.compact :is(th,td){padding-inline:4px}
+  .tbl.compact .row-label{inline-size:auto;max-inline-size:16ch;overflow-wrap:normal}
+  .tbl.compact td.num{font-size:13px}
+}
+@media (max-width:480px){
+  .savebar.on{flex-wrap:wrap;border-radius:16px;justify-content:center;width:max-content;padding:8px 12px;gap:4px}
+  .savebar span{padding:0}
+}
+/* The two working notes compare alternative routes and independent tests. */
+.excerpt .note-map,.excerpt > .pcard{--doc:var(--doc-brain)}
+.note-map{container-type:inline-size;margin:1.15em 0 .5em}
+.note-map .fn-b{
+  --line:var(--doc);--wash:var(--bridge-soft);
+  position:relative;gap:5px;padding:13px 15px 14px;min-width:0;
+  font:16.5px/1.25 var(--font-ui);text-wrap:balance;
+  border:1px solid color-mix(in srgb,var(--line) 45%,var(--border))
+}
+.note-map .tested{--line:var(--key);--wash:var(--key-soft);border-color:var(--line);background:var(--wash)}
+.note-map .fn-b:hover,.note-map .fn-b[aria-expanded="true"]{background:var(--wash);border-color:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
+.note-map .fn-b::after{
+  content:"";position:absolute;top:10px;right:10px;width:12px;height:12px;
+  background:linear-gradient(var(--line) 0 0) center/100% 2px no-repeat,linear-gradient(var(--line) 0 0) center/2px 100% no-repeat
+}
+.note-map .fn-b[aria-expanded="true"]::after{background-size:100% 2px,0 0}
+.note-map .nt{padding:0 10px}
+.note-map .ns{font-size:14px;line-height:1.35}
+.note-map svg{display:block;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.note-map .scene{width:110px;height:58px;color:var(--line)}
+.route-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.route-choices::after{
+  content:"";position:absolute;top:100%;height:17px;inset-inline:calc(100% / 6 - 6px);
+  border:solid var(--muted);border-width:0 1.5px 1.5px;border-radius:0 0 7px 7px
+}
+.route-merge{position:relative;height:37px}
+.route-merge::before,.route-merge::after{content:"";position:absolute;left:50%;transform:translateX(-50%)}
+.route-merge::before{height:calc(100% - 6px);width:1.5px;background:var(--muted)}
+.route-merge::after{bottom:1px;border:solid transparent;border-width:8px 5px 0;border-top-color:var(--muted)}
+.note-map .outcome{
+  --line:var(--accent);--wash:var(--accent-soft);background:var(--wash);border-color:var(--line);
+  width:min(100%,340px);height:auto;margin:auto;flex-direction:row;gap:12px;padding:7px 24px 7px 10px
+}
+.outcome .nt,.outcome .ns{display:block;padding:0}
+.outcome .ns{margin-top:3px}
+.claim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.route-choices .fn-b,.claim-grid .fn-b{justify-content:flex-start}
+.claim-grid .pair{display:grid;grid-template-columns:1fr 1fr;align-items:end;width:min(100%,266px);margin:3px 0 5px}
+.claim-grid .pair > span{font:600 12.5px/1.35 var(--font-ui);color:var(--muted)}
+.claim-grid .pair > span + span{border-left:1px solid var(--border)}
+.claim-grid svg{width:100%;height:57px;margin:0 auto 3px}
+.note-map :is(.pcard,.fn-b,.fails a),.map-table summary{scroll-margin-block:12px calc(76px + env(safe-area-inset-bottom,0px))}
+:is(.note-map,.excerpt) .pcard:not(.fwd,.move){border-left-color:var(--doc)}
+.note-map .pcard:focus-visible,.map-table summary:focus-visible{outline:2px solid var(--doc);outline-offset:3px}
+.note-map .pc-close{min-height:34px}
+:is(.note-map,.excerpt) .fails{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:0}
+.note-map .pcard h4{line-height:1.3;text-wrap:balance}
+.map-table{margin:.25em 0 1em}
+.map-table summary{font:600 14px/1.4 var(--font-ui);color:var(--doc);cursor:pointer;padding:10px 0;width:fit-content}
+.map-table summary:hover{text-decoration:underline}
+@container (max-width:649px){
+  .route-choices{grid-template-columns:1fr;gap:10px;padding-right:22px;grid-auto-rows:1fr}
+  .route-choices .fn-b{display:grid;grid-template-columns:clamp(60px,23cqi,110px) 1fr;grid-template-rows:auto auto;gap:4px 10px;padding:12px;text-align:left;align-content:center;text-wrap:pretty}
+  .route-choices .scene{grid-row:1/3;width:100%;height:auto;align-self:center}
+  .route-choices .nt{align-self:end;padding:0 13px 0 0}
+  .route-choices .ns{align-self:start}
+  .route-choices::after{top:calc(100% / 6 - 3.33px);right:6px;left:auto;height:auto;width:16px;bottom:-14px;border-width:1.5px 1.5px 0 0;border-radius:0 7px 0 0}
+  .route-choices .fn-b + .fn-b::before{content:"";position:absolute;left:100%;top:50%;width:17px;border-top:1.5px solid var(--muted)}
+  .route-merge{height:39px}
+  .route-merge::before{top:14px;left:50%;right:6px;width:auto;height:calc(100% - 20px);background:none;transform:none;border:solid var(--muted);border-width:1.5px 0 0 1.5px;border-top-left-radius:7px}
+  .outcome .scene{width:clamp(68px,24cqi,110px);height:auto}
+}
+@container (max-width:559px){
+  .claim-grid{grid-template-columns:1fr;gap:10px}
+  .claim-grid .fn-b{display:grid;grid-template-columns:min(44%,170px) 1fr;grid-template-rows:auto auto;align-content:center;gap:4px 12px;text-align:left;text-wrap:pretty;padding:11px}
+  .claim-grid .pair{grid-row:1/3;text-align:center;margin:0;align-self:center}
+  .claim-grid svg{height:50px}
+  .claim-grid .nt{align-self:end;padding:0 12px 0 0}
+  .claim-grid .ns{align-self:start}
+  .claim-grid .pair > span{font-size:12px}
+}
+@container (max-width:429px){
+  .claim-grid .fn-b:last-child{display:flex;align-items:center;text-align:center;text-wrap:balance}
+  .claim-grid .fn-b:last-child .pair{width:min(100%,255px)}
+  .claim-grid .fn-b:last-child .nt{align-self:center;padding:0}
+}
+@container (max-width:369px){
+  .note-map .fn-b{font-size:15px;padding-inline:9px}
+  .note-map .fn-b::after{top:7px;right:7px;width:10px;height:10px}
+  .claim-grid .fn-b{grid-template-columns:42% 1fr;gap:4px 9px}
+  .claim-grid .nt{padding-right:6px}
+}
+@media (max-height:440px){
+  .note-map .pcard{font-size:16px;line-height:1.35;padding:8px 14px}
+  .note-map .pcard p{margin:.25em 0}
+}
+@media print{
+  .note-map .fn-b::after,.note-map .pc-close,.note-map .hint{display:none}
+  .note-map .pcard[hidden]{display:block!important}
+  .route-choices,.claim-grid{break-inside:avoid}
+  .note-map .pcard,.note-map button{break-inside:avoid}
+  .map-table::details-content{content-visibility:visible}
+  .map-table summary{list-style:none;color:var(--fg)}
+}
 </style>
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -824,8 +955,8 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Sunday research meeting, Nov 22, 2026 · Table</div>
-<h1>Success, cost and time on Robocurve</h1>
-<div class="tblwrap"><table class="tbl stack robots" id="tab-robocurve">
+<h1>The cost of letting a model write its own tools</h1>
+<div class="tblwrap"><table class="tbl stack robots" id="tab-robocurve" data-outline-title="The cost of letting a model write its own tools" data-outline-description="GPT-6.2 Astra solved 97.3% of Robocurve tasks as a coding agent and 65.7% when choosing actions directly.">
 <caption>Success, cost and time on Robocurve.</caption>
 <thead><tr><th scope="col">System</th><th scope="col" class="num">Success</th><th scope="col" class="num">Cost per attempt</th><th scope="col" class="num">Minutes</th></tr></thead>
 <tbody>

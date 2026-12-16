@@ -473,7 +473,6 @@ svg.chart .dotk{fill:var(--bg);stroke:var(--fg);stroke-width:1}
 svg.chart .pend{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:2 2}
 svg.chart .diag{stroke:var(--faint);stroke-width:1.4;stroke-dasharray:5 4}
 svg.chart .ref{stroke:var(--c);stroke-width:1.6;stroke-dasharray:6 4}
-svg.chart rect.bar:hover,svg.chart .dot:hover{opacity:.75}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 18px;align-items:start}
 /* panel grids: lay out by count so no row is left with one panel (4 -> 2x2, 3 -> one row) */
 .panels:has(> :nth-child(4):last-child),.clip2:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -587,7 +586,7 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -595,16 +594,51 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 [data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
-[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.lg.is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.legend i.sw.line-key{flex:none;width:20px;height:8px;border-radius:0;
+  background:radial-gradient(circle at center,var(--c) 3px,transparent 3.5px),
+             linear-gradient(var(--c),var(--c)) center / 100% 2px no-repeat}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci-label{font-size:10px;font-style:italic;opacity:.74;white-space:nowrap}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+@media(max-width:900px){.in-site .table-readout{top:calc(64px + env(safe-area-inset-top,0px))}}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current.cost-dot{outline-offset:3px}
+.finding-chart .success-mark{font-variant-numeric:tabular-nums}
+.finding-chart .lg.is-pinned,.chart .rowl.is-pinned{text-decoration:underline}
+[data-compare] .probe-mark.current > *{stroke:var(--fg);stroke-width:2.5}
+[data-compare] .probe-range.current,[data-compare] :is(.ref,.chance).current{stroke-width:3}
+[data-compare] .heat.current{stroke:var(--fg);stroke-width:2}
+.legend .lg{min-width:0;overflow-wrap:anywhere}
+.legend i.sq-key,.legend i.diamond-key{display:inline-block;width:9px;height:9px;background:var(--c)}
+.legend i.diamond-key{transform:rotate(45deg)}
+.legend i.empty-key{background:none;border:1.5px solid var(--c)}
+.legend i.ln-sw.point-key{position:relative}
+.legend i.ln-sw.point-key::after{content:"";position:absolute;top:-5px;left:7px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.legend i.ln-sw.point-key.dash::after{background:var(--bg);border:1.5px solid var(--c)}
+.legend i.gradient-key{width:36px;height:10px;background:linear-gradient(to right,var(--heat0),var(--heat1));border:1px solid var(--border)}
+.legend i.dashed-key{border-top-style:dashed}
+.sweep-item .legend{justify-content:center;gap:5px 12px}
+.sweep-item .legend .lg{gap:4px}
+@media print{.table-readout,[data-compare] .result-tip{display:none}}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -612,7 +646,8 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 .result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
 @media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
 
-[data-compare] svg.chart :is(.dot,.hollow,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
+[data-compare] svg.chart .hollow.current{stroke-width:3}
+[data-compare] svg.chart :is(.dot,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
 svg.chart :is(.wh,.wh2,.hl,.ln:not([data-detail])){pointer-events:none}
 svg.chart .bar.current{opacity:.75}
 svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke}
@@ -644,10 +679,6 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
   .box.interim .ic-fig>.kit-copy-link{left:32px!important}
 }
 
-[data-fact]{cursor:pointer}
-[data-fact]:focus-visible,[data-fact].mark-current{outline:2px solid var(--fg);outline-offset:1px}
-.mark-detail{position:fixed;z-index:2147483600;max-width:calc(100vw - 16px)}
-@media print{.mark-detail{display:none}[data-fact].mark-current{outline:none}}
 /* A soft edge cues sideways scrolling only where a plot or table continues. */
 .tblwrap.more-right{mask-image:linear-gradient(to left,transparent,#000 20px)}
 .tblwrap.more-left{mask-image:linear-gradient(to right,transparent,#000 20px)}
@@ -998,98 +1029,11 @@ try{
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/fig-cue-stills" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script data-table-facts>
-/* One compact readout for the counts tables and HTML figures. Arrow keys
-   move through the individual marks without adding a tab stop for every cell. */
-(() => {
-  const tip = document.createElement('div');
-  tip.className = 'result-tip mark-detail';
-  tip.hidden = true;
-  tip.setAttribute('aria-hidden','true');
-  tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
-  document.body.append(tip);
-  let active, tapped;
-  function hide(){
-    active?.classList.remove('mark-current');
-    active = tapped = null;
-    tip.hidden = true;
-  }
-  function show(mark){
-    if(active === mark) return;
-    document.dispatchEvent(new Event('result-open'));
-    active = mark;
-    mark.classList.add('mark-current');
-    tip.firstElementChild.textContent = mark.dataset.fact;
-    tip.lastElementChild.textContent = mark.dataset.ci || '';
-    tip.hidden = false;
-    const b = mark.getBoundingClientRect();
-    const x = Math.min(innerWidth-tip.offsetWidth-8,(b.left+b.right-tip.offsetWidth)/2);
-    const y = b.top-tip.offsetHeight-7;
-    tip.style.left = Math.max(8,x) + 'px';
-    tip.style.top = (y > 48 ? y : b.bottom+7) + 'px';
-  }
-  for(const group of document.querySelectorAll('table,.cost-marks')){
-    const marks = Array.from(group.querySelectorAll('[data-fact],th[title]'));
-    for(const [i,mark] of marks.entries()){
-      if(!mark.dataset.fact) {
-        mark.dataset.fact = mark.title;
-        mark.removeAttribute('title');
-      }
-      mark.tabIndex = i ? -1 : 0;
-      mark.setAttribute('aria-description',[mark.dataset.fact,mark.dataset.ci].filter(Boolean).join('. '));
-      if(mark.matches('.sq,.cost-dot')){
-        mark.setAttribute('role','button');
-        mark.setAttribute('aria-label',mark.dataset.fact);
-      }
-      mark.addEventListener('pointerenter', e=>{ if(e.pointerType !== 'touch') show(mark); });
-      mark.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch' && mark===active) hide(); });
-      mark.addEventListener('focus', ()=>{
-        for(const value of marks) value.tabIndex = value === mark ? 0 : -1;
-        show(mark);
-      });
-      mark.addEventListener('blur', hide);
-      mark.addEventListener('keydown', e=>{
-        const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
-        if(step) marks[(i+step+marks.length)%marks.length].focus();
-        else if(e.key === 'Enter' || e.key === ' ') mark===active ? hide() : show(mark);
-        else return;
-        e.preventDefault();
-      });
-    }
-  }
-  document.addEventListener('result-open', hide);
-  document.addEventListener('click', e=>{
-    const mark = e.target.closest('[data-fact]');
-    if(!mark || tapped === mark) hide();
-    else {show(mark); tapped = mark;}
-  });
-  document.addEventListener('keydown', e=>{if(e.key === 'Escape') hide();});
-  document.addEventListener('scroll', hide, true);
-  window.addEventListener('resize', hide);
-  if(window.frameElement) new MutationObserver(hide).observe(window.frameElement, {attributes:true, attributeFilter:['inert']});
-})();
-
-/* Show the direction of any data still outside the viewport, including on touch screens. */
-(function(){
-  'use strict';
-  if(!window.ResizeObserver) return;
-  const boxes = document.querySelectorAll('.tblwrap');
-  function edges(box){
-    box.classList.toggle('more-left', box.scrollLeft > 1);
-    box.classList.toggle('more-right', box.scrollWidth - box.clientWidth - box.scrollLeft > 1);
-  }
-  const resize = new ResizeObserver(entries => entries.forEach(entry => edges(entry.target)));
-  for(const box of boxes){
-    resize.observe(box);
-    box.addEventListener('scroll', () => edges(box), {passive:true});
-  }
-})();
-</script><script data-outline-script>
+<script data-outline-script>
 /* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
-  const bounds = el => el.getBoundingClientRect();
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
   function groupedBars(chart, svg, sets, refresh) {
@@ -1176,43 +1120,6 @@ try{
         });
       });
     };
-  }
-
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar,.dot,.hollow') || mark);
-    const anchor = bounds(mark.querySelector('.bv') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = Math.min(glyph.top, anchor.top);
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
-      }
-    }
-    return best;
   }
 
   // Reflow custom horizontal bars rather than shrinking the row labels with the SVG.
@@ -1361,12 +1268,10 @@ try{
   function attach(chart) {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
-    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
     const sets = all(svg, '.result-set');
     const fit = sets.length ? groupedBars(chart, svg, sets, layout) : customPlot(svg);
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
     if (svg.matches('.vp')) {
       const size = svg.viewBox.baseVal.width;
       svg.style.maxWidth = size + 'px';
@@ -1374,106 +1279,16 @@ try{
       if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
-    function hide() {
-      active?.classList.remove('current');
-      active = tapped = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
-    }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
-      tip.hidden = false;
-    }
     function layout() {
       width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      if (fit) fit(width);
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.wh,.wh2,.ref,.ln,.diag,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense') && !(svg.querySelector('[data-wrap]') && svg.viewBox.baseVal.width > width)) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      chart.dataset.space = reserve;
+      if (width && fit) fit(width);
+      chart.dataset.space = measure();
+      // Keep neighboring axes aligned when the optional CI wraps.
       const panels = chart.closest('.panels');
-      const peers = panels ? all(panels,'[data-compare]') : [chart];
-      const space = Math.max(...peers.map(panel=>+panel.dataset.space || 0));
+      const peers = panels ? all(panels, '[data-compare]') : [chart];
+      const space = Math.max(...peers.map(panel => +panel.dataset.space || 0));
       for (const peer of peers) peer.style.paddingTop = space + 'px';
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      document.dispatchEvent(new Event('result-open'));
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
-    }
-    document.addEventListener('result-open', hide);
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
-    });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
-      const mark = target(e);
-      if (!mark) return;
-      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
-      show(mark);
-    });
-    chart.addEventListener('focusout', hide);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
-      const mark = target(e);
-      if (!mark) return;
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
-        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
-        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
-        const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
-      e.preventDefault();
-    });
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);

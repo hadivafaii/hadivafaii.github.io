@@ -873,42 +873,42 @@ try{
 </div>
 <figcaption><b>Four paths from images to actions.</b> The blue boxes show two ways to choose a plan. Green outlines mark the methods that learn to generate images. Each path uses just one of the four methods. <b>Open a box</b> for details or select a number to jump to its chapter.</figcaption>
 <div class="map-cards">
-<section class="pcard" id="pc-frames" tabindex="-1" aria-labelledby="pc-title-frames" hidden>
+<section class="pcard" id="pc-frames" tabindex="-1" aria-labelledby="pc-title-frames" data-outline-title="The images each planner receives" hidden>
 <header><h4 id="pc-title-frames">Images</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>All four planners receive the current scene and a separate image of the goal <a class="gl" href="https://hadivafaii.github.io/dataset-t-gate.html#glossary/g-pose" data-doc="glossary" data-frag="g-pose" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">pose</a>. The initial and goal images show the blocker. Later, the T can hide it. Only the two <a class="gl" href="https://hadivafaii.github.io/dataset-t-gate.html#glossary/g-conditioned" data-doc="glossary" data-frag="g-conditioned" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">goal-conditioned methods</a> also use the goal as an input during training.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/dataset-t-gate.html#methods/figure-window" target="_blank" rel="noopener">See one training window</a></p>
 </section>
-<section class="pcard" id="pc-direct" tabindex="-1" aria-labelledby="pc-title-direct" hidden>
+<section class="pcard" id="pc-direct" tabindex="-1" aria-labelledby="pc-title-direct" data-outline-title="Learning a plan from demonstrations" hidden>
 <header><h4 id="pc-title-direct">Generate a plan</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>During training, a later frame from the same episode supplies the goal. A model learns what the expert did on the way there. At test time it generates a plan from the current and goal images.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/dataset-t-gate.html#methods/table-loss" target="_blank" rel="noopener">What makes the disc relevant to training</a></p>
 </section>
-<section class="pcard fwd" id="pc-video" tabindex="-1" aria-labelledby="pc-title-video" hidden>
+<section class="pcard fwd" id="pc-video" tabindex="-1" aria-labelledby="pc-title-video" data-outline-title="Turning predicted frames into actions" hidden>
 <header><h4 id="pc-title-video">Video planner</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The model generates five future frames, five steps apart. An inverse-dynamics model infers five actions between each pair, starting with a reconstruction of the current frame. The five pairs give 25 actions.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/dataset-t-gate.html#methods/c7" target="_blank" rel="noopener">How the frames are paired</a></p>
 </section>
-<section class="pcard" id="pc-policy" tabindex="-1" aria-labelledby="pc-title-policy" hidden>
+<section class="pcard" id="pc-policy" tabindex="-1" aria-labelledby="pc-title-policy" data-outline-title="How Diffusion Policy generates actions" hidden>
 <header><h4 id="pc-title-policy">Diffusion Policy</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>Diffusion Policy removes noise from a sequence of 28 actions conditioned on the goal and recent frames. It executes the first 25 actions before planning again.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/dataset-t-gate.html#results/figure-cue" data-doc="results" data-frag="figure-cue" class="pub" target="_blank" rel="noopener">How the policy reacts to a misleading image</a></p>
 </section>
-<section class="pcard" id="pc-search" tabindex="-1" aria-labelledby="pc-title-search" hidden>
+<section class="pcard" id="pc-search" tabindex="-1" aria-labelledby="pc-title-search" data-outline-title="How the cross-entropy method selects an action sequence" hidden>
 <header><h4 id="pc-title-search">Search over actions</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The cross-entropy method samples 300 sequences of 25 actions per round. A world model predicts where each sequence will leave the T. The search uses the best 30 to refine the next sample and averages the final selection after 30 rounds.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/dataset-t-gate.html#methods/c8" target="_blank" rel="noopener">How the search works</a></p>
 </section>
-<section class="pcard fwd" id="pc-world" tabindex="-1" aria-labelledby="pc-title-world" hidden>
+<section class="pcard fwd" id="pc-world" tabindex="-1" aria-labelledby="pc-title-world" data-outline-title="Scoring a predicted frame against the goal image" hidden>
 <header><h4 id="pc-title-world">Diffusion world model</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The diffusion world model predicts the effect of each candidate action sequence. The planner decodes the last predicted frame and scores its squared pixel distance to the goal image.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/dataset-t-gate.html#methods/table-plans" target="_blank" rel="noopener">Compare the two costs</a></p>
 </section>
-<section class="pcard" id="pc-lewm" tabindex="-1" aria-labelledby="pc-title-lewm" hidden>
+<section class="pcard" id="pc-lewm" tabindex="-1" aria-labelledby="pc-title-lewm" data-outline-title="Scoring a predicted embedding against the goal" hidden>
 <header><h4 id="pc-title-lewm">LeWM</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>LeWM predicts the next embedding from earlier embeddings and actions. The search compares the final predicted embedding with the goal embedding. A separate check asks whether the blocked side is still readable from the embedding.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/dataset-t-gate.html#results/probe" data-doc="results" data-frag="probe" class="pub" target="_blank" rel="noopener">What the embedding retains</a></p>
 </section>
-<section class="pcard" id="pc-execute" tabindex="-1" aria-labelledby="pc-title-execute" hidden>
+<section class="pcard" id="pc-execute" tabindex="-1" aria-labelledby="pc-title-execute" data-outline-title="How many actions each plan can use" hidden>
 <header><h4 id="pc-title-execute">Act</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The T executes up to 25 actions before the next plan. Each task has its own limit, twice the number of actions the noisy expert needed on that task. Reaching the goal ends the attempt.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/dataset-t-gate.html#methods/table-controls" target="_blank" rel="noopener">Check the budget against the expert</a></p>

@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Diffusion · Pretrained models · Push-T</title>
+<title>Diffusion · Pretrained models · Push-T · Pretrained models and LeWM</title>
 <meta name="description" content="Tasks solved out of 50 initially unsolved starts per model" data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Diffusion · Pretrained models · Push-T" data-kit-preview="">
+<meta property="og:title" content="Diffusion · Pretrained models · Push-T · Pretrained models and LeWM" data-kit-preview="">
 <meta property="og:description" content="Tasks solved out of 50 initially unsolved starts per model" data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-diffusion-planning--pretrained--tab-numbers-remedies-pusht.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-diffusion-planning--pretrained--tab-numbers-remedies-pusht.png" data-kit-preview="">
-<meta property="og:image:alt" content="Diffusion · Pretrained models · Push-T" data-kit-preview="">
+<meta property="og:image:alt" content="Diffusion · Pretrained models · Push-T · Pretrained models and LeWM" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -473,7 +473,6 @@ svg.chart .dotk{fill:var(--bg);stroke:var(--fg);stroke-width:1}
 svg.chart .pend{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:2 2}
 svg.chart .diag{stroke:var(--faint);stroke-width:1.4;stroke-dasharray:5 4}
 svg.chart .ref{stroke:var(--c);stroke-width:1.6;stroke-dasharray:6 4}
-svg.chart rect.bar:hover,svg.chart .dot:hover{opacity:.75}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 18px;align-items:start}
 /* panel grids: lay out by count so no row is left with one panel (4 -> 2x2, 3 -> one row) */
 .panels:has(> :nth-child(4):last-child),.clip2:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -587,7 +586,7 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
@@ -595,16 +594,51 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 [data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 [data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
-[data-compare] .current .bv{text-decoration:underline;text-underline-offset:2px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+.lg.is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.legend i.sw.line-key{flex:none;width:20px;height:8px;border-radius:0;
+  background:radial-gradient(circle at center,var(--c) 3px,transparent 3.5px),
+             linear-gradient(var(--c),var(--c)) center / 100% 2px no-repeat}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci-label{font-size:10px;font-style:italic;opacity:.74;white-space:nowrap}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+@media(max-width:900px){.in-site .table-readout{top:calc(64px + env(safe-area-inset-top,0px))}}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current.cost-dot{outline-offset:3px}
+.finding-chart .success-mark{font-variant-numeric:tabular-nums}
+.finding-chart .lg.is-pinned,.chart .rowl.is-pinned{text-decoration:underline}
+[data-compare] .probe-mark.current > *{stroke:var(--fg);stroke-width:2.5}
+[data-compare] .probe-range.current,[data-compare] :is(.ref,.chance).current{stroke-width:3}
+[data-compare] .heat.current{stroke:var(--fg);stroke-width:2}
+.legend .lg{min-width:0;overflow-wrap:anywhere}
+.legend i.sq-key,.legend i.diamond-key{display:inline-block;width:9px;height:9px;background:var(--c)}
+.legend i.diamond-key{transform:rotate(45deg)}
+.legend i.empty-key{background:none;border:1.5px solid var(--c)}
+.legend i.ln-sw.point-key{position:relative}
+.legend i.ln-sw.point-key::after{content:"";position:absolute;top:-5px;left:7px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.legend i.ln-sw.point-key.dash::after{background:var(--bg);border:1.5px solid var(--c)}
+.legend i.gradient-key{width:36px;height:10px;background:linear-gradient(to right,var(--heat0),var(--heat1));border:1px solid var(--border)}
+.legend i.dashed-key{border-top-style:dashed}
+.sweep-item .legend{justify-content:center;gap:5px 12px}
+.sweep-item .legend .lg{gap:4px}
+@media print{.table-readout,[data-compare] .result-tip{display:none}}
 .result-picker{max-width:100%;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .result-picker[hidden],.result-picker [hidden]{display:none}
 .result-picker :is(button,select){max-width:100%;font:500 12px/1.4 var(--font-ui);color:var(--fg);background:var(--card);
@@ -612,7 +646,8 @@ svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 .result-picker [aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
 @media(pointer:coarse){.result-picker :is(button,select){min-height:42px}}
 
-[data-compare] svg.chart :is(.dot,.hollow,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
+[data-compare] svg.chart .hollow.current{stroke-width:3}
+[data-compare] svg.chart :is(.dot,.dotk,.heat).current,[data-compare] svg.chart .current .dot{stroke:var(--fg);stroke-width:2}
 svg.chart :is(.wh,.wh2,.hl,.ln:not([data-detail])){pointer-events:none}
 svg.chart .bar.current{opacity:.75}
 svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke}
@@ -644,10 +679,6 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
   .box.interim .ic-fig>.kit-copy-link{left:32px!important}
 }
 
-[data-fact]{cursor:pointer}
-[data-fact]:focus-visible,[data-fact].mark-current{outline:2px solid var(--fg);outline-offset:1px}
-.mark-detail{position:fixed;z-index:2147483600;max-width:calc(100vw - 16px)}
-@media print{.mark-detail{display:none}[data-fact].mark-current{outline:none}}
 /* A soft edge cues sideways scrolling only where a plot or table continues. */
 .tblwrap.more-right{mask-image:linear-gradient(to left,transparent,#000 20px)}
 .tblwrap.more-left{mask-image:linear-gradient(to right,transparent,#000 20px)}
@@ -928,80 +959,244 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">Diffusion · Pretrained models · Table 2</div>
-<h1>Push-T</h1>
-<div class="tblwrap"><table class="tbl full compact" id="tab-numbers-remedies-pusht"><caption>Tasks solved out of 50 initially unsolved starts per model</caption><colgroup span="1"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup><thead><tr><th scope="col" rowspan="2">Test condition</th><th scope="col" rowspan="2"><span class="column-label">LeWM</span></th><th scope="colgroup" colspan="2">Frozen encoder</th><th scope="col" rowspan="2"><span class="column-label">Wan 2.1 (zero-shot)</span></th><th scope="colgroup" colspan="2">Cosmos, zero-shot</th></tr><tr><th scope="col" title="Frozen V-JEPA 2"><span class="column-label">V-JEPA 2</span></th><th scope="col" title="Frozen LeVJEPA"><span class="column-label">LeVJEPA</span></th><th scope="col" title="Cosmos 2B (zero-shot)"><span class="column-label">2B</span></th><th scope="col" title="Cosmos 14B (zero-shot)"><span class="column-label">14B</span></th></tr></thead><tbody><tr><th scope="row"><span class="row-label">Goal 25 steps ahead</span></th><td><span data-fact="98.0% solved" data-ci="95% CI 89.5–99.6%">49</span> / <span data-fact="98.0% solved" data-ci="95% CI 89.5–99.6%">49</span> / <span data-fact="94.0% solved" data-ci="95% CI 83.8–97.9%">47</span> / <span data-fact="94.0% solved" data-ci="95% CI 83.8–97.9%">47</span></td><td><span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span></td><td><span data-fact="74.0% solved" data-ci="95% CI 60.4–84.1%">37</span></td><td><span data-fact="24.0% solved" data-ci="95% CI 14.3–37.4%">12</span></td><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td></tr><tr><th scope="row"><span class="row-label">Goal 50 steps ahead</span></th><td><span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span> / <span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span> / <span data-fact="60.0% solved" data-ci="95% CI 46.2–72.4%">30</span> / <span data-fact="60.0% solved" data-ci="95% CI 46.2–72.4%">30</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Goal 100 steps ahead</span></th><td><span data-fact="14.0% solved" data-ci="95% CI 7.0–26.2%">7</span> / <span data-fact="16.0% solved" data-ci="95% CI 8.3–28.5%">8</span> / <span data-fact="14.0% solved" data-ci="95% CI 7.0–26.2%">7</span> / <span data-fact="16.0% solved" data-ci="95% CI 8.3–28.5%">8</span></td><td><span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Goal from another episode</span></th><td><span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td><td><span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span></td><td><span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Default colors</span></th><td><span data-fact="92.0% solved" data-ci="95% CI 81.2–96.8%">46</span> / <span data-fact="92.0% solved" data-ci="95% CI 81.2–96.8%">46</span> / <span data-fact="94.0% solved" data-ci="95% CI 83.8–97.9%">47</span> / <span data-fact="90.0% solved" data-ci="95% CI 78.6–95.7%">45</span></td><td><span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span></td><td><span data-fact="72.0% solved" data-ci="95% CI 58.3–82.5%">36</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">New agent color</span></th><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td><td><span data-fact="50.0% solved" data-ci="95% CI 36.6–63.4%">25</span></td><td><span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">New background color</span></th><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td><span data-fact="52.0% solved" data-ci="95% CI 38.5–65.2%">26</span></td><td><span data-fact="56.0% solved" data-ci="95% CI 42.3–68.8%">28</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr></tbody></table></div>
+<div class="origin">Diffusion · Pretrained models · Table</div>
+<h1>Push-T · Pretrained models and LeWM</h1>
+<div class="tblwrap"><table class="tbl full compact" id="tab-numbers-remedies-pusht" data-outline-title="Push-T · Pretrained models and LeWM"><caption><b class="fn">Table 2. Push-T.</b> Tasks solved out of 50 initially unsolved starts per model</caption><colgroup span="1"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup><thead><tr><th scope="col" rowspan="2">Test condition</th><th scope="col" rowspan="2"><span class="column-label">LeWM</span></th><th scope="colgroup" colspan="2">Frozen encoder</th><th scope="col" rowspan="2"><span class="column-label">Wan 2.1 (zero-shot)</span></th><th scope="colgroup" colspan="2">Cosmos, zero-shot</th></tr><tr><th scope="col" title="Frozen V-JEPA 2"><span class="column-label">V-JEPA 2</span></th><th scope="col" title="Frozen LeVJEPA"><span class="column-label">LeVJEPA</span></th><th scope="col" title="Cosmos 2B (zero-shot)"><span class="column-label">2B</span></th><th scope="col" title="Cosmos 14B (zero-shot)"><span class="column-label">14B</span></th></tr></thead><tbody><tr><th scope="row"><span class="row-label">Goal 25 steps ahead</span></th><td><span data-fact="98.0% solved" data-ci="95% CI 89.5–99.6%">49</span> / <span data-fact="98.0% solved" data-ci="95% CI 89.5–99.6%">49</span> / <span data-fact="94.0% solved" data-ci="95% CI 83.8–97.9%">47</span> / <span data-fact="94.0% solved" data-ci="95% CI 83.8–97.9%">47</span></td><td><span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span></td><td><span data-fact="74.0% solved" data-ci="95% CI 60.4–84.1%">37</span></td><td><span data-fact="24.0% solved" data-ci="95% CI 14.3–37.4%">12</span></td><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td></tr><tr><th scope="row"><span class="row-label">Goal 50 steps ahead</span></th><td><span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span> / <span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span> / <span data-fact="60.0% solved" data-ci="95% CI 46.2–72.4%">30</span> / <span data-fact="60.0% solved" data-ci="95% CI 46.2–72.4%">30</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Goal 100 steps ahead</span></th><td><span data-fact="14.0% solved" data-ci="95% CI 7.0–26.2%">7</span> / <span data-fact="16.0% solved" data-ci="95% CI 8.3–28.5%">8</span> / <span data-fact="14.0% solved" data-ci="95% CI 7.0–26.2%">7</span> / <span data-fact="16.0% solved" data-ci="95% CI 8.3–28.5%">8</span></td><td><span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Goal from another episode</span></th><td><span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="8.0% solved" data-ci="95% CI 3.2–18.8%">4</span> / <span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td><td><span data-fact="10.0% solved" data-ci="95% CI 4.3–21.4%">5</span></td><td><span data-fact="6.0% solved" data-ci="95% CI 2.1–16.2%">3</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Default colors</span></th><td><span data-fact="92.0% solved" data-ci="95% CI 81.2–96.8%">46</span> / <span data-fact="92.0% solved" data-ci="95% CI 81.2–96.8%">46</span> / <span data-fact="94.0% solved" data-ci="95% CI 83.8–97.9%">47</span> / <span data-fact="90.0% solved" data-ci="95% CI 78.6–95.7%">45</span></td><td><span data-fact="58.0% solved" data-ci="95% CI 44.2–70.6%">29</span></td><td><span data-fact="72.0% solved" data-ci="95% CI 58.3–82.5%">36</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">New agent color</span></th><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span> / <span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="0.0% solved" data-ci="95% CI 0.0–7.1%">0</span></td><td><span data-fact="50.0% solved" data-ci="95% CI 36.6–63.4%">25</span></td><td><span data-fact="70.0% solved" data-ci="95% CI 56.2–80.9%">35</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">New background color</span></th><td><span data-fact="4.0% solved" data-ci="95% CI 1.1–13.5%">2</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span> / <span data-fact="2.0% solved" data-ci="95% CI 0.4–10.5%">1</span></td><td><span data-fact="52.0% solved" data-ci="95% CI 38.5–65.2%">26</span></td><td><span data-fact="56.0% solved" data-ci="95% CI 42.3–68.8%">28</span></td><td class="na">·</td><td class="na">·</td><td class="na">·</td></tr></tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-planning.html#pretrained/tab-numbers-remedies-pusht" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>
-<script data-outline-script data-table-facts>
-/* One compact readout for the counts tables and HTML figures. Arrow keys
-   move through the individual marks without adding a tab stop for every cell. */
-(() => {
-  const tip = document.createElement('div');
-  tip.className = 'result-tip mark-detail';
-  tip.hidden = true;
-  tip.setAttribute('aria-hidden','true');
-  tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
-  document.body.append(tip);
-  let active, tapped;
-  function hide(){
-    active?.classList.remove('mark-current');
-    active = tapped = null;
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip, keys} = selected;
+    for (const key of keys) key.classList.remove('is-pinned');
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
     tip.hidden = true;
-  }
-  function show(mark){
-    if(active === mark) return;
-    document.dispatchEvent(new Event('result-open'));
-    active = mark;
-    mark.classList.add('mark-current');
-    tip.firstElementChild.textContent = mark.dataset.fact;
-    tip.lastElementChild.textContent = mark.dataset.ci || '';
-    tip.hidden = false;
-    const b = mark.getBoundingClientRect();
-    const x = Math.min(innerWidth-tip.offsetWidth-8,(b.left+b.right-tip.offsetWidth)/2);
-    const y = b.top-tip.offsetHeight-7;
-    tip.style.left = Math.max(8,x) + 'px';
-    tip.style.top = (y > 48 ? y : b.bottom+7) + 'px';
-  }
-  for(const group of document.querySelectorAll('table,.cost-marks')){
-    const marks = Array.from(group.querySelectorAll('[data-fact],th[title]'));
-    for(const [i,mark] of marks.entries()){
-      if(!mark.dataset.fact) {
-        mark.dataset.fact = mark.title;
-        mark.removeAttribute('title');
+    selected = null;
+  };
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.toggle('is-hollow', mark.matches('.cost-dot:not(.learned),.v-none,.probe-mark:not(.filled)'));
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    if (mark.matches('.sq')) {
+      const style = getComputedStyle(mark);
+      chip.style.backgroundColor = mark.matches('.v-none') ? style.borderColor : style.backgroundColor;
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
       }
-      mark.tabIndex = i ? -1 : 0;
-      mark.setAttribute('aria-description',[mark.dataset.fact,mark.dataset.ci].filter(Boolean).join('. '));
-      if(mark.matches('.sq,.cost-dot')){
-        mark.setAttribute('role','button');
-        mark.setAttribute('aria-label',mark.dataset.fact);
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  // Resolve series inside one figure. Two methods may use the same color,
+  // and a paired comparison may refer to both entries.
+  function seriesOf(node) {
+    if (node.dataset.series) return node.dataset.series.split(/\s+/);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function legendKeys(root) {
+    const scope = root.closest('[data-legend-scope],figure,.ic-fig');
+    const keys = new Map();
+    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
+      for (const id of seriesOf(item)) keys.set(id, item);
+    }
+    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+  }
+
+  function bind(root, tip, selector) {
+    const keysFor = legendKeys(root);
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const prefix = document.createElement('span');
+    prefix.className = 'result-ci-label';
+    prefix.textContent = '95% CI';
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
       }
-      mark.addEventListener('pointerenter', e=>{ if(e.pointerType !== 'touch') show(mark); });
-      mark.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch' && mark===active) hide(); });
-      mark.addEventListener('focus', ()=>{
-        for(const value of marks) value.tabIndex = value === mark ? 0 : -1;
-        show(mark);
-      });
-      mark.addEventListener('blur', hide);
-      mark.addEventListener('keydown', e=>{
-        const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
-        if(step) marks[(i+step+marks.length)%marks.length].focus();
-        else if(e.key === 'Enter' || e.key === ' ') mark===active ? hide() : show(mark);
-        else return;
-        e.preventDefault();
-      });
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      const interval = mark.dataset.ci || '';
+      if (interval.startsWith('95% CI ')) ci.replaceChildren(prefix, interval.slice(prefix.textContent.length));
+      else ci.textContent = interval;
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.matches('.sq') && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      clear();
+      fill(mark);
+      paint(mark);
+      const keys = pin ? keysFor(mark) : [];
+      for (const key of keys) key.classList.add('is-pinned');
+      selected = {mark, tip, keys, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table,.cost-marks')) {
+      for (const header of table.querySelectorAll('th[title]')) {
+        header.dataset.fact = header.title;
+        header.removeAttribute('title');
+      }
+      if (!table.querySelector('[data-fact]')) continue;
+      for (const mark of table.querySelectorAll('[data-fact]')) {
+        mark.tabIndex = -1;
+        if (mark.matches('.sq,.cost-dot')) {
+          mark.setAttribute('role','button');
+          if (!mark.hasAttribute('aria-label')) mark.setAttribute('aria-label', mark.dataset.fact);
+        }
+      }
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
     }
   }
-  document.addEventListener('result-open', hide);
-  document.addEventListener('click', e=>{
-    const mark = e.target.closest('[data-fact]');
-    if(!mark || tapped === mark) hide();
-    else {show(mark); tapped = mark;}
-  });
-  document.addEventListener('keydown', e=>{if(e.key === 'Escape') hide();});
-  document.addEventListener('scroll', hide, true);
-  window.addEventListener('resize', hide);
-  if(window.frameElement) new MutationObserver(hide).observe(window.frameElement, {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
 })();
 
 /* Show the direction of any data still outside the viewport, including on touch screens. */

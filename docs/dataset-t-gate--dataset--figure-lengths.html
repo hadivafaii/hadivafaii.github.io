@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>T-Gate introduction · Length of the training episodes</title>
-<meta name="description" content="Bars count episodes by their number of frames, plain episodes in blue (median 85) and probe episodes in red (median 133). One second is 10 frames." data-kit-preview="">
+<meta name="description" content="Bars count episodes by their number of frames. The median is 85 for plain episodes and 133 for probe episodes. One second is 10 frames." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="T-Gate introduction · Length of the training episodes" data-kit-preview="">
-<meta property="og:description" content="Bars count episodes by their number of frames, plain episodes in blue (median 85) and probe episodes in red (median 133). One second is 10 frames." data-kit-preview="">
+<meta property="og:description" content="Bars count episodes by their number of frames. The median is 85 for plain episodes and 133 for probe episodes. One second is 10 frames." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/dataset-t-gate--dataset--figure-lengths.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/dataset-t-gate--dataset--figure-lengths.png" data-kit-preview="">
 <meta property="og:image:alt" content="T-Gate introduction · Length of the training episodes" data-kit-preview="">
@@ -824,26 +824,58 @@ a.nextpage .nd{display:block;color:var(--muted)}
   .sitenav .docicon{width:15px;height:15px}
 }
 
-/* One fact at the mark, or a fixed line above a crowded plot. */
+/* One fixed readout above each plot or table. */
 [data-compare]{position:relative;min-width:0;align-self:start}
 .result-plot{min-width:0}
 .result-plot svg.chart{margin-inline:auto}
 .result-slot{fill:transparent}
 [data-compare] [data-detail]{cursor:pointer;touch-action:manipulation}
 [data-compare] [data-condition]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.result-tip{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;max-width:100%;width:max-content;
-  font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
-  color:var(--fg);background:var(--card);border:1px solid var(--border);padding:6px 9px;
-  border-radius:8px;box-shadow:0 2px 8px #0001}
-.result-tip[hidden]{display:none}
-.result-ci{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.result-ci:empty{display:none}
-.result-line{inset:0 0 auto;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
-  padding:0;border:0;background:none;box-shadow:none}
+[data-compare] .current :is(.bar,.dot,.pend){opacity:.75}
+.lg.is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.legend i.sw.line-key{flex:none;width:20px;height:8px;border-radius:0;
+  background:radial-gradient(circle at center,var(--c) 3px,transparent 3.5px),
+             linear-gradient(var(--c),var(--c)) center / 100% 2px no-repeat}
+.result-line{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+  pointer-events:none;box-sizing:border-box;max-width:100%;font:600 14px/1.35 var(--font-ui);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--fg)}
+.result-line[hidden],.result-line [hidden],.result-ci:empty{display:none}
+.result-value{display:inline-flex;max-width:100%;align-items:baseline;gap:6px}
+.result-swatch,.result-swatch-end{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px}
+.result-swatch-end{margin-left:-4px}
+.result-swatch.is-hollow{position:relative}
+.result-swatch.is-hollow::after{content:"";position:absolute;inset:2px;background:var(--bg)}
+.result-ci{font-size:12px;font-weight:400;color:var(--muted)}
+.result-ci-label{font-size:10px;font-style:italic;opacity:.74;white-space:nowrap}
+/* Reserve the pin's width so the number stays put when it locks. */
+.result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.is-pinned .result-value::after{visibility:visible}
+.result-table{min-width:0}
+.table-readout{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:2;text-align:left;pointer-events:none}
+@media(max-width:900px){.in-site .table-readout{top:calc(64px + env(safe-area-inset-top,0px))}}
+.table-readout .result-line{background:var(--bg)}
+.excerpt .table-readout .result-line{background:var(--card)}
+[data-fact]{cursor:pointer;touch-action:manipulation}
+[data-fact]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+[data-fact].current{text-decoration:underline;text-underline-offset:2px}
 
-.result-line{justify-content:center}
-[data-compare] .current :is(.dot,.dot2,.hm,.bar1,.bar2){stroke:var(--fg);stroke-width:1.6}
-.tg-strip .current b,.tbl.probe .current{text-decoration:underline;text-underline-offset:2px}
+[data-compare] .current :is(.dot,.bar1,.bar2,.hm){stroke:var(--fg);stroke-width:1.6}
+[data-compare] .current .dot2{stroke-width:3}
+.result-swatch{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 18%,transparent)}
+.tg-strip .current{box-shadow:inset 0 0 0 2px var(--fg)}
+.tg-strip .current.edge b{outline:1px solid var(--fg);outline-offset:1px}
+[data-compare]:has(.tg-strip .current[data-series=miss]) .result-swatch{
+  background-image:repeating-linear-gradient(120deg,transparent 0 4px,color-mix(in srgb,var(--doc) 48%,var(--card)) 4px 5px)}
+.key.legend .lg{display:inline-flex;align-items:center}
+.key.paths i{height:2px;border-radius:0;width:20px}
+.key.histogram i{height:10px;width:14px;border-radius:2px}
+.key.lines i{width:20px;height:10px;border:0;border-radius:0;
+  background:radial-gradient(circle,var(--inside) 2.5px,var(--line) 3px 4px,transparent 4.5px),
+             linear-gradient(var(--stem),var(--stem)) center / 100% 2px no-repeat}
+.key.lines .k1{--line:var(--accent);--inside:var(--accent);--stem:var(--accent)}
+.key.lines .k2{--line:var(--muted);--inside:var(--card);--stem:var(--faint)}
+.path.current{opacity:1;stroke-width:4}
 .cue-bar.current{outline:2px solid var(--accent);outline-offset:2px}
 .cue-bar{position:relative}
 .cue-bar::after{content:"";position:absolute;inset:-6px 0}
@@ -859,7 +891,7 @@ a.nextpage .nd{display:block;color:var(--muted)}
 @container (max-width:430px){.svgbox .lengths .ax{font-size:14px}}
 @container (max-width:369px){.svgbox .lengths .ax{font-size:16.5px}}
 @container (max-width:313px){.svgbox .lengths .ax{font-size:18px}}
-/* Match baselines when only some panels in the row need the fallback line. */
+/* Align the plots when an interval wraps in one panel. */
 .runs > div{display:flex;flex-direction:column}
 .runs .svgbox{flex:1;display:grid;align-items:end}
 .runs .svgbox > [data-compare]{align-self:end}
@@ -898,174 +930,260 @@ try{
 <body><main class="excerpt">
 <div class="origin">T-Gate introduction · Figure</div>
 <h1>Length of the training episodes</h1>
-<div class="exhibit" id="figure-lengths">
-<div class="svgbox" style="max-width:520px"><div data-compare data-gloss-ignore data-dense><div class="result-plot"><svg viewBox="0 0 430 172" class="chart lengths" role="group" aria-label="Episode lengths"><line class="grid" x1="50" y1="130.0" x2="420" y2="130.0"/><text class="ax" x="40" y="134.0" text-anchor="end">0</text><line class="grid" x1="50" y1="97.6" x2="420" y2="97.6"/><text class="ax" x="40" y="101.6" text-anchor="end">500</text><line class="grid" x1="50" y1="65.3" x2="420" y2="65.3"/><text class="ax" x="40" y="69.3" text-anchor="end">1,000</text><line class="grid" x1="50" y1="32.9" x2="420" y2="32.9"/><text class="ax" x="40" y="36.9" text-anchor="end">1,500</text><g role="button" data-condition="0" data-method="0" aria-label="Episode length, 30–39 frames · 12 plain episodes" data-detail="30–39 frames · 12 plain episodes" data-ci=""><rect class="result-slot" x="53.9" y="22" width="10.4" height="108"/><rect class="bar1" x="53.9" y="129.2" width="9.5" height="0.8"/></g><text class="ax" x="53.0" y="148" text-anchor="middle">30</text><g role="button" data-condition="1" data-method="0" aria-label="Episode length, 40–49 frames · 172 plain episodes" data-detail="40–49 frames · 172 plain episodes" data-ci=""><rect class="result-slot" x="76.6" y="22" width="10.4" height="108"/><rect class="bar1" x="76.6" y="118.9" width="9.5" height="11.1"/></g><g role="button" data-condition="2" data-method="0" aria-label="Episode length, 50–59 frames · 495 plain episodes" data-detail="50–59 frames · 495 plain episodes" data-ci=""><rect class="result-slot" x="99.3" y="22" width="10.4" height="108"/><rect class="bar1" x="99.3" y="97.9" width="9.5" height="32.1"/></g><g role="button" data-condition="3" data-method="0" aria-label="Episode length, 60–69 frames · 1,036 plain episodes" data-detail="60–69 frames · 1,036 plain episodes" data-ci=""><rect class="result-slot" x="122.0" y="22" width="10.4" height="108"/><rect class="bar1" x="122.0" y="62.9" width="9.5" height="67.1"/></g><text class="ax" x="121.1" y="148" text-anchor="middle">60</text><g role="button" data-condition="4" data-method="0" aria-label="Episode length, 70–79 frames · 1,491 plain episodes" data-detail="70–79 frames · 1,491 plain episodes" data-ci=""><rect class="result-slot" x="144.7" y="22" width="10.4" height="108"/><rect class="bar1" x="144.7" y="33.5" width="9.5" height="96.5"/></g><g role="button" data-condition="4" data-method="1" aria-label="Episode length, 70–79 frames · 1 probe episode" data-detail="70–79 frames · 1 probe episode" data-ci=""><rect class="result-slot" x="155.1" y="22" width="10.4" height="108"/><rect class="bar2" x="155.1" y="129.9" width="9.5" height="0.1"/></g><g role="button" data-condition="5" data-method="0" aria-label="Episode length, 80–89 frames · 1,668 plain episodes" data-detail="80–89 frames · 1,668 plain episodes" data-ci=""><rect class="result-slot" x="167.3" y="22" width="10.4" height="108"/><rect class="bar1" x="167.3" y="22.0" width="9.5" height="108.0"/></g><g role="button" data-condition="5" data-method="1" aria-label="Episode length, 80–89 frames · 19 probe episodes" data-detail="80–89 frames · 19 probe episodes" data-ci=""><rect class="result-slot" x="177.8" y="22" width="10.4" height="108"/><rect class="bar2" x="177.8" y="128.8" width="9.5" height="1.2"/></g><g role="button" data-condition="6" data-method="0" aria-label="Episode length, 90–99 frames · 1,488 plain episodes" data-detail="90–99 frames · 1,488 plain episodes" data-ci=""><rect class="result-slot" x="190.0" y="22" width="10.4" height="108"/><rect class="bar1" x="190.0" y="33.7" width="9.5" height="96.3"/></g><g role="button" data-condition="6" data-method="1" aria-label="Episode length, 90–99 frames · 53 probe episodes" data-detail="90–99 frames · 53 probe episodes" data-ci=""><rect class="result-slot" x="200.5" y="22" width="10.4" height="108"/><rect class="bar2" x="200.5" y="126.6" width="9.5" height="3.4"/></g><text class="ax" x="189.1" y="148" text-anchor="middle">90</text><g role="button" data-condition="7" data-method="0" aria-label="Episode length, 100–109 frames · 985 plain episodes" data-detail="100–109 frames · 985 plain episodes" data-ci=""><rect class="result-slot" x="212.7" y="22" width="10.4" height="108"/><rect class="bar1" x="212.7" y="66.2" width="9.5" height="63.8"/></g><g role="button" data-condition="7" data-method="1" aria-label="Episode length, 100–109 frames · 149 probe episodes" data-detail="100–109 frames · 149 probe episodes" data-ci=""><rect class="result-slot" x="223.2" y="22" width="10.4" height="108"/><rect class="bar2" x="223.2" y="120.4" width="9.5" height="9.6"/></g><g role="button" data-condition="8" data-method="0" aria-label="Episode length, 110–119 frames · 527 plain episodes" data-detail="110–119 frames · 527 plain episodes" data-ci=""><rect class="result-slot" x="235.4" y="22" width="10.4" height="108"/><rect class="bar1" x="235.4" y="95.9" width="9.5" height="34.1"/></g><g role="button" data-condition="8" data-method="1" aria-label="Episode length, 110–119 frames · 227 probe episodes" data-detail="110–119 frames · 227 probe episodes" data-ci=""><rect class="result-slot" x="245.8" y="22" width="10.4" height="108"/><rect class="bar2" x="245.8" y="115.3" width="9.5" height="14.7"/></g><g role="button" data-condition="9" data-method="0" aria-label="Episode length, 120–129 frames · 186 plain episodes" data-detail="120–129 frames · 186 plain episodes" data-ci=""><rect class="result-slot" x="258.1" y="22" width="10.4" height="108"/><rect class="bar1" x="258.1" y="118.0" width="9.5" height="12.0"/></g><g role="button" data-condition="9" data-method="1" aria-label="Episode length, 120–129 frames · 334 probe episodes" data-detail="120–129 frames · 334 probe episodes" data-ci=""><rect class="result-slot" x="268.5" y="22" width="10.4" height="108"/><rect class="bar2" x="268.5" y="108.4" width="9.5" height="21.6"/></g><text class="ax" x="257.2" y="148" text-anchor="middle">120</text><g role="button" data-condition="10" data-method="0" aria-label="Episode length, 130–139 frames · 47 plain episodes" data-detail="130–139 frames · 47 plain episodes" data-ci=""><rect class="result-slot" x="280.8" y="22" width="10.4" height="108"/><rect class="bar1" x="280.8" y="127.0" width="9.5" height="3.0"/></g><g role="button" data-condition="10" data-method="1" aria-label="Episode length, 130–139 frames · 379 probe episodes" data-detail="130–139 frames · 379 probe episodes" data-ci=""><rect class="result-slot" x="291.2" y="22" width="10.4" height="108"/><rect class="bar2" x="291.2" y="105.5" width="9.5" height="24.5"/></g><g role="button" data-condition="11" data-method="0" aria-label="Episode length, 140–149 frames · 4 plain episodes" data-detail="140–149 frames · 4 plain episodes" data-ci=""><rect class="result-slot" x="303.5" y="22" width="10.4" height="108"/><rect class="bar1" x="303.5" y="129.7" width="9.5" height="0.3"/></g><g role="button" data-condition="11" data-method="1" aria-label="Episode length, 140–149 frames · 322 probe episodes" data-detail="140–149 frames · 322 probe episodes" data-ci=""><rect class="result-slot" x="313.9" y="22" width="10.4" height="108"/><rect class="bar2" x="313.9" y="109.2" width="9.5" height="20.8"/></g><g role="button" data-condition="12" data-method="1" aria-label="Episode length, 150–159 frames · 216 probe episodes" data-detail="150–159 frames · 216 probe episodes" data-ci=""><rect class="result-slot" x="336.6" y="22" width="10.4" height="108"/><rect class="bar2" x="336.6" y="116.0" width="9.5" height="14.0"/></g><text class="ax" x="325.2" y="148" text-anchor="middle">150</text><g role="button" data-condition="13" data-method="1" aria-label="Episode length, 160–169 frames · 119 probe episodes" data-detail="160–169 frames · 119 probe episodes" data-ci=""><rect class="result-slot" x="359.3" y="22" width="10.4" height="108"/><rect class="bar2" x="359.3" y="122.3" width="9.5" height="7.7"/></g><g role="button" data-condition="14" data-method="1" aria-label="Episode length, 170–179 frames · 51 probe episodes" data-detail="170–179 frames · 51 probe episodes" data-ci=""><rect class="result-slot" x="382.0" y="22" width="10.4" height="108"/><rect class="bar2" x="382.0" y="126.7" width="9.5" height="3.3"/></g><g role="button" data-condition="15" data-method="1" aria-label="Episode length, 180–192 frames · 19 probe episodes" data-detail="180–192 frames · 19 probe episodes" data-ci=""><rect class="result-slot" x="404.7" y="22" width="10.4" height="108"/><rect class="bar2" x="404.7" y="128.8" width="9.5" height="1.2"/></g><text class="ax" x="393.3" y="148" text-anchor="middle">180</text><text class="ax" x="228" y="168" text-anchor="middle">frames per episode (10 per second)</text></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div>
-<p class="capt"><b>Figure <span class="cn" data-n="figure-lengths">6</span>.</b> <b>Length of the training episodes.</b> Bars count episodes by their number of frames, plain episodes in blue (median <span class="cn" data-n="plain.median">85</span>) and probe episodes in red (median <span class="cn" data-n="probe.median">133</span>). One second is 10 frames. The last bin spans <span class="cn" data-n="last.bin">180</span> to <span class="cn" data-n="longest.length">192</span> frames so it includes the longest episode.</p>
+<div class="exhibit" id="figure-lengths" data-legend-scope>
+<div class="svgbox" style="max-width:520px"><div data-compare data-gloss-ignore><div class="result-plot"><svg viewBox="0 0 430 172" class="chart lengths" role="group" aria-label="Episode lengths"><line class="grid" x1="50" y1="130.0" x2="420" y2="130.0"/><text class="ax" x="40" y="134.0" text-anchor="end">0</text><line class="grid" x1="50" y1="97.6" x2="420" y2="97.6"/><text class="ax" x="40" y="101.6" text-anchor="end">500</text><line class="grid" x1="50" y1="65.3" x2="420" y2="65.3"/><text class="ax" x="40" y="69.3" text-anchor="end">1,000</text><line class="grid" x1="50" y1="32.9" x2="420" y2="32.9"/><text class="ax" x="40" y="36.9" text-anchor="end">1,500</text><g role="button" data-series="plain" data-condition="0" data-method="0" aria-label="Episode length, 30–39 frames · 12 plain episodes" data-detail="30–39 frames · 12 plain episodes" data-ci=""><rect class="result-slot" x="53.9" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="53.9" y="129.2" width="9.5" height="0.8"/></g><text class="ax" x="53.0" y="148" text-anchor="middle">30</text><g role="button" data-series="plain" data-condition="1" data-method="0" aria-label="Episode length, 40–49 frames · 172 plain episodes" data-detail="40–49 frames · 172 plain episodes" data-ci=""><rect class="result-slot" x="76.6" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="76.6" y="118.9" width="9.5" height="11.1"/></g><g role="button" data-series="plain" data-condition="2" data-method="0" aria-label="Episode length, 50–59 frames · 495 plain episodes" data-detail="50–59 frames · 495 plain episodes" data-ci=""><rect class="result-slot" x="99.3" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="99.3" y="97.9" width="9.5" height="32.1"/></g><g role="button" data-series="plain" data-condition="3" data-method="0" aria-label="Episode length, 60–69 frames · 1,036 plain episodes" data-detail="60–69 frames · 1,036 plain episodes" data-ci=""><rect class="result-slot" x="122.0" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="122.0" y="62.9" width="9.5" height="67.1"/></g><text class="ax" x="121.1" y="148" text-anchor="middle">60</text><g role="button" data-series="plain" data-condition="4" data-method="0" aria-label="Episode length, 70–79 frames · 1,491 plain episodes" data-detail="70–79 frames · 1,491 plain episodes" data-ci=""><rect class="result-slot" x="144.7" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="144.7" y="33.5" width="9.5" height="96.5"/></g><g role="button" data-series="probe" data-condition="4" data-method="1" aria-label="Episode length, 70–79 frames · 1 probe episode" data-detail="70–79 frames · 1 probe episode" data-ci=""><rect class="result-slot" x="155.1" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="155.1" y="129.9" width="9.5" height="0.1"/></g><g role="button" data-series="plain" data-condition="5" data-method="0" aria-label="Episode length, 80–89 frames · 1,668 plain episodes" data-detail="80–89 frames · 1,668 plain episodes" data-ci=""><rect class="result-slot" x="167.3" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="167.3" y="22.0" width="9.5" height="108.0"/></g><g role="button" data-series="probe" data-condition="5" data-method="1" aria-label="Episode length, 80–89 frames · 19 probe episodes" data-detail="80–89 frames · 19 probe episodes" data-ci=""><rect class="result-slot" x="177.8" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="177.8" y="128.8" width="9.5" height="1.2"/></g><g role="button" data-series="plain" data-condition="6" data-method="0" aria-label="Episode length, 90–99 frames · 1,488 plain episodes" data-detail="90–99 frames · 1,488 plain episodes" data-ci=""><rect class="result-slot" x="190.0" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="190.0" y="33.7" width="9.5" height="96.3"/></g><g role="button" data-series="probe" data-condition="6" data-method="1" aria-label="Episode length, 90–99 frames · 53 probe episodes" data-detail="90–99 frames · 53 probe episodes" data-ci=""><rect class="result-slot" x="200.5" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="200.5" y="126.6" width="9.5" height="3.4"/></g><text class="ax" x="189.1" y="148" text-anchor="middle">90</text><g role="button" data-series="plain" data-condition="7" data-method="0" aria-label="Episode length, 100–109 frames · 985 plain episodes" data-detail="100–109 frames · 985 plain episodes" data-ci=""><rect class="result-slot" x="212.7" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="212.7" y="66.2" width="9.5" height="63.8"/></g><g role="button" data-series="probe" data-condition="7" data-method="1" aria-label="Episode length, 100–109 frames · 149 probe episodes" data-detail="100–109 frames · 149 probe episodes" data-ci=""><rect class="result-slot" x="223.2" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="223.2" y="120.4" width="9.5" height="9.6"/></g><g role="button" data-series="plain" data-condition="8" data-method="0" aria-label="Episode length, 110–119 frames · 527 plain episodes" data-detail="110–119 frames · 527 plain episodes" data-ci=""><rect class="result-slot" x="235.4" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="235.4" y="95.9" width="9.5" height="34.1"/></g><g role="button" data-series="probe" data-condition="8" data-method="1" aria-label="Episode length, 110–119 frames · 227 probe episodes" data-detail="110–119 frames · 227 probe episodes" data-ci=""><rect class="result-slot" x="245.8" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="245.8" y="115.3" width="9.5" height="14.7"/></g><g role="button" data-series="plain" data-condition="9" data-method="0" aria-label="Episode length, 120–129 frames · 186 plain episodes" data-detail="120–129 frames · 186 plain episodes" data-ci=""><rect class="result-slot" x="258.1" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="258.1" y="118.0" width="9.5" height="12.0"/></g><g role="button" data-series="probe" data-condition="9" data-method="1" aria-label="Episode length, 120–129 frames · 334 probe episodes" data-detail="120–129 frames · 334 probe episodes" data-ci=""><rect class="result-slot" x="268.5" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="268.5" y="108.4" width="9.5" height="21.6"/></g><text class="ax" x="257.2" y="148" text-anchor="middle">120</text><g role="button" data-series="plain" data-condition="10" data-method="0" aria-label="Episode length, 130–139 frames · 47 plain episodes" data-detail="130–139 frames · 47 plain episodes" data-ci=""><rect class="result-slot" x="280.8" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="280.8" y="127.0" width="9.5" height="3.0"/></g><g role="button" data-series="probe" data-condition="10" data-method="1" aria-label="Episode length, 130–139 frames · 379 probe episodes" data-detail="130–139 frames · 379 probe episodes" data-ci=""><rect class="result-slot" x="291.2" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="291.2" y="105.5" width="9.5" height="24.5"/></g><g role="button" data-series="plain" data-condition="11" data-method="0" aria-label="Episode length, 140–149 frames · 4 plain episodes" data-detail="140–149 frames · 4 plain episodes" data-ci=""><rect class="result-slot" x="303.5" y="22" width="10.4" height="108"/><rect class="bar1 bar" x="303.5" y="129.7" width="9.5" height="0.3"/></g><g role="button" data-series="probe" data-condition="11" data-method="1" aria-label="Episode length, 140–149 frames · 322 probe episodes" data-detail="140–149 frames · 322 probe episodes" data-ci=""><rect class="result-slot" x="313.9" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="313.9" y="109.2" width="9.5" height="20.8"/></g><g role="button" data-series="probe" data-condition="12" data-method="1" aria-label="Episode length, 150–159 frames · 216 probe episodes" data-detail="150–159 frames · 216 probe episodes" data-ci=""><rect class="result-slot" x="336.6" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="336.6" y="116.0" width="9.5" height="14.0"/></g><text class="ax" x="325.2" y="148" text-anchor="middle">150</text><g role="button" data-series="probe" data-condition="13" data-method="1" aria-label="Episode length, 160–169 frames · 119 probe episodes" data-detail="160–169 frames · 119 probe episodes" data-ci=""><rect class="result-slot" x="359.3" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="359.3" y="122.3" width="9.5" height="7.7"/></g><g role="button" data-series="probe" data-condition="14" data-method="1" aria-label="Episode length, 170–179 frames · 51 probe episodes" data-detail="170–179 frames · 51 probe episodes" data-ci=""><rect class="result-slot" x="382.0" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="382.0" y="126.7" width="9.5" height="3.3"/></g><g role="button" data-series="probe" data-condition="15" data-method="1" aria-label="Episode length, 180–192 frames · 19 probe episodes" data-detail="180–192 frames · 19 probe episodes" data-ci=""><rect class="result-slot" x="404.7" y="22" width="10.4" height="108"/><rect class="bar2 bar" x="404.7" y="128.8" width="9.5" height="1.2"/></g><text class="ax" x="393.3" y="148" text-anchor="middle">180</text><text class="ax" x="228" y="168" text-anchor="middle">frames per episode (10 per second)</text></svg></div><div class="result-tip" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div>
+<div class="key histogram legend"><span class="lg" data-series="plain"><i class="k1"></i>plain episodes</span><span class="lg" data-series="probe"><i class="k3"></i>probe episodes</span></div>
+<p class="capt"><b>Figure <span class="cn" data-n="figure-lengths">6</span>.</b> <b>Length of the training episodes.</b> Bars count episodes by their number of frames. The median is <span class="cn" data-n="plain.median">85</span> for plain episodes and <span class="cn" data-n="probe.median">133</span> for probe episodes. One second is 10 frames. The last bin spans <span class="cn" data-n="last.bin">180</span> to <span class="cn" data-n="longest.length">192</span> frames so it includes the longest episode.</p>
 </div>
 <a class="original" href="https://hadivafaii.github.io/dataset-t-gate.html#dataset/figure-lengths" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script>/* T-Gate uses the same readout for SVGs, stacked bars, and probe cells.
-   The same script runs in the tab, the bundle and a standalone Outline excerpt. */
-(() => {
-  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
-  const bounds = el => el.getBoundingClientRect();
-  // All coordinates are relative to the plot. A tall bar must never push the tooltip
-  // over a neighboring number, above the title or outside a narrow excerpt.
-  function position(mark, plot, obstacles, width, height) {
-    const glyph = bounds(mark.querySelector('.bar1,.bar2,.dot,.dot2') || mark);
-    const x = (glyph.left + glyph.right) / 2;
-    const y = glyph.top;
-    const gap = 5;
-    // Try above the value first. Move up past nearby dots or numbers only if
-    // the detail stays near its mark. The fixed line handles the remaining cases.
-    const starts = [x-width/2, x-width*.8, x-width*.2, x-width, x];
-    const candidates = starts.map(a => [a, y-height-gap, true]);
-    candidates.push([glyph.left-width-8, y-height/2], [glyph.right+8, y-height/2],
-                    [x-width/2, glyph.bottom+7]);
-    let best, cost = Infinity;
-    for (const [start, top, above] of candidates) {
-      const a = Math.max(plot.left, Math.min(start, plot.right - width));
-      if (a + width > plot.right) continue;
-      let b = top;
-      const near = obstacles.filter(r => r.left < a+width+3 && r.right > a-3);
-      while (b >= plot.top && b+height <= plot.bottom && b >= top-56) {
-        const hit = near.find(r => r.top < b+height+3 && r.bottom > b-3);
-        if (!hit) {
-          const score = Math.abs(x-a-width/2) * .4 + top-b + (above ? 0 : 38);
-          if (score < cost) {
-            best = {x:a - plot.left, y:b - plot.top};
-            cost = score;
-          }
-          break;
-        }
-        if (!above) break;
-        b = hit.top - height - gap;
+<script>/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip, keys} = selected;
+    for (const key of keys) key.classList.remove('is-pinned');
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.remove('is-hollow');
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
       }
     }
-    return best;
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  // Resolve series inside one figure. Two methods may use the same color,
+  // and a paired comparison may refer to both entries.
+  function seriesOf(node) {
+    if (node.dataset.series) return node.dataset.series.split(/\s+/);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function legendKeys(root) {
+    const scope = root.closest('[data-legend-scope],figure,.ic-fig');
+    const keys = new Map();
+    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
+      for (const id of seriesOf(item)) keys.set(id, item);
+    }
+    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
   }
 
-  let dismiss;
-  function attach(chart) {
-    const svg = chart.querySelector('svg.chart') || chart.querySelector('.result-plot'), tip = chart.querySelector('.result-tip');
-    if (!svg || !tip) return;
+  function bind(root, tip, selector) {
+    const keysFor = legendKeys(root);
+    const marks = Array.from(root.querySelectorAll(selector));
     const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
-    const marks = all(svg, '[data-condition][data-method][data-detail]');
-    const locations = new Map();
-    let active, visible = [], width = 0, tapped;
-    function hide() {
-      if (dismiss === hide) dismiss = null;
-      active?.classList.remove('current');
-      active = tapped = null;
-      tip.hidden = true;
-      tip.style.left = tip.style.top = '';
+    const prefix = document.createElement('span');
+    prefix.className = 'result-ci-label';
+    prefix.textContent = '95% CI';
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
     }
-    function fill(mark, fixed) {
-      detail.textContent = mark.dataset.detail || '';
-      ci.textContent = mark.dataset.ci || '';
-      tip.classList.toggle('result-line', fixed);
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      const interval = mark.dataset.ci || '';
+      if (interval.startsWith('95% CI ')) ci.replaceChildren(prefix, interval.slice(prefix.textContent.length));
+      else ci.textContent = interval;
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (selected?.pinned || selected?.mark === mark))) return;
+      clear();
+      fill(mark);
+      paint(mark);
+      const keys = pin ? keysFor(mark) : [];
+      for (const key of keys) key.classList.add('is-pinned');
+      selected = {mark, tip, keys, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
       tip.hidden = false;
     }
-    function layout() {
-      width = chart.clientWidth;
-      if (!width) return;
-      hide();
-      visible = marks.filter(m => m.getClientRects().length);
-      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
-      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
-      const plot = bounds(svg.parentElement);
-      const obstacles = all(svg, 'text,rect:not(.result-slot),circle,ellipse,.whisk,polyline,path,polygon')
-        .filter(n => n.getClientRects().length).map(bounds);
-      // Allocate only the height the fixed line needs, once at layout time.
-      let reserve = 0;
-      locations.clear();
-      tip.style.visibility = 'hidden';
-      for (const mark of visible) {
-        let spot;
-        if (!chart.hasAttribute('data-dense')) {
-          fill(mark, false);
-          spot = position(mark, plot, obstacles, tip.offsetWidth, tip.offsetHeight);
-        }
-        if (spot) locations.set(mark, spot);
-        else {
-          fill(mark, true);
-          reserve = Math.max(reserve, tip.offsetHeight + 3);
-        }
-      }
-      tip.hidden = true;
-      tip.style.visibility = '';
-      chart.style.paddingTop = reserve + 'px';
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
     }
-    function show(mark) {
-      if (active === mark) return;
-      hide();
-      if (!mark?.dataset.detail) return;
-      dismiss?.();
-      dismiss = hide;
-      active = mark;
-      mark.classList.add('current');
-      const spot = locations.get(mark);
-      fill(mark, !spot);
-      const plot = bounds(svg.parentElement), box = bounds(chart);
-      tip.style.left = spot ? plot.left - box.left + spot.x + 'px' : '';
-      tip.style.top = spot ? plot.top - box.top + spot.y + 'px' : '';
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
     }
-    const target = e => e.target.closest('[data-condition][data-method][data-detail]');
-    chart.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'touch') show(target(e));
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
     });
-    chart.addEventListener('pointerout', e => {
-      if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget)) hide();
-    });
-    chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    chart.addEventListener('focusin', e => {
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
       const mark = target(e);
       if (!mark) return;
-      // Keep the focused value to the right of the frozen row name.
-      const scroller = mark.closest('.tblwrap.overflow');
-      if (scroller) {
-        const left = bounds(mark.closest('tr').querySelector('th')).right;
-        const right = bounds(scroller).right;
-        const cell = bounds(mark.closest('td'));
-        scroller.scrollLeft += Math.min(0, cell.left-left) + Math.max(0, cell.right-right);
-      }
       for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
       show(mark);
     });
-    chart.addEventListener('focusout', hide);
-    // An explicit tap on the cue bar must not toggle its parent disclosure.
-    chart.addEventListener('click', e => {
-      if (target(e)?.closest('summary')) e.preventDefault();
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
     });
-    for (const node of all(chart, 'details')) node.addEventListener('toggle', layout);
-    document.addEventListener('click', e => {
-      const mark = chart.contains(e.target) && target(e);
-      if (!mark || tapped === mark) hide();
-      else {
-        show(mark);
-        tapped = mark;
-      }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && active) hide();
-    });
-    chart.addEventListener('keydown', e => {
+    root.addEventListener('keydown', e => {
       const mark = target(e);
       if (!mark) return;
       const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
-      if (step) {
+      if (step && visible.length) {
         const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
         const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
         const choices = peers.length > 1 ? peers : visible;
-        choices[(choices.indexOf(mark) + step + choices.length) % choices.length].focus({preventScroll:true});
-      } else if (e.key === 'Enter' || e.key === ' ') active === mark ? hide() : show(mark);
-      else return;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
       e.preventDefault();
     });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
+</script><script>/* T-Gate uses the shared selection model on SVGs and on the two HTML charts. */
+(() => {
+  function attach(chart) {
+    const tip = chart.querySelector('.result-tip');
+    if (!tip) return;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width;
+    function layout() {
+      width = chart.clientWidth;
+      chart.style.paddingTop = measure() + 'px';
+    }
+    // The cue summary is also a disclosure. A click on a bar only pins that value.
+    chart.addEventListener('click', e => {
+      if (e.target.closest('summary .cue-bar')) e.preventDefault();
+    });
+    for (const node of chart.querySelectorAll('details')) node.addEventListener('toggle', layout);
     layout();
     new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
     document.fonts.ready.then(layout);
   }
+  // Keep the focused probe value to the right of the frozen row name.
+  document.addEventListener('focusin', e => {
+    const mark = e.target.closest('[data-fact]');
+    const scroller = mark?.closest('.tblwrap.overflow');
+    if (!scroller) return;
+    const left = mark.closest('tr').querySelector('th').getBoundingClientRect().right;
+    const right = scroller.getBoundingClientRect().right;
+    const cell = mark.closest('td').getBoundingClientRect();
+    scroller.scrollLeft += Math.min(0, cell.left-left) + Math.max(0, cell.right-right);
+  });
   const start = () => document.querySelectorAll('[data-compare]').forEach(attach);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
