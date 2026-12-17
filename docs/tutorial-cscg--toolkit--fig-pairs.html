@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>CSCG · The toolkit · A process with a memory of two steps over two colors, gray and blue, drawn as a…</title>
-<meta name="description" content="From (G, B) the chain can reach only pairs that start with B." data-kit-preview="">
+<title>CSCG · The toolkit · A Markov chain that remembers the last two colors</title>
+<meta name="description" content="Each state records the previous and current colors. The current color becomes the first entry of the next pair." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="CSCG · The toolkit · A process with a memory of two steps over two colors, gray and blue, drawn as a…" data-kit-preview="">
-<meta property="og:description" content="From (G, B) the chain can reach only pairs that start with B." data-kit-preview="">
+<meta property="og:title" content="CSCG · The toolkit · A Markov chain that remembers the last two colors" data-kit-preview="">
+<meta property="og:description" content="Each state records the previous and current colors. The current color becomes the first entry of the next pair." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/tutorial-cscg--toolkit--fig-pairs.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/tutorial-cscg--toolkit--fig-pairs.png" data-kit-preview="">
-<meta property="og:image:alt" content="CSCG · The toolkit · A process with a memory of two steps over two colors, gray and blue, drawn as a…" data-kit-preview="">
+<meta property="og:image:alt" content="CSCG · The toolkit · A Markov chain that remembers the last two colors" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -899,7 +899,19 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
-</style><style>:root{--doc-guide:#941635;--doc-problem:#2a5fcb;--doc-toolkit:#0b8567;--doc-model:#c2342c;--doc-brain:#b4560b;--doc-frontier:#7a5230;--doc-memory:#8a6d00;--doc-glossary:#3d4654;--doc:var(--doc-toolkit);--doc-solid:#0b8567}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#ff8da6;--doc-problem:#8fb2ff;--doc-toolkit:#5fd6b0;--doc-model:#ff8f86;--doc-brain:#f5ab6a;--doc-frontier:#d6ab82;--doc-memory:#e6c84f;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#ff8da6;--doc-problem:#8fb2ff;--doc-toolkit:#5fd6b0;--doc-model:#ff8f86;--doc-brain:#f5ab6a;--doc-frontier:#d6ab82;--doc-memory:#e6c84f;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="problem"]{--c:var(--doc-problem)}[data-doc="toolkit"]{--c:var(--doc-toolkit)}[data-doc="model"]{--c:var(--doc-model)}[data-doc="brain"]{--c:var(--doc-brain)}[data-doc="frontier"]{--c:var(--doc-frontier)}[data-doc="memory"]{--c:var(--doc-memory)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+</style><style>:root{--doc-guide:#941635;--doc-problem:#2a5fcb;--doc-toolkit:#0b8567;--doc-model:#c2342c;--doc-brain:#b4560b;--doc-frontier:#7a5230;--doc-memory:#8a6d00;--doc-glossary:#3d4654;--doc:var(--doc-toolkit);--doc-solid:#0b8567}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#ff8da6;--doc-problem:#8fb2ff;--doc-toolkit:#5fd6b0;--doc-model:#ff8f86;--doc-brain:#f5ab6a;--doc-frontier:#d6ab82;--doc-memory:#e6c84f;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#ff8da6;--doc-problem:#8fb2ff;--doc-toolkit:#5fd6b0;--doc-model:#ff8f86;--doc-brain:#f5ab6a;--doc-frontier:#d6ab82;--doc-memory:#e6c84f;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="problem"]{--c:var(--doc-problem)}[data-doc="toolkit"]{--c:var(--doc-toolkit)}[data-doc="model"]{--c:var(--doc-model)}[data-doc="brain"]{--c:var(--doc-brain)}[data-doc="frontier"]{--c:var(--doc-frontier)}[data-doc="memory"]{--c:var(--doc-memory)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style><style data-figure-style="fig-pairs">
+/* Each tile shows the two colors in observation order. */
+#fig-pairs .flow{max-width:540px}
+#fig-pairs .fn-b{border-color:var(--fg);padding:.45em 0 0;gap:.27em}
+#fig-pairs .fn-b .nt{font-weight:500}
+#fig-pairs .fn-b::before{content:"";order:1;width:1.25em;height:1.25em;align-self:center;transform:translateX(-.74em);background:var(--first);box-shadow:1.48em 0 var(--second);border-radius:3px}
+#fig-pairs .gg,#fig-pairs .gb{--first:var(--c-g)}
+#fig-pairs .bg,#fig-pairs .bb{--first:var(--c-b)}
+#fig-pairs .gg,#fig-pairs .bg{--second:var(--c-g)}
+#fig-pairs .gb,#fig-pairs .bb{--second:var(--c-b)}
+#fig-pairs .f-line{stroke:var(--fg)}
+#fig-pairs .f-arrowhead{fill:var(--fg)}
+</style>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -933,41 +945,187 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">CSCG · The toolkit · Figure</div>
-<h1>A process with a memory of two steps over two colors, gray and blue, drawn as a…</h1>
-<figure class="fig" id="fig-pairs">
-<div style="overflow-x:auto">
-<svg viewBox="0 0 360 250" role="img" aria-label="A second-order chain over two colors drawn as a first-order chain over the four pairs of colors">
-<defs><marker id="c1arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--fg)"/></marker></defs>
-<g fill="none" stroke="var(--fg)" stroke-width="1.3">
-<path d="M84,104 L148,60" marker-end="url(#c1arr)"/>
-<path d="M212,60 L276,104" marker-end="url(#c1arr)"/>
-<path d="M276,146 L212,190" marker-end="url(#c1arr)"/>
-<path d="M148,190 L84,146" marker-end="url(#c1arr)"/>
-<path d="M172,66 L172,182" marker-end="url(#c1arr)"/>
-<path d="M188,182 L188,66" marker-end="url(#c1arr)"/>
-<path d="M28,112 C-4,96 -4,154 28,138" marker-end="url(#c1arr)"/>
-<path d="M332,138 C364,154 364,96 332,112" marker-end="url(#c1arr)"/>
-</g>
-<g stroke="var(--fg)" stroke-width="1.2" fill="var(--card)">
-<rect x="28" y="104" width="60" height="42" rx="8"/><rect x="150" y="22" width="60" height="42" rx="8"/>
-<rect x="150" y="186" width="60" height="42" rx="8"/><rect x="272" y="104" width="60" height="42" rx="8"/>
-</g>
-<g stroke="none">
-<rect x="36" y="113" width="20" height="24" rx="3" fill="var(--c-g)"/><rect x="60" y="113" width="20" height="24" rx="3" fill="var(--c-g)"/>
-<rect x="158" y="31" width="20" height="24" rx="3" fill="var(--c-g)"/><rect x="182" y="31" width="20" height="24" rx="3" fill="var(--c-b)"/>
-<rect x="158" y="195" width="20" height="24" rx="3" fill="var(--c-b)"/><rect x="182" y="195" width="20" height="24" rx="3" fill="var(--c-g)"/>
-<rect x="280" y="113" width="20" height="24" rx="3" fill="var(--c-b)"/><rect x="304" y="113" width="20" height="24" rx="3" fill="var(--c-b)"/>
-</g>
-<g font-family="var(--font-ui)" font-size="13" fill="var(--muted)" text-anchor="middle">
-<text x="58" y="96">(G, G)</text><text x="180" y="14">(G, B)</text><text x="180" y="244">(B, G)</text><text x="302" y="96">(B, B)</text>
-</g>
-</svg>
+<h1>A Markov chain that remembers the last two colors</h1>
+<figure class="map lesson" id="fig-pairs" data-outline-title="A Markov chain that remembers the last two colors" data-outline-description="Each state records the previous and current colors. The current color becomes the first entry of the next pair." data-keep-figure>
+<div class="flow" role="group" aria-label="A second-order process over gray and blue becomes a first-order chain over color pairs. Each pair has two possible successors.">
+  <script type="application/json" class="flow-spec">{"id":"pairs","layouts":[{"min":0,"w":396,"h":280,"nodes":{"pair-gg":[36,102,86,76],"pair-gb":[155,4,86,76],"pair-bb":[274,102,86,76],"pair-bg":[155,200,86,76]},"labels":{},"edges":[["M115,102 L154,78","line"],["M241,78 L277,101","line"],["M279,178 L242,203","line"],["M155,203 L118,179","line"],["M187,80 V198","line"],["M209,200 V82","line"],["M36,123 C-4,102 -4,178 34,157","line"],["M360,157 C400,178 400,102 362,123","line"]]}]}</script>
+  <svg class="wires" aria-hidden="true"></svg>
+  <div class="fn gg" data-id="pair-gg"><button type="button" class="fn-b" data-card="pair-gg" aria-expanded="false" aria-controls="pc-pair-gg"><span class="nt">(G, G)</span></button></div>
+  <div class="fn gb" data-id="pair-gb"><button type="button" class="fn-b" data-card="pair-gb" aria-expanded="false" aria-controls="pc-pair-gb"><span class="nt">(G, B)</span></button></div>
+  <div class="fn bb" data-id="pair-bb"><button type="button" class="fn-b" data-card="pair-bb" aria-expanded="false" aria-controls="pc-pair-bb"><span class="nt">(B, B)</span></button></div>
+  <div class="fn bg" data-id="pair-bg"><button type="button" class="fn-b" data-card="pair-bg" aria-expanded="false" aria-controls="pc-pair-bg"><span class="nt">(B, G)</span></button></div>
 </div>
-<figcaption>A process with a memory of two steps over two colors, gray and blue, drawn as a Markov chain over pairs (previous color, present color). From (G, B) the chain can reach only pairs that start with B.</figcaption>
+<div class="map-cards">
+<section class="pcard" id="pc-pair-gg" tabindex="-1" aria-labelledby="pc-title-pair-gg" data-outline-title="Two gray observations" hidden>
+<header><h4 id="pc-title-pair-gg">(G, G)</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>Another gray leaves the pair unchanged. That gives the loop on the left. If blue comes next, we drop the older gray and move to (G, B).</p>
+</section>
+<section class="pcard" id="pc-pair-gb" tabindex="-1" aria-labelledby="pc-title-pair-gb" data-outline-title="Gray followed by blue" hidden>
+<header><h4 id="pc-title-pair-gb">(G, B)</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>We keep the blue and wait for the next color. Another blue gives (B, B). A gray gives (B, G), which takes us down the middle arrow.</p>
+</section>
+<section class="pcard" id="pc-pair-bb" tabindex="-1" aria-labelledby="pc-title-pair-bb" data-outline-title="Two blue observations" hidden>
+<header><h4 id="pc-title-pair-bb">(B, B)</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>A third blue returns us to (B, B). Even if blue keeps repeating, this state records only the last two colors. A gray takes us to (B, G).</p>
+</section>
+<section class="pcard" id="pc-pair-bg" tabindex="-1" aria-labelledby="pc-title-pair-bg" data-outline-title="Blue followed by gray" hidden>
+<header><h4 id="pc-title-pair-bg">(B, G)</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>If blue follows, we move up to (G, B). Alternating blue and gray sends us back and forth along the two middle arrows. Another gray instead takes us to (G, G).</p>
+</section>
+</div>
+<figcaption>A process with a memory of two steps over two colors, gray and blue, drawn as a Markov chain over pairs (previous color, present color). From (G, B) the chain can reach only pairs that start with B. <span class="map-invite">Select a pair to trace its two possible next steps.</span></figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/tutorial-cscg.html#toolkit/fig-pairs" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
+<script>/* Flow figures (the map of a page). Each .flow holds plain HTML boxes and
+   labels, an SVG layer for the arrows, and a JSON spec with one or more layouts in
+   abstract units. The widest layout that the container can hold is used, and every
+   coordinate and font size scales with the container, so the boxes, the text and
+   the arrows stay aligned at any width. Boxes are HTML rather than SVG foreignObject
+   because WebKit misplaces positioned HTML (and so KaTeX) inside foreignObject.
+   A box opens its card; click again, press Close or Escape to close it. */
+(function(){
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
 
+  document.querySelectorAll('.flow').forEach(flow => {
+    const spec = JSON.parse(flow.querySelector('script.flow-spec').textContent);
+    const svg = flow.querySelector('svg.wires');
+    const boxes = {}, labels = {};
+    flow.querySelectorAll('.fn').forEach(n => { boxes[n.dataset.id] = n; });
+    flow.querySelectorAll('.fl').forEach(n => { labels[n.dataset.id] = n; });
+    let current = null;
+
+    function marker(id, cls){
+      const m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', id);
+      m.setAttribute('viewBox', '0 0 10 10');
+      m.setAttribute('refX', '9');
+      m.setAttribute('refY', '5');
+      m.setAttribute('markerUnits', 'userSpaceOnUse');
+      m.setAttribute('markerWidth', '10');
+      m.setAttribute('markerHeight', '10');
+      m.setAttribute('orient', 'auto-start-reverse');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M0,0 L10,5 L0,10 z');
+      p.setAttribute('class', cls);
+      m.appendChild(p);
+      return m;
+    }
+    function drawWires(L, uid){
+      svg.textContent = '';
+      svg.setAttribute('viewBox', '0 0 ' + L.w + ' ' + L.h);
+      const defs = document.createElementNS(NS, 'defs');
+      const plain = uid + '-m', accent = uid + '-a';
+      defs.append(marker(plain, 'f-arrowhead'), marker(accent, 'f-arrowacc'));
+      svg.appendChild(defs);
+      L.edges.forEach(e => {
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', e[0]);
+        p.setAttribute('class', 'f-' + e[1]);
+        p.setAttribute('marker-end', 'url(#' + (e[1] === 'acc' ? accent : plain) + ')');
+        svg.appendChild(p);
+      });
+    }
+    function place(el, x, y, w, h, k){
+      el.style.left = (x * k) + 'px';
+      el.style.top = (y * k) + 'px';
+      if(w !== undefined) el.style.width = (w * k) + 'px';
+      if(h !== undefined) el.style.height = (h * k) + 'px';
+    }
+    function layout(){
+      const W = flow.clientWidth;
+      if(!W) return;
+      const L = spec.layouts.find(l => W >= l.min) || spec.layouts[spec.layouts.length - 1];
+      const k = W / L.w;
+      flow.style.height = (L.h * k) + 'px';
+      flow.style.setProperty('--k', k.toFixed(4));
+      if(current !== L){
+        current = L;
+        drawWires(L, 'flow-' + spec.id);
+      }
+      Object.keys(L.nodes).forEach(id => {
+        const b = L.nodes[id];
+        place(boxes[id], b[0], b[1], b[2], b[3], k);
+      });
+      Object.keys(labels).forEach(id => {
+        const a = L.labels[id], el = labels[id];
+        el.hidden = !a;
+        if(!a) return;
+        // [x, y, anchor (l, c or r), optional wrap width]
+        el.style.width = a[3] ? (a[3] * k) + 'px' : 'auto';
+        el.style.whiteSpace = a[3] ? 'normal' : 'nowrap';
+        el.style.textAlign = a[2] === 'c' ? 'center' : a[2] === 'r' ? 'right' : 'left';
+        el.style.transform = a[2] === 'c' ? 'translate(-50%,-50%)' : a[2] === 'r' ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+        place(el, a[0], a[1], undefined, undefined, k);
+      });
+    }
+    flow.classList.add('ready');
+    layout();
+    if(window.ResizeObserver) new ResizeObserver(layout).observe(flow);
+    else window.addEventListener('resize', layout);
+  });
+
+  // Match only the three diagram macros, including when a formula uses two colours.
+  // Both the macro table and KaTeX supply colours in the document's own CSS notation.
+  const colours = new Map();
+  const sample = document.createElement('span');
+  for(const role of ['enc', 'fwd', 'dec']){
+    const macro = (window.KIT_MACROS || {})['\\' + role];
+    const match = /\\color\{##([a-f0-9]{6})\}/i.exec(macro);
+    if(!match) continue;
+    sample.style.color = '#' + match[1];
+    colours.set(sample.style.color, role);
+  }
+
+  // A figure can have several panels. Keep a single card open within that figure.
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('figure.map').forEach(fig => {
+    fig.querySelectorAll('.katex [style*="color:"]').forEach(el => {
+      const role = colours.get(el.style.color);
+      if(role) el.style.color = 'color-mix(in srgb, var(--' + role + ') 75%, var(--fg))';
+    });
+
+    let active;
+    function hide(restore){
+      if(!active) return;
+      const {node, card} = active;
+      active = null;
+      node.classList.remove('active');
+      node.setAttribute('aria-expanded', 'false');
+      card.hidden = true;
+      if(restore){
+        node.focus({preventScroll:true});
+        node.scrollIntoView({block:'nearest', behavior:'instant'});
+      }
+    }
+    fig.querySelectorAll('.fn-b[data-card]').forEach(node => {
+      const card = document.getElementById(node.getAttribute('aria-controls') || 'pc-' + node.dataset.card);
+      if(!card || !fig.contains(card)) return;
+      node.addEventListener('click', e => {
+        const closing = active && active.node === node;
+        hide(false);
+        if(closing) return;
+        active = {node, card};
+        node.classList.add('active');
+        node.setAttribute('aria-expanded', 'true');
+        card.hidden = false;
+        // Let the keyboard reach Close and the links. A script can test every card in place.
+        if(!e.isTrusted) return;
+        (e.detail === 0 ? card : node).focus({preventScroll:true});
+        card.scrollIntoView({block:'nearest', behavior:calm && calm.matches ? 'instant' : 'smooth'});
+      });
+      const close = card.querySelector('.pc-close');
+      if(close) close.addEventListener('click', e => hide(e.isTrusted));
+    });
+    fig.addEventListener('keydown', e => {
+      if(e.key !== 'Escape' || e.defaultPrevented || !active) return;
+      e.preventDefault();
+      hide(true);
+    });
+  });
+})();
+</script>
 <a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
 <style>
 #site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
