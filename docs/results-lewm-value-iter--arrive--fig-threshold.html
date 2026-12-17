@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>LeWM · When to arrive · The rerun with its near-goal switch at four distances from the goal, and the…</title>
+<title>LeWM · When to arrive · Test success at different distances for the near-goal switch</title>
 <meta name="description" content="The rerun switches at 40 steps from the goal. Each bar pools 150 tasks, 50 for each of three seeds, and the number above it is its rate in percent." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="LeWM · When to arrive · The rerun with its near-goal switch at four distances from the goal, and the…" data-kit-preview="">
+<meta property="og:title" content="LeWM · When to arrive · Test success at different distances for the near-goal switch" data-kit-preview="">
 <meta property="og:description" content="The rerun switches at 40 steps from the goal. Each bar pools 150 tasks, 50 for each of three seeds, and the number above it is its rate in percent." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-lewm-value-iter--arrive--fig-threshold.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-lewm-value-iter--arrive--fig-threshold.png" data-kit-preview="">
-<meta property="og:image:alt" content="LeWM · When to arrive · The rerun with its near-goal switch at four distances from the goal, and the…" data-kit-preview="">
+<meta property="og:image:alt" content="LeWM · When to arrive · Test success at different distances for the near-goal switch" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -678,6 +678,23 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
 
+/* Fixed axes need space for their labels even at the 12 px minimum.
+   Change the column count with the figure, including in narrow excerpts. */
+figure:has(.mpgrid,.panels svg.chart){container:plots / inline-size}
+@container plots (width < 700px){
+  .panels:has(svg:is(.lines,.tf.up,.eo)),#fig-edges-paired .panels,#fig-order .panels{
+    grid-template-columns:minmax(0,480px);justify-content:center
+  }
+}
+@container plots (width < 340px){
+  .panels:has(svg:is(.lines,.tf.up,.tf.more,.eo)),#fig-order .panels{
+    overflow-x:auto;justify-content:start
+  }
+  .panels > [data-compare]:has(svg:is(.lines,.tf.up,.tf.more,.eo)),
+  #fig-order .panels > [data-compare]{min-width:340px}
+  .panels .result-line{max-width:100cqw}
+}
+
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
    that planner, drawn hollow; the repeated clusterings are a blue ramp, the action codes two ambers, 16,000 nodes a green. */
@@ -717,9 +734,9 @@ svg.cost .nr{fill:var(--c);fill-opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
-.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
+.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
 .maprow svg{width:100%;height:auto;display:block}
-.maprow .mt{font:600 12px var(--font-ui);fill:var(--fg)}
+.maprow .mt{font:600 14px var(--font-ui);fill:var(--fg)}
 .maprow image{image-rendering:pixelated}
 .maprow .frame{fill:none;stroke:var(--border);stroke-width:1}
 .maprow .blk{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
@@ -731,7 +748,7 @@ svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .maprow .p0{fill:#e11d48;stroke:#fff;stroke-width:1.2}
 .maprow .pg{fill:none;stroke:#e11d48;stroke-width:1.5}
 .maprow .pg0{fill:none;stroke:#fff;stroke-width:3.2}
-.maprow .mr{font:11px var(--font-ui);fill:var(--muted)}
+.maprow .mr{font:14px var(--font-ui);fill:var(--muted)}
 .maphead{font:600 .92rem var(--font-ui);margin:.9rem 0 .1rem}
 .maphead span{font-weight:400;color:var(--muted)}
 .legend .mapramp{display:inline-block;width:72px;height:9px;border-radius:2px;margin:0 .25em}
@@ -878,11 +895,12 @@ svg.chart.eo .bv{font-size:11.5px}
 .gv-coarse line{stroke:var(--gv-link);stroke-linecap:round;opacity:.55}
 .gv-node{cursor:pointer;outline:none}
 .gv-node circle{stroke:var(--card);stroke-width:1.5}
-.gv-node text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
+.gv-coarse{container-type:inline-size}
+.gv-node text{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
 .gv-node:hover circle,.gv-node:focus-visible circle{stroke:var(--fg);stroke-width:2}
 .gv-node.on circle{stroke:var(--fg);stroke-width:3}
 .gv-node.goal circle.ring{fill:none;stroke:var(--gv-goal);stroke-width:2.5;stroke-dasharray:5 3}
-.gv-goaltag{font-size:11.5px;font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
+.gv-goaltag{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
 .gv-sub{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;margin-top:12px;align-items:start}
 .gv-fine{min-width:0}
 .gv-fine canvas{display:block;width:100%;aspect-ratio:1;border:1px solid var(--border);border-radius:10px;background:var(--card)}
@@ -957,8 +975,12 @@ figure.gvfig{margin:1.6em 0}
 .mpgrid.three{grid-template-columns:repeat(3,minmax(0,200px))}
 .mpgrid.two{grid-template-columns:repeat(2,minmax(0,200px))}
 .mpgrid.one{grid-template-columns:minmax(0,220px)}
-@media (max-width:640px){.mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+@container plots (width < 700px){
+  .mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,200px))}
+  .mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+}
+@container plots (width < 340px){
+  .mpgrid:is(.four,.three,.two){grid-template-columns:minmax(0,220px)}
 }
 svg.chart.mp .mpt{fill:var(--fg);font-size:11.5px;font-weight:650}
 /* the halo keeps a number legible where a dashed line passes behind it */
@@ -1608,8 +1630,8 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">LeWM · When to arrive · Figure</div>
-<h1>The rerun with its near-goal switch at four distances from the goal, and the…</h1>
-<figure id="fig-threshold">
+<h1>Test success at different distances for the near-goal switch</h1>
+<figure id="fig-threshold" data-outline-title="Test success at different distances for the near-goal switch">
 <div class="panels ctl-one"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 418 250" role="group" aria-label="bar chart" data-pitch="18" data-limit="530"><line class="grid" x1="46" x2="412" y1="226.0" y2="226.0"/><text class="tick" x="40" y="230.0" text-anchor="end">0</text><line class="grid" x1="46" x2="412" y1="175.5" y2="175.5"/><text class="tick" x="40" y="179.5" text-anchor="end">25</text><line class="grid" x1="46" x2="412" y1="125.0" y2="125.0"/><text class="tick" x="40" y="129.0" text-anchor="end">50</text><line class="grid" x1="46" x2="412" y1="74.5" y2="74.5"/><text class="tick" x="40" y="78.5" text-anchor="end">75</text><line class="grid" x1="46" x2="412" y1="24.0" y2="24.0"/><text class="tick" x="40" y="28.0" text-anchor="end">100</text><text class="axl" transform="translate(15,125) rotate(-90)" text-anchor="middle">% solved</text><g class="result-set" data-label="25 steps" transform="translate(107.0,0)"><g data-condition="0" data-method="0" data-rate="88.67" data-detail="133 of 150 solved" data-series="m-shrink" data-ci="95% CI 82.6–92.8%" role="button" tabindex="0" aria-label="Shrinking-horizon planner, expert data, goal 25 steps away. 133 of 150 solved. 95% CI 82.6–92.8%" transform="translate(-36.0,0)"><rect class="result-slot" x="-9.0" y="18.2" width="18" height="207.8"/><path class="m-shrink bar" data-width="16" d="M-8.0,226 V49.89 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="59.1" y2="38.5"/><circle class="dotk" cx="-5.0" cy="44.2" r="2"/><circle class="dotk" cx="0.0" cy="40.2" r="2"/><circle class="dotk" cx="5.0" cy="56.3" r="2"/><text class="bv" x="0" y="33.2" text-anchor="middle">89</text></g><g data-condition="0" data-method="1" data-rate="80.00" data-detail="120 of 150 solved" data-series="m-vgd-ns-nb4" data-ci="95% CI 72.9–85.6%" role="button" tabindex="-1" aria-label="Rerun, switch at 20 steps from the goal, expert data, goal 25 steps away. 120 of 150 solved. 95% CI 72.9–85.6%" transform="translate(-18.0,0)"><rect class="result-slot" x="-9.0" y="33.1" width="18" height="192.9"/><path class="m-vgd-ns-nb4 bar" data-width="16" d="M-8.0,226 V67.40 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="78.8" y2="53.1"/><circle class="dotk" cx="-5.0" cy="56.3" r="2"/><circle class="dotk" cx="0.0" cy="72.5" r="2"/><circle class="dotk" cx="5.0" cy="64.4" r="2"/><text class="bv" x="0" y="48.1" text-anchor="middle">80</text></g><g data-condition="0" data-method="2" data-rate="84.67" data-detail="127 of 150 solved" data-series="m-vgd-ns" data-ci="95% CI 78.0–89.6%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, expert data, goal 25 steps away. 127 of 150 solved. 95% CI 78.0–89.6%" transform="translate(0.0,0)"><rect class="result-slot" x="-9.0" y="25.1" width="18" height="200.9"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,226 V57.97 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="68.4" y2="45.1"/><circle class="dotk" cx="-5.0" cy="48.2" r="2"/><circle class="dotk" cx="0.0" cy="68.4" r="2"/><circle class="dotk" cx="5.0" cy="48.2" r="2"/><text class="bv" x="0" y="40.1" text-anchor="middle">85</text></g><g data-condition="0" data-method="3" data-rate="88.67" data-detail="133 of 150 solved" data-series="m-vgd-ns-nb12" data-ci="95% CI 82.6–92.8%" role="button" tabindex="-1" aria-label="Rerun, switch at 60 steps from the goal, expert data, goal 25 steps away. 133 of 150 solved. 95% CI 82.6–92.8%" transform="translate(18.0,0)"><rect class="result-slot" x="-9.0" y="18.2" width="18" height="207.8"/><path class="m-vgd-ns-nb12 bar" data-width="16" d="M-8.0,226 V49.89 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="59.1" y2="38.5"/><circle class="dotk" cx="-5.0" cy="52.3" r="2"/><circle class="dotk" cx="0.0" cy="40.2" r="2"/><circle class="dotk" cx="5.0" cy="48.2" r="2"/><text class="bv" x="0" y="33.2" text-anchor="middle">89</text></g><g data-condition="0" data-method="4" data-rate="90.00" data-detail="135 of 150 solved" data-series="m-vgd-ns-nb16" data-ci="95% CI 84.2–93.8%" role="button" tabindex="-1" aria-label="Rerun, switch at 80 steps from the goal, expert data, goal 25 steps away. 135 of 150 solved. 95% CI 84.2–93.8%" transform="translate(36.0,0)"><rect class="result-slot" x="-9.0" y="16.4" width="18" height="209.6"/><path class="m-vgd-ns-nb16 bar" data-width="16" d="M-8.0,226 V47.20 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="56.0" y2="36.4"/><circle class="dotk" cx="-5.0" cy="44.2" r="2"/><circle class="dotk" cx="0.0" cy="48.2" r="2"/><circle class="dotk" cx="5.0" cy="40.2" r="2"/><text class="bv" x="0" y="31.4" text-anchor="middle">90</text></g><text class="tick" x="0" y="242" text-anchor="middle">25 steps</text></g><g class="result-set" data-label="50 steps" transform="translate(229.0,0)"><g data-condition="1" data-method="0" data-rate="90.00" data-detail="135 of 150 solved" data-series="m-shrink" data-ci="95% CI 84.2–93.8%" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, expert data, goal 50 steps away. 135 of 150 solved. 95% CI 84.2–93.8%" transform="translate(-36.0,0)"><rect class="result-slot" x="-9.0" y="10.1" width="18" height="215.9"/><path class="m-shrink bar" data-width="16" d="M-8.0,226 V47.20 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="56.0" y2="36.4"/><circle class="dotk" cx="-5.0" cy="32.1" r="2"/><circle class="dotk" cx="0.0" cy="52.3" r="2"/><circle class="dotk" cx="5.0" cy="48.2" r="2"/><text class="bv" x="0" y="25.1" text-anchor="middle">90</text></g><g data-condition="1" data-method="1" data-rate="71.33" data-detail="107 of 150 solved" data-series="m-vgd-ns-nb4" data-ci="95% CI 63.6–78.0%" role="button" tabindex="-1" aria-label="Rerun, switch at 20 steps from the goal, expert data, goal 50 steps away. 107 of 150 solved. 95% CI 63.6–78.0%" transform="translate(-18.0,0)"><rect class="result-slot" x="-9.0" y="48.5" width="18" height="177.5"/><path class="m-vgd-ns-nb4 bar" data-width="16" d="M-8.0,226 V84.91 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="97.5" y2="68.5"/><circle class="dotk" cx="-5.0" cy="88.6" r="2"/><circle class="dotk" cx="0.0" cy="84.6" r="2"/><circle class="dotk" cx="5.0" cy="72.5" r="2"/><text class="bv" x="0" y="63.5" text-anchor="middle">71</text></g><g data-condition="1" data-method="2" data-rate="78.00" data-detail="117 of 150 solved" data-series="m-vgd-ns" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, expert data, goal 50 steps away. 117 of 150 solved. 95% CI 70.7–83.9%" transform="translate(0.0,0)"><rect class="result-slot" x="-9.0" y="36.6" width="18" height="189.4"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,226 V71.44 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="83.2" y2="56.6"/><circle class="dotk" cx="-5.0" cy="68.4" r="2"/><circle class="dotk" cx="0.0" cy="68.4" r="2"/><circle class="dotk" cx="5.0" cy="68.4" r="2"/><text class="bv" x="0" y="51.6" text-anchor="middle">78</text></g><g data-condition="1" data-method="3" data-rate="90.00" data-detail="135 of 150 solved" data-series="m-vgd-ns-nb12" data-ci="95% CI 84.2–93.8%" role="button" tabindex="-1" aria-label="Rerun, switch at 60 steps from the goal, expert data, goal 50 steps away. 135 of 150 solved. 95% CI 84.2–93.8%" transform="translate(18.0,0)"><rect class="result-slot" x="-9.0" y="16.4" width="18" height="209.6"/><path class="m-vgd-ns-nb12 bar" data-width="16" d="M-8.0,226 V47.20 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="56.0" y2="36.4"/><circle class="dotk" cx="-5.0" cy="40.2" r="2"/><circle class="dotk" cx="0.0" cy="44.2" r="2"/><circle class="dotk" cx="5.0" cy="48.2" r="2"/><text class="bv" x="0" y="31.4" text-anchor="middle">90</text></g><g data-condition="1" data-method="4" data-rate="90.67" data-detail="136 of 150 solved" data-series="m-vgd-ns-nb16" data-ci="95% CI 84.9–94.4%" role="button" tabindex="-1" aria-label="Rerun, switch at 80 steps from the goal, expert data, goal 50 steps away. 136 of 150 solved. 95% CI 84.9–94.4%" transform="translate(36.0,0)"><rect class="result-slot" x="-9.0" y="14.1" width="18" height="211.9"/><path class="m-vgd-ns-nb16 bar" data-width="16" d="M-8.0,226 V45.85 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="54.4" y2="35.4"/><circle class="dotk" cx="-5.0" cy="36.1" r="2"/><circle class="dotk" cx="0.0" cy="40.2" r="2"/><circle class="dotk" cx="5.0" cy="52.3" r="2"/><text class="bv" x="0" y="29.1" text-anchor="middle">91</text></g><text class="tick" x="0" y="242" text-anchor="middle">50 steps</text></g><g class="result-set" data-label="100 steps" transform="translate(351.0,0)"><g data-condition="2" data-method="0" data-rate="51.33" data-detail="77 of 150 solved" data-series="m-shrink" data-ci="95% CI 43.4–59.2%" role="button" tabindex="-1" aria-label="Shrinking-horizon planner, expert data, goal 100 steps away. 77 of 150 solved. 95% CI 43.4–59.2%" transform="translate(-36.0,0)"><rect class="result-slot" x="-9.0" y="82.8" width="18" height="143.2"/><path class="m-shrink bar" data-width="16" d="M-8.0,226 V125.31 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="138.3" y2="106.4"/><circle class="dotk" cx="-5.0" cy="104.8" r="2"/><circle class="dotk" cx="0.0" cy="121.0" r="2"/><circle class="dotk" cx="5.0" cy="141.2" r="2"/><text class="bv" x="0" y="97.8" text-anchor="middle">51</text></g><g data-condition="2" data-method="1" data-rate="62.67" data-detail="94 of 150 solved" data-series="m-vgd-ns-nb4" data-ci="95% CI 54.7–70.0%" role="button" tabindex="-1" aria-label="Rerun, switch at 20 steps from the goal, expert data, goal 100 steps away. 94 of 150 solved. 95% CI 54.7–70.0%" transform="translate(-18.0,0)"><rect class="result-slot" x="-9.0" y="58.6" width="18" height="167.4"/><path class="m-vgd-ns-nb4 bar" data-width="16" d="M-8.0,226 V102.41 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="115.5" y2="84.6"/><circle class="dotk" cx="-5.0" cy="84.6" r="2"/><circle class="dotk" cx="0.0" cy="133.1" r="2"/><circle class="dotk" cx="5.0" cy="80.6" r="2"/><text class="bv" x="0" y="73.6" text-anchor="middle">63</text></g><g data-condition="2" data-method="2" data-rate="78.00" data-detail="117 of 150 solved" data-series="m-vgd-ns" data-ci="95% CI 70.7–83.9%" role="button" tabindex="-1" aria-label="Value inside the shrinking-horizon planner, rerun with the changed switch, expert data, goal 100 steps away. 117 of 150 solved. 95% CI 70.7–83.9%" transform="translate(0.0,0)"><rect class="result-slot" x="-9.0" y="36.6" width="18" height="189.4"/><path class="m-vgd-ns bar" data-width="16" d="M-8.0,226 V71.44 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="83.2" y2="56.6"/><circle class="dotk" cx="-5.0" cy="64.4" r="2"/><circle class="dotk" cx="0.0" cy="72.5" r="2"/><circle class="dotk" cx="5.0" cy="68.4" r="2"/><text class="bv" x="0" y="51.6" text-anchor="middle">78</text></g><g data-condition="2" data-method="3" data-rate="76.00" data-detail="114 of 150 solved" data-series="m-vgd-ns-nb12" data-ci="95% CI 68.6–82.1%" role="button" tabindex="-1" aria-label="Rerun, switch at 60 steps from the goal, expert data, goal 100 steps away. 114 of 150 solved. 95% CI 68.6–82.1%" transform="translate(18.0,0)"><rect class="result-slot" x="-9.0" y="40.1" width="18" height="185.9"/><path class="m-vgd-ns-nb12 bar" data-width="16" d="M-8.0,226 V75.48 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="87.5" y2="60.1"/><circle class="dotk" cx="-5.0" cy="72.5" r="2"/><circle class="dotk" cx="0.0" cy="80.6" r="2"/><circle class="dotk" cx="5.0" cy="64.4" r="2"/><text class="bv" x="0" y="55.1" text-anchor="middle">76</text></g><g data-condition="2" data-method="4" data-rate="70.67" data-detail="106 of 150 solved" data-series="m-vgd-ns-nb16" data-ci="95% CI 62.9–77.4%" role="button" tabindex="-1" aria-label="Rerun, switch at 80 steps from the goal, expert data, goal 100 steps away. 106 of 150 solved. 95% CI 62.9–77.4%" transform="translate(36.0,0)"><rect class="result-slot" x="-9.0" y="49.7" width="18" height="176.3"/><path class="m-vgd-ns-nb16 bar" data-width="16" d="M-8.0,226 V86.25 q0,-3.00 3.00,-3.00 H5.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="98.9" y2="69.7"/><circle class="dotk" cx="-5.0" cy="76.5" r="2"/><circle class="dotk" cx="0.0" cy="88.6" r="2"/><circle class="dotk" cx="5.0" cy="84.6" r="2"/><text class="bv" x="0" y="64.7" text-anchor="middle">71</text></g><text class="tick" x="0" y="242" text-anchor="middle">100 steps</text></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="m-shrink"><i class="sw m-shrink"></i>Unchanged planner</span><span class="lg" data-series="m-vgd-ns-nb4"><i class="sw m-vgd-ns-nb4"></i>20 steps</span><span class="lg" data-series="m-vgd-ns"><i class="sw m-vgd-ns"></i>40 steps (rerun)</span><span class="lg" data-series="m-vgd-ns-nb12"><i class="sw m-vgd-ns-nb12"></i>60 steps</span><span class="lg" data-series="m-vgd-ns-nb16"><i class="sw m-vgd-ns-nb16"></i>80 steps</span></div>
 <figcaption><b class="fn">Figure 8. The rerun with its near-goal switch at four distances from the goal, and the unchanged planner, on the test tasks of expert data.</b> The rerun switches at <span class="cn" data-n="switch steps nb8">40</span> steps from the goal. Each bar pools 150 tasks, 50 for each of three seeds, and the number above it is its rate in percent. The whisker is the 95% Wilson interval of the pooled count, and the small circles mark the seeds. Hover or tap a bar for its count and interval.</figcaption>
 </figure>
@@ -1964,7 +1986,7 @@ const resultReadout = (() => {
     if (!svg || !tip) return;
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
-    const scroller = chart.closest('.pl-wrap,.end-scroll');
+    const scroller = chart.closest('.pl-wrap,.end-scroll,.panels');
     if (scroller) {
       // The wide plot scrolls under its labels and readouts.
       const follow = () => { tip.style.transform = 'translateX(' + scroller.scrollLeft + 'px)'; };

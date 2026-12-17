@@ -678,6 +678,23 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
 
+/* Fixed axes need space for their labels even at the 12 px minimum.
+   Change the column count with the figure, including in narrow excerpts. */
+figure:has(.mpgrid,.panels svg.chart){container:plots / inline-size}
+@container plots (width < 700px){
+  .panels:has(svg:is(.lines,.tf.up,.eo)),#fig-edges-paired .panels,#fig-order .panels{
+    grid-template-columns:minmax(0,480px);justify-content:center
+  }
+}
+@container plots (width < 340px){
+  .panels:has(svg:is(.lines,.tf.up,.tf.more,.eo)),#fig-order .panels{
+    overflow-x:auto;justify-content:start
+  }
+  .panels > [data-compare]:has(svg:is(.lines,.tf.up,.tf.more,.eo)),
+  #fig-order .panels > [data-compare]{min-width:340px}
+  .panels .result-line{max-width:100cqw}
+}
+
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
    that planner, drawn hollow; the repeated clusterings are a blue ramp, the action codes two ambers, 16,000 nodes a green. */
@@ -717,9 +734,9 @@ svg.cost .nr{fill:var(--c);fill-opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
-.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
+.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
 .maprow svg{width:100%;height:auto;display:block}
-.maprow .mt{font:600 12px var(--font-ui);fill:var(--fg)}
+.maprow .mt{font:600 14px var(--font-ui);fill:var(--fg)}
 .maprow image{image-rendering:pixelated}
 .maprow .frame{fill:none;stroke:var(--border);stroke-width:1}
 .maprow .blk{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
@@ -731,7 +748,7 @@ svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .maprow .p0{fill:#e11d48;stroke:#fff;stroke-width:1.2}
 .maprow .pg{fill:none;stroke:#e11d48;stroke-width:1.5}
 .maprow .pg0{fill:none;stroke:#fff;stroke-width:3.2}
-.maprow .mr{font:11px var(--font-ui);fill:var(--muted)}
+.maprow .mr{font:14px var(--font-ui);fill:var(--muted)}
 .maphead{font:600 .92rem var(--font-ui);margin:.9rem 0 .1rem}
 .maphead span{font-weight:400;color:var(--muted)}
 .legend .mapramp{display:inline-block;width:72px;height:9px;border-radius:2px;margin:0 .25em}
@@ -878,11 +895,12 @@ svg.chart.eo .bv{font-size:11.5px}
 .gv-coarse line{stroke:var(--gv-link);stroke-linecap:round;opacity:.55}
 .gv-node{cursor:pointer;outline:none}
 .gv-node circle{stroke:var(--card);stroke-width:1.5}
-.gv-node text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
+.gv-coarse{container-type:inline-size}
+.gv-node text{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
 .gv-node:hover circle,.gv-node:focus-visible circle{stroke:var(--fg);stroke-width:2}
 .gv-node.on circle{stroke:var(--fg);stroke-width:3}
 .gv-node.goal circle.ring{fill:none;stroke:var(--gv-goal);stroke-width:2.5;stroke-dasharray:5 3}
-.gv-goaltag{font-size:11.5px;font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
+.gv-goaltag{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
 .gv-sub{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;margin-top:12px;align-items:start}
 .gv-fine{min-width:0}
 .gv-fine canvas{display:block;width:100%;aspect-ratio:1;border:1px solid var(--border);border-radius:10px;background:var(--card)}
@@ -957,8 +975,12 @@ figure.gvfig{margin:1.6em 0}
 .mpgrid.three{grid-template-columns:repeat(3,minmax(0,200px))}
 .mpgrid.two{grid-template-columns:repeat(2,minmax(0,200px))}
 .mpgrid.one{grid-template-columns:minmax(0,220px)}
-@media (max-width:640px){.mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+@container plots (width < 700px){
+  .mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,200px))}
+  .mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+}
+@container plots (width < 340px){
+  .mpgrid:is(.four,.three,.two){grid-template-columns:minmax(0,220px)}
 }
 svg.chart.mp .mpt{fill:var(--fg);font-size:11.5px;font-weight:650}
 /* the halo keeps a number legible where a dashed line passes behind it */
@@ -1863,6 +1885,154 @@ try{
     ignoredClasses: ['nomath']
   });
 })();
+</script><script>/* Flow figures (the map of a page). Each .flow holds plain HTML boxes and
+   labels, an SVG layer for the arrows, and a JSON spec with one or more layouts in
+   abstract units. The widest layout that the container can hold is used, and every
+   coordinate and font size scales with the container, so the boxes, the text and
+   the arrows stay aligned at any width. Boxes are HTML rather than SVG foreignObject
+   because WebKit misplaces positioned HTML (and so KaTeX) inside foreignObject.
+   A box opens its card; click again, press Close or Escape to close it. */
+(function(){
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+
+  document.querySelectorAll('.flow').forEach(flow => {
+    const spec = JSON.parse(flow.querySelector('script.flow-spec').textContent);
+    const svg = flow.querySelector('svg.wires');
+    const boxes = {}, labels = {};
+    flow.querySelectorAll('.fn').forEach(n => { boxes[n.dataset.id] = n; });
+    flow.querySelectorAll('.fl').forEach(n => { labels[n.dataset.id] = n; });
+    let current = null;
+
+    function marker(id, cls){
+      const m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', id);
+      m.setAttribute('viewBox', '0 0 10 10');
+      m.setAttribute('refX', '9');
+      m.setAttribute('refY', '5');
+      m.setAttribute('markerUnits', 'userSpaceOnUse');
+      m.setAttribute('markerWidth', '10');
+      m.setAttribute('markerHeight', '10');
+      m.setAttribute('orient', 'auto-start-reverse');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M0,0 L10,5 L0,10 z');
+      p.setAttribute('class', cls);
+      m.appendChild(p);
+      return m;
+    }
+    function drawWires(L, uid){
+      svg.textContent = '';
+      svg.setAttribute('viewBox', '0 0 ' + L.w + ' ' + L.h);
+      const defs = document.createElementNS(NS, 'defs');
+      const plain = uid + '-m', accent = uid + '-a';
+      defs.append(marker(plain, 'f-arrowhead'), marker(accent, 'f-arrowacc'));
+      svg.appendChild(defs);
+      L.edges.forEach(e => {
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', e[0]);
+        p.setAttribute('class', 'f-' + e[1]);
+        p.setAttribute('marker-end', 'url(#' + (e[1] === 'acc' ? accent : plain) + ')');
+        svg.appendChild(p);
+      });
+    }
+    function place(el, x, y, w, h, k){
+      el.style.left = (x * k) + 'px';
+      el.style.top = (y * k) + 'px';
+      if(w !== undefined) el.style.width = (w * k) + 'px';
+      if(h !== undefined) el.style.height = (h * k) + 'px';
+    }
+    function layout(){
+      const W = flow.clientWidth;
+      if(!W) return;
+      const L = spec.layouts.find(l => W >= l.min) || spec.layouts[spec.layouts.length - 1];
+      const k = W / L.w;
+      flow.style.height = (L.h * k) + 'px';
+      flow.style.setProperty('--k', k.toFixed(4));
+      if(current !== L){
+        current = L;
+        drawWires(L, 'flow-' + spec.id);
+      }
+      Object.keys(L.nodes).forEach(id => {
+        const b = L.nodes[id];
+        place(boxes[id], b[0], b[1], b[2], b[3], k);
+      });
+      Object.keys(labels).forEach(id => {
+        const a = L.labels[id], el = labels[id];
+        el.hidden = !a;
+        if(!a) return;
+        // [x, y, anchor (l, c or r), optional wrap width]
+        el.style.width = a[3] ? (a[3] * k) + 'px' : 'auto';
+        el.style.whiteSpace = a[3] ? 'normal' : 'nowrap';
+        el.style.textAlign = a[2] === 'c' ? 'center' : a[2] === 'r' ? 'right' : 'left';
+        el.style.transform = a[2] === 'c' ? 'translate(-50%,-50%)' : a[2] === 'r' ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+        place(el, a[0], a[1], undefined, undefined, k);
+      });
+    }
+    flow.classList.add('ready');
+    layout();
+    if(window.ResizeObserver) new ResizeObserver(layout).observe(flow);
+    else window.addEventListener('resize', layout);
+  });
+
+  // Match only the three diagram macros, including when a formula uses two colours.
+  // Both the macro table and KaTeX supply colours in the document's own CSS notation.
+  const colours = new Map();
+  const sample = document.createElement('span');
+  for(const role of ['enc', 'fwd', 'dec']){
+    const macro = (window.KIT_MACROS || {})['\\' + role];
+    const match = /\\color\{##([a-f0-9]{6})\}/i.exec(macro);
+    if(!match) continue;
+    sample.style.color = '#' + match[1];
+    colours.set(sample.style.color, role);
+  }
+
+  // A figure can have several panels. Keep a single card open within that figure.
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('figure.map').forEach(fig => {
+    fig.querySelectorAll('.katex [style*="color:"]').forEach(el => {
+      const role = colours.get(el.style.color);
+      if(role) el.style.color = 'color-mix(in srgb, var(--' + role + ') 75%, var(--fg))';
+    });
+
+    let active;
+    function hide(restore){
+      if(!active) return;
+      const {node, card} = active;
+      active = null;
+      node.classList.remove('active');
+      node.setAttribute('aria-expanded', 'false');
+      card.hidden = true;
+      if(restore){
+        node.focus({preventScroll:true});
+        node.scrollIntoView({block:'nearest', behavior:'instant'});
+      }
+    }
+    fig.querySelectorAll('.fn-b[data-card]').forEach(node => {
+      const card = document.getElementById(node.getAttribute('aria-controls') || 'pc-' + node.dataset.card);
+      if(!card || !fig.contains(card)) return;
+      node.addEventListener('click', e => {
+        const closing = active && active.node === node;
+        hide(false);
+        if(closing) return;
+        active = {node, card};
+        node.classList.add('active');
+        node.setAttribute('aria-expanded', 'true');
+        card.hidden = false;
+        // Let the keyboard reach Close and the links. A script can test every card in place.
+        if(!e.isTrusted) return;
+        (e.detail === 0 ? card : node).focus({preventScroll:true});
+        card.scrollIntoView({block:'nearest', behavior:calm && calm.matches ? 'instant' : 'smooth'});
+      });
+      const close = card.querySelector('.pc-close');
+      if(close) close.addEventListener('click', e => hide(e.isTrusted));
+    });
+    fig.addEventListener('keydown', e => {
+      if(e.key !== 'Escape' || e.defaultPrevented || !active) return;
+      e.preventDefault();
+      hide(true);
+    });
+  });
+})();
 </script><script data-outline-script data-result-readout>
 /* Charts and counts tables share one selection per page. The readout belongs
    to the plot or table. It never follows the pointer or covers the data. */
@@ -2212,7 +2382,7 @@ const resultReadout = (() => {
     if (!svg || !tip) return;
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
-    const scroller = chart.closest('.pl-wrap,.end-scroll');
+    const scroller = chart.closest('.pl-wrap,.end-scroll,.panels');
     if (scroller) {
       // The wide plot scrolls under its labels and readouts.
       const follow = () => { tip.style.transform = 'translateX(' + scroller.scrollLeft + 'px)'; };

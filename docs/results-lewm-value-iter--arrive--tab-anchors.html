@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>LeWM · When to arrive · Tasks solved on expert data in percent of 150 tasks, Graph Anchors with our seeds in…</title>
+<title>LeWM · When to arrive · Success rates for Graph Anchors and other planners on expert data</title>
 <meta name="description" content="Each cell prints the pooled rate and draws it as a bar on a scale from 0 to 100. The thin line on a bar is the 95% Wilson interval. Hover or tap a cell for its pooled count." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="LeWM · When to arrive · Tasks solved on expert data in percent of 150 tasks, Graph Anchors with our seeds in…" data-kit-preview="">
+<meta property="og:title" content="LeWM · When to arrive · Success rates for Graph Anchors and other planners on expert data" data-kit-preview="">
 <meta property="og:description" content="Each cell prints the pooled rate and draws it as a bar on a scale from 0 to 100. The thin line on a bar is the 95% Wilson interval. Hover or tap a cell for its pooled count." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-lewm-value-iter--arrive--tab-anchors.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-lewm-value-iter--arrive--tab-anchors.png" data-kit-preview="">
-<meta property="og:image:alt" content="LeWM · When to arrive · Tasks solved on expert data in percent of 150 tasks, Graph Anchors with our seeds in…" data-kit-preview="">
+<meta property="og:image:alt" content="LeWM · When to arrive · Success rates for Graph Anchors and other planners on expert data" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -678,6 +678,23 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
 
+/* Fixed axes need space for their labels even at the 12 px minimum.
+   Change the column count with the figure, including in narrow excerpts. */
+figure:has(.mpgrid,.panels svg.chart){container:plots / inline-size}
+@container plots (width < 700px){
+  .panels:has(svg:is(.lines,.tf.up,.eo)),#fig-edges-paired .panels,#fig-order .panels{
+    grid-template-columns:minmax(0,480px);justify-content:center
+  }
+}
+@container plots (width < 340px){
+  .panels:has(svg:is(.lines,.tf.up,.tf.more,.eo)),#fig-order .panels{
+    overflow-x:auto;justify-content:start
+  }
+  .panels > [data-compare]:has(svg:is(.lines,.tf.up,.tf.more,.eo)),
+  #fig-order .panels > [data-compare]{min-width:340px}
+  .panels .result-line{max-width:100cqw}
+}
+
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
    that planner, drawn hollow; the repeated clusterings are a blue ramp, the action codes two ambers, 16,000 nodes a green. */
@@ -717,9 +734,9 @@ svg.cost .nr{fill:var(--c);fill-opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
-.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
+.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
 .maprow svg{width:100%;height:auto;display:block}
-.maprow .mt{font:600 12px var(--font-ui);fill:var(--fg)}
+.maprow .mt{font:600 14px var(--font-ui);fill:var(--fg)}
 .maprow image{image-rendering:pixelated}
 .maprow .frame{fill:none;stroke:var(--border);stroke-width:1}
 .maprow .blk{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
@@ -731,7 +748,7 @@ svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .maprow .p0{fill:#e11d48;stroke:#fff;stroke-width:1.2}
 .maprow .pg{fill:none;stroke:#e11d48;stroke-width:1.5}
 .maprow .pg0{fill:none;stroke:#fff;stroke-width:3.2}
-.maprow .mr{font:11px var(--font-ui);fill:var(--muted)}
+.maprow .mr{font:14px var(--font-ui);fill:var(--muted)}
 .maphead{font:600 .92rem var(--font-ui);margin:.9rem 0 .1rem}
 .maphead span{font-weight:400;color:var(--muted)}
 .legend .mapramp{display:inline-block;width:72px;height:9px;border-radius:2px;margin:0 .25em}
@@ -878,11 +895,12 @@ svg.chart.eo .bv{font-size:11.5px}
 .gv-coarse line{stroke:var(--gv-link);stroke-linecap:round;opacity:.55}
 .gv-node{cursor:pointer;outline:none}
 .gv-node circle{stroke:var(--card);stroke-width:1.5}
-.gv-node text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
+.gv-coarse{container-type:inline-size}
+.gv-node text{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
 .gv-node:hover circle,.gv-node:focus-visible circle{stroke:var(--fg);stroke-width:2}
 .gv-node.on circle{stroke:var(--fg);stroke-width:3}
 .gv-node.goal circle.ring{fill:none;stroke:var(--gv-goal);stroke-width:2.5;stroke-dasharray:5 3}
-.gv-goaltag{font-size:11.5px;font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
+.gv-goaltag{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
 .gv-sub{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;margin-top:12px;align-items:start}
 .gv-fine{min-width:0}
 .gv-fine canvas{display:block;width:100%;aspect-ratio:1;border:1px solid var(--border);border-radius:10px;background:var(--card)}
@@ -957,8 +975,12 @@ figure.gvfig{margin:1.6em 0}
 .mpgrid.three{grid-template-columns:repeat(3,minmax(0,200px))}
 .mpgrid.two{grid-template-columns:repeat(2,minmax(0,200px))}
 .mpgrid.one{grid-template-columns:minmax(0,220px)}
-@media (max-width:640px){.mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+@container plots (width < 700px){
+  .mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,200px))}
+  .mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+}
+@container plots (width < 340px){
+  .mpgrid:is(.four,.three,.two){grid-template-columns:minmax(0,220px)}
 }
 svg.chart.mp .mpt{fill:var(--fg);font-size:11.5px;font-weight:650}
 /* the halo keeps a number legible where a dashed line passes behind it */
@@ -1608,8 +1630,8 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">LeWM · When to arrive · Table</div>
-<h1>Tasks solved on expert data in percent of 150 tasks, Graph Anchors with our seeds in…</h1>
-<div class="tblwrap"><table class="tbl grid" id="tab-anchors">
+<h1>Success rates for Graph Anchors and other planners on expert data</h1>
+<div class="tblwrap"><table class="tbl grid" id="tab-anchors" data-outline-title="Success rates for Graph Anchors and other planners on expert data">
 <caption><b class="fn">Table 8. Tasks solved on expert data in percent of 150 tasks, Graph Anchors with our seeds in the first row.</b> Each cell prints the pooled rate and draws it as a bar on a scale from 0 to 100. The thin line on a bar is the 95% Wilson interval. Hover or tap a cell for its pooled count. "Not run" marks a condition without a run.</caption>
 <colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup><thead><tr><th scope="col" rowspan="2"><span class="table-label">Planner</span></th><th scope="colgroup" colspan="4"><span class="table-label">Goal distance (steps)</span></th><th scope="col" rowspan="2" title="goal from another episode"><span class="table-label">Other episode</span></th></tr><tr><th scope="col"><span class="table-label">25</span></th><th scope="col"><span class="table-label">50</span></th><th scope="col"><span class="table-label">100</span></th><th scope="col"><span class="table-label">150</span></th></tr></thead><tbody><tr><td class="rowh"><i class="sw m-anchors"></i>Graph Anchors with our LeWM seeds</td><td class="gc" data-fact="138 of 150 solved" data-ci="95% CI 86.5–95.4%"><span class="gv">92</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="92.0" height="8"/><line class="iv" x1="86.5" x2="95.4" y1="6" y2="6"/></svg></td><td class="gc" data-fact="133 of 150 solved" data-ci="95% CI 82.6–92.8%"><span class="gv">89</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="88.7" height="8"/><line class="iv" x1="82.6" x2="92.8" y1="6" y2="6"/></svg></td><td class="gc" data-fact="124 of 150 solved" data-ci="95% CI 75.8–87.9%"><span class="gv">83</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="82.7" height="8"/><line class="iv" x1="75.8" x2="87.9" y1="6" y2="6"/></svg></td><td class="gc" data-fact="113 of 150 solved" data-ci="95% CI 67.9–81.5%"><span class="gv">75</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="75.3" height="8"/><line class="iv" x1="67.9" x2="81.5" y1="6" y2="6"/></svg></td><td class="gc" data-fact="62 of 150 solved" data-ci="95% CI 33.8–49.3%"><span class="gv">41</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-anchors bar" x="0" y="2" width="41.3" height="8"/><line class="iv" x1="33.8" x2="49.3" y1="6" y2="6"/></svg></td></tr><tr><td class="rowh"><i class="sw m-vgd-ns"></i>Value inside the shrinking-horizon planner, rerun with the changed switch</td><td class="gc" data-fact="127 of 150 solved" data-ci="95% CI 78.0–89.6%"><span class="gv">85</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vgd-ns bar" x="0" y="2" width="84.7" height="8"/><line class="iv" x1="78.0" x2="89.6" y1="6" y2="6"/></svg></td><td class="gc" data-fact="117 of 150 solved" data-ci="95% CI 70.7–83.9%"><span class="gv">78</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vgd-ns bar" x="0" y="2" width="78.0" height="8"/><line class="iv" x1="70.7" x2="83.9" y1="6" y2="6"/></svg></td><td class="gc" data-fact="117 of 150 solved" data-ci="95% CI 70.7–83.9%"><span class="gv">78</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vgd-ns bar" x="0" y="2" width="78.0" height="8"/><line class="iv" x1="70.7" x2="83.9" y1="6" y2="6"/></svg></td><td class="gc" data-fact="114 of 150 solved" data-ci="95% CI 68.6–82.1%"><span class="gv">76</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vgd-ns bar" x="0" y="2" width="76.0" height="8"/><line class="iv" x1="68.6" x2="82.1" y1="6" y2="6"/></svg></td><td class="gc" data-fact="85 of 150 solved" data-ci="95% CI 48.7–64.3%"><span class="gv">57</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vgd-ns bar" x="0" y="2" width="56.7" height="8"/><line class="iv" x1="48.7" x2="64.3" y1="6" y2="6"/></svg></td></tr><tr><td class="rowh"><i class="sw m-shrink"></i>Shrinking-horizon planner</td><td class="gc" data-fact="133 of 150 solved" data-ci="95% CI 82.6–92.8%"><span class="gv">89</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-shrink bar" x="0" y="2" width="88.7" height="8"/><line class="iv" x1="82.6" x2="92.8" y1="6" y2="6"/></svg></td><td class="gc" data-fact="135 of 150 solved" data-ci="95% CI 84.2–93.8%"><span class="gv">90</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-shrink bar" x="0" y="2" width="90.0" height="8"/><line class="iv" x1="84.2" x2="93.8" y1="6" y2="6"/></svg></td><td class="gc" data-fact="77 of 150 solved" data-ci="95% CI 43.4–59.2%"><span class="gv">51</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-shrink bar" x="0" y="2" width="51.3" height="8"/><line class="iv" x1="43.4" x2="59.2" y1="6" y2="6"/></svg></td><td class="gc" data-fact="53 of 150 solved" data-ci="95% CI 28.1–43.3%"><span class="gv">35</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-shrink bar" x="0" y="2" width="35.3" height="8"/><line class="iv" x1="28.1" x2="43.3" y1="6" y2="6"/></svg></td><td class="gc" data-fact="71 of 150 solved" data-ci="95% CI 39.5–55.3%"><span class="gv">47</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-shrink bar" x="0" y="2" width="47.3" height="8"/><line class="iv" x1="39.5" x2="55.3" y1="6" y2="6"/></svg></td></tr><tr><td class="rowh"><i class="sw m-vcem"></i>Value as CEM&#x27;s cost</td><td class="gc" data-fact="140 of 150 solved" data-ci="95% CI 88.2–96.3%"><span class="gv">93</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vcem bar" x="0" y="2" width="93.3" height="8"/><line class="iv" x1="88.2" x2="96.3" y1="6" y2="6"/></svg></td><td class="gc" data-fact="100 of 150 solved" data-ci="95% CI 58.8–73.7%"><span class="gv">67</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vcem bar" x="0" y="2" width="66.7" height="8"/><line class="iv" x1="58.8" x2="73.7" y1="6" y2="6"/></svg></td><td class="gc" data-fact="54 of 150 solved" data-ci="95% CI 28.8–43.9%"><span class="gv">36</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vcem bar" x="0" y="2" width="36.0" height="8"/><line class="iv" x1="28.8" x2="43.9" y1="6" y2="6"/></svg></td><td class="gc" data-fact="62 of 150 solved" data-ci="95% CI 33.8–49.3%"><span class="gv">41</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vcem bar" x="0" y="2" width="41.3" height="8"/><line class="iv" x1="33.8" x2="49.3" y1="6" y2="6"/></svg></td><td class="gc" data-fact="43 of 150 solved" data-ci="95% CI 22.0–36.4%"><span class="gv">29</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-vcem bar" x="0" y="2" width="28.7" height="8"/><line class="iv" x1="22.0" x2="36.4" y1="6" y2="6"/></svg></td></tr><tr><td class="rowh"><i class="sw m-ngc"></i>NGC&#x27;s graph distance as CEM&#x27;s cost</td><td class="gc" data-fact="145 of 150 solved" data-ci="95% CI 92.4–98.6%"><span class="gv">97</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-ngc bar" x="0" y="2" width="96.7" height="8"/><line class="iv" x1="92.4" x2="98.6" y1="6" y2="6"/></svg></td><td class="gc" data-fact="98 of 150 solved" data-ci="95% CI 57.4–72.5%"><span class="gv">65</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-ngc bar" x="0" y="2" width="65.3" height="8"/><line class="iv" x1="57.4" x2="72.5" y1="6" y2="6"/></svg></td><td class="gc" data-fact="31 of 150 solved" data-ci="95% CI 15.0–27.8%"><span class="gv">21</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-ngc bar" x="0" y="2" width="20.7" height="8"/><line class="iv" x1="15.0" x2="27.8" y1="6" y2="6"/></svg></td><td class="gc" data-fact="22 of 150 solved" data-ci="95% CI 9.9–21.2%"><span class="gv">15</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-ngc bar" x="0" y="2" width="14.7" height="8"/><line class="iv" x1="9.9" x2="21.2" y1="6" y2="6"/></svg></td><td class="gc" data-fact="22 of 150 solved" data-ci="95% CI 9.9–21.2%"><span class="gv">15</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-ngc bar" x="0" y="2" width="14.7" height="8"/><line class="iv" x1="9.9" x2="21.2" y1="6" y2="6"/></svg></td></tr><tr><td class="rowh"><i class="sw m-cem"></i>LeWM&#x27;s CEM</td><td class="gc" data-fact="143 of 150 solved" data-ci="95% CI 90.7–97.7%"><span class="gv">95</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-cem bar" x="0" y="2" width="95.3" height="8"/><line class="iv" x1="90.7" x2="97.7" y1="6" y2="6"/></svg></td><td class="gc" data-fact="89 of 150 solved" data-ci="95% CI 51.3–66.9%"><span class="gv">59</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-cem bar" x="0" y="2" width="59.3" height="8"/><line class="iv" x1="51.3" x2="66.9" y1="6" y2="6"/></svg></td><td class="gc" data-fact="23 of 150 solved" data-ci="95% CI 10.4–22.0%"><span class="gv">15</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-cem bar" x="0" y="2" width="15.3" height="8"/><line class="iv" x1="10.4" x2="22.0" y1="6" y2="6"/></svg></td><td class="gc" data-fact="15 of 150 solved" data-ci="95% CI 6.2–15.8%"><span class="gv">10</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-cem bar" x="0" y="2" width="10.0" height="8"/><line class="iv" x1="6.2" x2="15.8" y1="6" y2="6"/></svg></td><td class="gc" data-fact="9 of 150 solved" data-ci="95% CI 3.2–11.0%"><span class="gv">6</span><svg class="gb" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="trk" x="0" y="2" width="100" height="8"/><rect class="m-cem bar" x="0" y="2" width="6.0" height="8"/><line class="iv" x1="3.2" x2="11.0" y1="6" y2="6"/></svg></td></tr></tbody>
 </table></div>

@@ -1219,7 +1219,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <section>
 <h2 id="glance"><span class="pn">Part I · What to do</span>2 The open problems at a glance</h2>
-<p class="lede">Each panel opens its chapter. The group proposed a cheap first test for problems 2 and 3. The results would help set priorities among the other four.</p>
+<p class="lede">Each panel opens its chapter. The group proposed quick tests for <a href="#p2">choosing pushes with a frontier model</a> and <a href="#p3">separating shape from motion in a video model</a>. The results would help set priorities among the other four problems.</p>
 
 <figure class="ga" id="ga-problems" data-outline-title="Six open problems in planning and world models" data-outline-description="The group discusses how to test planning at scale, compare pretrained models and measure what a video model learns about motion.">
 <div class="ga-grid">
@@ -1305,12 +1305,12 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <section>
 <h2 id="brief" data-outline-description="Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said."><span class="pn">Part II · The meeting</span>3 In brief</h2>
-<p>The meeting set a plan for a submission to the <a href="https://icwm.cc/call-for-papers/" target="_blank" rel="noopener">International Conference on World Models</a> (ICWM), which is due on December 22. The group wanted to compare two kinds of <a class="gl" href="#g-world-model">world model</a> by how well they help an agent plan a sequence of actions to reach a goal. The <a class="gl" href="#g-jepa">JEPA</a> in this comparison predicts the future in a learned <a class="gl" href="#g-latent">latent space</a>. The generative model also reconstructs pixels.</p>
+<p>The group planned to submit a paper to the <a href="https://icwm.cc/call-for-papers/" target="_blank" rel="noopener">International Conference on World Models</a> (ICWM) by December 22. The group wanted to compare two kinds of <a class="gl" href="#g-world-model">world model</a> by how well they help an agent plan a sequence of actions to reach a goal. The <a class="gl" href="#g-jepa">JEPA</a> in this comparison predicts the future in a learned <a class="gl" href="#g-latent">latent space</a>. The generative model also reconstructs pixels.</p>
 
 <p>Most of the discussion tested this plan against one objection. Large pretrained models now control a robot arm from the feedback in their context alone. The planning benchmarks may measure something those models already do. A large model may also learn structure that a smaller model needs by design. The meeting left six open problems, and two cheap experiments could help set priorities among the other four.</p>
 
 <ul>
-<li><b>The submission has two angles and a deadline of December 22.</b> The first tests whether a model trained with reconstruction plans as well as the current JEPA world model. The second separates what is in a scene from how it moves. A third piece is an evaluation that also includes large pretrained models. <a href="#plan">The plan</a></li>
+<li><b>The group proposed two experiments.</b> The first tests whether a model trained with reconstruction plans as well as the current JEPA world model. The second separates what is in a scene from how it moves. A third piece is an evaluation that also includes large pretrained models. <a href="#plan">The plan</a></li>
 <li><b>Utkarsh doubts that Push-T and similar tasks are the right planning benchmarks.</b> He proposed giving the same tasks to a frontier language model with no training. If it solves them, he said, perhaps JEPA world models are not needed. <a href="#p2">Problem 2</a></li>
 <li><b>Utkarsh predicts that <a class="gl" href="#g-video-diffusion" data-gloss-auto="" data-repeat="">video diffusion models</a> already contain separate <a class="gl" href="#g-form-motion" data-gloss-auto="" data-repeat="">form and motion</a> units.</b> Hadi doubts that they separate cleanly and will probe his own models and a pretrained one. <a href="#p3">Problem 3</a></li>
 <li><b>Tejas asked why a model that wins small planning benchmarks would still win at scale, and nobody had an answer.</b> Hadi's position is that the claim has to be shown with a <a class="gl" href="#g-scaling">scaling law</a> over planning success, which is months away. <a href="#p1">Problem 1</a> and <a href="#p4">problem 4</a></li>
@@ -1464,12 +1464,12 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <section>
 <h2 id="context" data-toc="Context from the first half"><span class="pn">Part IV · Record</span>11 Context from the first half of the meeting</h2>
-<p class="lede">Two threads from the first hour explain why problem 2 carries so much weight.</p>
+<p class="lede">The group discussed what a pretrained model can learn from feedback and how a small robot controller could imitate a larger model. Both questions bear on <a href="#p2">the proposed test of frontier models</a>.</p>
 
 <h3 id="pretrained-algorithms" data-outline-title="Pretrained models as more than fixed algorithms">Pretrained models as more than fixed algorithms</h3>
 <p>Tejas opened with a claim from complexity theory. Suppose that factoring is hard for every polynomial-time algorithm. He argued that a pretrained model could still factor efficiently some day, because it is not a fixed algorithm that sees only its input. <q>I don't think you should treat a pretrained model as an algorithm.</q> Training stores the results of a great deal of computation in the weights, and an agent can also query the world at test time. In the terms of complexity theory, such a system is closer to a polynomial-time machine with an advice string (the class P/poly) or with an oracle than to plain polynomial time. He claimed only that no known theorem rules this out. He recommended <a href="https://www.math.ias.edu/files/Book-online-Aug0619.pdf" target="_blank" rel="noopener">Wigderson's book</a> as a readable way into complexity theory.</p>
 <p>Utkarsh accepted that narrow claim and said that everything depends on the quality of the oracle. The intuition holds when the compute spent on pretraining is comparable to the cost of brute force, and it fails for longer keys. Hadi pointed out that the object in the argument is <q>a pre trained model plus a harness</q>, which is more than a pretrained model.</p>
-<p>The three connected the argument to reward hacking. A system that explores, exploits and receives feedback finds shortcuts that its designers did not intend. Utkarsh's example was a circuit evolved on an FPGA chip (<a class="pl" href="https://doi.org/10.1007/3-540-63173-9_61" target="_blank" rel="noopener">Thompson's evolved circuit</a>). The evolved circuit came to depend on logic cells with no wired connection to its output, so it was using a physical effect outside the digital design.</p>
+<p>The three connected the argument to reward hacking. A system that explores, exploits and receives feedback finds shortcuts that its designers did not intend. Utkarsh's example was a circuit evolved on an FPGA chip (<a class="pl" href="https://link.springer.com/chapter/10.1007/3-540-63173-9_61" target="_blank" rel="noopener">Thompson's evolved circuit</a>). The evolved circuit came to depend on logic cells with no wired connection to its output, so it was using a physical effect outside the digital design.</p>
 <p>Hadi then asked whether more data, compute and scale leave anything in robotics that the frontier labs cannot solve. Utkarsh answered that in principle they do not. The open part is which data, how much compute and what kind of scale.</p>
 
 <h3 id="robotics-distillation" data-outline-title="Robotics, the painting demo and distillation">Robotics, the painting demo and <a class="gl" href="#g-distillation" data-gloss-auto="" data-repeat="">distillation</a></h3>
@@ -1491,7 +1491,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <section>
 <h2 id="papers"><span class="pn">Part IV · Record</span>13 Papers mentioned</h2>
-<p class="lede">Each row links a source to the part of the discussion that drew on it.</p>
+<p class="lede">The <a href="#tab-papers">table of sources</a> links each paper to the discussion of planning, video prediction or pretraining that drew on it.</p>
 <div class="tblwrap"><table class="tbl stack idx" id="tab-papers">
 <caption>Papers and other sources.</caption><thead><tr><th scope="col">Paper</th><th scope="col">What it shows</th><th scope="col">Came up in</th></tr></thead><tbody>
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWM</a><span class="au">Maes et al., 2026</span></td><td data-h="What it shows">A JEPA world model trained end to end from pixels, with a loss that predicts the next embedding and a regularizer on the <a class="gl" href="#g-latent" data-gloss-auto="" data-repeat="">latents</a>.</td><td class="lk" data-h="Came up in"><a href="#plan">The plan</a></td></tr>
@@ -1506,7 +1506,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2311.04930" target="_blank" rel="noopener">Straightening in language models</a><span class="au">Hosseini and Fedorenko, 2023</span></td><td data-h="What it shows">Trained language models straighten the trajectory of a sentence across their layers, and better models straighten more.</td><td class="lk" data-h="Came up in"><a href="#p6">Problem 6</a></td></tr>
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2601.22364" target="_blank" rel="noopener">Context structure and straightening</a><span class="au">Hosseini et al., 2026</span></td><td data-h="What it shows">More context increases straightening in continual prediction. In structured few-shot tasks the straightening is inconsistent.</td><td class="lk" data-h="Came up in"><a href="#p6">Problem 6</a></td></tr>
 <tr><td class="lab" data-h="Paper"><a href="https://www.math.ias.edu/files/Book-online-Aug0619.pdf" target="_blank" rel="noopener">Mathematics and Computation</a><span class="au">Wigderson, 2019</span></td><td data-h="What it shows">A book on complexity theory. Tejas recommended it as a readable way in.</td><td class="lk" data-h="Came up in"><a href="#context">Context</a></td></tr>
-<tr><td class="lab" data-h="Paper"><a class="pl" href="https://doi.org/10.1007/3-540-63173-9_61" target="_blank" rel="noopener">Thompson's evolved circuit</a><span class="au">Thompson, 1996</span></td><td data-h="What it shows">A circuit evolved on an FPGA chip used 32 of 100 cells and depended on cells with no wired path to the output.</td><td class="lk" data-h="Came up in"><a href="#context">Context</a></td></tr>
+<tr><td class="lab" data-h="Paper"><a class="pl" href="https://link.springer.com/chapter/10.1007/3-540-63173-9_61" target="_blank" rel="noopener">Thompson's evolved circuit</a><span class="au">Thompson, 1996</span></td><td data-h="What it shows">A circuit evolved on an FPGA chip used 32 of 100 cells and depended on cells with no wired path to the output.</td><td class="lk" data-h="Came up in"><a href="#context">Context</a></td></tr>
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2604.20329" target="_blank" rel="noopener">Vision Banana</a><span class="au">Gabeur et al., 2026</span></td><td data-h="What it shows">An image generator with light instruction tuning matches or beats specialist models on segmentation and depth estimation.</td><td class="lk" data-h="Came up in"><a href="#context">Context</a></td></tr>
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2509.20328" target="_blank" rel="noopener">Video models as zero-shot reasoners</a><span class="au">Wiedemer et al., 2025</span></td><td data-h="What it shows">The video model Veo 3 solves a range of visual tasks it was not trained for.</td><td class="lk" data-h="Came up in"><a href="#context">Context</a></td></tr>
 <tr><td class="lab" data-h="Paper"><a class="pl" href="https://arxiv.org/abs/2512.01809" target="_blank" rel="noopener">Much Ado About Noising</a><span class="au">Pan et al., 2025</span></td><td data-h="What it shows">Generative control policies owe their advantage to iterative computation with supervised intermediate steps. Modeling several modes of action matters least.</td><td class="lk" data-h="Came up in"><a href="#threads">Smaller threads</a></td></tr>
@@ -1579,11 +1579,15 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 .scfig text.t-f{fill:var(--fg);font-weight:650}
 .scfig text.t-ax{font-size:13.5px;fill:var(--fg)}
 .scfig text.t-s{font-size:12px}
+.scfig{container-type:inline-size}
 .scfig .short{display:none}
-@media (max-width:550px){
+@container (max-width:560px){
   .scfig svg &gt; text{display:none}
   .scfig .short{display:inline}
   .scfig .short text{font-size:21px}
+}
+@container (max-width:320px){
+  .scfig .short text{font-size:24px}
 }
 </style>
 <polygon class="za" points="78,236 340,50 528,50 528,206 78,250"></polygon>
@@ -1641,8 +1645,8 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 </ol>
 <p>A claim that a planning method scales is a claim about which of the three it uses, and about how well that holds as the problem grows.</p>
 
-<h2 id="b1-axes"><span class="pn">Part I · The question</span>2 The ways a planning problem gets larger</h2>
-<p>Two searches found no paper that defines one measure of difficulty across these axes. Each row gives a published ladder where one exists, and the knob in our harness.</p>
+<h2 id="b1-axes" data-outline-description="Longer paths, more route choices and more objects can each make a planning task harder. The studies differ in how they measure difficulty."><span class="pn">Part I · The question</span>2 The ways a planning problem gets larger</h2>
+<p>A planning task can get harder as paths grow longer or the number of objects increases. Two searches found no paper that defines one measure of difficulty across all the <a href="#tab-difficulty">conditions in the table</a>. Each row shows what our experiments can vary and which studies have tested that condition.</p>
 <div class="tblwrap"><table class="tbl stack" id="tab-difficulty" data-outline-title="What makes a planning problem harder?" data-outline-description="Examples range from longer paths to decisions that rule out alternative routes.">
 <caption>Dimensions of planning difficulty.</caption>
 <thead><tr><th scope="col">What grows</th><th scope="col">Why planning gets harder</th><th scope="col">A published ladder</th><th scope="col">In our harness</th></tr></thead>
@@ -1711,8 +1715,8 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 
 <p><b>Planning time grows with the distance for every method.</b> Per episode at 25, 50 and 100 steps, LeWM takes 0.9, 1.6 and 4.7 seconds, the video planner 0.6, 1.1 and 2.6, and the diffusion world model 61, 124 and 290. <span class="mtag">measured</span></p>
 
-<h2 id="b1-failures"><span class="pn">Part II · Evidence</span>5 Three kinds of failure, and what a larger solver does to each</h2>
-<p>The evidence sorts into three kinds of failure. They differ in what cures them.</p>
+<h2 id="b1-failures" data-outline-description="Does a planner need a larger model, a different search algorithm or a different training objective?"><span class="pn">Part II · Evidence</span>5 Three kinds of failure, and what a larger solver does to each</h2>
+<p>A planner can fail because the model lacks capacity, the search misses good plans or the training objective lets the model ignore features it needs.</p>
 <div class="tblwrap"><table class="tbl stack" id="tab-failures" data-outline-title="Why a planner can miss the goal" data-outline-description="Compare the evidence for limited model capacity, a weak search method and a poorly chosen training objective.">
 <caption>Types of planning failure.</caption>
 <thead><tr><th scope="col">Kind</th><th scope="col">Its sign</th><th scope="col">An example</th><th scope="col">What a larger solver does</th></tr></thead>
@@ -1734,11 +1738,12 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p>A small model <a class="gl" href="#g-distillation" data-gloss-auto="" data-repeat="">distilled</a> from a large one inherits what the large one can do. That covers capacity failures. For far goals the record says that a larger flat model and a thousand times the data do not reach the hardest tasks, so the large model has to change its planner before there is anything to <a class="gl" href="#g-distillation" data-gloss-auto="" data-repeat="">distill</a>. Hadi's weaker form, a structured student that generalizes better, is a claim about composition, and an experiment can test it as one.</p></div>
 </div>
 
-<h2 id="b1-tests" data-outline-title="Planning at scale · Experiments, smallest first"><span class="pn">Part III · Positions and tests</span>7 Experiments, smallest first</h2>
+<h2 id="b1-tests" data-outline-description="Compare how often each planner reaches the goal as the model grows and the goal moves farther away." data-outline-title="Planning at scale · Experiments, smallest first"><span class="pn">Part III · Positions and tests</span>7 Experiments, smallest first</h2>
+<p>Start by comparing the existing runs at each goal distance. Then vary the size of the model and test whether its success at nearby goals predicts its success at distant ones.</p>
 <ol>
 <li><b>Assemble the grid from the runs that exist.</b> This needs no GPU time. Make one table per environment of goal distance against method, with every size that exists, and add T-Gate by blocker size as a second ladder. For each method, report the distance at which its success halves.</li>
 <li><b>Sweep LeWM across sizes at the three distances.</b> This is the missing column. Train LeWM at 4 and 16 times its 18 million parameters on the same data. Its far-goal failure is a capacity failure if the largest model solves at least 25 of 50 tasks at 100 steps, where the published size solves 7 or 8. It is a different kind of failure if the count stays under 15. The published record predicts the second outcome.</li>
-<li><b>Predict the next rung, then run it.</b> From the three distances, write down each method's expected count at 150 steps before any run. Push-T's recorded episodes average 196 steps, so 150 is the practical next rung. A method whose prediction holds has a trend that a reader can extend.</li>
+<li><b>Predict the next rung, then run it.</b> From the three distances, write down each method's expected count at 150 steps before any run. The <a class="pl" href="https://arxiv.org/html/2603.19312v3#A5.I1.i2" target="_blank" rel="noopener">LeWM paper</a> reports a mean of 196 steps per Push-T episode. The <a class="pub" style="--pub-light:#0b8567;--pub-dark:#5fd6b0" href="https://hadivafaii.github.io/litrev-jepawm.html#de/tab-datasets" target="_blank" rel="noopener">released episodes</a> average 125 steps <span class="mtag">measured</span>. The 150-step test excludes shorter episodes. A method whose prediction holds has a trend that a reader can extend.</li>
 <li><b>Add a ladder of route choices.</b> Build T-Gate with one, two and three walls. Train on one and two walls, and test on three. This is the only test here of a problem larger than any in the training data, and it needs a new environment.</li>
 <li><b>Step onto a published ladder with more objects.</b> OGBench's cube tasks go from one cube to four, with recorded data and images, and LeWM already reports the single cube. PushWorld is the alternative for pushing, with discrete actions and reference solutions in place of recorded episodes.</li>
 </ol>
@@ -1765,8 +1770,9 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 </ul>
 
 <h2 id="b1-tasks" data-outline-title="Planning at scale · Todos"><span class="pn">Part IV · Where it stands</span>10 Todos</h2>
-<p>These tasks also appear in the <a href="#todos" data-pub-panel="meeting">list on the meeting tab</a>. In the local file, an edit updates both lists.</p>
+<p>Compare the existing runs across goal distances, predict performance at 150 steps and test larger versions of LeWM. See the <a href="#todos" data-pub-panel="meeting">meeting list</a> for assignments and progress.</p>
 <div class="todo" data-todos="p1"><p class="todo-head">0 of 3 done</p><ul><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Put the existing runs into one table of goal distance against method</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Write down each method's expected count at 150 steps, then run that distance</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Train LeWM at 4 and 16 times its size and test it at the three goal distances</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li></ul></div>
+<p class="todo-hint"><span class="file-hint">In the local file, an edit updates both lists.</span></p>
 <p>The session also proposed steps that nobody has taken on yet:</p>
 <ul>
 <li>Design the chain of gates: one, two and three walls, and a control chain with every gate open. Train on one and two walls, and test on three.</li>
@@ -1950,7 +1956,7 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 <p>The benchmark keeps its meaning for a solver's route if that route solves clearly fewer T-Gate tasks than the best trained planner, which solves 128 of 200. Every row needs the same three controls: random actions, a scripted straight-line policy, and the state-reading expert as the upper mark.</p>
 
 <h2 id="b2-rules"><span class="pn">Part III · Positions and tests</span>6 What this changes in the benchmark</h2>
-<p>The benchmark of the submission takes two rules from this evidence.</p>
+<p>The group proposed giving every solver the same fixed training data and including a task that continues while the solver plans.</p>
 <ol>
 <li><b>A fixed dataset.</b> A solver learns from recorded episodes and cannot touch the environment during its development. This is the setting of every trained planner in the comparison. It also names the difference from the agent that solved Push-T, which ran the simulator as often as it wanted for 221 hours.</li>
 <li><b>One task that moves in real time.</b> The world advances while the solver decides. Frontier models take seconds to tens of seconds per decision, and the studies that report good results pause the simulator for them. A task with a clock tests the fast planning that a small trained model can do and a large model cannot yet do.</li>
@@ -1967,8 +1973,9 @@ header.top h1,main h2,.ga-h,.ga-q,.ga-f{text-wrap:balance}
 </ul>
 
 <h2 id="b2-tasks" data-outline-title="Frontier models · Todos"><span class="pn">Part IV · Where it stands</span>8 Todos</h2>
-<p>These tasks also appear in the <a href="#todos" data-pub-panel="meeting">list on the meeting tab</a>. In the local file, an edit updates both lists.</p>
+<p>Try Claude and Cosmos on Push-T without training either model on the task. See the <a href="#todos" data-pub-panel="meeting">meeting list</a> for assignments and progress.</p>
 <div class="todo" data-todos="p2"><p class="todo-head">0 of 2 done</p><ul><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Try Claude on a few Push-T tasks with no training, giving the actions itself</span><span class="todo-meta"><span class="todo-who ask">Tejas?</span></span></li><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Run Cosmos on Push-T with no training</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li></ul></div>
+<p class="todo-hint"><span class="file-hint">In the local file, an edit updates both lists.</span></p>
 <p>The session also proposed steps that nobody has taken on yet:</p>
 <ul>
 <li>State the fixed-dataset rule in the setup of the submission, and cite the published results on frontier models as reference points. Hadi agreed to this, and it belongs to the writing of the paper.</li>
@@ -2170,8 +2177,9 @@ A flat model passes if its error on the held-out pair stays within 1.5 times its
 </ul>
 
 <h2 id="b3-tasks" data-outline-title="Form and motion · Todos"><span class="pn">Part IV · Where it stands</span>7 Todos</h2>
-<p>These tasks also appear in the <a href="#todos" data-pub-panel="meeting">list on the meeting tab</a>. In the local file, an edit updates both lists.</p>
+<p>Test whether a trained <a class="gl" href="#g-video-diffusion" data-gloss-auto="" data-repeat="">video diffusion model</a> represents shape and motion separately. See the <a href="#todos" data-pub-panel="meeting">meeting list</a> for assignments and progress.</p>
 <div class="todo" data-todos="p3"><p class="todo-head">0 of 1 done</p><ul><li class="todo-row"><span class="todo-box"></span><span class="todo-text">Probe one trained video diffusion model for separate form and motion units</span><span class="todo-meta"><span class="todo-who">Hadi</span></span></li></ul></div>
+<p class="todo-hint"><span class="file-hint">In the local file, an edit updates both lists.</span></p>
 <p>The session also proposed steps that nobody has taken on yet:</p>
 <ul>
 <li>Measure shape constancy in the <a class="gl" href="#g-rollout" data-gloss-auto="" data-repeat="">rollouts</a> we have (experiment 1).</li>
@@ -2255,7 +2263,7 @@ document.querySelectorAll('.note-map').forEach(function(figure){
 <section class="grp" id="grp-benchmarks">
 <h2>Benchmarks and scale</h2>
 <dl class="terms">
-<div class="term" id="g-push-t" data-mentions="53" data-mentions-by-tab="meeting:8 notes-1:18 notes-2:21 notes-3:6"><dt>Push-T</dt>
+<div class="term" id="g-push-t" data-mentions="54" data-mentions-by-tab="meeting:8 notes-1:18 notes-2:22 notes-3:6"><dt>Push-T</dt>
 <dd>A task in which a round pusher moves a T-shaped block to a target position and orientation. Where the pusher makes contact determines how the block slides and turns.</dd></div>
 <div class="term" id="g-t-gate" data-mentions="27" data-mentions-by-tab="meeting:8 notes-1:6 notes-2:13 notes-3:0"><dt>T-Gate</dt>
 <dd>A variant of Push-T in which a wall has two openings and an obstacle blocks one of them. The planner has to identify the open gate and steer the block through it.</dd></div>
@@ -2270,9 +2278,9 @@ document.querySelectorAll('.note-map').forEach(function(figure){
 <dd>A set of coordinates that a model uses to represent its inputs. An encoder maps an image to a point in this space, often called a latent vector.</dd></div>
 <div class="term" id="g-jepa" data-mentions="20" data-mentions-by-tab="meeting:15 notes-1:2 notes-2:0 notes-3:3"><dt>JEPA <small>joint-embedding predictive architecture</small></dt>
 <dd>A model that learns to predict a representation of one part of an input from another part. In video, it can use earlier frames to predict the features of a later frame.</dd></div>
-<div class="term" id="g-lewm" data-gloss-aliases="LeWorldModel" data-mentions="38" data-mentions-by-tab="meeting:6 notes-1:25 notes-2:3 notes-3:4"><dt>LeWM <small>LeWorldModel</small></dt>
+<div class="term" id="g-lewm" data-gloss-aliases="LeWorldModel" data-mentions="39" data-mentions-by-tab="meeting:6 notes-1:26 notes-2:3 notes-3:4"><dt>LeWM <small>LeWorldModel</small></dt>
 <dd>A model that learns from images and actions to predict how the features of a scene change. A planner can try different actions in the model and compare the predicted features with those of the goal image.</dd></div>
-<div class="term" id="g-video-diffusion" data-gloss-aliases="video diffusion transformer" data-mentions="7" data-mentions-by-tab="meeting:3 notes-1:0 notes-2:0 notes-3:4"><dt>Video diffusion model</dt>
+<div class="term" id="g-video-diffusion" data-gloss-aliases="video diffusion transformer" data-mentions="8" data-mentions-by-tab="meeting:3 notes-1:0 notes-2:0 notes-3:5"><dt>Video diffusion model</dt>
 <dd>A model that generates video by gradually removing noise from a sequence of frames or their features. Inputs such as an initial image or a goal can guide the process.</dd></div>
 </dl>
 </section>
@@ -3886,7 +3894,7 @@ document.querySelectorAll('.note-map').forEach(function(figure){
         if(node.matches('h1,h2,h3')) section = node.id || owner.id;
         if(node.matches('h2')) chapter = name.replace(/^\d+\s+/, '');
       }else if(node.matches('figure')){
-        const diagram = node.matches(map);
+        const diagram = node.matches(map) && !node.hasAttribute('data-keep-figure');
         const n = diagram ? ++maps : ++figures;
         let cap = node.querySelector(':scope > figcaption');
         if(!cap){

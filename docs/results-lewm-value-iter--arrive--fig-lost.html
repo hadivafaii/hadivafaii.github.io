@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>LeWM · When to arrive · The switch and the value in the tasks that the rerun lost and in the tasks that both…</title>
+<title>LeWM · When to arrive · The near-goal switch on tasks the rerun lost or both planners solved</title>
 <meta name="description" content="We count each task once per seed. The first pair of bars gives the median share of replans at which the switch is on." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="LeWM · When to arrive · The switch and the value in the tasks that the rerun lost and in the tasks that both…" data-kit-preview="">
+<meta property="og:title" content="LeWM · When to arrive · The near-goal switch on tasks the rerun lost or both planners solved" data-kit-preview="">
 <meta property="og:description" content="We count each task once per seed. The first pair of bars gives the median share of replans at which the switch is on." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-lewm-value-iter--arrive--fig-lost.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-lewm-value-iter--arrive--fig-lost.png" data-kit-preview="">
-<meta property="og:image:alt" content="LeWM · When to arrive · The switch and the value in the tasks that the rerun lost and in the tasks that both…" data-kit-preview="">
+<meta property="og:image:alt" content="LeWM · When to arrive · The near-goal switch on tasks the rerun lost or both planners solved" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -678,6 +678,23 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
 
+/* Fixed axes need space for their labels even at the 12 px minimum.
+   Change the column count with the figure, including in narrow excerpts. */
+figure:has(.mpgrid,.panels svg.chart){container:plots / inline-size}
+@container plots (width < 700px){
+  .panels:has(svg:is(.lines,.tf.up,.eo)),#fig-edges-paired .panels,#fig-order .panels{
+    grid-template-columns:minmax(0,480px);justify-content:center
+  }
+}
+@container plots (width < 340px){
+  .panels:has(svg:is(.lines,.tf.up,.tf.more,.eo)),#fig-order .panels{
+    overflow-x:auto;justify-content:start
+  }
+  .panels > [data-compare]:has(svg:is(.lines,.tf.up,.tf.more,.eo)),
+  #fig-order .panels > [data-compare]{min-width:340px}
+  .panels .result-line{max-width:100cqw}
+}
+
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
    that planner, drawn hollow; the repeated clusterings are a blue ramp, the action codes two ambers, 16,000 nodes a green. */
@@ -717,9 +734,9 @@ svg.cost .nr{fill:var(--c);fill-opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
-.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
+.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
 .maprow svg{width:100%;height:auto;display:block}
-.maprow .mt{font:600 12px var(--font-ui);fill:var(--fg)}
+.maprow .mt{font:600 14px var(--font-ui);fill:var(--fg)}
 .maprow image{image-rendering:pixelated}
 .maprow .frame{fill:none;stroke:var(--border);stroke-width:1}
 .maprow .blk{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
@@ -731,7 +748,7 @@ svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .maprow .p0{fill:#e11d48;stroke:#fff;stroke-width:1.2}
 .maprow .pg{fill:none;stroke:#e11d48;stroke-width:1.5}
 .maprow .pg0{fill:none;stroke:#fff;stroke-width:3.2}
-.maprow .mr{font:11px var(--font-ui);fill:var(--muted)}
+.maprow .mr{font:14px var(--font-ui);fill:var(--muted)}
 .maphead{font:600 .92rem var(--font-ui);margin:.9rem 0 .1rem}
 .maphead span{font-weight:400;color:var(--muted)}
 .legend .mapramp{display:inline-block;width:72px;height:9px;border-radius:2px;margin:0 .25em}
@@ -878,11 +895,12 @@ svg.chart.eo .bv{font-size:11.5px}
 .gv-coarse line{stroke:var(--gv-link);stroke-linecap:round;opacity:.55}
 .gv-node{cursor:pointer;outline:none}
 .gv-node circle{stroke:var(--card);stroke-width:1.5}
-.gv-node text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
+.gv-coarse{container-type:inline-size}
+.gv-node text{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
 .gv-node:hover circle,.gv-node:focus-visible circle{stroke:var(--fg);stroke-width:2}
 .gv-node.on circle{stroke:var(--fg);stroke-width:3}
 .gv-node.goal circle.ring{fill:none;stroke:var(--gv-goal);stroke-width:2.5;stroke-dasharray:5 3}
-.gv-goaltag{font-size:11.5px;font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
+.gv-goaltag{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
 .gv-sub{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;margin-top:12px;align-items:start}
 .gv-fine{min-width:0}
 .gv-fine canvas{display:block;width:100%;aspect-ratio:1;border:1px solid var(--border);border-radius:10px;background:var(--card)}
@@ -957,8 +975,12 @@ figure.gvfig{margin:1.6em 0}
 .mpgrid.three{grid-template-columns:repeat(3,minmax(0,200px))}
 .mpgrid.two{grid-template-columns:repeat(2,minmax(0,200px))}
 .mpgrid.one{grid-template-columns:minmax(0,220px)}
-@media (max-width:640px){.mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+@container plots (width < 700px){
+  .mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,200px))}
+  .mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+}
+@container plots (width < 340px){
+  .mpgrid:is(.four,.three,.two){grid-template-columns:minmax(0,220px)}
 }
 svg.chart.mp .mpt{fill:var(--fg);font-size:11.5px;font-weight:650}
 /* the halo keeps a number legible where a dashed line passes behind it */
@@ -1608,8 +1630,8 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">LeWM · When to arrive · Figure</div>
-<h1>The switch and the value in the tasks that the rerun lost and in the tasks that both…</h1>
-<figure id="fig-lost">
+<h1>The near-goal switch on tasks the rerun lost or both planners solved</h1>
+<figure id="fig-lost" data-outline-title="The near-goal switch on tasks the rerun lost or both planners solved">
 <div class="panels narrow"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 388 282" role="group" aria-label="bar chart" data-pitch="24" data-limit="500"><line class="grid" x1="46" x2="382" y1="226.0" y2="226.0"/><text class="tick" x="40" y="230.0" text-anchor="end">0</text><line class="grid" x1="46" x2="382" y1="175.5" y2="175.5"/><text class="tick" x="40" y="179.5" text-anchor="end">25</text><line class="grid" x1="46" x2="382" y1="125.0" y2="125.0"/><text class="tick" x="40" y="129.0" text-anchor="end">50</text><line class="grid" x1="46" x2="382" y1="74.5" y2="74.5"/><text class="tick" x="40" y="78.5" text-anchor="end">75</text><line class="grid" x1="46" x2="382" y1="24.0" y2="24.0"/><text class="tick" x="40" y="28.0" text-anchor="end">100</text><text class="axl" transform="translate(15,125) rotate(-90)" text-anchor="middle">%</text><g class="result-set" data-label="switch on, median share of replans" transform="translate(102.0,0)"><g data-condition="0" data-method="0" data-rate="27.00" data-detail="27.3% median across 28 tasks" data-series="m-x-lost" role="button" tabindex="0" aria-label="the 28 tasks that the rerun lost, share of replans with the switch on, 27%. 27.3% median across 28 tasks" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="151.5" width="24" height="74.5"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V174.46 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="171.5" y2="171.5"/><text class="bv" x="0" y="166.5" text-anchor="middle">27</text></g><g data-condition="0" data-method="1" data-rate="73.00" data-detail="72.7% median across 107 tasks" data-series="m-x-both" role="button" tabindex="-1" aria-label="the 107 tasks that both planners solve, share of replans with the switch on, 73%. 72.7% median across 107 tasks" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="58.5" width="24" height="167.5"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V81.54 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="78.5" y2="78.5"/><text class="bv" x="0" y="73.5" text-anchor="middle">73</text></g><text class="tick" x="0" y="242" text-anchor="middle">switch on,</text><text class="tick" x="0" y="258" text-anchor="middle">median share</text><text class="tick" x="0" y="274" text-anchor="middle">of replans</text></g><g class="result-set" data-label="switch turned off again, share of tasks" transform="translate(214.0,0)"><g data-condition="1" data-method="0" data-rate="64.29" data-detail="18 of 28 tasks" data-series="m-x-lost" role="button" tabindex="-1" aria-label="the 28 tasks that the rerun lost, the switch turned off again after it first fired, 64%. 18 of 28 tasks" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="76.1" width="24" height="149.9"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V99.14 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="96.1" y2="96.1"/><text class="bv" x="0" y="91.1" text-anchor="middle">64</text></g><g data-condition="1" data-method="1" data-rate="43.93" data-detail="47 of 107 tasks" data-series="m-x-both" role="button" tabindex="-1" aria-label="the 107 tasks that both planners solve, the switch turned off again after it first fired, 44%. 47 of 107 tasks" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="117.3" width="24" height="108.7"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V140.27 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="137.3" y2="137.3"/><text class="bv" x="0" y="132.3" text-anchor="middle">44</text></g><text class="tick" x="0" y="242" text-anchor="middle">switch turned</text><text class="tick" x="0" y="258" text-anchor="middle">off again,</text><text class="tick" x="0" y="274" text-anchor="middle">share of tasks</text></g><g class="result-set" data-label="value fell, share of tasks" transform="translate(326.0,0)"><g data-condition="2" data-method="0" data-rate="64.00" data-detail="16 of 25 tasks" data-series="m-x-lost" role="button" tabindex="-1" aria-label="the 28 tasks that the rerun lost, the value of the current node fell between the first and the last replan that used the value&#x27;s cost, 64%. 16 of 25 tasks" transform="translate(-12.0,0)"><rect class="result-slot" x="-12.0" y="76.7" width="24" height="149.3"/><path class="m-x-lost bar" data-width="22" d="M-11.0,226 V99.72 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="96.7" y2="96.7"/><text class="bv" x="0" y="91.7" text-anchor="middle">64</text></g><g data-condition="2" data-method="1" data-rate="20.43" data-detail="19 of 93 tasks" data-series="m-x-both" role="button" tabindex="-1" aria-label="the 107 tasks that both planners solve, the value of the current node fell between the first and the last replan that used the value&#x27;s cost, 20%. 19 of 93 tasks" transform="translate(12.0,0)"><rect class="result-slot" x="-12.0" y="164.7" width="24" height="61.3"/><path class="m-x-both bar" data-width="22" d="M-11.0,226 V187.73 q0,-3.00 3.00,-3.00 H8.00 q3.00,0 3.00,3.00 V226 Z"/><line class="wh2" x1="0" x2="0" y1="184.7" y2="184.7"/><text class="bv" x="0" y="179.7" text-anchor="middle">20</text></g><text class="tick" x="0" y="242" text-anchor="middle">value fell,</text><text class="tick" x="0" y="258" text-anchor="middle">share of tasks</text></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="m-x-lost"><i class="sw m-x-lost"></i>Rerun lost (28 tasks)</span><span class="lg" data-series="m-x-both"><i class="sw m-x-both"></i>Both solved (107 tasks)</span></div>
 <figcaption><b class="fn">Figure 5. The switch and the value in the tasks that the rerun lost and in the tasks that both planners solve, goals 50 steps away.</b> We count each task once per seed. The first pair of bars gives the median share of replans at which the switch is on. The second pair gives the share of tasks in which the switch turned off again after it first fired. The third pair gives the share of tasks in which the value of the current node was lower at the last replan that used the value's cost than at the first, among the tasks that the report compared. The numbers come from the stage's written report.</figcaption>
 </figure>
@@ -1964,7 +1986,7 @@ const resultReadout = (() => {
     if (!svg || !tip) return;
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
-    const scroller = chart.closest('.pl-wrap,.end-scroll');
+    const scroller = chart.closest('.pl-wrap,.end-scroll,.panels');
     if (scroller) {
       // The wide plot scrolls under its labels and readouts.
       const follow = () => { tip.style.transform = 'translateX(' + scroller.scrollLeft + 'px)'; };

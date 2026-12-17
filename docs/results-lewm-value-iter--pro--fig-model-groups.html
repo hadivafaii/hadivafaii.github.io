@@ -678,6 +678,23 @@ figure.map .fn.fwd .fn-b.active{border-color:var(--fwd);box-shadow:inset 0 0 0 2
   .panels:has(> :nth-child(3):last-child)>[data-compare]{width:100%;max-width:360px;margin-inline:auto}
 }
 
+/* Fixed axes need space for their labels even at the 12 px minimum.
+   Change the column count with the figure, including in narrow excerpts. */
+figure:has(.mpgrid,.panels svg.chart){container:plots / inline-size}
+@container plots (width < 700px){
+  .panels:has(svg:is(.lines,.tf.up,.eo)),#fig-edges-paired .panels,#fig-order .panels{
+    grid-template-columns:minmax(0,480px);justify-content:center
+  }
+}
+@container plots (width < 340px){
+  .panels:has(svg:is(.lines,.tf.up,.tf.more,.eo)),#fig-order .panels{
+    overflow-x:auto;justify-content:start
+  }
+  .panels > [data-compare]:has(svg:is(.lines,.tf.up,.tf.more,.eo)),
+  #fig-order .panels > [data-compare]{min-width:340px}
+  .panels .result-line{max-width:100cqw}
+}
+
 /* fig_controls.py: the controls of stages 12 and 13. The switch thresholds are one violet ramp around the rerun's
    colour (the switch at 20, 40, 60 and 80 steps from the goal); the value as CEM's cost on plain images is the blue of
    that planner, drawn hollow; the repeated clusterings are a blue ramp, the action codes two ambers, 16,000 nodes a green. */
@@ -717,9 +734,9 @@ svg.cost .nr{fill:var(--c);fill-opacity:.1}
 svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .legend .ramp{display:inline-block;width:72px;height:9px;border-radius:2px;vertical-align:baseline;margin:0 .25em}
 /* cost maps */
-.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
+.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:.4rem .5rem;margin:.2rem 0 .9rem}
 .maprow svg{width:100%;height:auto;display:block}
-.maprow .mt{font:600 12px var(--font-ui);fill:var(--fg)}
+.maprow .mt{font:600 14px var(--font-ui);fill:var(--fg)}
 .maprow image{image-rendering:pixelated}
 .maprow .frame{fill:none;stroke:var(--border);stroke-width:1}
 .maprow .blk{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
@@ -731,7 +748,7 @@ svg.cost .nrl{font:11px var(--font-ui);fill:var(--muted)}
 .maprow .p0{fill:#e11d48;stroke:#fff;stroke-width:1.2}
 .maprow .pg{fill:none;stroke:#e11d48;stroke-width:1.5}
 .maprow .pg0{fill:none;stroke:#fff;stroke-width:3.2}
-.maprow .mr{font:11px var(--font-ui);fill:var(--muted)}
+.maprow .mr{font:14px var(--font-ui);fill:var(--muted)}
 .maphead{font:600 .92rem var(--font-ui);margin:.9rem 0 .1rem}
 .maphead span{font-weight:400;color:var(--muted)}
 .legend .mapramp{display:inline-block;width:72px;height:9px;border-radius:2px;margin:0 .25em}
@@ -878,11 +895,12 @@ svg.chart.eo .bv{font-size:11.5px}
 .gv-coarse line{stroke:var(--gv-link);stroke-linecap:round;opacity:.55}
 .gv-node{cursor:pointer;outline:none}
 .gv-node circle{stroke:var(--card);stroke-width:1.5}
-.gv-node text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
+.gv-coarse{container-type:inline-size}
+.gv-node text{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--fg);stroke:var(--card);stroke-width:2.6px;paint-order:stroke;pointer-events:none}
 .gv-node:hover circle,.gv-node:focus-visible circle{stroke:var(--fg);stroke-width:2}
 .gv-node.on circle{stroke:var(--fg);stroke-width:3}
 .gv-node.goal circle.ring{fill:none;stroke:var(--gv-goal);stroke-width:2.5;stroke-dasharray:5 3}
-.gv-goaltag{font-size:11.5px;font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
+.gv-goaltag{font-size:clamp(12px,calc(30px - 4cqw),18px);font-weight:700;fill:var(--gv-goal);stroke:var(--card);stroke-width:3px;paint-order:stroke;pointer-events:none}
 .gv-sub{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;margin-top:12px;align-items:start}
 .gv-fine{min-width:0}
 .gv-fine canvas{display:block;width:100%;aspect-ratio:1;border:1px solid var(--border);border-radius:10px;background:var(--card)}
@@ -957,8 +975,12 @@ figure.gvfig{margin:1.6em 0}
 .mpgrid.three{grid-template-columns:repeat(3,minmax(0,200px))}
 .mpgrid.two{grid-template-columns:repeat(2,minmax(0,200px))}
 .mpgrid.one{grid-template-columns:minmax(0,220px)}
-@media (max-width:640px){.mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+@container plots (width < 700px){
+  .mpgrid.four,.mpgrid.three{grid-template-columns:repeat(2,minmax(0,200px))}
+  .mpgrid.three:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,220px)}
+}
+@container plots (width < 340px){
+  .mpgrid:is(.four,.three,.two){grid-template-columns:minmax(0,220px)}
 }
 svg.chart.mp .mpt{fill:var(--fg);font-size:11.5px;font-weight:650}
 /* the halo keeps a number legible where a dashed line passes behind it */
@@ -1766,7 +1788,7 @@ try{
     if (!svg || !tip) return;
     const sets = all(svg, '.result-set');
     const fit = sets.length && groupedBars(chart, svg, sets, layout);
-    const scroller = chart.closest('.pl-wrap,.end-scroll');
+    const scroller = chart.closest('.pl-wrap,.end-scroll,.panels');
     if (scroller) {
       // The wide plot scrolls under its labels and readouts.
       const follow = () => { tip.style.transform = 'translateX(' + scroller.scrollLeft + 'px)'; };
