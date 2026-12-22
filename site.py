@@ -23,8 +23,8 @@ The site checks both files. Samples stay outside the homepage and README groups.
 publish adds a tag that keeps search engines from listing the page and a round button at the top
 left that leads to the homepage, artifacts.html. The button's styles keep the theme control at
 the bottom left, alongside the glossary button, even on pages built with an older kit. The
-homepage lists every page under its kind, with its sentence and the day its content last changed,
-and has the picture and a short list of the same links in a column at its left, as the pages have
+homepage lists the pages under their kind, each with its sentence and the day its content last changed.
+It shows the first TOP of each kind, and a button under them shows the rest. It has the picture and a short list of the same links in a column at its left, as the pages have
 their mark and their contents there. Each link has the page's own tab icon before it, read from the copy
 in docs/. README.md holds the same list as tables, in the same order,
 and the tool writes it again whenever it writes the homepage.
@@ -59,6 +59,7 @@ SITE = "https://hadivafaii.github.io"
 HOME = "artifacts"
 KINDS = {"results": "Results summaries", "review": "Literature reviews", "meeting": "Meeting summaries"}
 RESERVED = {HOME, "index"}
+TOP = 2   # how many pages of each kind the homepage shows before "Show more"; the column at the left lists them all
 STAMP = 2   # raise it when NOINDEX or BUTTON changes; status then lists every page as behind
 LIST = ("<!-- pages: site.py writes this list, do not edit it -->", "<!-- /pages -->")   # in README.md
 ABOUT = "Research notes from Hadi Vafaii and collaborators: results, literature reviews and meetings."
@@ -138,6 +139,12 @@ main li{padding:10px 0}
 .pub .label{min-width:0}
 time{flex:none;font:13px/1.4 var(--ui);color:var(--muted);white-space:nowrap}
 main p{margin:2px 0 0 27px;color:var(--muted)}
+/* The button under a group that has more pages than it shows. It lines up with the sentences above it. */
+.more{display:block;margin:4px 0 0 27px;padding:4px 0;font:13px/1.4 var(--ui);color:var(--muted);background:none;border:0;cursor:pointer}
+.more:hover{color:var(--fg);text-decoration:underline}
+.more::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
+.more[aria-expanded="true"]::after{transform:rotate(-135deg)}
+@media print{.more{display:none}}
 /* A page's own icon before its title, the one its browser tab shows. The text beside it lines up with the
    heading of its group, and a long title wraps beside the icon. */
 .ico{flex:none;width:18px;height:18px;margin-top:4px;border-radius:22%;background:center/contain no-repeat}
@@ -160,14 +167,15 @@ nav .ico{width:15px;height:15px;margin-top:2px}
 HOME_JS = """
 (function(){
   var buttons = document.querySelectorAll('.sort button');
+  // The page is written with the last changed first, so "last modified" is the order the rows came in.
+  var lists = Array.prototype.map.call(document.querySelectorAll('[data-sort]'), function(list){
+    return {list: list, rows: Array.prototype.slice.call(list.children)};
+  });
   function sort(by){
-    document.querySelectorAll('[data-sort]').forEach(function(list){
-      var rows = Array.prototype.slice.call(list.children);
-      rows.sort(function(a, b){
-        if(by === 'name') return a.dataset.title.localeCompare(b.dataset.title);
-        return b.dataset.modified.localeCompare(a.dataset.modified) || a.dataset.title.localeCompare(b.dataset.title);
-      });
-      rows.forEach(function(r){ list.appendChild(r); });
+    lists.forEach(function(l){
+      var rows = l.rows.slice();
+      if(by === 'name') rows.sort(function(a, b){ return a.dataset.title.localeCompare(b.dataset.title); });
+      rows.forEach(function(r){ l.list.appendChild(r); });
     });
     buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.by === by)); });
     try{ localStorage.setItem('artifacts-sort', by); }catch(e){}
@@ -176,6 +184,17 @@ HOME_JS = """
   var by = null;
   try{ by = localStorage.getItem('artifacts-sort'); }catch(e){}
   if(by === 'name') sort(by);
+  // The styles hide a group's rows past the first few while its list has the class "short", so the rows on show
+  // follow the sort.
+  document.querySelectorAll('.more').forEach(function(b){
+    var list = document.getElementById(b.getAttribute('aria-controls')), closed = b.textContent;
+    b.addEventListener('click', function(){
+      var open = !list.classList.toggle('short');
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Show less' : closed;
+      if(!open) b.scrollIntoView({block: 'nearest'});
+    });
+  });
   // The picture leads to the top of the page and leaves the address alone.
   document.querySelector('.mark').addEventListener('click', function(e){ e.preventDefault(); window.scrollTo(0, 0); });
 })();
@@ -446,7 +465,7 @@ def write_home(record):
     for kind, heading, rows in grouped(record):
         items, links = [], []
         for name, e in rows:
-            data = f'data-title="{H.escape(e["title"].lower(), quote=True)}" data-modified="{e["modified"]}"'
+            data = f'data-title="{H.escape(e["title"].lower(), quote=True)}"'
             href, light, dark = page_identity(name)
             cls = " " + icons.setdefault(href, f"i{len(icons)}") if href else ""
             link = (f'<a class="pub" href="{name}.html" style="--pub-light:{light};--pub-dark:{dark}">'
@@ -457,9 +476,14 @@ def write_home(record):
                 f'<p>{H.escape(e["description"])}</p></li>')
             links.append(f'<li {data}>{link}</li>')
         mark = f'<svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--{kind})">{MARKS[kind]}</svg>'
-        groups.append(f'<h2 id="{kind}">{mark}{heading}</h2>\n<ul data-sort>\n' + "\n".join(items) + "\n</ul>")
+        rest = len(rows) - TOP
+        more = (f'\n<button type="button" class="more" aria-expanded="false" aria-controls="list-{kind}">Show {rest} more</button>'
+                if rest > 0 else "")
+        groups.append(f'<h2 id="{kind}">{mark}{heading}</h2>\n<ul id="list-{kind}" class="short" data-sort>\n'
+                      + "\n".join(items) + "\n</ul>" + more)
         short.append(f'<div class="part">{mark}{heading}</div>\n<ol data-sort>\n' + "\n".join(links) + "\n</ol>")
     icon_css = "".join(f'.{cls}{{background-image:url("{href}")}}\n' for href, cls in icons.items())
+    top_css = f"@media screen{{.short>li:nth-child(n+{TOP + 1}){{display:none}}}}\n"
     sizes = write_icons()
     w, h = sizes["icon_full.png"]
     # Inline the same html-maker control used by the published pages.
@@ -475,7 +499,8 @@ def write_home(record):
 <title>Artifacts</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<style>{HOME_CSS}{icon_css}</style>
+<style>{HOME_CSS}{top_css}{icon_css}</style>
+<noscript><style>.short>li{{display:list-item!important}}.more{{display:none}}</style></noscript>
 </head>
 <body id="top">
 <div class="layout">

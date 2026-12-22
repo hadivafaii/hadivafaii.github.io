@@ -100,6 +100,8 @@ addresses had on claude.ai, is no longer read.
 (a link back to the top), one sentence that says what the site is (`ABOUT` in `site.py`), and
 the contents: the three kinds, each with its mark and short links to its pages. The main column
 lists the pages under their kind, each with its sentence and the day its content last changed.
+It shows the first two of each kind in the current sort order, and a button under them shows the
+rest (`TOP` in `site.py` sets the number). The column at the left always lists every page.
 In both lists a page's title uses the opening tab's colour, with its icon before the title
 and a small raised ↗ after it.
 The tool reads it from the page's copy in `docs/`, so a page whose icon changes shows the new
