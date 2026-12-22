@@ -39,8 +39,9 @@ person.
 - **The homepage's pictures come from `icon/`.** To change one, replace `icon/icon.png` (the
   tab icon) or `icon/icon_full.png` (the picture at the top left) and run
   `python3 site.py home`. Never edit the scaled copies in `docs/`.
-- **The todo list of a meeting page is read-only here.** It stays editable when the page is
-  open as a file.
+- **On a meeting page here a reader can only tick a todo.** The tick stays in that reader's
+  browser, and nobody else sees it (Dec 21, 2026). The whole list stays editable when the
+  page is open as a file.
 
 ## Git
 
