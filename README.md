@@ -40,7 +40,7 @@ Hadi's workspaces.
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
-| [Sunday research meeting, Dec 20, 2026](https://hadivafaii.github.io/2026-12-20_hadi_utkarsh_tejas.html) | Iterative inference and looped transformers: the todos for the week, the four problems the meeting left open, what was said, and working notes on each problem. | Dec 22, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-12-20_hadi_utkarsh_tejas.html` |
+| [Sunday research meeting, Dec 20, 2026](https://hadivafaii.github.io/2026-12-20_hadi_utkarsh_tejas.html) | Iterative inference and looped transformers: the todos for the week, the four problems the meeting left open, what was said, and working notes on each problem. | Dec 23, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-12-20_hadi_utkarsh_tejas.html` |
 | [Sunday research meeting, Nov 29, 2026](https://hadivafaii.github.io/2026-11-29_hadi_utkarsh_tejas.html) | Frontier models and world models on one planning benchmark: the todos for the week, the four problems the meeting left open, and what was said. | Dec 14, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-29_hadi_utkarsh_tejas.html` |
 | [Sunday research meeting, Nov 22, 2026](https://hadivafaii.github.io/2026-11-22_hadi_utkarsh_tejas.html) | Planning benchmarks, structured world models and large pretrained models: the todos for the week, the six problems the meeting left open, and what was said. | Dec 14, 2026 | `proj-gra/proj-gra-transcripts/sunday-meetings/2026-11-22_hadi_utkarsh_tejas.html` |
 <!-- /pages -->
