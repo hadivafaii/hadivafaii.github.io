@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Planning and control · How three samplers generate a future sequence</title>
-<meta name="description" content="Each column is a successive step into the future. Read down to follow denoising. Diffuser refines the unknown states and actions together." data-kit-preview="">
+<title>Planning and control · How three samplers generate a future of four steps</title>
+<meta name="description" content="Each column is one future step, from +1 to +4. The arrow at the left gives the order of the computation, from top to bottom. The number of denoising steps between two rows can vary." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Planning and control · How three samplers generate a future sequence" data-kit-preview="">
-<meta property="og:description" content="Each column is a successive step into the future. Read down to follow denoising. Diffuser refines the unknown states and actions together." data-kit-preview="">
+<meta property="og:title" content="Planning and control · How three samplers generate a future of four steps" data-kit-preview="">
+<meta property="og:description" content="Each column is one future step, from +1 to +4. The arrow at the left gives the order of the computation, from top to bottom. The number of denoising steps between two rows can vary." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--pa--sampling-schedules.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--pa--sampling-schedules.png" data-kit-preview="">
-<meta property="og:image:alt" content="Planning and control · How three samplers generate a future sequence" data-kit-preview="">
+<meta property="og:image:alt" content="Planning and control · How three samplers generate a future of four steps" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -146,8 +146,9 @@ details.more .sumnote{font-weight:400;color:var(--secondary-text);font-size:12.5
 .tbl.ev th.lab{width:9.5em}
 .tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
 .tbl.idx th.lab{width:9.5em}
-.tbl.idx td.tt{min-width:15em;width:40%}
-.tbl.idx td:not(.tt) .chip{white-space:normal}
+.tbl.idx td.tt{min-width:15em;width:34%}
+.tbl.idx td.tt+td{min-width:12.2em}
+.tbl.idx td:not(.tt) .chip{white-space:normal}.tbl.idx td .chip.ch{white-space:nowrap}
 .tbl.views{min-width:38rem}
 .tbl.idx .ttl{display:block}
 .tbl.idx .au{display:block;color:var(--secondary-text);font-size:12.5px}
@@ -197,9 +198,9 @@ a.chip:hover{text-decoration:none;filter:brightness(.95)}
 .verdicts ul{padding:0;margin:0;list-style:none}
 .verdicts li{margin:0;border-top:1px solid var(--border)}
 .verdicts li:last-child{border-bottom:1px solid var(--border)}
-.verdicts .favor{--tone:var(--key)}
+.verdicts .favor{--tone:var(--accent)}
 .verdicts .against{--tone:var(--warn)}
-.verdicts .mixed{--tone:var(--bridge)}
+.verdicts .mixed{--tone:var(--mixed-text)}
 .verdict-line{display:grid;grid-template-columns:1em 8.5em 1fr;align-items:baseline;gap:0 .4em;padding:.6em .4em;color:var(--fg)}
 .verdict-line b{color:var(--tone)}
 .verdict-line .cn{font:700 1.48em/1.15 var(--font-body);font-variant-numeric:tabular-nums;margin-right:.2em}
@@ -289,6 +290,7 @@ figure.map[data-evidence] .fn-b.active .nt::after{transform:translateY(.1em) rot
 .fl{position:absolute;font-family:var(--font-ui);font-size:max(11px,calc(var(--k) * 14.5px));line-height:1.25;color:var(--muted)}
 .fl.math{color:var(--fg);font-size:max(11.5px,calc(var(--k) * 15px))}
 .flow .f-line{stroke-width:1.6}
+.f-frame{fill:color-mix(in srgb,var(--muted) 7%,transparent);stroke:var(--border);stroke-width:1.4;stroke-linejoin:round}
 .pcard{scroll-margin-block:14px calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 18px 10px;margin-top:14px}
 .pcard.enc{border-left-color:var(--enc)}.pcard.fwd{border-left-color:var(--fwd)}.pcard.dec{border-left-color:var(--dec)}
 .pcard:focus{outline:none}
@@ -397,7 +399,7 @@ main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary
 main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
 .pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
 .pagecard > .docicon{width:54px;height:54px;margin-top:3px}
-.pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
+.pagecard h3,main.guide .pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
 .pagecard h3 a{font-weight:700}
 .pagecard .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
 .pagecard p{margin:.45em 0}
@@ -437,60 +439,29 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 @media print{.totop{display:none}}
 /* rules that only this page needs; everything shared is in kit/page.css */
 
-.sampling-schedules {
-  container-type: inline-size;
-  padding-block: .8rem 1rem;
-  border-block: 1px solid var(--border);
-}
-.sampling-schedules figcaption { margin: 0; }
-.sampling-schedules figcaption strong { color: var(--fg); }
-.sample-key, .sample-method, .sample-grid, .sample-panel p { font-family: var(--font-ui); }
-.sample-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem 1rem;
-  margin: .7rem 0 1rem;
-  font-size: .8rem;
-  color: var(--muted);
-}
-.sample-key > span { display: inline-flex; align-items: center; gap: .35rem; }
-.sample-key .sample-cell { width: 1.3rem; height: .85rem; }
-.sample-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-.sample-panel { display: flex; flex-direction: column; }
-.sample-method { line-height: 1.4; }
-.sample-method small { white-space: nowrap; font-size: .78rem; color: var(--muted); }
-.sample-panel p { flex: 1; margin: .2rem 0 .45rem; font-size: .85rem; line-height: 1.4; }
-.sample-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .2rem;
-  text-align: center;
-  font-size: .78rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.sample-grid .sample-cell { min-height: 1.35rem; }
-.sample-cell {
-  display: block;
-  border: 1px solid var(--muted);
-  border-radius: 2px;
-  color: var(--muted);
-  background-color: var(--card);
-}
-.sample-cell.unstarted { border-style: dashed; }
-.sample-cell.fixed { background: var(--fg); border-color: var(--fg); }
-.sample-cell[class*="noise-"] {
-  background-image: radial-gradient(circle, currentColor .8px, transparent 1px);
-  background-size: var(--dot-gap) var(--dot-gap);
-  background-position: 1px 1px;
-}
-.sample-cell.noise-4 { --dot-gap: 4px; }
-.sample-cell.noise-3 { --dot-gap: 6px; }
-.sample-cell.noise-2 { --dot-gap: 8px; }
-.sample-cell.noise-1 { --dot-gap: 12px; }
-@container (max-width: 39rem) {
-  .sample-panels { grid-template-columns: 1fr; gap: 1.1rem; }
-  .sample-grid { max-width: 24rem; }
+
+.modes-figure .pp{border-top:1px solid var(--border);padding-top:.55rem}
+.sample-key{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:0 0 .9rem;font-family:var(--font-ui);font-size:.85rem;color:var(--fg)}
+.sample-key>span{display:inline-flex;align-items:center;gap:.4rem}
+.sample-key .sample-key-cell{width:2.1rem;flex:none}
+.pic .sample-cell.kit-series-muted{opacity:.18}
+
+/* one dot per paper, in the column of its year */
+.ln-fig{container-type:inline-size}
+.ln-fig .legend{margin:.2rem 0 .7rem}
+.ln-grid{font-family:var(--font-ui)}
+.ln{display:grid;grid-template-columns:minmax(9.5rem,1.35fr) repeat(9,minmax(0,1fr));align-items:center;border-top:1px solid var(--border);padding:.4rem 0}
+.ln-h{border-top:0;padding:.1rem 0;font-size:.8rem;color:var(--muted)}
+.ln-h span+span{border-left:1px solid var(--border);padding-left:.35rem}
+.ln-n{font-size:.88rem;line-height:1.3;padding-right:.6rem}
+.ln-c{display:flex;flex-wrap:wrap;gap:3px;align-content:center;align-self:stretch;padding:2px 2px 2px .35rem;border-left:1px solid var(--border)}
+.ln-d{display:inline-block;width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--doc) 30%,var(--card));border:1px solid color-mix(in srgb,var(--doc) 70%,var(--card))}
+.ln-fig .legend i.ln-d{width:11px;height:11px;border-radius:50%}
+.ln-d.root{background:var(--doc);border-color:var(--doc)}
+a.ln-d:hover,a.ln-d:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+@container (max-width:39rem){
+  .ln{grid-template-columns:repeat(9,minmax(0,1fr))}.ln-n{grid-column:1/-1;padding:0 0 .25rem}
+  .ln-h>span:first-child{display:none}.ln-h{font-size:.75rem}.ln-c,.ln-h span+span{padding-left:2px}
 }
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
@@ -742,6 +713,45 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+
+/* ---- results of several papers side by side ---- */
+.tbl.h2h th[scope=row]{min-width:12.5rem;font-family:var(--font-ui);font-weight:400}.tbl.h2h th[scope=row] .ui{color:var(--muted)}
+.tbl.h2h tr.grp th{background:none;border-bottom:1.5px solid var(--fg);padding-top:1em;font:700 14px/1.3 var(--font-ui);color:var(--fg)}
+.tbl.h2h td b{font-weight:700}
+.tbl.stack.h2h td[data-h]::before{font-family:var(--font-ui);font-weight:500;color:var(--muted)}
+@media(min-width:900px){.tbl.h2h.even{table-layout:fixed}.tbl.h2h.even thead th{width:25%}.tbl.h2h.even thead th:first-child{width:26%}}
+
+/* ---- horizontal bars, one per row ---- */
+.hbars{font:14px/1.35 var(--font-ui);max-width:42rem}.hbars figcaption{margin:0 0 .8em}
+.hb{display:grid;grid-template-columns:minmax(0,15.5rem) minmax(0,1fr) 2.6rem;gap:.3rem .8rem;align-items:center;padding:.28rem 0}
+.hb-t{display:block;height:15px;background:color-mix(in srgb,var(--muted) 12%,var(--bg));border-radius:2px}.hb-t i{display:block;height:100%;border-radius:2px;background:var(--doc)}
+.hb-t i.bad{background:var(--warn)}.hb-t i.none{background:color-mix(in srgb,var(--muted) 60%,var(--bg))}.hb b{font-variant-numeric:tabular-nums}.hb-l small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 2.6rem}.hb-l{grid-column:1/-1}}
+.plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}
+
+/* ---- pictures (kit/pictures.py): one drawn scene for every page ---- */
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic .pt{fill:var(--fg);font-family:var(--font-ui)}.pic .pt.mut{fill:var(--muted)}.pic .pt.b{font-weight:650}.pic .pt.acc{fill:var(--doc);font-weight:650}.pic .pt.warn{fill:var(--warn);font-weight:650}
+.pic .pf{fill:var(--card);stroke:color-mix(in srgb,var(--muted) 55%,var(--card));stroke-width:1}.pic .pf.best{stroke:var(--doc);stroke-width:2}.pic .pf.wait{stroke-dasharray:3 2.6;fill:none}
+.pic .pl0{fill:none;stroke:var(--muted);stroke-width:1}
+.pic .pb{fill:#d29a46;stroke:#6f4a12;stroke-width:1.2}.pic .pb.thin{stroke-width:.7}.pic .pb.ghost{fill-opacity:.35;stroke-opacity:.55}
+.pic .pg{fill:none;stroke:var(--fg);stroke-width:1.3;stroke-dasharray:3 2.4}.pic .pg.thin{stroke-width:.9;stroke-dasharray:2 1.5}
+.pic .ps{fill:none;stroke:var(--fg);stroke-width:1.25;stroke-linecap:round;opacity:.62}
+.pic .pa-o{fill:none;stroke:#33424c;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}.pic .pa-i{fill:none;stroke:#c9d6de;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pic .pa-j,.pic .pa-p{fill:#c9d6de;stroke:#33424c;stroke-width:1.3}
+.pic .pw,.pic .pc,.pic .pd,.pic .px{fill:none;stroke:var(--muted);stroke-width:1.5}.pic .pwh,.pic .pdh{fill:var(--muted)}.pic .pd{stroke-dasharray:4 3}
+.pic .pc{stroke:var(--doc);stroke-width:2.2}.pic .pch{fill:var(--doc)}.pic .px{stroke:var(--warn);stroke-width:2.2}.pic .pxh{fill:var(--warn)}
+.pic .pvp{fill:var(--dec);stroke:var(--dec);stroke-width:.6}.pic .pvn{fill:var(--project);stroke:var(--project);stroke-width:.6}
+.pic .pn{fill:var(--card);stroke:var(--muted);stroke-width:1.1}.pic .pm{fill:var(--accent-soft);stroke:var(--doc);stroke-width:1.4}
+.pic .faint{opacity:.32}
+.pic .po{fill:color-mix(in srgb,var(--muted) 30%,var(--card));stroke:var(--muted);stroke-width:1}
+.pgrid{container-type:inline-size}.pgrid figcaption{margin:0 0 .8em}
+.pp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.6rem}.pgrid.c3 .pp-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.2rem}.pgrid.c1 .pp-row{grid-template-columns:1fr}
+.pp{min-width:0;font-family:var(--font-ui);display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:.45rem}.pp p{margin:0}.pp-h{font-size:.92rem;line-height:1.35;color:var(--fg)}.pp-n{color:var(--muted);white-space:nowrap}.pp-t{font-size:.86rem;line-height:1.42;color:var(--fg)}
+@container (max-width:39rem){.pp-row,.pgrid.c3 .pp-row{grid-template-columns:1fr}.pgrid.c3 .pp{max-width:26rem}}
+@container (min-width:39.01rem) and (max-width:50rem){.pgrid.c3 .pp-row{grid-template-columns:1fr;gap:1.2rem}
+  .pgrid.c3 .pp{grid-row:auto;grid-template-columns:18rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:.35rem 1.3rem}
+  .pgrid.c3 .pp>svg{grid-column:1;grid-row:1/3}.pgrid.c3 .pp-h{grid-column:2;grid-row:1}.pgrid.c3 .pp-t{grid-column:2;grid-row:2}}
 </style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-pa);--doc-solid:#2a5fcb}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style><style>/* Reserve one readout across the grid. No changes to the bar scale or row layout. */
 .census .census-readout{grid-column:1/-1;position:relative;height:1.5em;min-width:0;pointer-events:none}
 .census .result-line{position:absolute;inset:0 0 auto;font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;color:var(--fg)}
@@ -763,178 +773,6 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 @media(max-width:560px){.census .census-readout{height:2.9em}}
 @media print{.census .census-readout{display:none}}
 </style>
-<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
-.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
-.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
-.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
-.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
-svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
-@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
-@media screen{
-  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
-  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
-  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
-}
-</style>
-<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
-(() => {
-  'use strict';
-  if (window.kitLegend) return;
-  let selected;
-  const groups = new WeakMap();
-  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
-  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
-  function clear() {
-    if (!selected) return;
-    const {key, marks, change} = selected;
-    selected = null;
-    key.classList.remove('is-selected');
-    key.setAttribute('aria-pressed', 'false');
-    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
-    change?.(null);
-  }
-  function choose(key) {
-    if (key.getAttribute('aria-disabled') === 'true') return;
-    const group = groups.get(key);
-    const toggle = selected?.key === key;
-    clear();
-    if (toggle || !group) return;
-    document.dispatchEvent(new Event('kit-legend-select'));
-    const {matches, change} = group;
-    const marks = group.marks();
-    selected = {key, marks, change};
-    key.classList.add('is-selected');
-    key.setAttribute('aria-pressed', 'true');
-    const hit = marks.filter(m => matches(key, m));
-    // A point can sit inside a bar. Never fade the ancestor of a selected point.
-    const parents = new Set();
-    for (const m of hit) {
-      m.classList.add('kit-series-hit');
-      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
-    }
-    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
-      m.classList.add('kit-series-muted');
-    change?.(key);
-  }
-
-  function bind(scope, keys, marks, matches, change) {
-    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
-    const elements = list();
-    for (const key of keys) {
-      if (!change && !elements.some(m => matches(key, m))) {
-        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
-        continue;
-      }
-      if (!change) key.removeAttribute('aria-disabled');
-      const known = groups.has(key);
-      groups.set(key, {scope, marks:list, matches, change});
-      if (known) continue;
-      key.classList.add('kit-legend-key');
-      if (!key.matches('button')) key.setAttribute('role', 'button');
-      key.setAttribute('tabindex', '0');
-      key.setAttribute('aria-pressed', 'false');
-      key.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        choose(key);
-      });
-      key.addEventListener('keydown', event => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        event.stopPropagation();
-        if (!event.repeat) choose(key);
-      });
-    }
-  }
-
-  // Canvas figures redraw the current frame, without changing time or simulation state.
-  function canvas(scope, keys, repaint) {
-    const entries = Array.from(keys);
-    let index = -1;
-    bind(scope, entries, [], null, key => {
-      index = entries.indexOf(key);
-      repaint();
-    });
-    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
-    // A changing frame may hide a series. Only update the DOM on a transition.
-    alphaFor.available = (i, enabled) => {
-      const key = entries[i];
-      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
-      key.setAttribute('aria-disabled', String(!enabled));
-      key.tabIndex = enabled ? 0 : -1;
-      if (!enabled && selected?.key === key) clear();
-    };
-    return alphaFor;
-  }
-  function ids(node) {
-    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
-    if (raw != null) return raw.split(/\s+/).filter(Boolean);
-    const glyph = node.querySelector('.sw,.bar,.dot') || node;
-    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
-  }
-  function scan(root = document) {
-    // Evidence tables print their counts. The adjacent key selects a category across rows.
-    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
-      const table = legend.previousElementSibling.querySelector('table.tbl.map');
-      if (!table) continue;
-      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
-        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
-      const labels = new Map();
-      for (const key of legend.children) {
-        const chip = key.querySelector('i.for, i.ag, i.mx');
-        if (!chip) continue;
-        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
-        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
-        else key.setAttribute('aria-disabled', 'true');
-      }
-      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
-    }
-    const scopes = new Map();
-    for (const key of root.querySelectorAll(keySelector)) {
-      if (groups.has(key)) continue;
-      const scope = key.closest(scopeSelector);
-      if (!scope) continue;
-      if (!scopes.has(scope)) scopes.set(scope, []);
-      scopes.get(scope).push(key);
-    }
-    for (const [scope, keys] of scopes) {
-      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
-        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
-      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
-      bind(scope, keys, marks, matches);
-      // Phone layouts can show one condition at a time. A method can be absent
-      // in that condition even though its marks exist elsewhere in the figure.
-      const sets = scope.querySelectorAll('.result-set');
-      if (sets.length > 1) {
-        const update = () => {
-          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
-          for (const key of keys) {
-            if (!groups.has(key)) continue;
-            const disabled = !visible.some(m => matches(key, m));
-            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
-            key.setAttribute('aria-disabled', String(disabled));
-            key.tabIndex = disabled ? -1 : 0;
-            if (disabled && selected?.key === key) clear();
-          }
-        };
-        const observer = new MutationObserver(update);
-        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
-        update();
-      }
-    }
-  }
-  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
-  document.addEventListener('click', event => {
-    if (selected && !event.target.closest('.kit-legend-key')) clear();
-  }, true);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
-  window.addEventListener('hashchange', clear);
-  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
-    {attributes:true, attributeFilter:['inert']});
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
-  else scan();
-})();
-</script>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -968,63 +806,11 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Planning and control · Figure</div>
-<h1>How three samplers generate a future sequence</h1>
-<figure id="sampling-schedules" class="sampling-schedules" data-evidence>
-<figcaption><strong>How three samplers generate a future sequence.</strong> Each column is a successive step into the future. Read down to follow denoising. Diffuser refines the unknown states and actions together. DIAMOND finishes one frame before starting the next. Diffusion Forcing can refine nearer steps while later ones remain noisy. The dots show how much noise remains at each stage. The number of iterations between these snapshots can vary.</figcaption>
-<div class="sample-key" aria-label="Sampling states">
-<span><i class="sample-cell unstarted" aria-hidden="true"></i>Not started</span>
-<span><i class="sample-cell noise-4" aria-hidden="true"></i>More noise</span>
-<span><i class="sample-cell noise-1" aria-hidden="true"></i>Less noise</span>
-<span><i class="sample-cell fixed" aria-hidden="true"></i>Denoising finished</span>
-</div>
-<div class="sample-panels">
-<div class="sample-panel">
-<div class="sample-method"><a class="pl" data-label="Diffuser" href="https://arxiv.org/abs/2205.09991" title="Planning with Diffusion for Flexible Behavior Synthesis — Michael Janner et al., 20 May 2022" target="_blank" rel="noopener">Diffuser</a> <small>(<a href="https://arxiv.org/html/2205.09991v2#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>, <a href="https://arxiv.org/html/2205.09991v2#S3.SS3" target="_blank" rel="noopener">3.3</a>)</small></div>
-<p>Denoise the unknown states and actions together.</p>
-<div class="sample-grid" role="img" aria-label="All four future positions start noisy and reach their final samples together.">
-<span>+1</span><span>+2</span><span>+3</span><span>+4</span>
-<i class="sample-cell noise-4"></i><i class="sample-cell noise-4"></i><i class="sample-cell noise-4"></i><i class="sample-cell noise-4"></i>
-<i class="sample-cell noise-3"></i><i class="sample-cell noise-3"></i><i class="sample-cell noise-3"></i><i class="sample-cell noise-3"></i>
-<i class="sample-cell noise-2"></i><i class="sample-cell noise-2"></i><i class="sample-cell noise-2"></i><i class="sample-cell noise-2"></i>
-<i class="sample-cell noise-1"></i><i class="sample-cell noise-1"></i><i class="sample-cell noise-1"></i><i class="sample-cell noise-1"></i>
-<i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell fixed"></i>
-</div></div>
-<div class="sample-panel">
-<div class="sample-method"><a class="pl" data-label="DIAMOND" href="https://arxiv.org/abs/2405.12399" title="Diffusion for World Modeling: Visual Details Matter in Atari — Eloi Alonso et al., 20 May 2024" target="_blank" rel="noopener">DIAMOND</a> <small>(<a href="https://arxiv.org/html/2405.12399v2#S2.SS3" target="_blank" rel="noopener">Sec. 2.3</a>)</small></div>
-<p>Finish one frame, then start the next from noise.</p>
-<div class="sample-grid" role="img" aria-label="One frame at a time is noisy. Each finished frame becomes part of the history for the next.">
-<span>+1</span><span>+2</span><span>+3</span><span>+4</span>
-<i class="sample-cell noise-4"></i><i class="sample-cell unstarted"></i><i class="sample-cell unstarted"></i><i class="sample-cell unstarted"></i>
-<i class="sample-cell fixed"></i><i class="sample-cell noise-4"></i><i class="sample-cell unstarted"></i><i class="sample-cell unstarted"></i>
-<i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell noise-4"></i><i class="sample-cell unstarted"></i>
-<i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell noise-4"></i>
-<i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell fixed"></i>
-</div></div>
-<div class="sample-panel">
-<div class="sample-method"><a class="pl" data-label="Diffusion-Forcing" href="https://arxiv.org/abs/2407.01392" title="Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion — Boyuan Chen et al., 1 Jul 2024" target="_blank" rel="noopener">Diffusion Forcing</a> <small>(<a href="https://arxiv.org/html/2407.01392v4#A4.SS7" target="_blank" rel="noopener">App. D.7</a>)</small></div>
-<p>One schedule refines the nearer steps first.</p>
-<div class="sample-grid" role="img" aria-label="All four steps start noisy. Earlier steps become less noisy and finish sooner than later steps.">
-<span>+1</span><span>+2</span><span>+3</span><span>+4</span>
-<i class="sample-cell noise-4"></i><i class="sample-cell noise-4"></i><i class="sample-cell noise-4"></i><i class="sample-cell noise-4"></i>
-<i class="sample-cell noise-1"></i><i class="sample-cell noise-2"></i><i class="sample-cell noise-4"></i><i class="sample-cell noise-4"></i>
-<i class="sample-cell fixed"></i><i class="sample-cell noise-1"></i><i class="sample-cell noise-2"></i><i class="sample-cell noise-4"></i>
-<i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell noise-1"></i><i class="sample-cell noise-2"></i>
-<i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell fixed"></i><i class="sample-cell fixed"></i>
-</div></div>
-</div>
-</figure>
+<h1>How three samplers generate a future of four steps</h1>
+<figure id="sampling-schedules" class="pgrid c3 sampling-schedules" data-evidence><figcaption><strong>How three samplers generate a future of four steps.</strong> Each column is one future step, from +1 to +4. The arrow at the left gives the order of the computation, from top to bottom. The number of denoising steps between two rows can vary.</figcaption><div class="sample-key" aria-label="Sampling states"><span><svg class="pic sample-key-cell" viewBox="0 0 46 32" aria-hidden="true"><rect class="pf wait" x="1" y="1" width="44" height="29" rx="2"/></svg>Not started</span><span><svg class="pic sample-key-cell" viewBox="0 0 46 32" aria-hidden="true"><rect class="pf " x="1" y="1" width="44" height="29.04" rx="2"/><path class="pl0" d="M3 25.39 h40"/><path class="ps" d="M5.8 4.5h.1M7.7 5.1h.1M10.3 3.7h.1M13.1 3.7h.1M17.4 4.6h.1M19.6 5.2h.1M23.8 5.0h.1M26.3 5.2h.1M29.9 4.6h.1M31.5 4.1h.1M36.1 3.8h.1M39.1 3.6h.1M42.5 3.7h.1M3.9 7.9h.1M7.2 8.8h.1M11.3 7.8h.1M14.5 6.8h.1M17.9 8.4h.1M21.3 8.5h.1M23.4 8.5h.1M26.3 7.9h.1M29.8 8.4h.1M31.8 9.0h.1M35.7 8.6h.1M38.9 7.8h.1M41.1 8.5h.1M5.7 10.4h.1M8.0 11.4h.1M9.7 11.4h.1M13.7 10.7h.1M15.9 11.2h.1M19.1 9.6h.1M23.9 11.3h.1M25.3 12.0h.1M29.8 10.5h.1M31.9 11.0h.1M36.9 11.1h.1M39.6 10.2h.1M41.9 9.8h.1M4.7 13.7h.1M8.6 15.0h.1M11.1 12.9h.1M14.9 14.1h.1M17.8 12.9h.1M19.8 14.9h.1M24.5 14.0h.1M26.6 13.7h.1M30.3 13.4h.1M33.6 14.1h.1M35.9 12.8h.1M38.6 13.0h.1M40.6 14.2h.1M3.6 16.6h.1M7.0 17.6h.1M10.1 17.1h.1M14.9 16.3h.1M16.6 18.2h.1M19.3 18.2h.1M23.0 17.0h.1M27.4 17.3h.1M29.6 18.0h.1M33.5 17.8h.1M36.6 17.2h.1M38.2 15.9h.1M41.3 15.9h.1M5.6 20.4h.1M7.1 20.1h.1M10.9 19.4h.1M14.8 19.5h.1M15.8 20.4h.1M20.9 20.2h.1M22.3 19.0h.1M27.5 20.5h.1M29.9 21.3h.1M32.3 20.3h.1M34.8 18.9h.1M40.0 19.5h.1M42.6 20.9h.1M3.5 22.6h.1M8.2 22.2h.1M9.7 22.3h.1M13.1 23.5h.1M17.4 22.3h.1M19.8 23.3h.1M22.2 24.0h.1M25.1 23.1h.1M30.0 22.7h.1M32.5 24.3h.1M35.7 23.6h.1M38.3 22.1h.1M40.7 23.6h.1M4.6 27.3h.1M8.1 26.3h.1M10.1 25.7h.1M13.5 25.5h.1M17.0 26.4h.1M21.2 26.9h.1M24.1 25.5h.1M25.1 25.9h.1M28.8 26.8h.1M32.8 26.2h.1M36.8 25.2h.1M39.1 26.5h.1M42.1 26.0h.1"/></svg>Very noisy</span><span><svg class="pic sample-key-cell" viewBox="0 0 46 32" aria-hidden="true"><rect class="pf " x="1" y="1" width="44" height="29.04" rx="2"/><path class="pl0" d="M3 25.39 h40"/><rect class="pb thin" x="18.2" y="15.7" width="9.7" height="9.7" rx="1" style="opacity:0.75"/><path class="ps" d="M4.4 7.5h.1M14.4 7.8h.1M18.1 6.6h.1M22.3 7.2h.1M29.6 7.9h.1M35.5 5.3h.1M42.6 6.8h.1M7.3 13.8h.1M10.6 11.0h.1M18.4 11.9h.1M22.9 11.5h.1M32.5 11.5h.1M36.2 10.7h.1M42.0 11.0h.1M6.9 19.3h.1M14.3 20.6h.1M18.1 19.2h.1M24.0 17.7h.1M28.9 16.5h.1M37.3 17.7h.1M40.8 17.3h.1M7.6 25.6h.1M10.1 26.6h.1M16.5 22.7h.1M25.9 25.3h.1M31.3 23.7h.1M38.1 26.8h.1M42.6 26.2h.1"/></svg>Less noisy</span><span><svg class="pic sample-key-cell" viewBox="0 0 46 32" aria-hidden="true"><rect class="pf best" x="1" y="1" width="44" height="29.04" rx="2"/><path class="pl0" d="M3 25.39 h40"/><rect class="pb thin" x="18.2" y="15.7" width="9.7" height="9.7" rx="1"/></svg>Clean</span></div><div class="pp-row"><div class="pp "><p class="pp-h"><a class="pl" data-label="Diffuser" href="https://arxiv.org/abs/2205.09991" title="Planning with Diffusion for Flexible Behavior Synthesis — Michael Janner et al., 20 May 2022" target="_blank" rel="noopener">Diffuser</a> <span class="pp-n">(<a href="https://arxiv.org/html/2205.09991v2#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>, <a href="https://arxiv.org/html/2205.09991v2#S3.SS3" target="_blank" rel="noopener">3.3</a>)</span></p><svg class="pic" viewBox="0 0 209 179" role="img" aria-label="All four future steps start noisy and become clean together."><text x="39.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+1</text><text x="87.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+2</text><text x="135.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+3</text><text x="183.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+4</text><g class="sample-cell noise-4"><rect class="pf " x="17" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 41.39 h40"/><path class="ps" d="M21.4 21.2h.1M23.4 19.6h.1M26.4 19.9h.1M30.5 21.7h.1M32.2 21.0h.1M36.0 19.7h.1M39.3 21.2h.1M42.1 21.3h.1M45.0 20.1h.1M48.1 20.0h.1M51.6 21.3h.1M55.1 19.7h.1M58.4 20.2h.1M19.7 22.7h.1M24.7 24.0h.1M26.3 24.4h.1M29.3 24.7h.1M33.3 23.4h.1M37.1 24.6h.1M39.7 22.6h.1M42.9 24.8h.1M45.8 23.6h.1M49.8 22.8h.1M52.6 24.7h.1M53.8 22.8h.1M57.2 22.9h.1M21.8 27.4h.1M24.8 27.6h.1M26.1 25.7h.1M31.1 27.3h.1M32.6 27.1h.1M35.8 28.0h.1M38.6 26.4h.1M43.1 26.0h.1M45.8 27.3h.1M49.7 26.2h.1M51.1 26.7h.1M55.3 26.8h.1M57.1 26.3h.1M20.1 28.7h.1M22.6 28.7h.1M25.8 29.8h.1M29.0 28.8h.1M33.0 29.3h.1M36.6 28.8h.1M38.4 31.0h.1M41.2 29.4h.1M46.1 29.0h.1M48.6 29.7h.1M51.7 31.2h.1M55.4 29.6h.1M58.6 30.0h.1M21.4 31.9h.1M22.9 33.4h.1M28.0 32.6h.1M30.1 32.3h.1M33.9 32.6h.1M35.2 33.7h.1M39.6 33.0h.1M43.1 32.6h.1M44.3 34.2h.1M47.4 33.4h.1M51.6 32.0h.1M54.4 32.7h.1M58.6 32.0h.1M20.1 37.4h.1M23.1 35.2h.1M27.0 35.6h.1M29.8 36.6h.1M33.3 35.8h.1M36.5 37.2h.1M39.3 37.2h.1M43.0 35.1h.1M44.7 36.2h.1M47.4 37.1h.1M51.0 36.7h.1M54.0 36.3h.1M56.6 36.3h.1M20.7 39.3h.1M23.7 39.1h.1M26.8 39.2h.1M30.0 38.8h.1M33.0 38.3h.1M36.1 38.6h.1M38.9 38.8h.1M41.4 40.4h.1M44.3 38.4h.1M47.5 39.3h.1M51.5 40.2h.1M53.7 40.5h.1M57.2 38.8h.1M21.1 42.8h.1M22.9 43.0h.1M26.5 41.6h.1M29.8 42.6h.1M32.3 42.3h.1M36.3 42.4h.1M39.5 42.3h.1M42.3 42.6h.1M45.0 41.4h.1M48.9 41.8h.1M51.3 43.3h.1M54.9 41.3h.1M57.7 43.3h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="65" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 41.39 h40"/><path class="ps" d="M67.7 20.5h.1M71.0 21.6h.1M75.5 20.5h.1M78.6 19.4h.1M81.8 19.6h.1M83.4 20.9h.1M86.6 20.2h.1M89.6 19.9h.1M92.3 21.0h.1M95.9 21.0h.1M99.0 21.5h.1M102.4 20.7h.1M104.6 19.8h.1M69.6 24.7h.1M72.0 23.6h.1M74.4 23.1h.1M77.7 24.8h.1M81.6 24.0h.1M83.0 23.3h.1M87.1 22.6h.1M90.6 22.7h.1M93.4 23.0h.1M95.5 22.9h.1M99.7 24.3h.1M103.7 22.8h.1M106.3 23.6h.1M69.2 26.0h.1M72.3 26.7h.1M73.9 26.2h.1M78.2 27.6h.1M80.3 26.5h.1M85.2 25.7h.1M87.7 26.7h.1M90.0 27.7h.1M92.5 26.4h.1M96.0 26.8h.1M100.8 27.5h.1M101.5 26.4h.1M105.8 26.3h.1M68.2 30.4h.1M71.4 30.4h.1M74.8 29.2h.1M78.8 29.3h.1M81.0 28.8h.1M83.6 29.6h.1M86.2 31.2h.1M91.2 31.1h.1M94.2 30.2h.1M97.5 30.5h.1M100.5 30.4h.1M103.6 30.5h.1M105.8 29.3h.1M67.5 33.5h.1M72.7 33.5h.1M74.1 33.9h.1M77.3 33.4h.1M79.9 33.4h.1M83.5 34.1h.1M87.6 32.7h.1M90.9 32.1h.1M94.4 33.3h.1M97.5 33.6h.1M99.1 33.5h.1M103.2 32.3h.1M106.0 32.1h.1M69.8 36.3h.1M71.1 36.0h.1M76.1 35.7h.1M78.9 35.8h.1M81.9 36.1h.1M83.8 36.2h.1M86.4 35.3h.1M91.2 36.0h.1M92.8 35.5h.1M95.9 36.6h.1M99.4 36.6h.1M103.4 37.1h.1M105.5 36.0h.1M67.9 38.3h.1M71.9 38.7h.1M75.9 39.8h.1M78.6 39.6h.1M80.9 38.8h.1M84.9 39.6h.1M88.4 39.0h.1M90.9 39.3h.1M94.4 40.0h.1M97.3 40.3h.1M100.4 39.7h.1M101.8 38.0h.1M105.2 38.4h.1M68.0 42.5h.1M71.9 43.4h.1M75.1 41.8h.1M78.0 41.8h.1M81.8 41.9h.1M83.0 41.9h.1M87.6 42.4h.1M90.6 42.4h.1M94.0 41.9h.1M96.2 41.6h.1M99.3 41.4h.1M101.8 42.1h.1M105.0 42.1h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="113" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 41.39 h40"/><path class="ps" d="M117.5 19.4h.1M120.7 20.1h.1M122.6 21.3h.1M126.0 20.5h.1M129.9 20.1h.1M133.2 21.2h.1M134.1 20.8h.1M137.2 20.3h.1M142.2 20.2h.1M143.8 19.5h.1M146.5 21.4h.1M149.6 19.7h.1M154.6 19.7h.1M116.7 22.5h.1M119.4 23.5h.1M121.8 24.1h.1M126.3 22.9h.1M128.2 23.7h.1M132.8 24.8h.1M134.2 23.3h.1M138.5 24.7h.1M141.1 23.7h.1M143.4 23.1h.1M147.9 23.8h.1M150.8 24.1h.1M154.6 24.8h.1M117.0 28.0h.1M118.9 26.8h.1M122.7 26.4h.1M125.5 27.7h.1M129.0 26.2h.1M130.9 26.2h.1M135.2 27.6h.1M138.6 27.1h.1M140.5 27.3h.1M144.5 26.4h.1M146.4 26.5h.1M149.8 27.7h.1M153.1 25.9h.1M116.1 29.9h.1M120.6 31.1h.1M122.5 29.8h.1M126.1 29.5h.1M129.7 29.6h.1M133.4 30.4h.1M135.7 29.2h.1M137.5 28.9h.1M140.5 30.6h.1M144.3 29.9h.1M146.7 30.9h.1M150.0 29.4h.1M152.8 30.4h.1M117.5 33.3h.1M120.7 34.0h.1M123.4 34.0h.1M125.0 33.3h.1M128.0 32.6h.1M131.9 32.8h.1M135.6 34.2h.1M139.4 33.3h.1M142.5 33.3h.1M144.5 33.8h.1M146.9 34.0h.1M150.1 34.1h.1M153.6 32.7h.1M116.0 35.0h.1M120.2 36.2h.1M122.1 35.1h.1M125.8 35.0h.1M128.5 35.9h.1M132.7 35.4h.1M135.0 36.6h.1M138.4 36.6h.1M141.6 35.2h.1M145.5 35.9h.1M148.9 36.5h.1M150.7 36.4h.1M154.5 35.2h.1M117.0 40.1h.1M119.0 38.0h.1M123.3 38.4h.1M126.9 40.4h.1M129.8 38.3h.1M130.9 38.6h.1M134.8 40.1h.1M139.0 39.8h.1M142.3 38.2h.1M143.4 38.6h.1M147.1 39.1h.1M151.3 39.4h.1M152.7 38.4h.1M115.8 42.5h.1M119.0 41.1h.1M122.9 42.9h.1M126.9 41.2h.1M130.1 41.6h.1M131.3 41.9h.1M135.9 41.8h.1M138.2 43.6h.1M141.0 42.4h.1M145.4 41.7h.1M146.7 42.1h.1M150.3 42.8h.1M153.5 42.8h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="161" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 41.39 h40"/><path class="ps" d="M164.4 21.1h.1M167.5 20.8h.1M171.8 21.0h.1M174.1 21.6h.1M176.7 20.3h.1M180.7 20.9h.1M183.7 20.6h.1M186.4 21.2h.1M188.9 20.4h.1M192.2 20.5h.1M194.7 20.6h.1M197.9 20.7h.1M200.7 21.7h.1M163.6 24.4h.1M167.0 23.0h.1M170.9 24.8h.1M172.8 22.6h.1M177.1 23.8h.1M180.7 23.3h.1M182.8 24.9h.1M186.2 24.1h.1M188.9 22.8h.1M191.9 22.9h.1M195.8 24.0h.1M199.2 23.5h.1M201.4 23.9h.1M165.6 26.7h.1M166.7 25.6h.1M169.9 27.6h.1M174.4 25.9h.1M176.3 26.8h.1M179.4 25.9h.1M184.2 27.7h.1M187.3 26.0h.1M189.2 25.8h.1M191.6 26.9h.1M195.1 27.9h.1M199.7 26.8h.1M201.5 27.7h.1M165.1 29.3h.1M168.9 30.1h.1M171.7 30.2h.1M173.9 31.0h.1M176.6 29.3h.1M179.9 28.9h.1M182.0 29.2h.1M187.1 30.0h.1M189.7 30.8h.1M192.1 29.3h.1M195.0 30.2h.1M198.7 30.3h.1M202.1 30.3h.1M164.9 31.8h.1M167.4 32.7h.1M170.7 34.2h.1M174.8 33.5h.1M177.4 32.8h.1M179.8 32.8h.1M182.2 34.1h.1M185.4 32.0h.1M188.8 33.6h.1M192.5 33.9h.1M195.9 34.1h.1M198.0 33.3h.1M201.5 32.0h.1M165.8 36.8h.1M168.6 35.3h.1M171.6 36.8h.1M173.5 36.8h.1M175.8 35.4h.1M180.8 36.3h.1M183.4 36.9h.1M186.8 36.2h.1M190.6 36.0h.1M192.5 35.1h.1M194.9 36.2h.1M198.0 36.0h.1M201.3 36.7h.1M165.6 39.4h.1M166.8 40.1h.1M170.7 39.8h.1M174.9 38.1h.1M177.3 39.4h.1M180.5 38.0h.1M182.5 38.3h.1M185.9 38.9h.1M190.5 39.6h.1M193.2 39.6h.1M195.3 39.2h.1M199.7 39.0h.1M201.3 40.2h.1M164.6 43.5h.1M168.0 42.4h.1M171.2 41.6h.1M174.0 42.1h.1M177.7 43.3h.1M180.6 41.8h.1M183.5 41.8h.1M187.0 42.8h.1M189.5 41.4h.1M193.6 41.3h.1M195.9 43.5h.1M199.1 42.1h.1M202.4 42.5h.1"/></g><g class="sample-cell noise-3"><rect class="pf " x="17" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 74.39 h40"/><rect class="pb thin" x="27.8" y="64.7" width="9.7" height="9.7" rx="1" style="opacity:0.3"/><path class="ps" d="M20.6 52.8h.1M25.3 55.0h.1M28.7 53.2h.1M31.7 54.9h.1M36.9 53.2h.1M39.9 52.8h.1M43.1 53.7h.1M48.4 55.3h.1M52.7 54.3h.1M56.5 54.7h.1M21.2 57.3h.1M25.6 59.3h.1M29.9 58.0h.1M32.4 58.7h.1M38.1 56.3h.1M39.7 56.4h.1M43.3 56.5h.1M49.0 56.9h.1M53.7 58.6h.1M56.2 58.9h.1M20.9 60.5h.1M23.4 60.9h.1M29.2 60.5h.1M31.5 60.6h.1M35.9 60.9h.1M41.4 62.9h.1M44.3 63.2h.1M49.8 61.5h.1M52.8 61.0h.1M57.3 62.3h.1M19.6 67.3h.1M26.0 66.2h.1M27.6 64.4h.1M34.3 65.5h.1M35.9 65.7h.1M39.7 64.9h.1M43.2 65.9h.1M48.7 64.5h.1M51.1 64.3h.1M55.8 65.4h.1M20.5 69.1h.1M24.8 68.4h.1M28.5 68.5h.1M31.8 68.2h.1M37.3 71.2h.1M40.9 69.8h.1M44.4 69.0h.1M49.5 69.9h.1M51.1 69.2h.1M57.1 68.8h.1M20.7 74.5h.1M25.4 74.0h.1M27.7 73.2h.1M31.3 74.6h.1M35.4 75.0h.1M39.9 73.3h.1M44.4 73.8h.1M47.4 75.2h.1M52.4 73.7h.1M54.9 72.2h.1M20.2 76.6h.1M25.9 76.2h.1M29.4 76.6h.1M32.3 76.6h.1M37.3 76.6h.1M41.3 76.6h.1M43.7 76.6h.1M49.4 76.6h.1M51.4 76.6h.1M56.7 76.6h.1"/></g><g class="sample-cell noise-3"><rect class="pf " x="65" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 74.39 h40"/><rect class="pb thin" x="82.2" y="64.7" width="9.7" height="9.7" rx="1" style="opacity:0.3"/><path class="ps" d="M69.2 53.9h.1M73.1 55.4h.1M77.0 54.5h.1M79.4 55.0h.1M83.5 53.5h.1M89.9 52.9h.1M93.4 55.4h.1M97.7 52.6h.1M100.1 55.0h.1M104.6 53.1h.1M69.0 56.6h.1M72.7 57.3h.1M78.0 57.9h.1M80.8 56.7h.1M85.3 58.6h.1M90.1 58.6h.1M91.6 56.4h.1M95.4 58.3h.1M101.7 57.5h.1M103.4 57.8h.1M67.7 61.6h.1M73.9 62.6h.1M78.1 61.1h.1M81.2 62.8h.1M84.0 61.6h.1M89.3 61.3h.1M92.5 62.8h.1M97.5 61.0h.1M99.3 60.3h.1M104.2 63.1h.1M69.5 66.8h.1M73.3 66.1h.1M77.2 66.1h.1M80.3 65.4h.1M85.9 66.4h.1M87.5 64.8h.1M91.6 67.1h.1M97.0 66.4h.1M99.2 67.2h.1M104.3 66.1h.1M68.2 70.3h.1M73.6 70.0h.1M75.4 70.5h.1M82.3 68.6h.1M84.5 69.8h.1M89.8 68.2h.1M93.7 70.0h.1M96.1 71.1h.1M101.3 68.8h.1M104.4 71.1h.1M70.3 74.1h.1M74.3 74.6h.1M77.2 72.3h.1M79.3 73.2h.1M85.1 72.6h.1M88.2 72.9h.1M91.7 73.5h.1M96.8 74.2h.1M101.3 72.3h.1M104.9 72.4h.1M67.8 76.0h.1M73.9 76.6h.1M76.9 76.6h.1M81.8 76.4h.1M84.1 76.3h.1M89.6 76.6h.1M93.3 76.6h.1M96.5 76.6h.1M100.9 76.6h.1M105.8 76.4h.1"/></g><g class="sample-cell noise-3"><rect class="pf " x="113" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 74.39 h40"/><rect class="pb thin" x="136.5" y="64.7" width="9.7" height="9.7" rx="1" style="opacity:0.3"/><path class="ps" d="M118.0 54.9h.1M121.3 53.6h.1M124.3 54.3h.1M128.1 52.5h.1M133.9 53.3h.1M137.6 53.6h.1M140.1 53.5h.1M143.2 55.0h.1M147.6 53.5h.1M153.7 54.1h.1M116.2 57.7h.1M120.8 57.4h.1M123.5 58.2h.1M130.3 56.6h.1M131.5 58.7h.1M137.3 58.8h.1M140.8 56.7h.1M144.7 56.7h.1M147.9 58.1h.1M153.9 58.2h.1M117.1 61.1h.1M121.1 62.6h.1M126.4 61.4h.1M128.7 60.6h.1M133.7 62.4h.1M138.1 62.5h.1M141.5 62.6h.1M145.4 60.7h.1M147.0 62.7h.1M152.1 62.9h.1M116.5 66.0h.1M120.9 67.1h.1M124.3 66.7h.1M127.2 64.6h.1M134.0 64.6h.1M138.2 64.8h.1M140.3 64.8h.1M143.2 64.5h.1M149.8 64.4h.1M151.7 64.5h.1M117.1 68.5h.1M120.1 69.5h.1M124.9 70.8h.1M127.3 68.7h.1M134.0 68.9h.1M138.0 68.9h.1M139.9 69.4h.1M143.6 69.5h.1M149.2 70.5h.1M152.5 68.2h.1M117.1 73.2h.1M119.7 73.9h.1M125.5 73.3h.1M129.6 73.0h.1M133.3 72.2h.1M138.1 74.3h.1M141.0 72.7h.1M144.2 73.9h.1M147.2 73.8h.1M150.9 73.0h.1M116.2 76.6h.1M122.2 76.6h.1M123.3 76.6h.1M129.6 76.1h.1M133.8 76.6h.1M136.6 76.3h.1M139.8 76.2h.1M143.3 76.6h.1M149.7 76.6h.1M152.1 76.6h.1"/></g><g class="sample-cell noise-3"><rect class="pf " x="161" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 74.39 h40"/><rect class="pb thin" x="190.9" y="64.7" width="9.7" height="9.7" rx="1" style="opacity:0.3"/><path class="ps" d="M165.0 54.5h.1M168.5 53.8h.1M172.7 54.4h.1M177.1 55.1h.1M182.0 54.9h.1M185.6 53.9h.1M187.4 54.5h.1M193.6 54.8h.1M195.0 53.2h.1M201.6 54.0h.1M164.6 59.1h.1M168.8 58.6h.1M172.1 58.2h.1M176.4 58.5h.1M180.7 57.1h.1M185.4 58.0h.1M189.5 57.6h.1M192.5 59.4h.1M197.7 59.3h.1M200.8 58.1h.1M163.8 61.4h.1M168.8 60.6h.1M171.5 62.2h.1M176.2 63.3h.1M179.7 63.2h.1M183.4 62.9h.1M190.1 62.9h.1M191.8 61.4h.1M197.4 60.6h.1M201.9 62.0h.1M164.1 64.3h.1M167.8 64.8h.1M171.4 67.0h.1M177.2 66.7h.1M179.4 66.7h.1M185.8 65.0h.1M190.1 66.4h.1M191.3 65.9h.1M195.9 67.1h.1M200.3 66.1h.1M163.9 71.0h.1M170.4 71.0h.1M174.1 68.7h.1M177.9 70.0h.1M180.8 69.2h.1M183.1 70.4h.1M188.2 68.2h.1M191.8 68.5h.1M196.9 71.2h.1M200.5 71.0h.1M165.9 72.6h.1M169.4 74.2h.1M171.5 73.9h.1M177.0 73.4h.1M182.0 72.2h.1M185.3 73.5h.1M187.5 75.0h.1M191.8 73.1h.1M197.7 72.8h.1M200.9 73.9h.1M165.2 76.6h.1M169.2 76.6h.1M172.9 76.6h.1M177.5 76.6h.1M181.9 76.6h.1M183.9 76.6h.1M188.5 76.6h.1M191.5 76.6h.1M196.3 76.6h.1M201.2 76.6h.1"/></g><g class="sample-cell noise-2"><rect class="pf " x="17" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 107.5 h40"/><rect class="pb thin" x="27.8" y="97.8" width="9.7" height="9.7" rx="1" style="opacity:0.55"/><path class="ps" d="M21.5 87.8h.1M26.6 88.7h.1M34.3 87.0h.1M36.2 88.3h.1M44.3 88.7h.1M48.4 88.2h.1M51.8 86.1h.1M57.8 88.8h.1M22.7 91.0h.1M28.3 92.2h.1M33.8 92.7h.1M37.4 91.3h.1M42.2 92.4h.1M50.0 94.6h.1M53.5 94.3h.1M58.6 91.8h.1M19.4 98.8h.1M26.5 99.8h.1M33.3 98.7h.1M35.6 97.1h.1M40.7 99.6h.1M47.8 96.4h.1M54.8 96.9h.1M58.6 99.0h.1M20.7 105.3h.1M27.0 103.9h.1M33.6 101.5h.1M37.0 102.8h.1M40.8 104.6h.1M48.8 104.7h.1M52.4 104.1h.1M57.5 103.2h.1M22.8 107.0h.1M27.1 109.4h.1M30.5 109.4h.1M39.0 109.7h.1M42.2 109.7h.1M49.3 109.7h.1M54.2 109.7h.1M58.6 108.9h.1"/></g><g class="sample-cell noise-2"><rect class="pf " x="65" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 107.5 h40"/><rect class="pb thin" x="82.2" y="97.8" width="9.7" height="9.7" rx="1" style="opacity:0.55"/><path class="ps" d="M69.1 86.9h.1M73.9 86.1h.1M80.4 89.2h.1M85.5 88.3h.1M91.5 88.6h.1M96.7 87.1h.1M102.7 86.1h.1M106.5 88.2h.1M70.8 94.2h.1M76.9 91.4h.1M80.5 92.0h.1M84.9 90.9h.1M91.9 94.6h.1M95.1 93.9h.1M99.9 92.3h.1M106.6 92.2h.1M71.4 98.4h.1M77.0 98.5h.1M80.8 100.2h.1M87.2 98.1h.1M90.7 99.0h.1M94.1 98.6h.1M101.3 100.3h.1M106.6 96.8h.1M68.2 103.7h.1M74.4 103.0h.1M80.2 105.7h.1M84.0 102.5h.1M90.8 101.8h.1M94.0 103.7h.1M100.4 104.5h.1M105.1 102.4h.1M70.0 109.7h.1M74.7 109.7h.1M80.3 107.3h.1M84.4 109.7h.1M90.7 106.8h.1M98.0 108.7h.1M101.0 109.7h.1M104.6 109.7h.1"/></g><g class="sample-cell noise-2"><rect class="pf " x="113" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 107.5 h40"/><rect class="pb thin" x="136.5" y="97.8" width="9.7" height="9.7" rx="1" style="opacity:0.55"/><path class="ps" d="M118.1 89.0h.1M120.9 89.3h.1M129.7 87.5h.1M135.2 87.8h.1M138.0 88.9h.1M145.5 88.4h.1M149.0 85.7h.1M154.6 88.0h.1M115.7 94.6h.1M124.4 93.7h.1M127.0 92.2h.1M132.8 91.9h.1M138.6 93.4h.1M142.3 92.5h.1M148.5 91.3h.1M154.6 93.9h.1M119.2 97.4h.1M123.0 98.9h.1M126.2 99.8h.1M133.7 99.7h.1M137.7 96.5h.1M145.0 100.1h.1M148.5 98.0h.1M154.6 99.0h.1M118.5 101.7h.1M121.5 105.6h.1M128.3 105.2h.1M132.5 103.5h.1M140.5 101.9h.1M144.9 103.0h.1M148.2 104.2h.1M154.6 101.5h.1M119.3 109.7h.1M123.6 109.4h.1M129.9 109.6h.1M131.7 108.6h.1M138.0 108.9h.1M144.4 109.7h.1M150.2 109.7h.1M154.6 109.7h.1"/></g><g class="sample-cell noise-2"><rect class="pf " x="161" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 107.5 h40"/><rect class="pb thin" x="190.9" y="97.8" width="9.7" height="9.7" rx="1" style="opacity:0.55"/><path class="ps" d="M166.6 89.4h.1M170.9 87.0h.1M175.4 85.7h.1M180.6 87.9h.1M184.7 85.6h.1M190.9 86.0h.1M197.9 87.2h.1M202.6 88.8h.1M164.9 94.4h.1M172.3 92.4h.1M176.2 91.3h.1M180.3 94.3h.1M184.7 94.6h.1M190.4 90.9h.1M195.8 93.2h.1M202.6 93.7h.1M166.6 96.8h.1M170.7 97.3h.1M177.0 100.2h.1M182.5 99.0h.1M187.2 98.7h.1M191.3 99.2h.1M197.8 100.0h.1M202.6 96.4h.1M164.2 102.5h.1M172.5 104.9h.1M176.2 105.4h.1M180.7 102.4h.1M188.9 104.9h.1M191.3 105.3h.1M196.0 103.9h.1M202.6 104.1h.1M164.5 108.1h.1M171.1 108.1h.1M174.2 109.7h.1M180.4 107.1h.1M188.7 108.0h.1M191.7 107.3h.1M197.8 108.2h.1M201.9 109.7h.1"/></g><g class="sample-cell noise-1"><rect class="pf " x="17" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 140.5 h40"/><rect class="pb thin" x="27.8" y="130.8" width="9.7" height="9.7" rx="1" style="opacity:0.8"/><path class="ps" d="M23.1 120.3h.1M27.0 120.7h.1M36.1 119.9h.1M39.0 123.5h.1M46.3 121.2h.1M54.8 122.1h.1M58.6 121.2h.1M23.2 129.4h.1M27.4 127.2h.1M34.7 125.0h.1M42.3 127.4h.1M46.9 127.6h.1M53.5 125.2h.1M57.7 128.7h.1M24.0 132.5h.1M27.5 132.8h.1M34.9 131.7h.1M41.2 135.7h.1M44.9 135.8h.1M55.1 135.8h.1M56.8 131.0h.1M20.8 142.0h.1M28.4 138.1h.1M32.9 139.9h.1M38.8 141.8h.1M45.6 141.9h.1M52.2 141.1h.1M58.6 138.5h.1"/></g><g class="sample-cell noise-1"><rect class="pf " x="65" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 140.5 h40"/><rect class="pb thin" x="82.2" y="130.8" width="9.7" height="9.7" rx="1" style="opacity:0.8"/><path class="ps" d="M72.1 120.1h.1M74.5 118.9h.1M80.3 122.8h.1M87.0 121.7h.1M96.9 118.8h.1M101.4 119.1h.1M106.6 123.2h.1M72.1 128.9h.1M76.6 125.5h.1M80.4 127.8h.1M90.4 128.7h.1M92.2 129.3h.1M102.2 128.7h.1M106.6 128.1h.1M72.1 131.0h.1M75.9 134.9h.1M82.4 135.3h.1M90.1 134.9h.1M95.6 133.9h.1M101.6 134.1h.1M106.6 131.8h.1M70.3 140.7h.1M78.5 141.6h.1M81.2 137.4h.1M88.2 141.2h.1M95.7 140.4h.1M100.5 141.4h.1M106.6 138.3h.1"/></g><g class="sample-cell noise-1"><rect class="pf " x="113" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 140.5 h40"/><rect class="pb thin" x="136.5" y="130.8" width="9.7" height="9.7" rx="1" style="opacity:0.8"/><path class="ps" d="M116.2 119.4h.1M124.2 119.8h.1M132.5 121.6h.1M137.2 118.8h.1M142.4 121.7h.1M151.3 121.1h.1M154.3 123.4h.1M120.3 128.7h.1M125.5 128.0h.1M128.9 127.2h.1M137.1 125.7h.1M142.0 125.7h.1M150.4 126.0h.1M153.0 126.8h.1M115.6 133.5h.1M125.0 132.2h.1M130.2 131.0h.1M136.6 135.6h.1M145.0 134.3h.1M151.2 131.2h.1M153.3 132.4h.1M118.9 140.8h.1M121.6 138.3h.1M131.3 139.3h.1M138.2 137.5h.1M142.4 139.4h.1M147.5 139.9h.1M154.6 141.9h.1"/></g><g class="sample-cell noise-1"><rect class="pf " x="161" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 140.5 h40"/><rect class="pb thin" x="190.9" y="130.8" width="9.7" height="9.7" rx="1" style="opacity:0.8"/><path class="ps" d="M167.7 121.4h.1M170.5 122.3h.1M176.3 119.3h.1M183.6 118.8h.1M189.0 122.9h.1M198.5 123.3h.1M201.6 123.0h.1M166.8 129.3h.1M172.3 125.6h.1M177.5 127.6h.1M185.7 126.3h.1M193.0 127.5h.1M195.1 128.8h.1M202.6 129.6h.1M166.9 131.2h.1M173.3 131.0h.1M179.1 135.6h.1M185.3 134.2h.1M191.9 134.2h.1M194.6 131.8h.1M201.2 132.0h.1M164.3 141.2h.1M172.5 139.9h.1M180.4 138.2h.1M184.9 138.8h.1M192.8 139.6h.1M196.6 138.3h.1M202.6 137.8h.1"/></g><g class="sample-cell fixed"><rect class="pf best" x="17" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 173.6 h40"/><rect class="pb thin" x="27.8" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="65" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 173.6 h40"/><rect class="pb thin" x="82.2" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="113" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 173.6 h40"/><rect class="pb thin" x="136.5" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="161" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 173.6 h40"/><rect class="pb thin" x="190.9" y="163.9" width="9.7" height="9.7" rx="1"/></g><path class="pw" d="M7 17 L7.0 173.1"/><polygon class="pwh" points="7,178.2 10.4,172.4 3.6,172.4"/></svg><p class="pp-t">All at once: every future step becomes clean together.</p></div><div class="pp "><p class="pp-h"><a class="pl" data-label="DIAMOND" href="https://arxiv.org/abs/2405.12399" title="Diffusion for World Modeling: Visual Details Matter in Atari — Eloi Alonso et al., 20 May 2024" target="_blank" rel="noopener">DIAMOND</a> <span class="pp-n">(<a href="https://arxiv.org/html/2405.12399v2#S2.SS3" target="_blank" rel="noopener">Sec. 2.3</a>)</span></p><svg class="pic" viewBox="0 0 209 179" role="img" aria-label="One frame at a time is noisy. Each finished frame becomes part of the history for the next."><text x="39.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+1</text><text x="87.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+2</text><text x="135.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+3</text><text x="183.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+4</text><g class="sample-cell noise-4"><rect class="pf " x="17" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 41.39 h40"/><path class="ps" d="M21.4 21.2h.1M23.4 19.6h.1M26.4 19.9h.1M30.5 21.7h.1M32.2 21.0h.1M36.0 19.7h.1M39.3 21.2h.1M42.1 21.3h.1M45.0 20.1h.1M48.1 20.0h.1M51.6 21.3h.1M55.1 19.7h.1M58.4 20.2h.1M19.7 22.7h.1M24.7 24.0h.1M26.3 24.4h.1M29.3 24.7h.1M33.3 23.4h.1M37.1 24.6h.1M39.7 22.6h.1M42.9 24.8h.1M45.8 23.6h.1M49.8 22.8h.1M52.6 24.7h.1M53.8 22.8h.1M57.2 22.9h.1M21.8 27.4h.1M24.8 27.6h.1M26.1 25.7h.1M31.1 27.3h.1M32.6 27.1h.1M35.8 28.0h.1M38.6 26.4h.1M43.1 26.0h.1M45.8 27.3h.1M49.7 26.2h.1M51.1 26.7h.1M55.3 26.8h.1M57.1 26.3h.1M20.1 28.7h.1M22.6 28.7h.1M25.8 29.8h.1M29.0 28.8h.1M33.0 29.3h.1M36.6 28.8h.1M38.4 31.0h.1M41.2 29.4h.1M46.1 29.0h.1M48.6 29.7h.1M51.7 31.2h.1M55.4 29.6h.1M58.6 30.0h.1M21.4 31.9h.1M22.9 33.4h.1M28.0 32.6h.1M30.1 32.3h.1M33.9 32.6h.1M35.2 33.7h.1M39.6 33.0h.1M43.1 32.6h.1M44.3 34.2h.1M47.4 33.4h.1M51.6 32.0h.1M54.4 32.7h.1M58.6 32.0h.1M20.1 37.4h.1M23.1 35.2h.1M27.0 35.6h.1M29.8 36.6h.1M33.3 35.8h.1M36.5 37.2h.1M39.3 37.2h.1M43.0 35.1h.1M44.7 36.2h.1M47.4 37.1h.1M51.0 36.7h.1M54.0 36.3h.1M56.6 36.3h.1M20.7 39.3h.1M23.7 39.1h.1M26.8 39.2h.1M30.0 38.8h.1M33.0 38.3h.1M36.1 38.6h.1M38.9 38.8h.1M41.4 40.4h.1M44.3 38.4h.1M47.5 39.3h.1M51.5 40.2h.1M53.7 40.5h.1M57.2 38.8h.1M21.1 42.8h.1M22.9 43.0h.1M26.5 41.6h.1M29.8 42.6h.1M32.3 42.3h.1M36.3 42.4h.1M39.5 42.3h.1M42.3 42.6h.1M45.0 41.4h.1M48.9 41.8h.1M51.3 43.3h.1M54.9 41.3h.1M57.7 43.3h.1"/></g><g class="sample-cell unstarted"><rect class="pf wait" x="65" y="17" width="44" height="29.04" rx="2"/></g><g class="sample-cell unstarted"><rect class="pf wait" x="113" y="17" width="44" height="29.04" rx="2"/></g><g class="sample-cell unstarted"><rect class="pf wait" x="161" y="17" width="44" height="29.04" rx="2"/></g><g class="sample-cell fixed"><rect class="pf best" x="17" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 74.39 h40"/><rect class="pb thin" x="27.8" y="64.7" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell noise-4"><rect class="pf " x="65" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 74.39 h40"/><path class="ps" d="M67.9 52.9h.1M71.1 54.1h.1M76.0 54.2h.1M77.0 52.5h.1M82.0 52.8h.1M84.7 54.8h.1M86.4 53.7h.1M91.5 52.8h.1M92.8 52.7h.1M96.7 52.5h.1M98.7 54.5h.1M103.3 53.6h.1M104.8 53.1h.1M69.1 57.9h.1M72.9 55.8h.1M74.0 56.5h.1M79.1 56.1h.1M82.1 56.5h.1M84.0 57.7h.1M86.7 57.8h.1M89.8 57.9h.1M92.3 55.8h.1M97.7 56.5h.1M99.1 57.8h.1M101.7 56.6h.1M104.8 55.8h.1M68.3 59.6h.1M72.0 60.1h.1M74.3 59.7h.1M77.4 60.4h.1M79.8 59.9h.1M84.0 58.9h.1M86.8 58.7h.1M91.6 58.8h.1M94.1 59.0h.1M97.7 59.9h.1M98.9 60.5h.1M102.4 61.0h.1M105.4 60.1h.1M68.1 64.1h.1M70.8 64.0h.1M75.1 62.3h.1M78.5 62.5h.1M81.5 62.6h.1M83.2 62.8h.1M87.7 63.3h.1M90.9 64.1h.1M92.7 62.2h.1M95.7 63.1h.1M100.0 63.2h.1M103.0 63.2h.1M106.0 64.1h.1M68.3 64.9h.1M72.0 66.5h.1M74.6 67.3h.1M78.1 64.9h.1M80.1 65.9h.1M85.0 64.8h.1M86.8 66.6h.1M90.6 64.9h.1M94.1 65.5h.1M95.4 67.3h.1M98.4 65.1h.1M101.6 65.4h.1M105.1 65.2h.1M67.7 69.8h.1M71.9 69.1h.1M74.3 69.0h.1M78.5 69.1h.1M81.8 67.9h.1M83.6 70.2h.1M87.5 69.0h.1M90.8 68.3h.1M93.7 68.8h.1M95.4 69.5h.1M99.1 68.6h.1M103.7 69.1h.1M106.6 70.1h.1M68.7 73.1h.1M71.8 71.6h.1M74.6 72.1h.1M77.0 72.3h.1M80.9 73.2h.1M84.2 71.6h.1M87.8 73.5h.1M89.3 73.2h.1M92.7 71.7h.1M95.8 73.2h.1M99.0 72.6h.1M101.7 72.6h.1M106.2 73.0h.1M68.5 74.3h.1M72.6 75.3h.1M75.6 75.1h.1M78.3 76.5h.1M81.5 76.5h.1M84.5 75.3h.1M87.7 74.6h.1M89.2 75.8h.1M92.3 75.3h.1M95.7 76.1h.1M100.3 74.4h.1M103.5 75.0h.1M106.2 74.3h.1"/></g><g class="sample-cell unstarted"><rect class="pf wait" x="113" y="50.04" width="44" height="29.04" rx="2"/></g><g class="sample-cell unstarted"><rect class="pf wait" x="161" y="50.04" width="44" height="29.04" rx="2"/></g><g class="sample-cell fixed"><rect class="pf best" x="17" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 107.5 h40"/><rect class="pb thin" x="27.8" y="97.8" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="65" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 107.5 h40"/><rect class="pb thin" x="82.2" y="97.8" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell noise-4"><rect class="pf " x="113" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 107.5 h40"/><path class="ps" d="M116.2 86.8h.1M119.4 86.5h.1M123.4 87.4h.1M125.5 86.0h.1M128.5 86.5h.1M132.4 87.1h.1M134.1 87.3h.1M139.3 87.6h.1M140.2 86.2h.1M144.3 87.2h.1M148.6 86.1h.1M151.0 86.2h.1M154.0 87.4h.1M117.2 90.3h.1M120.1 90.7h.1M122.4 89.3h.1M126.3 89.0h.1M128.1 90.8h.1M132.6 90.5h.1M136.0 89.4h.1M137.2 90.2h.1M140.3 90.5h.1M144.8 88.9h.1M148.7 90.1h.1M149.6 91.0h.1M154.4 89.5h.1M115.5 91.9h.1M119.2 93.5h.1M123.0 92.5h.1M125.9 94.0h.1M129.2 94.0h.1M132.3 93.5h.1M136.0 91.7h.1M137.4 93.9h.1M142.6 92.1h.1M144.6 94.2h.1M146.7 92.6h.1M151.8 93.6h.1M154.6 93.7h.1M116.2 95.8h.1M118.7 96.4h.1M122.8 96.1h.1M126.7 96.9h.1M129.1 97.2h.1M132.3 94.9h.1M135.1 96.5h.1M139.5 96.0h.1M142.5 96.8h.1M144.3 95.8h.1M147.2 95.7h.1M150.4 97.0h.1M153.1 96.9h.1M116.4 100.2h.1M118.7 100.1h.1M124.1 99.9h.1M127.1 99.9h.1M127.9 99.1h.1M133.3 99.1h.1M134.5 99.5h.1M137.9 100.2h.1M142.6 98.2h.1M145.5 100.2h.1M148.0 100.0h.1M151.8 99.8h.1M154.3 99.0h.1M115.8 101.0h.1M120.2 103.1h.1M121.8 103.4h.1M125.8 102.8h.1M129.9 101.1h.1M131.2 101.8h.1M134.9 102.0h.1M137.3 103.1h.1M142.6 102.1h.1M145.2 101.2h.1M147.2 103.0h.1M151.1 102.3h.1M154.6 101.5h.1M115.7 105.9h.1M118.9 104.7h.1M124.1 105.5h.1M124.9 105.7h.1M129.3 104.4h.1M133.4 105.3h.1M135.2 106.5h.1M138.6 105.3h.1M142.2 106.2h.1M143.6 105.0h.1M148.0 105.4h.1M149.8 104.3h.1M153.3 105.5h.1M117.6 109.3h.1M120.5 108.7h.1M123.2 109.5h.1M124.9 109.6h.1M129.1 108.4h.1M131.3 108.6h.1M135.2 108.9h.1M138.6 107.3h.1M141.1 109.2h.1M143.6 108.8h.1M147.3 108.1h.1M150.2 107.7h.1M153.7 108.0h.1"/></g><g class="sample-cell unstarted"><rect class="pf wait" x="161" y="83.08" width="44" height="29.04" rx="2"/></g><g class="sample-cell fixed"><rect class="pf best" x="17" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 140.5 h40"/><rect class="pb thin" x="27.8" y="130.8" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="65" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 140.5 h40"/><rect class="pb thin" x="82.2" y="130.8" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="113" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 140.5 h40"/><rect class="pb thin" x="136.5" y="130.8" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell noise-4"><rect class="pf " x="161" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 140.5 h40"/><path class="ps" d="M165.6 120.7h.1M166.6 119.6h.1M171.4 119.3h.1M173.9 119.9h.1M177.3 120.8h.1M180.1 118.9h.1M184.3 119.4h.1M187.0 118.5h.1M188.7 118.5h.1M191.7 120.1h.1M196.5 118.6h.1M199.8 120.2h.1M201.8 119.9h.1M164.2 123.1h.1M166.5 123.3h.1M169.7 123.7h.1M173.8 123.5h.1M178.1 123.0h.1M179.2 123.7h.1M182.8 123.9h.1M186.7 123.3h.1M188.3 124.0h.1M192.7 122.8h.1M194.8 121.8h.1M198.8 123.9h.1M201.7 121.8h.1M164.8 127.0h.1M167.1 127.1h.1M169.9 126.0h.1M174.6 125.3h.1M176.7 124.8h.1M180.7 126.3h.1M183.7 126.7h.1M185.7 125.4h.1M188.2 127.1h.1M191.6 124.7h.1M195.1 125.6h.1M197.8 126.7h.1M200.9 126.4h.1M165.5 129.0h.1M167.0 128.7h.1M171.3 128.5h.1M173.3 129.4h.1M177.1 128.7h.1M180.8 129.8h.1M184.1 128.7h.1M185.6 129.8h.1M188.3 129.0h.1M191.5 128.9h.1M195.8 127.8h.1M197.6 130.0h.1M201.6 129.9h.1M164.0 131.6h.1M168.2 131.1h.1M170.7 132.9h.1M173.0 133.3h.1M177.0 131.0h.1M181.2 133.2h.1M182.4 131.1h.1M185.5 132.3h.1M189.3 131.5h.1M192.8 132.1h.1M195.7 131.6h.1M197.9 131.9h.1M202.0 132.4h.1M163.6 134.5h.1M168.0 135.0h.1M171.9 134.1h.1M173.7 135.2h.1M177.7 135.2h.1M181.1 135.2h.1M184.4 134.5h.1M186.7 134.2h.1M188.4 135.6h.1M193.6 136.0h.1M196.0 134.9h.1M199.4 134.7h.1M200.8 135.2h.1M163.8 138.1h.1M167.6 137.9h.1M172.1 139.4h.1M173.0 137.1h.1M178.0 138.2h.1M181.3 139.0h.1M182.1 138.2h.1M185.8 138.4h.1M190.0 138.6h.1M193.2 137.3h.1M194.6 138.6h.1M198.8 137.2h.1M201.9 137.4h.1M164.0 141.1h.1M168.8 141.4h.1M170.5 140.5h.1M174.8 142.6h.1M175.8 140.5h.1M180.2 141.2h.1M183.1 141.9h.1M186.0 141.7h.1M189.7 140.4h.1M192.5 140.5h.1M195.6 142.2h.1M198.3 141.6h.1M202.6 141.5h.1"/></g><g class="sample-cell fixed"><rect class="pf best" x="17" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 173.6 h40"/><rect class="pb thin" x="27.8" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="65" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 173.6 h40"/><rect class="pb thin" x="82.2" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="113" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 173.6 h40"/><rect class="pb thin" x="136.5" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="161" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 173.6 h40"/><rect class="pb thin" x="190.9" y="163.9" width="9.7" height="9.7" rx="1"/></g><path class="pw" d="M7 17 L7.0 173.1"/><polygon class="pwh" points="7,178.2 10.4,172.4 3.6,172.4"/></svg><p class="pp-t">One step at a time: a frame is finished before the next one starts.</p></div><div class="pp "><p class="pp-h"><a class="pl" data-label="Diffusion-Forcing" href="https://arxiv.org/abs/2407.01392" title="Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion — Boyuan Chen et al., 1 Jul 2024" target="_blank" rel="noopener">Diffusion Forcing</a> <span class="pp-n">(<a href="https://arxiv.org/html/2407.01392v4#A4.SS7" target="_blank" rel="noopener">App. D.7</a>)</span></p><svg class="pic" viewBox="0 0 209 179" role="img" aria-label="All four steps start noisy. Near steps become clean sooner than far steps."><text x="39.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+1</text><text x="87.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+2</text><text x="135.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+3</text><text x="183.0" y="11" text-anchor="middle" font-size="11" class="pt mut">+4</text><g class="sample-cell noise-4"><rect class="pf " x="17" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 41.39 h40"/><path class="ps" d="M21.4 21.2h.1M23.4 19.6h.1M26.4 19.9h.1M30.5 21.7h.1M32.2 21.0h.1M36.0 19.7h.1M39.3 21.2h.1M42.1 21.3h.1M45.0 20.1h.1M48.1 20.0h.1M51.6 21.3h.1M55.1 19.7h.1M58.4 20.2h.1M19.7 22.7h.1M24.7 24.0h.1M26.3 24.4h.1M29.3 24.7h.1M33.3 23.4h.1M37.1 24.6h.1M39.7 22.6h.1M42.9 24.8h.1M45.8 23.6h.1M49.8 22.8h.1M52.6 24.7h.1M53.8 22.8h.1M57.2 22.9h.1M21.8 27.4h.1M24.8 27.6h.1M26.1 25.7h.1M31.1 27.3h.1M32.6 27.1h.1M35.8 28.0h.1M38.6 26.4h.1M43.1 26.0h.1M45.8 27.3h.1M49.7 26.2h.1M51.1 26.7h.1M55.3 26.8h.1M57.1 26.3h.1M20.1 28.7h.1M22.6 28.7h.1M25.8 29.8h.1M29.0 28.8h.1M33.0 29.3h.1M36.6 28.8h.1M38.4 31.0h.1M41.2 29.4h.1M46.1 29.0h.1M48.6 29.7h.1M51.7 31.2h.1M55.4 29.6h.1M58.6 30.0h.1M21.4 31.9h.1M22.9 33.4h.1M28.0 32.6h.1M30.1 32.3h.1M33.9 32.6h.1M35.2 33.7h.1M39.6 33.0h.1M43.1 32.6h.1M44.3 34.2h.1M47.4 33.4h.1M51.6 32.0h.1M54.4 32.7h.1M58.6 32.0h.1M20.1 37.4h.1M23.1 35.2h.1M27.0 35.6h.1M29.8 36.6h.1M33.3 35.8h.1M36.5 37.2h.1M39.3 37.2h.1M43.0 35.1h.1M44.7 36.2h.1M47.4 37.1h.1M51.0 36.7h.1M54.0 36.3h.1M56.6 36.3h.1M20.7 39.3h.1M23.7 39.1h.1M26.8 39.2h.1M30.0 38.8h.1M33.0 38.3h.1M36.1 38.6h.1M38.9 38.8h.1M41.4 40.4h.1M44.3 38.4h.1M47.5 39.3h.1M51.5 40.2h.1M53.7 40.5h.1M57.2 38.8h.1M21.1 42.8h.1M22.9 43.0h.1M26.5 41.6h.1M29.8 42.6h.1M32.3 42.3h.1M36.3 42.4h.1M39.5 42.3h.1M42.3 42.6h.1M45.0 41.4h.1M48.9 41.8h.1M51.3 43.3h.1M54.9 41.3h.1M57.7 43.3h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="65" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 41.39 h40"/><path class="ps" d="M67.7 20.5h.1M71.0 21.6h.1M75.5 20.5h.1M78.6 19.4h.1M81.8 19.6h.1M83.4 20.9h.1M86.6 20.2h.1M89.6 19.9h.1M92.3 21.0h.1M95.9 21.0h.1M99.0 21.5h.1M102.4 20.7h.1M104.6 19.8h.1M69.6 24.7h.1M72.0 23.6h.1M74.4 23.1h.1M77.7 24.8h.1M81.6 24.0h.1M83.0 23.3h.1M87.1 22.6h.1M90.6 22.7h.1M93.4 23.0h.1M95.5 22.9h.1M99.7 24.3h.1M103.7 22.8h.1M106.3 23.6h.1M69.2 26.0h.1M72.3 26.7h.1M73.9 26.2h.1M78.2 27.6h.1M80.3 26.5h.1M85.2 25.7h.1M87.7 26.7h.1M90.0 27.7h.1M92.5 26.4h.1M96.0 26.8h.1M100.8 27.5h.1M101.5 26.4h.1M105.8 26.3h.1M68.2 30.4h.1M71.4 30.4h.1M74.8 29.2h.1M78.8 29.3h.1M81.0 28.8h.1M83.6 29.6h.1M86.2 31.2h.1M91.2 31.1h.1M94.2 30.2h.1M97.5 30.5h.1M100.5 30.4h.1M103.6 30.5h.1M105.8 29.3h.1M67.5 33.5h.1M72.7 33.5h.1M74.1 33.9h.1M77.3 33.4h.1M79.9 33.4h.1M83.5 34.1h.1M87.6 32.7h.1M90.9 32.1h.1M94.4 33.3h.1M97.5 33.6h.1M99.1 33.5h.1M103.2 32.3h.1M106.0 32.1h.1M69.8 36.3h.1M71.1 36.0h.1M76.1 35.7h.1M78.9 35.8h.1M81.9 36.1h.1M83.8 36.2h.1M86.4 35.3h.1M91.2 36.0h.1M92.8 35.5h.1M95.9 36.6h.1M99.4 36.6h.1M103.4 37.1h.1M105.5 36.0h.1M67.9 38.3h.1M71.9 38.7h.1M75.9 39.8h.1M78.6 39.6h.1M80.9 38.8h.1M84.9 39.6h.1M88.4 39.0h.1M90.9 39.3h.1M94.4 40.0h.1M97.3 40.3h.1M100.4 39.7h.1M101.8 38.0h.1M105.2 38.4h.1M68.0 42.5h.1M71.9 43.4h.1M75.1 41.8h.1M78.0 41.8h.1M81.8 41.9h.1M83.0 41.9h.1M87.6 42.4h.1M90.6 42.4h.1M94.0 41.9h.1M96.2 41.6h.1M99.3 41.4h.1M101.8 42.1h.1M105.0 42.1h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="113" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 41.39 h40"/><path class="ps" d="M117.5 19.4h.1M120.7 20.1h.1M122.6 21.3h.1M126.0 20.5h.1M129.9 20.1h.1M133.2 21.2h.1M134.1 20.8h.1M137.2 20.3h.1M142.2 20.2h.1M143.8 19.5h.1M146.5 21.4h.1M149.6 19.7h.1M154.6 19.7h.1M116.7 22.5h.1M119.4 23.5h.1M121.8 24.1h.1M126.3 22.9h.1M128.2 23.7h.1M132.8 24.8h.1M134.2 23.3h.1M138.5 24.7h.1M141.1 23.7h.1M143.4 23.1h.1M147.9 23.8h.1M150.8 24.1h.1M154.6 24.8h.1M117.0 28.0h.1M118.9 26.8h.1M122.7 26.4h.1M125.5 27.7h.1M129.0 26.2h.1M130.9 26.2h.1M135.2 27.6h.1M138.6 27.1h.1M140.5 27.3h.1M144.5 26.4h.1M146.4 26.5h.1M149.8 27.7h.1M153.1 25.9h.1M116.1 29.9h.1M120.6 31.1h.1M122.5 29.8h.1M126.1 29.5h.1M129.7 29.6h.1M133.4 30.4h.1M135.7 29.2h.1M137.5 28.9h.1M140.5 30.6h.1M144.3 29.9h.1M146.7 30.9h.1M150.0 29.4h.1M152.8 30.4h.1M117.5 33.3h.1M120.7 34.0h.1M123.4 34.0h.1M125.0 33.3h.1M128.0 32.6h.1M131.9 32.8h.1M135.6 34.2h.1M139.4 33.3h.1M142.5 33.3h.1M144.5 33.8h.1M146.9 34.0h.1M150.1 34.1h.1M153.6 32.7h.1M116.0 35.0h.1M120.2 36.2h.1M122.1 35.1h.1M125.8 35.0h.1M128.5 35.9h.1M132.7 35.4h.1M135.0 36.6h.1M138.4 36.6h.1M141.6 35.2h.1M145.5 35.9h.1M148.9 36.5h.1M150.7 36.4h.1M154.5 35.2h.1M117.0 40.1h.1M119.0 38.0h.1M123.3 38.4h.1M126.9 40.4h.1M129.8 38.3h.1M130.9 38.6h.1M134.8 40.1h.1M139.0 39.8h.1M142.3 38.2h.1M143.4 38.6h.1M147.1 39.1h.1M151.3 39.4h.1M152.7 38.4h.1M115.8 42.5h.1M119.0 41.1h.1M122.9 42.9h.1M126.9 41.2h.1M130.1 41.6h.1M131.3 41.9h.1M135.9 41.8h.1M138.2 43.6h.1M141.0 42.4h.1M145.4 41.7h.1M146.7 42.1h.1M150.3 42.8h.1M153.5 42.8h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="161" y="17" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 41.39 h40"/><path class="ps" d="M164.4 21.1h.1M167.5 20.8h.1M171.8 21.0h.1M174.1 21.6h.1M176.7 20.3h.1M180.7 20.9h.1M183.7 20.6h.1M186.4 21.2h.1M188.9 20.4h.1M192.2 20.5h.1M194.7 20.6h.1M197.9 20.7h.1M200.7 21.7h.1M163.6 24.4h.1M167.0 23.0h.1M170.9 24.8h.1M172.8 22.6h.1M177.1 23.8h.1M180.7 23.3h.1M182.8 24.9h.1M186.2 24.1h.1M188.9 22.8h.1M191.9 22.9h.1M195.8 24.0h.1M199.2 23.5h.1M201.4 23.9h.1M165.6 26.7h.1M166.7 25.6h.1M169.9 27.6h.1M174.4 25.9h.1M176.3 26.8h.1M179.4 25.9h.1M184.2 27.7h.1M187.3 26.0h.1M189.2 25.8h.1M191.6 26.9h.1M195.1 27.9h.1M199.7 26.8h.1M201.5 27.7h.1M165.1 29.3h.1M168.9 30.1h.1M171.7 30.2h.1M173.9 31.0h.1M176.6 29.3h.1M179.9 28.9h.1M182.0 29.2h.1M187.1 30.0h.1M189.7 30.8h.1M192.1 29.3h.1M195.0 30.2h.1M198.7 30.3h.1M202.1 30.3h.1M164.9 31.8h.1M167.4 32.7h.1M170.7 34.2h.1M174.8 33.5h.1M177.4 32.8h.1M179.8 32.8h.1M182.2 34.1h.1M185.4 32.0h.1M188.8 33.6h.1M192.5 33.9h.1M195.9 34.1h.1M198.0 33.3h.1M201.5 32.0h.1M165.8 36.8h.1M168.6 35.3h.1M171.6 36.8h.1M173.5 36.8h.1M175.8 35.4h.1M180.8 36.3h.1M183.4 36.9h.1M186.8 36.2h.1M190.6 36.0h.1M192.5 35.1h.1M194.9 36.2h.1M198.0 36.0h.1M201.3 36.7h.1M165.6 39.4h.1M166.8 40.1h.1M170.7 39.8h.1M174.9 38.1h.1M177.3 39.4h.1M180.5 38.0h.1M182.5 38.3h.1M185.9 38.9h.1M190.5 39.6h.1M193.2 39.6h.1M195.3 39.2h.1M199.7 39.0h.1M201.3 40.2h.1M164.6 43.5h.1M168.0 42.4h.1M171.2 41.6h.1M174.0 42.1h.1M177.7 43.3h.1M180.6 41.8h.1M183.5 41.8h.1M187.0 42.8h.1M189.5 41.4h.1M193.6 41.3h.1M195.9 43.5h.1M199.1 42.1h.1M202.4 42.5h.1"/></g><g class="sample-cell noise-1"><rect class="pf " x="17" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 74.39 h40"/><rect class="pb thin" x="27.8" y="64.7" width="9.7" height="9.7" rx="1" style="opacity:0.8"/><path class="ps" d="M21.7 55.5h.1M27.6 56.1h.1M32.2 54.9h.1M40.1 54.3h.1M45.1 56.3h.1M53.3 56.9h.1M58.6 55.8h.1M19.8 59.6h.1M28.5 59.6h.1M33.8 59.5h.1M38.1 60.0h.1M45.2 62.3h.1M51.8 59.5h.1M58.6 60.9h.1M22.0 65.6h.1M26.1 69.0h.1M32.1 68.7h.1M42.1 65.5h.1M49.1 68.6h.1M50.6 66.1h.1M58.6 66.7h.1M23.5 71.0h.1M26.1 75.0h.1M34.4 72.2h.1M41.8 72.7h.1M48.0 74.5h.1M54.1 71.7h.1M58.6 72.8h.1"/></g><g class="sample-cell noise-2"><rect class="pf " x="65" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 74.39 h40"/><rect class="pb thin" x="82.2" y="64.7" width="9.7" height="9.7" rx="1" style="opacity:0.55"/><path class="ps" d="M69.6 53.0h.1M72.9 54.6h.1M78.5 56.0h.1M85.1 54.9h.1M92.1 52.7h.1M97.2 55.8h.1M99.5 55.9h.1M105.2 54.3h.1M71.4 61.3h.1M76.5 60.9h.1M81.9 59.1h.1M83.6 60.8h.1M90.4 61.6h.1M97.9 58.9h.1M99.8 58.0h.1M106.6 59.8h.1M69.1 65.7h.1M74.8 65.3h.1M80.8 63.3h.1M85.5 64.3h.1M91.2 66.2h.1M97.5 65.0h.1M100.3 67.2h.1M105.5 67.1h.1M70.3 71.4h.1M73.7 72.1h.1M78.9 69.8h.1M87.3 71.6h.1M92.4 71.2h.1M95.3 68.8h.1M103.1 71.5h.1M106.6 70.7h.1M69.1 74.3h.1M73.7 74.2h.1M80.0 76.6h.1M84.8 76.6h.1M90.9 74.4h.1M95.0 76.6h.1M101.5 74.9h.1M106.6 75.0h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="113" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 74.39 h40"/><path class="ps" d="M117.7 52.9h.1M119.5 53.2h.1M122.7 54.0h.1M126.0 53.3h.1M130.2 54.1h.1M131.5 53.7h.1M136.2 53.1h.1M139.3 53.8h.1M140.3 53.1h.1M144.8 53.4h.1M147.2 54.8h.1M150.4 53.5h.1M152.8 53.2h.1M116.7 57.4h.1M119.6 57.1h.1M122.3 57.8h.1M126.4 55.6h.1M128.2 57.3h.1M131.5 56.4h.1M135.4 57.1h.1M139.5 56.7h.1M141.0 57.4h.1M145.1 57.2h.1M147.7 57.3h.1M150.5 57.3h.1M154.6 55.8h.1M116.1 59.4h.1M120.3 60.5h.1M122.9 60.5h.1M126.6 59.7h.1M128.9 60.8h.1M133.3 60.3h.1M135.3 60.6h.1M138.9 59.1h.1M140.4 59.2h.1M143.3 60.5h.1M147.4 60.7h.1M150.2 60.6h.1M154.3 60.9h.1M117.3 63.0h.1M118.9 63.4h.1M123.6 62.2h.1M125.2 61.7h.1M129.4 62.5h.1M133.1 62.0h.1M136.3 61.9h.1M138.3 64.2h.1M142.5 62.8h.1M143.4 63.0h.1M148.1 61.9h.1M149.7 63.7h.1M153.9 63.1h.1M115.8 66.0h.1M120.0 66.4h.1M123.3 67.2h.1M126.9 65.1h.1M128.7 67.0h.1M131.0 67.2h.1M134.8 66.1h.1M138.6 66.2h.1M142.2 65.1h.1M144.3 66.5h.1M147.5 65.3h.1M149.8 66.7h.1M153.1 66.2h.1M116.8 68.6h.1M119.0 69.1h.1M122.8 68.6h.1M125.5 68.2h.1M129.1 69.5h.1M132.6 70.0h.1M134.3 69.3h.1M138.8 68.6h.1M142.3 68.1h.1M145.7 69.9h.1M147.4 68.2h.1M150.1 69.4h.1M154.6 69.5h.1M116.3 71.8h.1M120.8 73.2h.1M121.9 72.7h.1M125.7 72.0h.1M128.8 71.3h.1M133.3 73.4h.1M136.2 73.4h.1M138.5 73.1h.1M141.5 71.3h.1M145.0 73.3h.1M148.7 72.4h.1M151.5 73.1h.1M153.0 71.6h.1M116.5 76.3h.1M120.3 74.6h.1M122.0 75.5h.1M127.1 74.9h.1M128.1 75.2h.1M131.1 75.7h.1M135.4 76.3h.1M138.9 75.2h.1M141.0 74.7h.1M145.6 75.3h.1M147.9 74.2h.1M151.1 75.6h.1M152.9 75.7h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="161" y="50" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 74.39 h40"/><path class="ps" d="M163.8 52.7h.1M166.8 52.8h.1M171.0 53.4h.1M173.7 52.9h.1M176.6 52.9h.1M180.2 52.7h.1M183.4 53.9h.1M187.1 52.6h.1M190.0 54.6h.1M191.7 52.5h.1M195.9 53.7h.1M197.8 53.1h.1M201.2 54.8h.1M165.4 56.1h.1M168.2 55.7h.1M170.1 57.4h.1M174.6 56.8h.1M177.2 56.0h.1M181.0 56.3h.1M183.7 56.2h.1M186.4 57.1h.1M190.1 57.3h.1M193.1 57.4h.1M195.1 55.9h.1M199.2 57.8h.1M202.0 55.8h.1M164.4 61.0h.1M166.8 59.9h.1M170.8 60.5h.1M174.3 60.8h.1M176.1 59.4h.1M180.1 60.0h.1M182.3 59.0h.1M185.3 58.8h.1M190.3 59.5h.1M193.7 60.4h.1M196.2 60.4h.1M197.8 59.0h.1M202.4 59.9h.1M164.5 62.6h.1M167.4 62.0h.1M171.5 62.2h.1M172.9 63.8h.1M177.3 64.1h.1M179.7 63.0h.1M182.1 64.0h.1M186.9 61.7h.1M190.3 61.8h.1M192.0 62.4h.1M195.8 61.9h.1M199.0 62.2h.1M200.9 64.0h.1M165.4 66.7h.1M168.7 64.9h.1M169.7 66.9h.1M175.2 64.8h.1M177.9 67.2h.1M180.4 66.8h.1M183.1 66.2h.1M185.8 66.8h.1M190.7 65.6h.1M191.3 65.3h.1M195.6 66.1h.1M199.0 65.8h.1M201.1 66.7h.1M163.6 67.9h.1M168.9 69.1h.1M170.6 69.0h.1M174.9 68.2h.1M178.3 68.0h.1M181.4 70.0h.1M184.0 69.0h.1M187.4 68.0h.1M190.5 69.4h.1M193.7 70.2h.1M195.3 69.6h.1M199.6 68.6h.1M202.5 70.0h.1M165.0 72.2h.1M168.1 73.1h.1M170.5 72.0h.1M173.8 71.8h.1M176.3 71.7h.1M179.9 72.8h.1M182.0 73.1h.1M186.5 72.5h.1M189.7 71.5h.1M191.6 71.1h.1M194.5 71.7h.1M198.7 72.5h.1M201.1 71.6h.1M164.0 74.7h.1M167.3 76.3h.1M170.7 75.6h.1M175.0 76.3h.1M176.3 74.3h.1M179.0 76.4h.1M184.3 74.9h.1M185.5 75.1h.1M189.7 76.4h.1M192.2 76.4h.1M194.8 74.4h.1M197.7 75.4h.1M202.6 75.0h.1"/></g><g class="sample-cell fixed"><rect class="pf best" x="17" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 107.5 h40"/><rect class="pb thin" x="27.8" y="97.8" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell noise-1"><rect class="pf " x="65" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 107.5 h40"/><rect class="pb thin" x="82.2" y="97.8" width="9.7" height="9.7" rx="1" style="opacity:0.8"/><path class="ps" d="M71.2 88.8h.1M76.3 89.5h.1M82.8 86.6h.1M89.2 89.3h.1M96.6 90.4h.1M102.0 89.0h.1M105.0 89.1h.1M67.9 96.5h.1M74.6 94.5h.1M81.5 92.5h.1M89.2 95.5h.1M96.2 92.6h.1M99.0 95.2h.1M105.9 94.6h.1M72.0 100.8h.1M74.8 102.3h.1M84.6 98.1h.1M88.0 98.3h.1M94.2 101.3h.1M102.5 98.5h.1M106.0 98.4h.1M67.5 105.2h.1M77.3 104.6h.1M80.5 106.4h.1M89.2 105.3h.1M96.0 107.3h.1M102.2 108.1h.1M106.6 108.2h.1"/></g><g class="sample-cell noise-2"><rect class="pf " x="113" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 107.5 h40"/><rect class="pb thin" x="136.5" y="97.8" width="9.7" height="9.7" rx="1" style="opacity:0.55"/><path class="ps" d="M118.1 89.0h.1M120.9 89.3h.1M129.7 87.5h.1M135.2 87.8h.1M138.0 88.9h.1M145.5 88.4h.1M149.0 85.7h.1M154.6 88.0h.1M115.7 94.6h.1M124.4 93.7h.1M127.0 92.2h.1M132.8 91.9h.1M138.6 93.4h.1M142.3 92.5h.1M148.5 91.3h.1M154.6 93.9h.1M119.2 97.4h.1M123.0 98.9h.1M126.2 99.8h.1M133.7 99.7h.1M137.7 96.5h.1M145.0 100.1h.1M148.5 98.0h.1M154.6 99.0h.1M118.5 101.7h.1M121.5 105.6h.1M128.3 105.2h.1M132.5 103.5h.1M140.5 101.9h.1M144.9 103.0h.1M148.2 104.2h.1M154.6 101.5h.1M119.3 109.7h.1M123.6 109.4h.1M129.9 109.6h.1M131.7 108.6h.1M138.0 108.9h.1M144.4 109.7h.1M150.2 109.7h.1M154.6 109.7h.1"/></g><g class="sample-cell noise-4"><rect class="pf " x="161" y="83.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 107.5 h40"/><path class="ps" d="M163.6 86.7h.1M168.2 87.9h.1M170.9 87.5h.1M174.5 86.8h.1M177.3 87.6h.1M181.1 86.6h.1M182.5 87.5h.1M186.4 85.6h.1M190.1 86.8h.1M192.7 87.9h.1M196.8 87.5h.1M198.6 86.0h.1M202.4 87.6h.1M165.6 90.2h.1M167.5 89.8h.1M171.3 89.1h.1M174.2 90.8h.1M177.3 89.0h.1M181.3 90.4h.1M183.4 90.5h.1M186.1 90.7h.1M189.8 89.1h.1M193.2 89.7h.1M195.7 91.1h.1M197.7 89.9h.1M201.6 90.0h.1M163.9 93.1h.1M166.7 93.2h.1M171.2 93.6h.1M174.8 93.6h.1M177.7 92.8h.1M179.8 93.9h.1M183.0 94.1h.1M186.0 94.2h.1M188.5 92.2h.1M193.0 93.6h.1M195.6 92.8h.1M197.5 91.9h.1M202.1 93.4h.1M165.2 97.2h.1M166.6 95.3h.1M170.0 96.7h.1M174.3 97.1h.1M177.3 97.0h.1M179.5 96.4h.1M182.7 95.9h.1M186.5 96.3h.1M189.7 95.2h.1M192.6 94.9h.1M196.8 94.9h.1M199.1 95.1h.1M201.4 96.3h.1M165.2 100.2h.1M167.5 98.3h.1M170.7 100.2h.1M175.0 99.7h.1M176.1 99.3h.1M180.2 98.1h.1M182.8 98.8h.1M187.3 100.0h.1M189.1 98.8h.1M192.2 100.1h.1M194.5 98.6h.1M197.7 98.2h.1M201.3 100.2h.1M165.1 103.2h.1M168.1 101.8h.1M170.3 101.9h.1M172.8 102.8h.1M175.9 102.4h.1M178.9 101.8h.1M184.3 101.2h.1M186.8 101.2h.1M188.6 101.9h.1M192.4 103.1h.1M195.8 102.1h.1M197.8 102.3h.1M202.3 103.0h.1M163.8 105.0h.1M168.6 105.6h.1M170.0 104.7h.1M174.3 105.9h.1M177.3 105.0h.1M178.9 105.7h.1M183.8 105.6h.1M187.0 105.1h.1M189.9 105.7h.1M191.4 105.4h.1M194.9 106.4h.1M198.5 104.7h.1M202.5 104.3h.1M163.6 109.3h.1M168.0 108.5h.1M171.2 109.5h.1M174.3 108.9h.1M176.0 109.0h.1M179.9 109.4h.1M183.9 107.5h.1M186.3 107.6h.1M190.4 108.9h.1M192.3 108.3h.1M196.8 107.3h.1M197.7 108.8h.1M200.8 109.0h.1"/></g><g class="sample-cell fixed"><rect class="pf best" x="17" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 140.5 h40"/><rect class="pb thin" x="27.8" y="130.8" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="65" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 140.5 h40"/><rect class="pb thin" x="82.2" y="130.8" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell noise-1"><rect class="pf " x="113" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 140.5 h40"/><rect class="pb thin" x="136.5" y="130.8" width="9.7" height="9.7" rx="1" style="opacity:0.8"/><path class="ps" d="M116.2 119.4h.1M124.2 119.8h.1M132.5 121.6h.1M137.2 118.8h.1M142.4 121.7h.1M151.3 121.1h.1M154.3 123.4h.1M120.3 128.7h.1M125.5 128.0h.1M128.9 127.2h.1M137.1 125.7h.1M142.0 125.7h.1M150.4 126.0h.1M153.0 126.8h.1M115.6 133.5h.1M125.0 132.2h.1M130.2 131.0h.1M136.6 135.6h.1M145.0 134.3h.1M151.2 131.2h.1M153.3 132.4h.1M118.9 140.8h.1M121.6 138.3h.1M131.3 139.3h.1M138.2 137.5h.1M142.4 139.4h.1M147.5 139.9h.1M154.6 141.9h.1"/></g><g class="sample-cell noise-2"><rect class="pf " x="161" y="116.1" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 140.5 h40"/><rect class="pb thin" x="190.9" y="130.8" width="9.7" height="9.7" rx="1" style="opacity:0.55"/><path class="ps" d="M164.4 119.7h.1M170.2 120.4h.1M174.1 121.1h.1M180.1 119.7h.1M185.6 120.8h.1M192.5 121.9h.1M199.2 121.9h.1M202.6 121.0h.1M165.9 127.6h.1M170.7 124.3h.1M177.7 124.0h.1M181.5 124.9h.1M185.3 125.2h.1M193.0 126.2h.1M198.6 124.3h.1M201.3 126.3h.1M167.4 132.8h.1M169.7 129.3h.1M178.3 131.3h.1M181.4 131.3h.1M187.1 131.6h.1M192.6 129.5h.1M197.4 131.0h.1M202.6 133.1h.1M167.0 137.6h.1M169.1 136.7h.1M177.3 134.5h.1M181.5 138.0h.1M187.2 136.5h.1M193.0 137.9h.1M196.7 135.5h.1M202.6 136.5h.1M165.3 142.7h.1M171.3 139.9h.1M176.2 141.9h.1M182.0 142.0h.1M188.7 140.0h.1M191.6 140.5h.1M195.6 141.9h.1M202.6 140.8h.1"/></g><g class="sample-cell fixed"><rect class="pf best" x="17" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M19 173.6 h40"/><rect class="pb thin" x="27.8" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="65" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M67 173.6 h40"/><rect class="pb thin" x="82.2" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="113" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M115 173.6 h40"/><rect class="pb thin" x="136.5" y="163.9" width="9.7" height="9.7" rx="1"/></g><g class="sample-cell fixed"><rect class="pf best" x="161" y="149.2" width="44" height="29.04" rx="2"/><path class="pl0" d="M163 173.6 h40"/><rect class="pb thin" x="190.9" y="163.9" width="9.7" height="9.7" rx="1"/></g><path class="pw" d="M7 17 L7.0 173.1"/><polygon class="pwh" points="7,178.2 10.4,172.4 3.6,172.4"/></svg><p class="pp-t">In between: near steps become clean before far steps.</p></div></div></figure>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#pa/sampling-schedules" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script data-outline-for="sampling-schedules">
-(() => {
-  const figure = document.getElementById('sampling-schedules');
-  // The two noise keys cover the upper and lower halves of the four-shade scale.
-  const levels = ['.unstarted', '.noise-4, .noise-3', '.noise-2, .noise-1', '.fixed'];
-  const keys = [...figure.querySelectorAll('.sample-key > span')];
-  kitLegend.bind(figure, keys, figure.querySelectorAll('.sample-grid .sample-cell'),
-    (key, cell) => cell.matches(levels[keys.indexOf(key)]));
-})();
-</script>
+
 <a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
 <style>
 #site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}

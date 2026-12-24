@@ -146,8 +146,9 @@ details.more .sumnote{font-weight:400;color:var(--secondary-text);font-size:12.5
 .tbl.ev th.lab{width:9.5em}
 .tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
 .tbl.idx th.lab{width:9.5em}
-.tbl.idx td.tt{min-width:15em;width:40%}
-.tbl.idx td:not(.tt) .chip{white-space:normal}
+.tbl.idx td.tt{min-width:15em;width:34%}
+.tbl.idx td.tt+td{min-width:12.2em}
+.tbl.idx td:not(.tt) .chip{white-space:normal}.tbl.idx td .chip.ch{white-space:nowrap}
 .tbl.views{min-width:38rem}
 .tbl.idx .ttl{display:block}
 .tbl.idx .au{display:block;color:var(--secondary-text);font-size:12.5px}
@@ -197,9 +198,9 @@ a.chip:hover{text-decoration:none;filter:brightness(.95)}
 .verdicts ul{padding:0;margin:0;list-style:none}
 .verdicts li{margin:0;border-top:1px solid var(--border)}
 .verdicts li:last-child{border-bottom:1px solid var(--border)}
-.verdicts .favor{--tone:var(--key)}
+.verdicts .favor{--tone:var(--accent)}
 .verdicts .against{--tone:var(--warn)}
-.verdicts .mixed{--tone:var(--bridge)}
+.verdicts .mixed{--tone:var(--mixed-text)}
 .verdict-line{display:grid;grid-template-columns:1em 8.5em 1fr;align-items:baseline;gap:0 .4em;padding:.6em .4em;color:var(--fg)}
 .verdict-line b{color:var(--tone)}
 .verdict-line .cn{font:700 1.48em/1.15 var(--font-body);font-variant-numeric:tabular-nums;margin-right:.2em}
@@ -289,6 +290,7 @@ figure.map[data-evidence] .fn-b.active .nt::after{transform:translateY(.1em) rot
 .fl{position:absolute;font-family:var(--font-ui);font-size:max(11px,calc(var(--k) * 14.5px));line-height:1.25;color:var(--muted)}
 .fl.math{color:var(--fg);font-size:max(11.5px,calc(var(--k) * 15px))}
 .flow .f-line{stroke-width:1.6}
+.f-frame{fill:color-mix(in srgb,var(--muted) 7%,transparent);stroke:var(--border);stroke-width:1.4;stroke-linejoin:round}
 .pcard{scroll-margin-block:14px calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 18px 10px;margin-top:14px}
 .pcard.enc{border-left-color:var(--enc)}.pcard.fwd{border-left-color:var(--fwd)}.pcard.dec{border-left-color:var(--dec)}
 .pcard:focus{outline:none}
@@ -397,7 +399,7 @@ main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary
 main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
 .pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
 .pagecard > .docicon{width:54px;height:54px;margin-top:3px}
-.pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
+.pagecard h3,main.guide .pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
 .pagecard h3 a{font-weight:700}
 .pagecard .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
 .pagecard p{margin:.45em 0}
@@ -437,60 +439,29 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 @media print{.totop{display:none}}
 /* rules that only this page needs; everything shared is in kit/page.css */
 
-.sampling-schedules {
-  container-type: inline-size;
-  padding-block: .8rem 1rem;
-  border-block: 1px solid var(--border);
-}
-.sampling-schedules figcaption { margin: 0; }
-.sampling-schedules figcaption strong { color: var(--fg); }
-.sample-key, .sample-method, .sample-grid, .sample-panel p { font-family: var(--font-ui); }
-.sample-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem 1rem;
-  margin: .7rem 0 1rem;
-  font-size: .8rem;
-  color: var(--muted);
-}
-.sample-key > span { display: inline-flex; align-items: center; gap: .35rem; }
-.sample-key .sample-cell { width: 1.3rem; height: .85rem; }
-.sample-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-.sample-panel { display: flex; flex-direction: column; }
-.sample-method { line-height: 1.4; }
-.sample-method small { white-space: nowrap; font-size: .78rem; color: var(--muted); }
-.sample-panel p { flex: 1; margin: .2rem 0 .45rem; font-size: .85rem; line-height: 1.4; }
-.sample-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .2rem;
-  text-align: center;
-  font-size: .78rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.sample-grid .sample-cell { min-height: 1.35rem; }
-.sample-cell {
-  display: block;
-  border: 1px solid var(--muted);
-  border-radius: 2px;
-  color: var(--muted);
-  background-color: var(--card);
-}
-.sample-cell.unstarted { border-style: dashed; }
-.sample-cell.fixed { background: var(--fg); border-color: var(--fg); }
-.sample-cell[class*="noise-"] {
-  background-image: radial-gradient(circle, currentColor .8px, transparent 1px);
-  background-size: var(--dot-gap) var(--dot-gap);
-  background-position: 1px 1px;
-}
-.sample-cell.noise-4 { --dot-gap: 4px; }
-.sample-cell.noise-3 { --dot-gap: 6px; }
-.sample-cell.noise-2 { --dot-gap: 8px; }
-.sample-cell.noise-1 { --dot-gap: 12px; }
-@container (max-width: 39rem) {
-  .sample-panels { grid-template-columns: 1fr; gap: 1.1rem; }
-  .sample-grid { max-width: 24rem; }
+
+.modes-figure .pp{border-top:1px solid var(--border);padding-top:.55rem}
+.sample-key{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:0 0 .9rem;font-family:var(--font-ui);font-size:.85rem;color:var(--fg)}
+.sample-key>span{display:inline-flex;align-items:center;gap:.4rem}
+.sample-key .sample-key-cell{width:2.1rem;flex:none}
+.pic .sample-cell.kit-series-muted{opacity:.18}
+
+/* one dot per paper, in the column of its year */
+.ln-fig{container-type:inline-size}
+.ln-fig .legend{margin:.2rem 0 .7rem}
+.ln-grid{font-family:var(--font-ui)}
+.ln{display:grid;grid-template-columns:minmax(9.5rem,1.35fr) repeat(9,minmax(0,1fr));align-items:center;border-top:1px solid var(--border);padding:.4rem 0}
+.ln-h{border-top:0;padding:.1rem 0;font-size:.8rem;color:var(--muted)}
+.ln-h span+span{border-left:1px solid var(--border);padding-left:.35rem}
+.ln-n{font-size:.88rem;line-height:1.3;padding-right:.6rem}
+.ln-c{display:flex;flex-wrap:wrap;gap:3px;align-content:center;align-self:stretch;padding:2px 2px 2px .35rem;border-left:1px solid var(--border)}
+.ln-d{display:inline-block;width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--doc) 30%,var(--card));border:1px solid color-mix(in srgb,var(--doc) 70%,var(--card))}
+.ln-fig .legend i.ln-d{width:11px;height:11px;border-radius:50%}
+.ln-d.root{background:var(--doc);border-color:var(--doc)}
+a.ln-d:hover,a.ln-d:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+@container (max-width:39rem){
+  .ln{grid-template-columns:repeat(9,minmax(0,1fr))}.ln-n{grid-column:1/-1;padding:0 0 .25rem}
+  .ln-h>span:first-child{display:none}.ln-h{font-size:.75rem}.ln-c,.ln-h span+span{padding-left:2px}
 }
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
@@ -742,6 +713,45 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+
+/* ---- results of several papers side by side ---- */
+.tbl.h2h th[scope=row]{min-width:12.5rem;font-family:var(--font-ui);font-weight:400}.tbl.h2h th[scope=row] .ui{color:var(--muted)}
+.tbl.h2h tr.grp th{background:none;border-bottom:1.5px solid var(--fg);padding-top:1em;font:700 14px/1.3 var(--font-ui);color:var(--fg)}
+.tbl.h2h td b{font-weight:700}
+.tbl.stack.h2h td[data-h]::before{font-family:var(--font-ui);font-weight:500;color:var(--muted)}
+@media(min-width:900px){.tbl.h2h.even{table-layout:fixed}.tbl.h2h.even thead th{width:25%}.tbl.h2h.even thead th:first-child{width:26%}}
+
+/* ---- horizontal bars, one per row ---- */
+.hbars{font:14px/1.35 var(--font-ui);max-width:42rem}.hbars figcaption{margin:0 0 .8em}
+.hb{display:grid;grid-template-columns:minmax(0,15.5rem) minmax(0,1fr) 2.6rem;gap:.3rem .8rem;align-items:center;padding:.28rem 0}
+.hb-t{display:block;height:15px;background:color-mix(in srgb,var(--muted) 12%,var(--bg));border-radius:2px}.hb-t i{display:block;height:100%;border-radius:2px;background:var(--doc)}
+.hb-t i.bad{background:var(--warn)}.hb-t i.none{background:color-mix(in srgb,var(--muted) 60%,var(--bg))}.hb b{font-variant-numeric:tabular-nums}.hb-l small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 2.6rem}.hb-l{grid-column:1/-1}}
+.plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}
+
+/* ---- pictures (kit/pictures.py): one drawn scene for every page ---- */
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic .pt{fill:var(--fg);font-family:var(--font-ui)}.pic .pt.mut{fill:var(--muted)}.pic .pt.b{font-weight:650}.pic .pt.acc{fill:var(--doc);font-weight:650}.pic .pt.warn{fill:var(--warn);font-weight:650}
+.pic .pf{fill:var(--card);stroke:color-mix(in srgb,var(--muted) 55%,var(--card));stroke-width:1}.pic .pf.best{stroke:var(--doc);stroke-width:2}.pic .pf.wait{stroke-dasharray:3 2.6;fill:none}
+.pic .pl0{fill:none;stroke:var(--muted);stroke-width:1}
+.pic .pb{fill:#d29a46;stroke:#6f4a12;stroke-width:1.2}.pic .pb.thin{stroke-width:.7}.pic .pb.ghost{fill-opacity:.35;stroke-opacity:.55}
+.pic .pg{fill:none;stroke:var(--fg);stroke-width:1.3;stroke-dasharray:3 2.4}.pic .pg.thin{stroke-width:.9;stroke-dasharray:2 1.5}
+.pic .ps{fill:none;stroke:var(--fg);stroke-width:1.25;stroke-linecap:round;opacity:.62}
+.pic .pa-o{fill:none;stroke:#33424c;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}.pic .pa-i{fill:none;stroke:#c9d6de;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pic .pa-j,.pic .pa-p{fill:#c9d6de;stroke:#33424c;stroke-width:1.3}
+.pic .pw,.pic .pc,.pic .pd,.pic .px{fill:none;stroke:var(--muted);stroke-width:1.5}.pic .pwh,.pic .pdh{fill:var(--muted)}.pic .pd{stroke-dasharray:4 3}
+.pic .pc{stroke:var(--doc);stroke-width:2.2}.pic .pch{fill:var(--doc)}.pic .px{stroke:var(--warn);stroke-width:2.2}.pic .pxh{fill:var(--warn)}
+.pic .pvp{fill:var(--dec);stroke:var(--dec);stroke-width:.6}.pic .pvn{fill:var(--project);stroke:var(--project);stroke-width:.6}
+.pic .pn{fill:var(--card);stroke:var(--muted);stroke-width:1.1}.pic .pm{fill:var(--accent-soft);stroke:var(--doc);stroke-width:1.4}
+.pic .faint{opacity:.32}
+.pic .po{fill:color-mix(in srgb,var(--muted) 30%,var(--card));stroke:var(--muted);stroke-width:1}
+.pgrid{container-type:inline-size}.pgrid figcaption{margin:0 0 .8em}
+.pp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.6rem}.pgrid.c3 .pp-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.2rem}.pgrid.c1 .pp-row{grid-template-columns:1fr}
+.pp{min-width:0;font-family:var(--font-ui);display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:.45rem}.pp p{margin:0}.pp-h{font-size:.92rem;line-height:1.35;color:var(--fg)}.pp-n{color:var(--muted);white-space:nowrap}.pp-t{font-size:.86rem;line-height:1.42;color:var(--fg)}
+@container (max-width:39rem){.pp-row,.pgrid.c3 .pp-row{grid-template-columns:1fr}.pgrid.c3 .pp{max-width:26rem}}
+@container (min-width:39.01rem) and (max-width:50rem){.pgrid.c3 .pp-row{grid-template-columns:1fr;gap:1.2rem}
+  .pgrid.c3 .pp{grid-row:auto;grid-template-columns:18rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:.35rem 1.3rem}
+  .pgrid.c3 .pp>svg{grid-column:1;grid-row:1/3}.pgrid.c3 .pp-h{grid-column:2;grid-row:1}.pgrid.c3 .pp-t{grid-column:2;grid-row:2}}
 </style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-pa);--doc-solid:#2a5fcb}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style><style>/* Reserve one readout across the grid. No changes to the bar scale or row layout. */
 .census .census-readout{grid-column:1/-1;position:relative;height:1.5em;min-width:0;pointer-events:none}
 .census .result-line{position:absolute;inset:0 0 auto;font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;color:var(--fg)}
@@ -805,7 +815,7 @@ try{
 <tr><th scope="row" class="lab"><a class="pl" data-label="Adaptive-Replanning" href="https://arxiv.org/abs/2310.09629" title="Adaptive Online Replanning with Diffusion Models — Siyuan Zhou et al., 14 Oct 2023" target="_blank" rel="noopener">Adaptive-Replanning</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2310.09629v1#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>; <a href="https://arxiv.org/html/2310.09629v1#alg2" target="_blank" rel="noopener">Algs. 2</a>-<a href="https://arxiv.org/html/2310.09629v1#alg3" target="_blank" rel="noopener">3</a>; <a href="https://arxiv.org/html/2310.09629v1#A1" target="_blank" rel="noopener">App. A</a>, items 4 and 8</td><td data-h="What it shows">The paper compares two ways to replan. Replanning from scratch runs all N_s denoising steps from Gaussian noise: 256 in Maze2D, 200 in stochastic locomotion and 400 in <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-rlbench" data-doc="glossary" data-frag="g-rlbench" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">RLBench</a>. Replanning with future shifts the old plan forward, pads it with the last state, adds noise for N_f steps (80, 40 and 100, in the same order) and denoises it again. The horizon is 128-256 in Maze2D and 64 elsewhere.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="Aerial-Nav" href="https://arxiv.org/abs/2608.05597" title="Uncertainty-Aware World Model for Aerial Image-Goal Navigation — Deyi Zhu et al., 6 Aug 2026" target="_blank" rel="noopener">Aerial-Nav</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2608.05597v1#A2.SS2" target="_blank" rel="noopener">App. B.2</a> (Inference)</td><td data-h="What it shows">Aerial-Nav rolls the model out deterministically for H steps. Each step predicts a change (delta) in the latent, composes the next compressed state from it and appends that state to the context. The planner fuses only the final state into a dense DINO map for scoring, and it never samples multiple futures.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="ATM" href="https://arxiv.org/abs/2401.00025" title="Any-point Trajectory Modeling for Policy Learning — Chuan Wen et al., 28 Dec 2023" target="_blank" rel="noopener">ATM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2401.00025v3#S4.SS2" target="_blank" rel="noopener">Sec. IV-B</a>, Arbitrary Points Tracking; <a href="https://arxiv.org/html/2401.00025v3#S5.SS1" target="_blank" rel="noopener">Sec. V-A</a>, Results; <a href="https://arxiv.org/html/2401.00025v3#S5.SS3" target="_blank" rel="noopener">Sec. V-C</a></td><td data-h="What it shows">At each time step, ATM's frozen track transformer predicts 16-step tracks for a fixed grid of 32 points from the current observation, in one deterministic forward pass. ATM predicts the subgoal again at every step, in a closed loop.</td></tr>
-<tr><th scope="row" class="lab"><a class="pl" data-label="AVDC" href="https://arxiv.org/abs/2310.08576" title="Learning to Act from Actionless Videos through Dense Correspondences — Po-Chen Ko et al., 12 Oct 2023" target="_blank" rel="noopener">AVDC</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2310.08576v1#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>; <a href="https://arxiv.org/html/2310.08576v1#A6.SS2" target="_blank" rel="noopener">App. F.2</a>; <a href="https://arxiv.org/html/2310.08576v1#A7.SS4" target="_blank" rel="noopener">App. G.4</a></td><td data-h="What it shows">AVDC denoises all T = 8 frames together with 100 steps. With the faster DDIM sampler and 10 steps, average success on Meta-World was 37.5%, against 43.1% with the full sampler.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="AVDC" href="https://arxiv.org/abs/2310.08576" title="Learning to Act from Actionless Videos through Dense Correspondences — Po-Chen Ko et al., 12 Oct 2023" target="_blank" rel="noopener">AVDC</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2310.08576v1#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>; <a href="https://arxiv.org/html/2310.08576v1#A6.SS2" target="_blank" rel="noopener">App. F.2</a>; <a href="https://arxiv.org/html/2310.08576v1#A7.SS4" target="_blank" rel="noopener">App. G.4</a></td><td data-h="What it shows">AVDC denoises all T = 8 frames together with 100 steps. With the faster DDIM sampler and 10 steps, average success on <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-metaworld" data-doc="glossary" data-frag="g-metaworld" target="_blank" rel="noopener" data-gloss-auto="">Meta-World</a> was 37.5%, against 43.1% with the full sampler.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="BeT" href="https://arxiv.org/abs/2206.11251" title="Behavior Transformers: Cloning $k$ modes with one stone — Nur Muhammad Mahi Shafiullah et al., 22 Jun 2022" target="_blank" rel="noopener">BeT</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2206.11251v2#S2.SS4" target="_blank" rel="noopener">Sec. 2.4</a>; <a href="https://arxiv.org/html/2206.11251v2#A2.SS3" target="_blank" rel="noopener">App. B.3</a>, <a href="https://arxiv.org/html/2206.11251v2#alg1" target="_blank" rel="noopener">Alg. 1</a></td><td data-h="What it shows">At each step BeT samples a bin from the predicted categorical distribution for the current index. It then adds that bin's predicted residual to the bin's center.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="BID" href="https://arxiv.org/abs/2408.17355" title="Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling — Yuejiang Liu et al., 30 Aug 2024" target="_blank" rel="noopener">BID</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2408.17355v4#S5.SS2.SSS1" target="_blank" rel="noopener">Sec. 5.2.1</a>; <a href="https://arxiv.org/html/2408.17355v4#A3.SS1.SSS2" target="_blank" rel="noopener">App. C.1.2</a>; <a href="https://arxiv.org/html/2408.17355v4#A3.T6" target="_blank" rel="noopener">Tab. 6</a></td><td data-h="What it shows">At every time step the BID policy samples a batch of N = 16 action chunks in parallel, each of prediction length 16 (mode size K = 3). The paper neither changes nor states the number of denoising steps of the base sampler.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="BPP" href="https://arxiv.org/abs/2602.15010" title="BPP: Long-Context Robot Imitation Learning by Focusing on Key History Frames — Max Sobol Mark et al., 16 Feb 2026" target="_blank" rel="noopener">BPP</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2602.15010v2#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>; <a href="https://arxiv.org/html/2602.15010v2#A2.SS1" target="_blank" rel="noopener">App. B.1</a></td><td data-h="What it shows">Each call to the BPP policy denoises a 50-step action chunk with DDPM. The paper does not state the number of denoising steps.</td></tr>
@@ -818,7 +828,7 @@ try{
 <tr><th scope="row" class="lab"><a class="pl" data-label="CompactWAM" href="https://arxiv.org/abs/2611.33799" title="Dynamic Forcing: Learning Action-Grounded Sparse Dynamic Representations with Dense Future Guidance for World Action Models — Ziqiang Li et al., 25 Nov 2026" target="_blank" rel="noopener">CompactWAM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.33799v1#S3.SS4" target="_blank" rel="noopener">Sec. 3.4</a>; <a href="https://arxiv.org/html/2611.33799v1#A2.SS3" target="_blank" rel="noopener">App. B.3</a>, Inference</td><td data-h="What it shows">CompactWAM generates no future. A single visual pass encodes the current observation and the compact tokens at noise level 0.999, and the model caches that pass's keys and values. The compact action expert then runs ten Euler steps to denoise the action.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="ContextWM" href="https://arxiv.org/abs/2305.18499" title="Pre-training Contextualized World Models with In-the-wild Videos for Reinforcement Learning — Jialong Wu et al., 29 May 2023" target="_blank" rel="noopener">ContextWM</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2305.18499v2#A1" target="_blank" rel="noopener">App. A</a>; <a href="https://arxiv.org/html/2305.18499v2#A3.SS4" target="_blank" rel="noopener">App. C.4</a>, <a href="https://arxiv.org/html/2305.18499v2#A3.T2" target="_blank" rel="noopener">Tab. 2</a></td><td data-h="What it shows">ContextWM learns behavior on imagined latent trajectories, which its transition models roll out with imagination horizon H = 15.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="Cosmos" href="https://arxiv.org/abs/2501.03575" title="Cosmos World Foundation Model Platform for Physical AI — NVIDIA et al., 7 Jan 2025" target="_blank" rel="noopener">Cosmos</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2501.03575v3#S5.SS2.SSS4" target="_blank" rel="noopener">Sec. 5.2.4</a>; <a href="https://arxiv.org/html/2501.03575v3#S6.SS2" target="_blank" rel="noopener">Sec. 6.2</a>; <a href="https://arxiv.org/html/2501.03575v3#S6.SS2.SSS3" target="_blank" rel="noopener">Sec. 6.2.3</a></td><td data-h="What it shows">Cosmos rolls out its action-conditioned models autoregressively, one frame at a time, under an action sequence. The autoregressive world foundation model (WFM) decodes tokens with KV caching and optional Medusa speculative decoding. The paper does not state the number of diffusion sampling steps.</td></tr>
-<tr><th scope="row" class="lab"><a class="pl" data-label="Cosmos-Policy" href="https://arxiv.org/abs/2601.16163" title="Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning — Moo Jin Kim et al., 22 Jan 2026" target="_blank" rel="noopener">Cosmos-Policy</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2601.16163v1#A1.SS3.SSS1" target="_blank" rel="noopener">App. A.3.1</a>; <a href="https://arxiv.org/html/2601.16163v1#A1.SS2.SSS1" target="_blank" rel="noopener">App. A.2.1</a></td><td data-h="What it shows">Used as a direct policy, Cosmos-Policy denoises actions, future state and value in parallel. It uses 5 steps on LIBERO and RoboCasa and 10 on ALOHA, with the noise level sigma running from 80 down to a raised floor of 4. With planning, it generates actions first, then future state, then value, autoregressively, with 10, 5 and 5 steps.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="Cosmos-Policy" href="https://arxiv.org/abs/2601.16163" title="Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning — Moo Jin Kim et al., 22 Jan 2026" target="_blank" rel="noopener">Cosmos-Policy</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2601.16163v1#A1.SS3.SSS1" target="_blank" rel="noopener">App. A.3.1</a>; <a href="https://arxiv.org/html/2601.16163v1#A1.SS2.SSS1" target="_blank" rel="noopener">App. A.2.1</a></td><td data-h="What it shows">Used as a direct policy, Cosmos-Policy denoises actions, future state and value in parallel. It uses 5 steps on LIBERO and <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-robocasa" data-doc="glossary" data-frag="g-robocasa" target="_blank" rel="noopener" data-gloss-auto="">RoboCasa</a> and 10 on ALOHA, with the noise level sigma running from 80 down to a raised floor of 4. With planning, it generates actions first, then future state, then value, autoregressively, with 10, 5 and 5 steps.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="Criterion-Aux" href="https://arxiv.org/abs/2610.01224" title="Supervise What Decides Success: Criterion-Aligned Auxiliary Losses for Latent World-Model Planning — Takumi Hara et al., 1 Oct 2026" target="_blank" rel="noopener">Criterion-Aux</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.01224v1#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>; <a href="https://arxiv.org/html/2610.01224v1#A1" target="_blank" rel="noopener">App. A</a></td><td data-h="What it shows">Criterion-Aux rolls a deterministic predictor out in latent space. The encoder sees only the current and goal images, and the predictor then runs five times on its own outputs to cover 25 steps.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="Ctrl-World" href="https://arxiv.org/abs/2510.10125" title="Ctrl-World: A Controllable Generative World Model for Robot Manipulation — Yanjiang Guo et al., 11 Oct 2025" target="_blank" rel="noopener">Ctrl-World</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2510.10125v3#S3" target="_blank" rel="noopener">Sec. 3</a>, Eq. 2; <a href="https://arxiv.org/html/2510.10125v3#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>; <a href="https://arxiv.org/html/2510.10125v3#A1" target="_blank" rel="noopener">App. A</a></td><td data-h="What it shows">Ctrl-World rolls out chunk by chunk. Each interaction takes a 15-step (1 s) action chunk, downsamples it to 5 steps and generates the next frames. Running 10 rounds gives a 10 s trajectory. The paper does not state the number of denoising steps.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="CURE" href="https://arxiv.org/abs/2611.22561" title="Plausible Videos Can Lead to Poor Decisions: Diagnosing and CURE-ing World Models for Planning — Raphael C. Kim et al., 17 Nov 2026" target="_blank" rel="noopener">CURE</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.22561v1#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>; <a href="https://arxiv.org/html/2611.22561v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, D4; <a href="https://arxiv.org/html/2611.22561v1#S5.SS6" target="_blank" rel="noopener">Sec. 5.6</a>, <a href="https://arxiv.org/html/2611.22561v1#S5.T1" target="_blank" rel="noopener">Tab. 1</a></td><td data-h="What it shows">CURE scores each candidate action by its utility, the mean over R imagined rollouts. Its D4 component doubles the rollouts on contended actions (R to 2R) and doubles the candidates (K to 2K, supported actions only). It repeats this until one action is clearly best or the budget runs out. In Table 1 the Rollout fix uses 16 rollouts per action, and the rows marked † use 4, as the baselines do.</td></tr>

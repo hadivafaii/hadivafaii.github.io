@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Reconstruction and control · The views on reconstruction</title>
-<meta name="description" content="Each view also has a way to fail. A joint-embedding latent can keep too little of a small detail, or ignore the action." data-kit-preview="">
+<meta name="description" content="Each view also has a way to fail. A joint-embedding latent can lose a small detail or ignore the action. A generative model can spend capacity on distractors and hallucinate." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="Reconstruction and control · The views on reconstruction" data-kit-preview="">
-<meta property="og:description" content="Each view also has a way to fail. A joint-embedding latent can keep too little of a small detail, or ignore the action." data-kit-preview="">
+<meta property="og:description" content="Each view also has a way to fail. A joint-embedding latent can lose a small detail or ignore the action. A generative model can spend capacity on distractors and hallucinate." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--rc--synthesis-c2.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--rc--synthesis-c2.png" data-kit-preview="">
 <meta property="og:image:alt" content="Reconstruction and control · The views on reconstruction" data-kit-preview="">
@@ -146,8 +146,9 @@ details.more .sumnote{font-weight:400;color:var(--secondary-text);font-size:12.5
 .tbl.ev th.lab{width:9.5em}
 .tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
 .tbl.idx th.lab{width:9.5em}
-.tbl.idx td.tt{min-width:15em;width:40%}
-.tbl.idx td:not(.tt) .chip{white-space:normal}
+.tbl.idx td.tt{min-width:15em;width:34%}
+.tbl.idx td.tt+td{min-width:12.2em}
+.tbl.idx td:not(.tt) .chip{white-space:normal}.tbl.idx td .chip.ch{white-space:nowrap}
 .tbl.views{min-width:38rem}
 .tbl.idx .ttl{display:block}
 .tbl.idx .au{display:block;color:var(--secondary-text);font-size:12.5px}
@@ -197,9 +198,9 @@ a.chip:hover{text-decoration:none;filter:brightness(.95)}
 .verdicts ul{padding:0;margin:0;list-style:none}
 .verdicts li{margin:0;border-top:1px solid var(--border)}
 .verdicts li:last-child{border-bottom:1px solid var(--border)}
-.verdicts .favor{--tone:var(--key)}
+.verdicts .favor{--tone:var(--accent)}
 .verdicts .against{--tone:var(--warn)}
-.verdicts .mixed{--tone:var(--bridge)}
+.verdicts .mixed{--tone:var(--mixed-text)}
 .verdict-line{display:grid;grid-template-columns:1em 8.5em 1fr;align-items:baseline;gap:0 .4em;padding:.6em .4em;color:var(--fg)}
 .verdict-line b{color:var(--tone)}
 .verdict-line .cn{font:700 1.48em/1.15 var(--font-body);font-variant-numeric:tabular-nums;margin-right:.2em}
@@ -289,6 +290,7 @@ figure.map[data-evidence] .fn-b.active .nt::after{transform:translateY(.1em) rot
 .fl{position:absolute;font-family:var(--font-ui);font-size:max(11px,calc(var(--k) * 14.5px));line-height:1.25;color:var(--muted)}
 .fl.math{color:var(--fg);font-size:max(11.5px,calc(var(--k) * 15px))}
 .flow .f-line{stroke-width:1.6}
+.f-frame{fill:color-mix(in srgb,var(--muted) 7%,transparent);stroke:var(--border);stroke-width:1.4;stroke-linejoin:round}
 .pcard{scroll-margin-block:14px calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 18px 10px;margin-top:14px}
 .pcard.enc{border-left-color:var(--enc)}.pcard.fwd{border-left-color:var(--fwd)}.pcard.dec{border-left-color:var(--dec)}
 .pcard:focus{outline:none}
@@ -397,7 +399,7 @@ main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary
 main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
 .pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
 .pagecard > .docicon{width:54px;height:54px;margin-top:3px}
-.pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
+.pagecard h3,main.guide .pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
 .pagecard h3 a{font-weight:700}
 .pagecard .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
 .pagecard p{margin:.45em 0}
@@ -437,69 +439,21 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 @media print{.totop{display:none}}
 /* rules that only this page needs; everything shared is in kit/page.css */
 
-.endpoint-chart {
-  max-width: 41rem;
-  padding: 0 1.35rem 0 0;
-  margin: .85rem 0;
-  font: 14px/1.3 var(--font-ui);
-  font-variant-numeric: tabular-nums;
-}
-.endpoint-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem 1.4rem;
-  margin-bottom: .9rem;
-}
-.endpoint-legend span { display: inline-flex; align-items: center; gap: .4rem; }
-.endpoint-legend i { display: inline-block; width: 9px; height: 9px; }
-.endpoint-legend .endpoint-predicted { border: 2px solid var(--fg); border-radius: 50%; }
-.endpoint-legend .endpoint-realized { background: var(--fg); }
-.endpoint-axis, .endpoint-row {
-  display: grid;
-  grid-template-columns: 5.3rem minmax(0, 1fr);
-  align-items: center;
-  column-gap: 1.3rem;
-}
-#endpoint-ranking .endpoint-scale-title { margin: 0 0 .55rem; font-weight: 650; }
-#endpoint-ranking .endpoint-scale-title span { font-weight: 400; }
-.endpoint-axis > div { position: relative; height: 36px; }
-#endpoint-ranking .endpoint-axis small {
-  position: absolute;
-  top: 100%;
-  font-size: inherit;
-  white-space: nowrap;
-}
-#endpoint-ranking .endpoint-axis span:first-child > small { left: 50%; }
-#endpoint-ranking .endpoint-axis span:last-child > small { right: 50%; }
-.endpoint-axis > div > span {
-  position: absolute;
-  transform: translateX(-50%);
-  color: var(--muted);
-  font-size: 12px;
-}
-.endpoint-row > span { font-weight: 600; white-space: nowrap; }
-.endpoint-row svg { display: block; width: 100%; height: 53px; overflow: visible; }
-.endpoint-row text { fill: var(--fg); text-anchor: middle; font: 12px var(--font-ui); font-variant-numeric: tabular-nums; }
-.endpoint-track { stroke: var(--border); }
-.endpoint-pair { stroke: var(--muted); stroke-width: 1.5; }
-.endpoint-row .endpoint-predicted { fill: var(--bg); stroke: var(--fg); stroke-width: 1.7; }
-.endpoint-row .endpoint-realized { fill: var(--fg); }
-@media (max-width: 560px) {
-  .endpoint-axis, .endpoint-row { grid-template-columns: 4rem minmax(0, 1fr); }
-}
-@media (max-width: 380px) {
-  .endpoint-axis > div { height: 52px; }
-  #endpoint-ranking .endpoint-axis small { width: 6.5em; white-space: normal; }
-  #endpoint-ranking .endpoint-axis span:last-child > small { text-align: right; }
-}
-/* Keep edge values inside the scale as its width changes. */
-.endpoint-row text[x="97.5%"] { text-anchor: end; }
-.endpoint-row :is(text[x="2%"], text[x="3.3%"], text[x="6%"]) { text-anchor: start; }
-.endpoint-row [data-series] { cursor: pointer; touch-action: manipulation; }
-.endpoint-row .current :is(.endpoint-predicted, .endpoint-realized) { stroke: var(--fg); stroke-width: 3; }
-.endpoint-row [data-series]:focus-visible { outline: 2px solid var(--accent); }
-.endpoint-legend .is-pinned { text-decoration: underline; text-underline-offset: 3px; }
+/* Chapter 7: the bound on the error of a rollout */
+.plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}.plot-s>.pic{max-width:29rem}
+.bound .ax{fill:none;stroke:var(--muted);stroke-width:1.2}.bound .gl{stroke:var(--border);stroke-width:1}
+.b-up{--l:var(--warn)}.b-one{--l:var(--muted)}.b-down{--l:var(--accent)}
+.bline path{fill:none;stroke:var(--l);stroke-width:2.2}.bline circle{fill:var(--l)}.legend i[class^="b-"]{background:var(--l)}
+/* Chapter 8: three routes, and one planner under four kinds of guidance */
+.pic .wall{fill:var(--muted)}.pic .grip{fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* Chapter 10: two bars per task */
+.endpoint .legend{margin:0 0 .7em}.ep{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.3rem .8rem;align-items:center;padding:.4rem 0}
+.ep-r{display:grid;grid-template-columns:minmax(0,1fr) 3rem;gap:.8rem;align-items:center;padding:.08rem 0}.ep-r .hb-t{height:13px}.ep-r b{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.ep{grid-template-columns:minmax(0,1fr);gap:.15rem}}
+.hb-t i.predicted,.legend i.predicted{background:none;border:1.6px solid var(--doc)}.hb-t i.observed,.legend i.observed{background:var(--doc)}
+/* Chapter 12: colored shapes. Chapter 13: real and predicted end points of two plans */
+.pic .sh-r{fill:#d2553f;stroke:#7a2a1c;stroke-width:1.1}.pic .sh-b{fill:#4c80d6;stroke:#1d4380;stroke-width:1.1}
+.pic .goal{fill:none;stroke:var(--fg);stroke-width:1.4;stroke-dasharray:4 3}.pic .rp{fill:var(--fg)}.pic .pt.inv{fill:var(--bg);font-weight:700}.pic .pp-c{fill:var(--card);stroke:var(--doc);stroke-width:1.8}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -750,6 +704,45 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+
+/* ---- results of several papers side by side ---- */
+.tbl.h2h th[scope=row]{min-width:12.5rem;font-family:var(--font-ui);font-weight:400}.tbl.h2h th[scope=row] .ui{color:var(--muted)}
+.tbl.h2h tr.grp th{background:none;border-bottom:1.5px solid var(--fg);padding-top:1em;font:700 14px/1.3 var(--font-ui);color:var(--fg)}
+.tbl.h2h td b{font-weight:700}
+.tbl.stack.h2h td[data-h]::before{font-family:var(--font-ui);font-weight:500;color:var(--muted)}
+@media(min-width:900px){.tbl.h2h.even{table-layout:fixed}.tbl.h2h.even thead th{width:25%}.tbl.h2h.even thead th:first-child{width:26%}}
+
+/* ---- horizontal bars, one per row ---- */
+.hbars{font:14px/1.35 var(--font-ui);max-width:42rem}.hbars figcaption{margin:0 0 .8em}
+.hb{display:grid;grid-template-columns:minmax(0,15.5rem) minmax(0,1fr) 2.6rem;gap:.3rem .8rem;align-items:center;padding:.28rem 0}
+.hb-t{display:block;height:15px;background:color-mix(in srgb,var(--muted) 12%,var(--bg));border-radius:2px}.hb-t i{display:block;height:100%;border-radius:2px;background:var(--doc)}
+.hb-t i.bad{background:var(--warn)}.hb-t i.none{background:color-mix(in srgb,var(--muted) 60%,var(--bg))}.hb b{font-variant-numeric:tabular-nums}.hb-l small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 2.6rem}.hb-l{grid-column:1/-1}}
+.plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}
+
+/* ---- pictures (kit/pictures.py): one drawn scene for every page ---- */
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic .pt{fill:var(--fg);font-family:var(--font-ui)}.pic .pt.mut{fill:var(--muted)}.pic .pt.b{font-weight:650}.pic .pt.acc{fill:var(--doc);font-weight:650}.pic .pt.warn{fill:var(--warn);font-weight:650}
+.pic .pf{fill:var(--card);stroke:color-mix(in srgb,var(--muted) 55%,var(--card));stroke-width:1}.pic .pf.best{stroke:var(--doc);stroke-width:2}.pic .pf.wait{stroke-dasharray:3 2.6;fill:none}
+.pic .pl0{fill:none;stroke:var(--muted);stroke-width:1}
+.pic .pb{fill:#d29a46;stroke:#6f4a12;stroke-width:1.2}.pic .pb.thin{stroke-width:.7}.pic .pb.ghost{fill-opacity:.35;stroke-opacity:.55}
+.pic .pg{fill:none;stroke:var(--fg);stroke-width:1.3;stroke-dasharray:3 2.4}.pic .pg.thin{stroke-width:.9;stroke-dasharray:2 1.5}
+.pic .ps{fill:none;stroke:var(--fg);stroke-width:1.25;stroke-linecap:round;opacity:.62}
+.pic .pa-o{fill:none;stroke:#33424c;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}.pic .pa-i{fill:none;stroke:#c9d6de;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pic .pa-j,.pic .pa-p{fill:#c9d6de;stroke:#33424c;stroke-width:1.3}
+.pic .pw,.pic .pc,.pic .pd,.pic .px{fill:none;stroke:var(--muted);stroke-width:1.5}.pic .pwh,.pic .pdh{fill:var(--muted)}.pic .pd{stroke-dasharray:4 3}
+.pic .pc{stroke:var(--doc);stroke-width:2.2}.pic .pch{fill:var(--doc)}.pic .px{stroke:var(--warn);stroke-width:2.2}.pic .pxh{fill:var(--warn)}
+.pic .pvp{fill:var(--dec);stroke:var(--dec);stroke-width:.6}.pic .pvn{fill:var(--project);stroke:var(--project);stroke-width:.6}
+.pic .pn{fill:var(--card);stroke:var(--muted);stroke-width:1.1}.pic .pm{fill:var(--accent-soft);stroke:var(--doc);stroke-width:1.4}
+.pic .faint{opacity:.32}
+.pic .po{fill:color-mix(in srgb,var(--muted) 30%,var(--card));stroke:var(--muted);stroke-width:1}
+.pgrid{container-type:inline-size}.pgrid figcaption{margin:0 0 .8em}
+.pp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.6rem}.pgrid.c3 .pp-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.2rem}.pgrid.c1 .pp-row{grid-template-columns:1fr}
+.pp{min-width:0;font-family:var(--font-ui);display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:.45rem}.pp p{margin:0}.pp-h{font-size:.92rem;line-height:1.35;color:var(--fg)}.pp-n{color:var(--muted);white-space:nowrap}.pp-t{font-size:.86rem;line-height:1.42;color:var(--fg)}
+@container (max-width:39rem){.pp-row,.pgrid.c3 .pp-row{grid-template-columns:1fr}.pgrid.c3 .pp{max-width:26rem}}
+@container (min-width:39.01rem) and (max-width:50rem){.pgrid.c3 .pp-row{grid-template-columns:1fr;gap:1.2rem}
+  .pgrid.c3 .pp{grid-row:auto;grid-template-columns:18rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:.35rem 1.3rem}
+  .pgrid.c3 .pp>svg{grid-column:1;grid-row:1/3}.pgrid.c3 .pp-h{grid-column:2;grid-row:1}.pgrid.c3 .pp-t{grid-column:2;grid-row:2}}
 </style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-rc);--doc-solid:#0b8567}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
@@ -786,16 +779,16 @@ try{
 <div class="origin">Reconstruction and control · Synthesis</div>
 <h1>The views on reconstruction</h1>
 <div class="box bridge" id="synthesis-c2" data-outline-title="The views on reconstruction">
-<div class="tblwrap"><table class="tbl views" id="tab-c2-what-each-view-predicts-about-reconstruction-in-world-models-ea">
-<caption>What each view predicts about reconstruction in world models. Each row gives the reviewer’s reading of one view. The evidence chapters test these predictions.</caption>
-<thead><tr><th scope="col">View</th><th scope="col">The latent to train (R1, R2)</th><th scope="col">Where to plan (R3)</th><th scope="col">Inference (R4, P)</th><th scope="col">When the world changes (O)</th></tr></thead>
+<div class="tblwrap"><table class="tbl stack views" id="tab-c2-what-each-view-predicts-about-reconstruction-in-world-models-ea">
+<caption>What each view predicts for the evidence chapters, in the reviewer's interpretation.</caption>
+<thead><tr><th scope="col">View</th><th scope="col">Which latent works best (Chapters <a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c4" target="_blank" rel="noopener">4</a>, <a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c5" target="_blank" rel="noopener">5</a>)</th><th scope="col">Where to plan (Chapter <a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c9" target="_blank" rel="noopener">9</a>)</th><th scope="col">What inference needs (Chapters <a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c6" target="_blank" rel="noopener">6</a>, <a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c11" target="_blank" rel="noopener">11</a>)</th><th scope="col">What transfers to new scenes (Chapter <a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c12" target="_blank" rel="noopener">12</a>)</th></tr></thead>
 <tbody>
-<tr><th scope="row">Joint-embedding</th><td>a joint-embedding latent does as well or better</td><td>in the latent, at lower cost</td><td>no specific prediction. When a model makes a correction, it uses the latent error</td><td>no specific prediction</td></tr>
-<tr><th scope="row">Generative</th><td>reconstruction keeps the details that control needs</td><td>in generated observations, at least when the outcome depends on small details</td><td>no specific prediction</td><td>video priors transfer</td></tr>
-<tr><th scope="row">Task-aware</th><td>neither: shape the latent by rewards and values</td><td>in a task-shaped latent</td><td>no specific prediction</td><td>what the task needs transfers</td></tr>
-<tr><th scope="row">Iterative inference</th><td>a model that can compare its prediction with the input</td><td>no specific prediction for <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-open-loop" data-doc="glossary" data-frag="g-open-loop" target="_blank" rel="noopener" data-gloss-auto="">open-loop</a> rollouts, where no new observation arrives</td><td>refining the belief with the error helps, most of all under hidden state</td><td>the correction works on inputs unlike the training data</td></tr>
+<tr><th scope="row">Joint-embedding</th><td data-h="Which latent works best">A joint-embedding latent does as well or better.</td><td data-h="Where to plan">In the latent, at lower cost.</td><td data-h="What inference needs">No specific prediction. A correction would use the latent error.</td><td data-h="What transfers to new scenes">No specific prediction.</td></tr>
+<tr><th scope="row">Generative</th><td data-h="Which latent works best">Reconstruction keeps the details that control needs.</td><td data-h="Where to plan">In generated observations, at least when the outcome depends on small details.</td><td data-h="What inference needs">No specific prediction.</td><td data-h="What transfers to new scenes">What a model learned from internet video.</td></tr>
+<tr><th scope="row">Task-aware</th><td data-h="Which latent works best">Neither a reconstruction-trained nor a joint-embedding latent. Rewards and values should shape it.</td><td data-h="Where to plan">In a latent shaped by the task.</td><td data-h="What inference needs">No specific prediction.</td><td data-h="What transfers to new scenes">What the task needs.</td></tr>
+<tr><th scope="row">Iterative inference</th><td data-h="Which latent works best">A latent whose prediction can be compared with the input.</td><td data-h="Where to plan">No specific prediction for <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-open-loop" data-doc="glossary" data-frag="g-open-loop" target="_blank" rel="noopener" data-gloss-auto="">open-loop</a> rollouts, where no new observation arrives.</td><td data-h="What inference needs">The prediction error. Refining the belief with this error helps, most of all under hidden state.</td><td data-h="What transfers to new scenes">The correction, which also works on inputs unlike the training data.</td></tr>
 </tbody></table></div>
-<p>Each view also has a way to fail. A joint-embedding latent can keep too little of a small detail, or ignore the action. A generative model can spend capacity on <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-distractor" data-doc="glossary" data-frag="g-distractor" target="_blank" rel="noopener" data-gloss-auto="">distractors</a> and hallucinate. A task-shaped latent can fail when the reward is sparse. Iterative inference costs compute at every step and may do no better than a well-trained encoder. One strength of reconstruction is not in the table. The reconstruction target cannot collapse, so a generative model needs no regularizer or frozen encoder to keep its latent from collapsing (<a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c1" target="_blank" rel="noopener">Chapter 1</a>, <a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c5z" target="_blank" rel="noopener">Chapter 5</a>).</p>
+<p>Each view also has a way to fail. A joint-embedding latent can lose a small detail or ignore the action. A generative model can spend capacity on <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-distractor" data-doc="glossary" data-frag="g-distractor" target="_blank" rel="noopener" data-gloss-auto="">distractors</a> and hallucinate. A task-shaped latent can fail when the reward is sparse. Iterative inference costs compute at every step and may do no better than a well-trained encoder. The generative view has one strength that the table leaves out. Its target cannot collapse, so it needs no regularizer and no frozen encoder (<a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c5z" target="_blank" rel="noopener">Chapter 5</a>).</p>
 </div>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#rc/synthesis-c2" target="_blank" rel="noopener">Open the original box ↗</a>
 </main>

@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Robot learning · From a camera view to an action</title>
-<meta name="description" content="Follow one path through the middle. The direct policy skips future prediction at test time. The green box adds a prediction in feature space. The bottom route uses a generated image." data-kit-preview="">
+<title>Robot learning · What a policy can compute at test time</title>
+<meta name="description" content="Each row is one kind of policy. All three can learn from future video during training. They differ in what they compute before the action. Select a box for an example." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Robot learning · From a camera view to an action" data-kit-preview="">
-<meta property="og:description" content="Follow one path through the middle. The direct policy skips future prediction at test time. The green box adds a prediction in feature space. The bottom route uses a generated image." data-kit-preview="">
+<meta property="og:title" content="Robot learning · What a policy can compute at test time" data-kit-preview="">
+<meta property="og:description" content="Each row is one kind of policy. All three can learn from future video during training. They differ in what they compute before the action. Select a box for an example." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--rb--policy-routes.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--rb--policy-routes.png" data-kit-preview="">
-<meta property="og:image:alt" content="Robot learning · From a camera view to an action" data-kit-preview="">
+<meta property="og:image:alt" content="Robot learning · What a policy can compute at test time" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -146,8 +146,9 @@ details.more .sumnote{font-weight:400;color:var(--secondary-text);font-size:12.5
 .tbl.ev th.lab{width:9.5em}
 .tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
 .tbl.idx th.lab{width:9.5em}
-.tbl.idx td.tt{min-width:15em;width:40%}
-.tbl.idx td:not(.tt) .chip{white-space:normal}
+.tbl.idx td.tt{min-width:15em;width:34%}
+.tbl.idx td.tt+td{min-width:12.2em}
+.tbl.idx td:not(.tt) .chip{white-space:normal}.tbl.idx td .chip.ch{white-space:nowrap}
 .tbl.views{min-width:38rem}
 .tbl.idx .ttl{display:block}
 .tbl.idx .au{display:block;color:var(--secondary-text);font-size:12.5px}
@@ -197,9 +198,9 @@ a.chip:hover{text-decoration:none;filter:brightness(.95)}
 .verdicts ul{padding:0;margin:0;list-style:none}
 .verdicts li{margin:0;border-top:1px solid var(--border)}
 .verdicts li:last-child{border-bottom:1px solid var(--border)}
-.verdicts .favor{--tone:var(--key)}
+.verdicts .favor{--tone:var(--accent)}
 .verdicts .against{--tone:var(--warn)}
-.verdicts .mixed{--tone:var(--bridge)}
+.verdicts .mixed{--tone:var(--mixed-text)}
 .verdict-line{display:grid;grid-template-columns:1em 8.5em 1fr;align-items:baseline;gap:0 .4em;padding:.6em .4em;color:var(--fg)}
 .verdict-line b{color:var(--tone)}
 .verdict-line .cn{font:700 1.48em/1.15 var(--font-body);font-variant-numeric:tabular-nums;margin-right:.2em}
@@ -289,6 +290,7 @@ figure.map[data-evidence] .fn-b.active .nt::after{transform:translateY(.1em) rot
 .fl{position:absolute;font-family:var(--font-ui);font-size:max(11px,calc(var(--k) * 14.5px));line-height:1.25;color:var(--muted)}
 .fl.math{color:var(--fg);font-size:max(11.5px,calc(var(--k) * 15px))}
 .flow .f-line{stroke-width:1.6}
+.f-frame{fill:color-mix(in srgb,var(--muted) 7%,transparent);stroke:var(--border);stroke-width:1.4;stroke-linejoin:round}
 .pcard{scroll-margin-block:14px calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 18px 10px;margin-top:14px}
 .pcard.enc{border-left-color:var(--enc)}.pcard.fwd{border-left-color:var(--fwd)}.pcard.dec{border-left-color:var(--dec)}
 .pcard:focus{outline:none}
@@ -397,7 +399,7 @@ main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary
 main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
 .pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
 .pagecard > .docicon{width:54px;height:54px;margin-top:3px}
-.pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
+.pagecard h3,main.guide .pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
 .pagecard h3 a{font-weight:700}
 .pagecard .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
 .pagecard p{margin:.45em 0}
@@ -440,6 +442,24 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 @container (width < 600px){
   #policy-routes .flow{max-width:420px;margin-inline:auto}
 }
+/* Chapter 6: observations and actions on a time line */
+.pic .act{fill:var(--card);stroke:var(--muted);stroke-width:1}.pic .eye{fill:var(--doc)}.pic .span{fill:none;stroke:var(--fg);stroke-width:1.2}
+/* Chapters 14 and 15: the band of training data, the line chart and the two time lines */
+.pic .band{fill:none;stroke:color-mix(in srgb,var(--muted) 26%,var(--card));stroke-width:26;stroke-linecap:round}
+.pic .go{fill:color-mix(in srgb,var(--doc) 16%,var(--card));stroke:var(--doc);stroke-width:1}
+.pic.lines{max-width:27rem}.lines .ax{fill:none;stroke:var(--muted);stroke-width:1.2}.lines .gl{stroke:var(--border);stroke-width:1}
+.k0{--l:var(--muted)}.k1{--l:color-mix(in srgb,var(--doc) 52%,var(--card))}.k2{--l:var(--doc)}
+.kline path{fill:none;stroke:var(--l);stroke-width:2.4}.kline circle{fill:var(--l)}.legend i.k0,.legend i.k1,.legend i.k2{background:var(--l)}
+/* Chapter 15: seconds per decision on a log axis */
+.times{font:14px/1.3 var(--font-ui)}.times .legend{margin:0 0 .5em}.times figcaption{margin:0 0 .8em}
+.tm{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr) 10.5rem;gap:.2rem 1rem;align-items:center;padding:.3rem 0}
+.tm-l small{display:block;color:var(--muted);font-size:12.5px}.tm-t{position:relative;display:block;height:20px}.tm-t i{position:absolute;display:block}
+.tm-t .tk{top:-9px;bottom:-9px;width:1px;background:var(--border)}.tm-t .ln{top:9px;height:2px;background:color-mix(in srgb,var(--muted) 45%,var(--bg))}
+.tm-t .t0,.tm-t .t1{top:4px;height:12px;margin-left:-6px;border-radius:6px;box-sizing:content-box}.t0{background:var(--muted)}.t1{background:var(--doc)}
+.times .legend i.t0,.times .legend i.t1{border-radius:50%}
+.tm-v{display:flex;gap:.8rem;font-variant-numeric:tabular-nums}.tm-v b{font-weight:500}.tm-v .v0{width:3.6rem;color:var(--muted)}.tm-v .v1{color:var(--doc)}
+.tm-x{padding:0}.tm-x small{position:absolute;transform:translateX(-50%);color:var(--muted);font-size:12px;white-space:nowrap}
+@media (max-width:620px){.tm{grid-template-columns:minmax(0,1fr) auto}.tm-t{grid-column:1/-1;order:3}.tm-v{order:2}.tm-v .v0{width:auto}.tm-x .tm-l,.tm-x .tm-v{display:none}.tm-t .tk{top:0;bottom:-7px}.tm-x small:last-child{transform:translateX(-74%)}}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -690,6 +710,45 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+
+/* ---- results of several papers side by side ---- */
+.tbl.h2h th[scope=row]{min-width:12.5rem;font-family:var(--font-ui);font-weight:400}.tbl.h2h th[scope=row] .ui{color:var(--muted)}
+.tbl.h2h tr.grp th{background:none;border-bottom:1.5px solid var(--fg);padding-top:1em;font:700 14px/1.3 var(--font-ui);color:var(--fg)}
+.tbl.h2h td b{font-weight:700}
+.tbl.stack.h2h td[data-h]::before{font-family:var(--font-ui);font-weight:500;color:var(--muted)}
+@media(min-width:900px){.tbl.h2h.even{table-layout:fixed}.tbl.h2h.even thead th{width:25%}.tbl.h2h.even thead th:first-child{width:26%}}
+
+/* ---- horizontal bars, one per row ---- */
+.hbars{font:14px/1.35 var(--font-ui);max-width:42rem}.hbars figcaption{margin:0 0 .8em}
+.hb{display:grid;grid-template-columns:minmax(0,15.5rem) minmax(0,1fr) 2.6rem;gap:.3rem .8rem;align-items:center;padding:.28rem 0}
+.hb-t{display:block;height:15px;background:color-mix(in srgb,var(--muted) 12%,var(--bg));border-radius:2px}.hb-t i{display:block;height:100%;border-radius:2px;background:var(--doc)}
+.hb-t i.bad{background:var(--warn)}.hb-t i.none{background:color-mix(in srgb,var(--muted) 60%,var(--bg))}.hb b{font-variant-numeric:tabular-nums}.hb-l small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 2.6rem}.hb-l{grid-column:1/-1}}
+.plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}
+
+/* ---- pictures (kit/pictures.py): one drawn scene for every page ---- */
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic .pt{fill:var(--fg);font-family:var(--font-ui)}.pic .pt.mut{fill:var(--muted)}.pic .pt.b{font-weight:650}.pic .pt.acc{fill:var(--doc);font-weight:650}.pic .pt.warn{fill:var(--warn);font-weight:650}
+.pic .pf{fill:var(--card);stroke:color-mix(in srgb,var(--muted) 55%,var(--card));stroke-width:1}.pic .pf.best{stroke:var(--doc);stroke-width:2}.pic .pf.wait{stroke-dasharray:3 2.6;fill:none}
+.pic .pl0{fill:none;stroke:var(--muted);stroke-width:1}
+.pic .pb{fill:#d29a46;stroke:#6f4a12;stroke-width:1.2}.pic .pb.thin{stroke-width:.7}.pic .pb.ghost{fill-opacity:.35;stroke-opacity:.55}
+.pic .pg{fill:none;stroke:var(--fg);stroke-width:1.3;stroke-dasharray:3 2.4}.pic .pg.thin{stroke-width:.9;stroke-dasharray:2 1.5}
+.pic .ps{fill:none;stroke:var(--fg);stroke-width:1.25;stroke-linecap:round;opacity:.62}
+.pic .pa-o{fill:none;stroke:#33424c;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}.pic .pa-i{fill:none;stroke:#c9d6de;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pic .pa-j,.pic .pa-p{fill:#c9d6de;stroke:#33424c;stroke-width:1.3}
+.pic .pw,.pic .pc,.pic .pd,.pic .px{fill:none;stroke:var(--muted);stroke-width:1.5}.pic .pwh,.pic .pdh{fill:var(--muted)}.pic .pd{stroke-dasharray:4 3}
+.pic .pc{stroke:var(--doc);stroke-width:2.2}.pic .pch{fill:var(--doc)}.pic .px{stroke:var(--warn);stroke-width:2.2}.pic .pxh{fill:var(--warn)}
+.pic .pvp{fill:var(--dec);stroke:var(--dec);stroke-width:.6}.pic .pvn{fill:var(--project);stroke:var(--project);stroke-width:.6}
+.pic .pn{fill:var(--card);stroke:var(--muted);stroke-width:1.1}.pic .pm{fill:var(--accent-soft);stroke:var(--doc);stroke-width:1.4}
+.pic .faint{opacity:.32}
+.pic .po{fill:color-mix(in srgb,var(--muted) 30%,var(--card));stroke:var(--muted);stroke-width:1}
+.pgrid{container-type:inline-size}.pgrid figcaption{margin:0 0 .8em}
+.pp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.6rem}.pgrid.c3 .pp-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.2rem}.pgrid.c1 .pp-row{grid-template-columns:1fr}
+.pp{min-width:0;font-family:var(--font-ui);display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:.45rem}.pp p{margin:0}.pp-h{font-size:.92rem;line-height:1.35;color:var(--fg)}.pp-n{color:var(--muted);white-space:nowrap}.pp-t{font-size:.86rem;line-height:1.42;color:var(--fg)}
+@container (max-width:39rem){.pp-row,.pgrid.c3 .pp-row{grid-template-columns:1fr}.pgrid.c3 .pp{max-width:26rem}}
+@container (min-width:39.01rem) and (max-width:50rem){.pgrid.c3 .pp-row{grid-template-columns:1fr;gap:1.2rem}
+  .pgrid.c3 .pp{grid-row:auto;grid-template-columns:18rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:.35rem 1.3rem}
+  .pgrid.c3 .pp>svg{grid-column:1;grid-row:1/3}.pgrid.c3 .pp-h{grid-column:2;grid-row:1}.pgrid.c3 .pp-t{grid-column:2;grid-row:2}}
 </style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-rb);--doc-solid:#c2342c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
@@ -724,18 +783,18 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Robot learning · Figure</div>
-<h1>From a camera view to an action</h1>
+<h1>What a policy can compute at test time</h1>
 <figure class="map" id="policy-routes" data-evidence>
-<div class="flow" role="group" aria-label="From the current view and task to a robot action. A direct policy can act without predicting a future at test time. A second route uses predicted features, and a third uses a generated image. These are alternatives.">
+<div class="flow" role="group" aria-label="From the current view and task to a robot action. At test time, one policy computes actions only, a second computes features of the future first, and a third generates an image or a video of the future first. These are alternatives.">
   <script type="application/json" class="flow-spec">{"id":"routes","layouts":[{"min":600,"w":800,"h":258,"nodes":{"view":[6,90,184,78],"direct":[270,5,238,68],"future":[270,95,238,68],"subgoal":[270,185,238,68],"command":[588,90,206,78]},"labels":{},"edges":[["M190,129 H268","line"],["M230,129 V39 H268","line"],["M230,129 V219 H268","line"],["M508,39 H548 V108 H586","line"],["M508,129 H586","line"],["M508,219 H548 V150 H586","line"]]},{"min":0,"w":360,"h":390,"nodes":{"view":[6,6,204,62],"direct":[55,88,226,62],"future":[55,164,226,62],"subgoal":[55,240,226,62],"command":[134,322,220,62]},"labels":{},"edges":[["M24,68 V271 H53","line"],["M24,119 H53","line"],["M24,195 H53","line"],["M281,119 H339 V320","line"],["M281,195 H320 V320","line"],["M281,271 H301 V320","line"]]}]}</script>
   <svg class="wires" aria-hidden="true"></svg>
   <div class="fn square" data-id="view"><button type="button" class="fn-b" data-card="view" aria-controls="pc-view" aria-expanded="false"><span class="nt">Current view</span><span class="ns">and task instruction</span></button></div>
-  <div class="fn " data-id="direct"><button type="button" class="fn-b" data-card="direct" aria-controls="pc-direct" aria-expanded="false"><span class="nt">Direct policy</span><span class="ns">Video target in training</span></button></div>
-  <div class="fn fwd" data-id="future"><button type="button" class="fn-b" data-card="future" aria-controls="pc-future" aria-expanded="false"><span class="nt">Future features</span><span class="ns">Predict a hidden state</span></button></div>
-  <div class="fn dec" data-id="subgoal"><button type="button" class="fn-b" data-card="subgoal" aria-controls="pc-subgoal" aria-expanded="false"><span class="nt">Generated image</span><span class="ns">Follow a visual subgoal</span></button></div>
+  <div class="fn " data-id="direct"><button type="button" class="fn-b" data-card="direct" aria-controls="pc-direct" aria-expanded="false"><span class="nt">Actions only</span><span class="ns">No future at test time</span></button></div>
+  <div class="fn fwd" data-id="future"><button type="button" class="fn-b" data-card="future" aria-controls="pc-future" aria-expanded="false"><span class="nt">Future features</span><span class="ns">One pass, no image</span></button></div>
+  <div class="fn dec" data-id="subgoal"><button type="button" class="fn-b" data-card="subgoal" aria-controls="pc-subgoal" aria-expanded="false"><span class="nt">Generated future</span><span class="ns">An image or a video</span></button></div>
   <div class="fn hl" data-id="command"><button type="button" class="fn-b" data-card="command" aria-controls="pc-command" aria-expanded="false"><span class="nt">Robot action</span><span class="ns">One move or a sequence</span></button></div>
 </div>
-<figcaption><strong>From a camera view to an action.</strong> Follow one path through the middle. The direct policy skips future prediction at test time. The green box adds a prediction in feature space. The bottom route uses a generated image. All three lead to a robot action in blue. Select a box for an example or a comparison.</figcaption>
+<figcaption><strong>What a policy can compute at test time.</strong> Each row is one kind of policy. All three can learn from future video during training. They differ in what they compute before the action. Select a box for an example.</figcaption>
 <div class="map-cards">
 <section class="pcard" id="pc-view" aria-labelledby="pc-view-title" tabindex="-1" hidden>
 <header><h4 id="pc-view-title">Current view</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
@@ -743,24 +802,24 @@ try{
 <p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rb/c7" target="_blank" rel="noopener">Chapter 7 · Pretraining on video</a></p>
 </section>
 <section class="pcard" id="pc-direct" aria-labelledby="pc-direct-title" tabindex="-1" hidden>
-<header><h4 id="pc-direct-title">Direct policy</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<header><h4 id="pc-direct-title">Actions only</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p><a class="pl" data-label="Fast-WAM" href="https://arxiv.org/abs/2603.16666" title="Fast-WAM: Do World Action Models Need Test-time Future Imagination? — Tianyuan Yuan et al., 17 Mar 2026" target="_blank" rel="noopener">Fast-WAM</a> learns to predict video during training. At test time its action model uses the current observation and instruction. It can start the reach without generating a future view (<a href="https://arxiv.org/html/2603.16666v2#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>).</p>
-<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rb/video-training-and-rendering" target="_blank" rel="noopener">Compare policies trained with and without the video loss</a></p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rb/video-training-and-rendering" target="_blank" rel="noopener">Compare policies trained with and without the task of predicting video</a></p>
 </section>
 <section class="pcard fwd" id="pc-future" aria-labelledby="pc-future-title" tabindex="-1" hidden>
 <header><h4 id="pc-future-title">Future features</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p><a class="pl" data-label="RIFT-WAM" href="https://arxiv.org/abs/2608.11521" title="Keep the Future, Drop the Rollout: RIFT for World Action Models — Chushan Zhang et al., 12 Aug 2026" target="_blank" rel="noopener">RIFT</a> computes features for future time steps in one pass through a video model. The action model uses these features to predict a sequence of commands. The robot can use a prediction without producing an image of the grasp (<a href="https://arxiv.org/html/2608.11521v3#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>).</p>
-<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rb/libero-future" target="_blank" rel="noopener">Compare future features with actions alone on LIBERO-Plus</a></p>
+<p><a class="pl" data-label="RIFT-WAM" href="https://arxiv.org/abs/2608.11521" title="Keep the Future, Drop the Rollout: RIFT for World Action Models — Chushan Zhang et al., 12 Aug 2026" target="_blank" rel="noopener">RIFT</a> computes features for future time steps in one pass through a video model. The action model uses these features to predict a sequence of commands. The robot uses the prediction without producing an image of the grasp (<a href="https://arxiv.org/html/2608.11521v3#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>).</p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rb/libero-future" target="_blank" rel="noopener">Compare the three kinds of policy</a></p>
 </section>
 <section class="pcard dec" id="pc-subgoal" aria-labelledby="pc-subgoal-title" tabindex="-1" hidden>
-<header><h4 id="pc-subgoal-title">Generated image</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<header><h4 id="pc-subgoal-title">Generated future</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p><a class="pl" data-label="SuSIE" href="https://arxiv.org/abs/2310.10639" title="Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models — Kevin Black et al., 16 Oct 2023" target="_blank" rel="noopener">SuSIE</a> generates an image of an intermediate goal. A policy uses the current view and that image to choose actions. After several steps, the model generates another subgoal from the new view (<a href="https://arxiv.org/html/2310.10639v1#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2310.10639v1#alg1" target="_blank" rel="noopener">Algorithm 1</a>).</p>
 <p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rb/c9" target="_blank" rel="noopener">Chapter 9 · Recovering actions from generated video</a></p>
 </section>
 <section class="pcard hl" id="pc-command" aria-labelledby="pc-command-title" tabindex="-1" hidden>
 <header><h4 id="pc-command-title">Robot action</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>Joint generation produces actions and video together. A different design generates video first and uses its representation to predict actions. <a class="pl" data-label="Fast-WAM" href="https://arxiv.org/abs/2603.16666" title="Fast-WAM: Do World Action Models Need Test-time Future Imagination? — Tianyuan Yuan et al., 17 Mar 2026" target="_blank" rel="noopener">Fast-WAM</a> compares both designs with a policy that generates actions alone (<a href="https://arxiv.org/html/2603.16666v2#S3.SS3" target="_blank" rel="noopener">Sec. 3.3</a>).</p>
-<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rb/video-training-and-rendering" target="_blank" rel="noopener">Compare joint generation with actions alone</a></p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rb/libero-future" target="_blank" rel="noopener">Compare the three kinds of policy</a></p>
 </section>
 </div>
 </figure>
@@ -812,7 +871,7 @@ try{
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', e[0]);
         p.setAttribute('class', 'f-' + e[1]);
-        p.setAttribute('marker-end', 'url(#' + (e[1] === 'acc' ? accent : plain) + ')');
+        if (e[1] !== 'frame') p.setAttribute('marker-end', 'url(#' + (e[1] === 'acc' ? accent : plain) + ')');
         svg.appendChild(p);
       });
     }

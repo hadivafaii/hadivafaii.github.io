@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>World models · Reading guide · What world models predict and whether they sample</title>
-<meta name="description" content="Keep the history and actions fixed. Each box illustrates three predictions for the same next step. A deterministic model repeats its prediction." data-kit-preview="">
+<title>World models · Reading guide · One push, two kinds of world model</title>
+<meta name="description" content="Both models answer the same question: what happens if the arm pushes this far? They differ in what they predict, and so in what the planner compares with the goal." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="World models · Reading guide · What world models predict and whether they sample" data-kit-preview="">
-<meta property="og:description" content="Keep the history and actions fixed. Each box illustrates three predictions for the same next step. A deterministic model repeats its prediction." data-kit-preview="">
+<meta property="og:title" content="World models · Reading guide · One push, two kinds of world model" data-kit-preview="">
+<meta property="og:description" content="Both models answer the same question: what happens if the arm pushes this far? They differ in what they predict, and so in what the planner compares with the goal." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--guide--generative-examples.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--guide--generative-examples.png" data-kit-preview="">
-<meta property="og:image:alt" content="World models · Reading guide · What world models predict and whether they sample" data-kit-preview="">
+<meta property="og:image:alt" content="World models · Reading guide · One push, two kinds of world model" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -146,8 +146,9 @@ details.more .sumnote{font-weight:400;color:var(--secondary-text);font-size:12.5
 .tbl.ev th.lab{width:9.5em}
 .tbl.ev td.where{width:11em;color:var(--muted);font-size:12.5px}
 .tbl.idx th.lab{width:9.5em}
-.tbl.idx td.tt{min-width:15em;width:40%}
-.tbl.idx td:not(.tt) .chip{white-space:normal}
+.tbl.idx td.tt{min-width:15em;width:34%}
+.tbl.idx td.tt+td{min-width:12.2em}
+.tbl.idx td:not(.tt) .chip{white-space:normal}.tbl.idx td .chip.ch{white-space:nowrap}
 .tbl.views{min-width:38rem}
 .tbl.idx .ttl{display:block}
 .tbl.idx .au{display:block;color:var(--secondary-text);font-size:12.5px}
@@ -197,9 +198,9 @@ a.chip:hover{text-decoration:none;filter:brightness(.95)}
 .verdicts ul{padding:0;margin:0;list-style:none}
 .verdicts li{margin:0;border-top:1px solid var(--border)}
 .verdicts li:last-child{border-bottom:1px solid var(--border)}
-.verdicts .favor{--tone:var(--key)}
+.verdicts .favor{--tone:var(--accent)}
 .verdicts .against{--tone:var(--warn)}
-.verdicts .mixed{--tone:var(--bridge)}
+.verdicts .mixed{--tone:var(--mixed-text)}
 .verdict-line{display:grid;grid-template-columns:1em 8.5em 1fr;align-items:baseline;gap:0 .4em;padding:.6em .4em;color:var(--fg)}
 .verdict-line b{color:var(--tone)}
 .verdict-line .cn{font:700 1.48em/1.15 var(--font-body);font-variant-numeric:tabular-nums;margin-right:.2em}
@@ -289,6 +290,7 @@ figure.map[data-evidence] .fn-b.active .nt::after{transform:translateY(.1em) rot
 .fl{position:absolute;font-family:var(--font-ui);font-size:max(11px,calc(var(--k) * 14.5px));line-height:1.25;color:var(--muted)}
 .fl.math{color:var(--fg);font-size:max(11.5px,calc(var(--k) * 15px))}
 .flow .f-line{stroke-width:1.6}
+.f-frame{fill:color-mix(in srgb,var(--muted) 7%,transparent);stroke:var(--border);stroke-width:1.4;stroke-linejoin:round}
 .pcard{scroll-margin-block:14px calc(76px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 18px 10px;margin-top:14px}
 .pcard.enc{border-left-color:var(--enc)}.pcard.fwd{border-left-color:var(--fwd)}.pcard.dec{border-left-color:var(--dec)}
 .pcard:focus{outline:none}
@@ -397,7 +399,7 @@ main.guide .meta{font-family:var(--font-ui);font-size:13px;color:var(--secondary
 main.guide h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .2em;letter-spacing:-.01em}
 .pagecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;border:1px solid var(--border);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:16px 20px 16px 16px;margin:14px 0}
 .pagecard > .docicon{width:54px;height:54px;margin-top:3px}
-.pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
+.pagecard h3,main.guide .pagecard h3{font-size:1.2em;line-height:1.25;margin:.1em 0 .35em}
 .pagecard h3 a{font-weight:700}
 .pagecard .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
 .pagecard p{margin:.45em 0}
@@ -435,33 +437,48 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .totop:focus-visible{outline:2px solid var(--totop-c,var(--doc,var(--accent,#2f5bd3)));outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
-/* Each box compares predictions at one time step. Keep both axes visible on a phone. */
-#generative-examples figcaption{margin-bottom:10px;font-size:15px}
+/* Figure 1: one push through two kinds of world model */
+#generative-examples figcaption{margin-bottom:12px;font-size:15px}
 #generative-examples figcaption strong{color:var(--fg)}
-.model-examples{width:100%;table-layout:fixed;border-collapse:collapse;font:14.5px/1.35 var(--font-ui)}
-.model-examples th{font:700 16px/1.25 var(--font-body);text-align:center}
-.model-examples th:first-child{width:15%;text-align:left}
-.model-examples thead th{background:var(--code);padding:7px 8px}
-.model-examples tbody th{padding-left:8px}
-.model-examples td{padding:10px 6px 6px;text-align:center}
-.model-examples tbody tr{border-bottom:1px solid var(--border)}
-.model-examples .fn-b{height:auto;padding:13px 6px 9px;gap:8px;margin-bottom:4px;color:var(--fg)}
-.model-examples .fn-b svg{display:block;width:min(86%,235px);height:auto}
-.model-examples .tile{fill:var(--bg);stroke:var(--border)}
-.model-examples .floor{stroke:var(--border);fill:none;stroke-width:.7}
-.model-examples .puck{fill:var(--doc)}
-.model-examples .block{fill:var(--project)}
-.model-examples .zero{stroke:var(--muted)}
-@media (max-width:600px){
-  .model-examples{font-size:13px}
-  .model-examples thead th,.model-examples tbody th{padding:6px 2px}
-  .model-examples th{font-size:14px}
-  .model-examples th:first-child{width:18%}
-  .model-examples td{padding:8px 2px 4px}
-  .model-examples .fn-b{padding:10px 4px 6px}
-  .model-examples .fn-b svg{width:96%}
-  .model-examples .nt{min-height:2.4em;text-wrap:balance}
+.op-top{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1.4rem;align-items:center;margin-bottom:1.2rem}
+.op-top p{margin:0;font:15.5px/1.5 var(--font-ui)}
+.op-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+.op-c{min-width:0;font-family:var(--font-ui);border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.9rem 1rem 1rem}
+.op-h{margin:0 0 .7rem;font-size:1.02rem;font-weight:700}
+.op-c .pf{fill:var(--bg)}
+.op-c dl{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.45rem .7rem;margin:1rem 0 .9rem;font-size:.9rem;line-height:1.42}
+.op-c dt{font-weight:650;color:var(--muted)}.op-c dd{margin:0}
+.op-x{display:grid;grid-template-columns:5.6rem repeat(2,minmax(0,1fr));gap:.5rem .7rem;align-items:center;font-size:.9rem}
+.op-xh{font-weight:650;color:var(--muted)}
+.op-x .fn-b{height:auto;padding:.45rem .3rem;font-size:.9rem}
+@media (max-width:760px){
+  .op-row{grid-template-columns:1fr;gap:1rem}
+  .op-top{grid-template-columns:1fr;gap:.8rem}.op-task{max-width:19rem}
 }
+@media (max-width:420px){.op-x{grid-template-columns:repeat(2,minmax(0,1fr))}.op-xh{grid-column:1/-1}}
+/* Evidence for the claims of the review: papers for, mixed and against */
+.eg .legend{margin:.3rem 0 .6rem}
+.eg-g{margin:.9rem 0 .15rem;font:700 13px/1.3 var(--font-ui);color:var(--c)}
+.eg-r{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 1.8rem;gap:.2rem .9rem;align-items:center;padding:.24rem 0;border-top:1px solid var(--border);font:14.5px/1.35 var(--font-ui)}
+.eg-r>a{color:var(--fg);text-decoration:none}.eg-r>a:hover,.eg-r>a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.eg-b{display:flex;height:19px;border-radius:3px;overflow:hidden;gap:1px}
+.eg-b>span{flex:1 1 0;min-width:1.15rem;display:grid;place-items:center;color:#fff}
+.eg-b b{font:650 12px/1 var(--font-ui)}
+.eg-b .for{background:var(--accent)}.eg-b .mx{background:var(--mixed);color:#2b1700}.eg-b .ag{background:var(--warn)}
+.eg-n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.eg-b .kit-series-muted{opacity:.22}
+:root[data-theme="dark"] .eg-b .for,:root[data-theme="dark"] .eg-b .ag{color:#10131c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eg-b .for,:root:not([data-theme="light"]) .eg-b .ag{color:#10131c}}
+@media (max-width:640px){.eg-r{grid-template-columns:minmax(0,1fr) 1.8rem}.eg-r>a{grid-column:1/-1}.eg-r{padding:.4rem 0}}
+/* One prediction or samples, per prediction space */
+.sd-r{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.35fr);align-items:center;padding:.3rem 0;border-top:1px solid var(--border);font:14.5px/1.3 var(--font-ui)}
+.sd-h{border-top:0;color:var(--muted);font-size:13.5px}
+.sd-l,.sd-m{display:flex;align-items:center;gap:.45rem}.sd-l{justify-content:flex-end;padding-right:1px;border-right:1.5px solid var(--muted)}
+.sd-h .sd-l{padding-right:.6rem}.sd-h .sd-m{padding-left:.6rem}
+.sd-r i{display:block;height:15px}.sd-l i{background:var(--muted);border-radius:3px 0 0 3px}.sd-m i{background:var(--doc);border-radius:0 3px 3px 0}
+.sd-r b{font-weight:650;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.sd-r{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.sd-n{grid-column:1/-1;padding-bottom:.15rem}.sd-h .sd-n{display:none}}
+#short-answer p{text-align:left}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -712,6 +729,45 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
+
+/* ---- results of several papers side by side ---- */
+.tbl.h2h th[scope=row]{min-width:12.5rem;font-family:var(--font-ui);font-weight:400}.tbl.h2h th[scope=row] .ui{color:var(--muted)}
+.tbl.h2h tr.grp th{background:none;border-bottom:1.5px solid var(--fg);padding-top:1em;font:700 14px/1.3 var(--font-ui);color:var(--fg)}
+.tbl.h2h td b{font-weight:700}
+.tbl.stack.h2h td[data-h]::before{font-family:var(--font-ui);font-weight:500;color:var(--muted)}
+@media(min-width:900px){.tbl.h2h.even{table-layout:fixed}.tbl.h2h.even thead th{width:25%}.tbl.h2h.even thead th:first-child{width:26%}}
+
+/* ---- horizontal bars, one per row ---- */
+.hbars{font:14px/1.35 var(--font-ui);max-width:42rem}.hbars figcaption{margin:0 0 .8em}
+.hb{display:grid;grid-template-columns:minmax(0,15.5rem) minmax(0,1fr) 2.6rem;gap:.3rem .8rem;align-items:center;padding:.28rem 0}
+.hb-t{display:block;height:15px;background:color-mix(in srgb,var(--muted) 12%,var(--bg));border-radius:2px}.hb-t i{display:block;height:100%;border-radius:2px;background:var(--doc)}
+.hb-t i.bad{background:var(--warn)}.hb-t i.none{background:color-mix(in srgb,var(--muted) 60%,var(--bg))}.hb b{font-variant-numeric:tabular-nums}.hb-l small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 2.6rem}.hb-l{grid-column:1/-1}}
+.plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}
+
+/* ---- pictures (kit/pictures.py): one drawn scene for every page ---- */
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic .pt{fill:var(--fg);font-family:var(--font-ui)}.pic .pt.mut{fill:var(--muted)}.pic .pt.b{font-weight:650}.pic .pt.acc{fill:var(--doc);font-weight:650}.pic .pt.warn{fill:var(--warn);font-weight:650}
+.pic .pf{fill:var(--card);stroke:color-mix(in srgb,var(--muted) 55%,var(--card));stroke-width:1}.pic .pf.best{stroke:var(--doc);stroke-width:2}.pic .pf.wait{stroke-dasharray:3 2.6;fill:none}
+.pic .pl0{fill:none;stroke:var(--muted);stroke-width:1}
+.pic .pb{fill:#d29a46;stroke:#6f4a12;stroke-width:1.2}.pic .pb.thin{stroke-width:.7}.pic .pb.ghost{fill-opacity:.35;stroke-opacity:.55}
+.pic .pg{fill:none;stroke:var(--fg);stroke-width:1.3;stroke-dasharray:3 2.4}.pic .pg.thin{stroke-width:.9;stroke-dasharray:2 1.5}
+.pic .ps{fill:none;stroke:var(--fg);stroke-width:1.25;stroke-linecap:round;opacity:.62}
+.pic .pa-o{fill:none;stroke:#33424c;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}.pic .pa-i{fill:none;stroke:#c9d6de;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pic .pa-j,.pic .pa-p{fill:#c9d6de;stroke:#33424c;stroke-width:1.3}
+.pic .pw,.pic .pc,.pic .pd,.pic .px{fill:none;stroke:var(--muted);stroke-width:1.5}.pic .pwh,.pic .pdh{fill:var(--muted)}.pic .pd{stroke-dasharray:4 3}
+.pic .pc{stroke:var(--doc);stroke-width:2.2}.pic .pch{fill:var(--doc)}.pic .px{stroke:var(--warn);stroke-width:2.2}.pic .pxh{fill:var(--warn)}
+.pic .pvp{fill:var(--dec);stroke:var(--dec);stroke-width:.6}.pic .pvn{fill:var(--project);stroke:var(--project);stroke-width:.6}
+.pic .pn{fill:var(--card);stroke:var(--muted);stroke-width:1.1}.pic .pm{fill:var(--accent-soft);stroke:var(--doc);stroke-width:1.4}
+.pic .faint{opacity:.32}
+.pic .po{fill:color-mix(in srgb,var(--muted) 30%,var(--card));stroke:var(--muted);stroke-width:1}
+.pgrid{container-type:inline-size}.pgrid figcaption{margin:0 0 .8em}
+.pp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.6rem}.pgrid.c3 .pp-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.2rem}.pgrid.c1 .pp-row{grid-template-columns:1fr}
+.pp{min-width:0;font-family:var(--font-ui);display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:.45rem}.pp p{margin:0}.pp-h{font-size:.92rem;line-height:1.35;color:var(--fg)}.pp-n{color:var(--muted);white-space:nowrap}.pp-t{font-size:.86rem;line-height:1.42;color:var(--fg)}
+@container (max-width:39rem){.pp-row,.pgrid.c3 .pp-row{grid-template-columns:1fr}.pgrid.c3 .pp{max-width:26rem}}
+@container (min-width:39.01rem) and (max-width:50rem){.pgrid.c3 .pp-row{grid-template-columns:1fr;gap:1.2rem}
+  .pgrid.c3 .pp{grid-row:auto;grid-template-columns:18rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:.35rem 1.3rem}
+  .pgrid.c3 .pp>svg{grid-column:1;grid-row:1/3}.pgrid.c3 .pp-h{grid-column:2;grid-row:1}.pgrid.c3 .pp-t{grid-column:2;grid-row:2}}
 </style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-guide);--doc-solid:#00668f}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
@@ -746,42 +802,33 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">World models · Reading guide · Figure</div>
-<h1>What world models predict and whether they sample</h1>
+<h1>One push, two kinds of world model</h1>
 <figure class="map" id="generative-examples" data-evidence>
-<figcaption><strong>What world models predict and whether they sample.</strong> Keep the history and actions fixed. Each box illustrates three predictions for the same next step. A deterministic model repeats its prediction. A model with <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-generative-dynamics" data-doc="glossary" data-frag="g-generative-dynamics" target="_blank" rel="noopener">generative dynamics</a> can sample different outcomes. Select a box to see how the example works.</figcaption>
-<table class="model-examples" aria-label="Predictions for the same inputs" aria-describedby="generative-examples-note">
-<thead><tr><th scope="col">Target</th><th scope="col">Deterministic</th><th scope="col">Sampled</th></tr></thead>
-<tbody>
-<tr><th scope="row">Image</th>
-<td><button type="button" class="fn-b" data-card="warp" aria-controls="pc-warp" aria-expanded="false"><svg viewBox="0 0 210 44" aria-hidden="true" focusable="false"><g transform="translate(1 1)"><rect class="tile" width="64" height="42" rx="4"/><path class="floor" d="M0 14H64M0 28H64M16 0V42M32 0V42M48 0V42"/><rect class="block" x="9" y="9" width="13" height="24" rx="2"/><circle class="puck" cx="43" cy="21" r="6.5"/></g><g transform="translate(73 1)"><rect class="tile" width="64" height="42" rx="4"/><path class="floor" d="M0 14H64M0 28H64M16 0V42M32 0V42M48 0V42"/><rect class="block" x="9" y="9" width="13" height="24" rx="2"/><circle class="puck" cx="43" cy="21" r="6.5"/></g><g transform="translate(145 1)"><rect class="tile" width="64" height="42" rx="4"/><path class="floor" d="M0 14H64M0 28H64M16 0V42M32 0V42M48 0V42"/><rect class="block" x="9" y="9" width="13" height="24" rx="2"/><circle class="puck" cx="43" cy="21" r="6.5"/></g></svg><span class="nt">Transform pixels</span></button><a class="pl" data-label="Finn16" href="https://arxiv.org/abs/1605.07157" title="Unsupervised Learning for Physical Interaction through Video Prediction — Chelsea Finn et al., 23 May 2016" target="_blank" rel="noopener">Finn16</a></td>
-<td><button type="button" class="fn-b" data-card="denoise" aria-controls="pc-denoise" aria-expanded="false"><svg viewBox="0 0 210 44" aria-hidden="true" focusable="false"><g transform="translate(1 1)"><rect class="tile" width="64" height="42" rx="4"/><path class="floor" d="M0 14H64M0 28H64M16 0V42M32 0V42M48 0V42"/><rect class="block" x="9" y="9" width="13" height="24" rx="2"/><circle class="puck" cx="36" cy="12" r="6.5"/></g><g transform="translate(73 1)"><rect class="tile" width="64" height="42" rx="4"/><path class="floor" d="M0 14H64M0 28H64M16 0V42M32 0V42M48 0V42"/><rect class="block" x="9" y="9" width="13" height="24" rx="2"/><circle class="puck" cx="43" cy="21" r="6.5"/></g><g transform="translate(145 1)"><rect class="tile" width="64" height="42" rx="4"/><path class="floor" d="M0 14H64M0 28H64M16 0V42M32 0V42M48 0V42"/><rect class="block" x="9" y="9" width="13" height="24" rx="2"/><circle class="puck" cx="51" cy="30" r="6.5"/></g></svg><span class="nt">Denoise a frame</span></button><a class="pl" data-label="DIAMOND" href="https://arxiv.org/abs/2405.12399" title="Diffusion for World Modeling: Visual Details Matter in Atari — Eloi Alonso et al., 20 May 2024" target="_blank" rel="noopener">DIAMOND</a></td></tr>
-<tr><th scope="row">Latent only</th>
-<td><button type="button" class="fn-b" data-card="embed" aria-controls="pc-embed" aria-expanded="false"><svg viewBox="0 0 210 44" aria-hidden="true" focusable="false"><g transform="translate(1 1)"><rect class="tile" width="64" height="42" rx="4"/><rect x="8" y="12" width="6" height="9" rx="1" class="puck"/><rect x="16" y="21" width="6" height="7" rx="1" class="block"/><rect x="24" y="7" width="6" height="14" rx="1" class="puck"/><rect x="32" y="15" width="6" height="6" rx="1" class="puck"/><rect x="40" y="21" width="6" height="12" rx="1" class="block"/><rect x="48" y="11" width="6" height="10" rx="1" class="puck"/><path class="zero" d="M5 21H59"/></g><g transform="translate(73 1)"><rect class="tile" width="64" height="42" rx="4"/><rect x="8" y="12" width="6" height="9" rx="1" class="puck"/><rect x="16" y="21" width="6" height="7" rx="1" class="block"/><rect x="24" y="7" width="6" height="14" rx="1" class="puck"/><rect x="32" y="15" width="6" height="6" rx="1" class="puck"/><rect x="40" y="21" width="6" height="12" rx="1" class="block"/><rect x="48" y="11" width="6" height="10" rx="1" class="puck"/><path class="zero" d="M5 21H59"/></g><g transform="translate(145 1)"><rect class="tile" width="64" height="42" rx="4"/><rect x="8" y="12" width="6" height="9" rx="1" class="puck"/><rect x="16" y="21" width="6" height="7" rx="1" class="block"/><rect x="24" y="7" width="6" height="14" rx="1" class="puck"/><rect x="32" y="15" width="6" height="6" rx="1" class="puck"/><rect x="40" y="21" width="6" height="12" rx="1" class="block"/><rect x="48" y="11" width="6" height="10" rx="1" class="puck"/><path class="zero" d="M5 21H59"/></g></svg><span class="nt">Predict features</span></button><a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Lucas Maes et al., 13 Mar 2026" target="_blank" rel="noopener">LeWM</a></td>
-<td><button type="button" class="fn-b" data-card="sample" aria-controls="pc-sample" aria-expanded="false"><svg viewBox="0 0 210 44" aria-hidden="true" focusable="false"><g transform="translate(1 1)"><rect class="tile" width="64" height="42" rx="4"/><rect x="8" y="7" width="6" height="14" rx="1" class="puck"/><rect x="16" y="21" width="6" height="4" rx="1" class="block"/><rect x="24" y="14" width="6" height="7" rx="1" class="puck"/><rect x="32" y="21" width="6" height="11" rx="1" class="block"/><rect x="40" y="16" width="6" height="5" rx="1" class="puck"/><rect x="48" y="18" width="6" height="3" rx="1" class="puck"/><path class="zero" d="M5 21H59"/></g><g transform="translate(73 1)"><rect class="tile" width="64" height="42" rx="4"/><rect x="8" y="12" width="6" height="9" rx="1" class="puck"/><rect x="16" y="21" width="6" height="7" rx="1" class="block"/><rect x="24" y="7" width="6" height="14" rx="1" class="puck"/><rect x="32" y="15" width="6" height="6" rx="1" class="puck"/><rect x="40" y="21" width="6" height="12" rx="1" class="block"/><rect x="48" y="11" width="6" height="10" rx="1" class="puck"/><path class="zero" d="M5 21H59"/></g><g transform="translate(145 1)"><rect class="tile" width="64" height="42" rx="4"/><rect x="8" y="15" width="6" height="6" rx="1" class="puck"/><rect x="16" y="9" width="6" height="12" rx="1" class="puck"/><rect x="24" y="21" width="6" height="7" rx="1" class="block"/><rect x="32" y="7" width="6" height="14" rx="1" class="puck"/><rect x="40" y="21" width="6" height="5" rx="1" class="block"/><rect x="48" y="21" width="6" height="11" rx="1" class="block"/><path class="zero" d="M5 21H59"/></g></svg><span class="nt">Sample a state</span></button><a class="pl" data-label="DreamerPro" href="https://arxiv.org/abs/2110.14565" title="DreamerPro: Reconstruction-Free Model-Based Reinforcement Learning with Prototypical Representations — Fei Deng et al., 27 Oct 2021" target="_blank" rel="noopener">DreamerPro</a></td></tr>
-</tbody></table>
+<figcaption><strong>One push, two kinds of world model.</strong> Both models answer the same question: what happens if the arm pushes this far? They differ in what they predict, and so in what the <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-planner" data-doc="glossary" data-frag="g-planner" target="_blank" rel="noopener" data-gloss-auto="">planner</a> compares with the goal. Select an example below each model to see how it works.</figcaption>
+<div class="op-top"><div class="op-task"><svg class="pic" viewBox="0 0 120 78" role="img" aria-label="A robot arm next to a block. A dashed square to the right marks the goal."><rect class="pf" x=".6" y=".6" width="118.8" height="76.8" rx="4"/><path class="pl0" d="M5 62 H115"/><rect class="pg" x="91" y="48" width="14" height="14" rx="2"/><path class="pa-o" d="M12 62 L23.552 24 L39.4 50"/><path class="pa-i" d="M12 62 L23.552 24 L39.4 50"/><circle class="pa-j" cx="23.552" cy="24" r="3"/><rect class="pa-j" x="6" y="57" width="12" height="5" rx="1.5"/><rect class="pa-p" x="40.8" y="44" width="3.2" height="17" rx="1.4"/><rect class="pb" x="45" y="48" width="14" height="14" rx="2"/><path class="pc" d="M54 38 L74.9 38.0"/><polygon class="pch" points="80,38 74.2,34.6 74.2,41.4"/><text x="17" y="13" text-anchor="start" font-size="6.6" class="pt ">robot arm</text><text x="52" y="71.5" text-anchor="middle" font-size="6.6" class="pt ">block</text><text x="98" y="71.5" text-anchor="middle" font-size="6.6" class="pt ">goal</text></svg></div><p><b>The task.</b> A robot arm should push the block to the dashed goal. Before it moves, a <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-planner" data-doc="glossary" data-frag="g-planner" target="_blank" rel="noopener">planner</a> tries many pushes in a <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-world-model" data-doc="glossary" data-frag="g-world-model" target="_blank" rel="noopener">world model</a>. The model predicts where each push ends, and the planner compares each prediction with the goal and executes the best push.</p></div><div class="op-row"><div class="op-c"><p class="op-h">A model that <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-generative-observations" data-doc="glossary" data-frag="g-generative-observations" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">generates observations</a></p><svg class="pic" viewBox="0 0 300 207" role="img" aria-label="The model predicts the next image. The planner compares it with an image of the goal."><g transform="translate(0 13)"><g transform="translate(1 16) scale(0.6167)"><rect class="pf" x=".6" y=".6" width="118.8" height="70.8" rx="4"/><path class="pl0" d="M5 62 H115"/><rect class="pg" x="91" y="48" width="14" height="14" rx="2"/><path class="pa-o" d="M12 62 L23.552 24 L39.4 50"/><path class="pa-i" d="M12 62 L23.552 24 L39.4 50"/><circle class="pa-j" cx="23.552" cy="24" r="3"/><rect class="pa-j" x="6" y="57" width="12" height="5" rx="1.5"/><rect class="pa-p" x="40.8" y="44" width="3.2" height="17" rx="1.4"/><rect class="pb" x="45" y="48" width="14" height="14" rx="2"/></g><text x="38" y="74.5" text-anchor="middle" font-size="11.8" class="pt ">camera image</text><path class="pw" d="M78 38 L104.9 38.0"/><polygon class="pwh" points="110,38 104.2,34.6 104.2,41.4"/><rect class="pm" x="113" y="18" width="56" height="40" rx="6"/><text x="141.0" y="35.6" text-anchor="middle" font-size="11.8" class="pt b">world</text><text x="141.0" y="48.8" text-anchor="middle" font-size="11.8" class="pt b">model</text><path class="pw" d="M172 38 L199.9 38.0"/><polygon class="pwh" points="205,38 199.2,34.6 199.2,41.4"/><text x="141" y="0" text-anchor="middle" font-size="11.8" class="pt acc">candidate push</text><path class="pc" d="M141 4 L141.0 12.1"/><polygon class="pch" points="141,16 143.6,11.6 138.4,11.6"/><g transform="translate(208 12) scale(0.7333)"><rect class="pf" x=".6" y=".6" width="118.8" height="70.8" rx="4"/><path class="pl0" d="M5 62 H115"/><rect class="pg" x="91" y="48" width="14" height="14" rx="2"/><path class="pa-o" d="M12 62 L37.992 24 L77.4 50"/><path class="pa-i" d="M12 62 L37.992 24 L77.4 50"/><circle class="pa-j" cx="37.992" cy="24" r="3"/><rect class="pa-j" x="6" y="57" width="12" height="5" rx="1.5"/><rect class="pa-p" x="78.8" y="44" width="3.2" height="17" rx="1.4"/><rect class="pb" x="83" y="48" width="14" height="14" rx="2"/></g><text x="252" y="6" text-anchor="middle" font-size="11.8" class="pt ">predicted image</text><g transform="translate(208 122) scale(0.7333)"><rect class="pf" x=".6" y=".6" width="118.8" height="70.8" rx="4"/><path class="pl0" d="M5 62 H115"/><path class="pa-o" d="M12 62 L41.032 24 L85.4 50"/><path class="pa-i" d="M12 62 L41.032 24 L85.4 50"/><circle class="pa-j" cx="41.032" cy="24" r="3"/><rect class="pa-j" x="6" y="57" width="12" height="5" rx="1.5"/><rect class="pa-p" x="86.8" y="44" width="3.2" height="17" rx="1.4"/><rect class="pb" x="91" y="48" width="14" height="14" rx="2"/></g><text x="252" y="188.5" text-anchor="middle" font-size="11.8" class="pt ">goal image</text><path class="pc" d="M252 67 L252.0 114.9"/><polygon class="pch" points="252,120 255.4,114.2 248.6,114.2"/><path class="pc" d="M252 120 L252.0 72.1"/><polygon class="pch" points="252,67 248.6,72.8 255.4,72.8"/><text x="243" y="91.5" text-anchor="end" font-size="11.8" class="pt acc">cost: how much the</text><text x="243" y="106.0" text-anchor="end" font-size="11.8" class="pt acc">two images differ</text></g></svg><dl><dt>It predicts</dt><dd>the next image. Many of these models predict the latent of an <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-autoencoder" data-doc="glossary" data-frag="g-autoencoder" target="_blank" rel="noopener" data-gloss-auto="">autoencoder</a> and decode it into an image.</dd><dt>The hope</dt><dd>The prediction keeps every visible detail, so it also keeps the one that decides the task.</dd><dt>The worry</dt><dd>The model spends capacity and time on details that do not matter.</dd></dl><div class="op-x"><span class="op-xh">Examples</span><button type="button" class="fn-b" data-card="warp" aria-controls="pc-warp" aria-expanded="false"><span class="nt">Finn16</span><span class="ns">one prediction</span></button><button type="button" class="fn-b" data-card="denoise" aria-controls="pc-denoise" aria-expanded="false"><span class="nt">DIAMOND</span><span class="ns">samples</span></button></div></div><div class="op-c"><p class="op-h">A latent-only model</p><svg class="pic" viewBox="0 0 300 207" role="img" aria-label="An encoder turns the camera image into a short list of numbers. The model predicts the next list. The planner compares it with the list for the goal image."><g transform="translate(0 20)"><g transform="translate(1 14) scale(0.4500)"><rect class="pf" x=".6" y=".6" width="118.8" height="70.8" rx="4"/><path class="pl0" d="M5 62 H115"/><rect class="pg" x="91" y="48" width="14" height="14" rx="2"/><path class="pa-o" d="M12 62 L23.552 24 L39.4 50"/><path class="pa-i" d="M12 62 L23.552 24 L39.4 50"/><circle class="pa-j" cx="23.552" cy="24" r="3"/><rect class="pa-j" x="6" y="57" width="12" height="5" rx="1.5"/><rect class="pa-p" x="40.8" y="44" width="3.2" height="17" rx="1.4"/><rect class="pb" x="45" y="48" width="14" height="14" rx="2"/></g><text x="1" y="61" text-anchor="start" font-size="11.8" class="pt ">camera image</text><path class="pw" d="M57 30 L59.9 30.0"/><polygon class="pwh" points="65,30 59.2,26.6 59.2,33.4"/><rect class="pn" x="67" y="15" width="60" height="30" rx="6"/><text x="97.0" y="34.1" text-anchor="middle" font-size="11.8" class="pt b">encoder</text><path class="pw" d="M129 30 L131.9 30.0"/><polygon class="pwh" points="137,30 131.2,26.6 131.2,33.4"/><rect class="pm" x="139" y="10" width="52" height="40" rx="6"/><text x="165.0" y="27.6" text-anchor="middle" font-size="11.8" class="pt b">world</text><text x="165.0" y="40.8" text-anchor="middle" font-size="11.8" class="pt b">model</text><path class="pw" d="M193 30 L196.9 30.0"/><polygon class="pwh" points="202,30 196.2,26.6 196.2,33.4"/><text x="165" y="-8" text-anchor="middle" font-size="11.8" class="pt acc">candidate push</text><path class="pc" d="M165 -4 L165.0 4.1"/><polygon class="pch" points="165,8 167.6,3.6 162.4,3.6"/><rect class="pvp" x="205" y="17" width="30.0" height="26" rx="1.5" style="fill-opacity:0.62"/><text x="220.0" y="34.2" text-anchor="middle" font-size="11.8" class="pt ">0.9</text><rect class="pvn" x="236.5" y="17" width="30.0" height="26" rx="1.5" style="fill-opacity:0.34"/><text x="251.5" y="34.2" text-anchor="middle" font-size="11.8" class="pt ">−0.4</text><rect class="pvp" x="268" y="17" width="30.0" height="26" rx="1.5" style="fill-opacity:0.51"/><text x="283.0" y="34.2" text-anchor="middle" font-size="11.8" class="pt ">0.7</text><text x="251.5" y="10" text-anchor="middle" font-size="11.8" class="pt ">predicted latent</text><g transform="translate(1 127) scale(0.4500)"><rect class="pf" x=".6" y=".6" width="118.8" height="70.8" rx="4"/><path class="pl0" d="M5 62 H115"/><path class="pa-o" d="M12 62 L41.032 24 L85.4 50"/><path class="pa-i" d="M12 62 L41.032 24 L85.4 50"/><circle class="pa-j" cx="41.032" cy="24" r="3"/><rect class="pa-j" x="6" y="57" width="12" height="5" rx="1.5"/><rect class="pa-p" x="86.8" y="44" width="3.2" height="17" rx="1.4"/><rect class="pb" x="91" y="48" width="14" height="14" rx="2"/></g><text x="1" y="174" text-anchor="start" font-size="11.8" class="pt ">goal image</text><path class="pw" d="M57 143 L59.9 143.0"/><polygon class="pwh" points="65,143 59.2,139.6 59.2,146.4"/><rect class="pn" x="67" y="128" width="60" height="30" rx="6"/><text x="97.0" y="147.1" text-anchor="middle" font-size="11.8" class="pt b">encoder</text><path class="pw" d="M129 143 L196.9 143.0"/><polygon class="pwh" points="202,143 196.2,139.6 196.2,146.4"/><rect class="pvp" x="205" y="130" width="30.0" height="26" rx="1.5" style="fill-opacity:0.56"/><text x="220.0" y="147.2" text-anchor="middle" font-size="11.8" class="pt ">0.8</text><rect class="pvn" x="236.5" y="130" width="30.0" height="26" rx="1.5" style="fill-opacity:0.40"/><text x="251.5" y="147.2" text-anchor="middle" font-size="11.8" class="pt ">−0.5</text><rect class="pvp" x="268" y="130" width="30.0" height="26" rx="1.5" style="fill-opacity:0.62"/><text x="283.0" y="147.2" text-anchor="middle" font-size="11.8" class="pt ">0.9</text><text x="251.5" y="172" text-anchor="middle" font-size="11.8" class="pt ">goal latent</text><path class="pc" d="M251.5 46 L251.5 121.9"/><polygon class="pch" points="251.5,127 254.9,121.2 248.1,121.2"/><path class="pc" d="M251.5 127 L251.5 51.1"/><polygon class="pch" points="251.5,46 248.1,51.8 254.9,51.8"/><text x="242.5" y="84.5" text-anchor="end" font-size="11.8" class="pt acc">cost: the distance</text><text x="242.5" y="99.0" text-anchor="end" font-size="11.8" class="pt acc">between the two latents</text></g></svg><dl><dt>It predicts</dt><dd>the next latent, a list of numbers that an <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-encoder" data-doc="glossary" data-frag="g-encoder" target="_blank" rel="noopener" data-gloss-auto="">encoder</a> computes from an image. It never has to draw the image.</dd><dt>The hope</dt><dd>The latent drops what is irrelevant or cannot be predicted, so planning is faster and easier.</dd><dt>The worry</dt><dd>The encoder may drop a detail that decides the task.</dd></dl><div class="op-x"><span class="op-xh">Examples</span><button type="button" class="fn-b" data-card="embed" aria-controls="pc-embed" aria-expanded="false"><span class="nt">LeWM</span><span class="ns">one prediction</span></button><button type="button" class="fn-b" data-card="sample" aria-controls="pc-sample" aria-expanded="false"><span class="nt">DreamerPro</span><span class="ns">samples</span></button></div></div></div>
 <div class="map-cards">
 <section class="pcard" id="pc-warp" aria-labelledby="pc-warp-title" tabindex="-1" hidden>
-<header><h4 id="pc-warp-title">Deterministic image prediction</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p><a class="pl" data-label="Finn16" href="https://arxiv.org/abs/1605.07157" title="Unsupervised Learning for Physical Interaction through Video Prediction — Chelsea Finn et al., 23 May 2016" target="_blank" rel="noopener">Finn16</a> predicts how to move pixels from the current frame. Masks tell the model how much each transformed image contributes to the next frame. The same inputs give the same result (<a href="https://arxiv.org/html/1605.07157v4#S3" target="_blank" rel="noopener">Sec. 3</a>).</p>
+<header><h4 id="pc-warp-title">One predicted image</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p><a class="pl" data-label="Finn16" href="https://arxiv.org/abs/1605.07157" title="Unsupervised Learning for Physical Interaction through Video Prediction — Chelsea Finn et al., 23 May 2016" target="_blank" rel="noopener">Finn16</a> predicts how to move the pixels of the current frame. This gives several transformed images, and masks set how much each one contributes to the next frame. The same inputs give the same result (<a href="https://arxiv.org/html/1605.07157v4#S3" target="_blank" rel="noopener">Sec. 3</a>).</p>
 <p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#pa/c4" data-doc="pa" data-frag="c4" class="pub" target="_blank" rel="noopener">Images and latent spaces</a></p>
 </section>
 <section class="pcard" id="pc-denoise" aria-labelledby="pc-denoise-title" tabindex="-1" hidden>
-<header><h4 id="pc-denoise-title">Sampling an image</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<header><h4 id="pc-denoise-title">Sampled images</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p><a class="pl" data-label="DIAMOND" href="https://arxiv.org/abs/2405.12399" title="Diffusion for World Modeling: Visual Details Matter in Atari — Eloi Alonso et al., 20 May 2024" target="_blank" rel="noopener">DIAMOND</a> starts from noise and denoises the next frame using the preceding frames and actions. Changing the initial noise can change the predicted image even when the agent repeats the same action (<a href="https://arxiv.org/html/2405.12399v2#S2.SS3" target="_blank" rel="noopener">Sec. 2.3</a>, <a href="https://arxiv.org/html/2405.12399v2#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>).</p>
 <p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#pa/c7" data-doc="pa" data-frag="c7" class="pub" target="_blank" rel="noopener">Sampling and rollout</a></p>
 </section>
 <section class="pcard" id="pc-embed" aria-labelledby="pc-embed-title" tabindex="-1" hidden>
-<header><h4 id="pc-embed-title">Deterministic latent prediction</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p><a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Lucas Maes et al., 13 Mar 2026" target="_blank" rel="noopener">LeWM</a> predicts the next frame’s embedding from previous embeddings and actions. A planner can compare that prediction with the embedding of a goal image without turning the prediction back into pixels (<a href="https://arxiv.org/html/2603.19312v3#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>, <a href="https://arxiv.org/html/2603.19312v3#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>).</p>
+<header><h4 id="pc-embed-title">One predicted latent</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p><a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Lucas Maes et al., 13 Mar 2026" target="_blank" rel="noopener">LeWM</a> predicts the next frame's embedding from previous embeddings and actions. A planner can compare that prediction with the embedding of a <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-goal-image" data-doc="glossary" data-frag="g-goal-image" target="_blank" rel="noopener" data-gloss-auto="">goal image</a> without turning the prediction back into pixels (<a href="https://arxiv.org/html/2603.19312v3#S3.SS1" target="_blank" rel="noopener">Sec. 3.1</a>, <a href="https://arxiv.org/html/2603.19312v3#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>). The authors also trained a <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-decoder" data-doc="glossary" data-frag="g-decoder" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">decoder</a>, but only afterward and only to inspect the predictions (<a href="https://arxiv.org/html/2603.19312v3#S5.F7" target="_blank" rel="noopener">Fig. 7</a>, <a href="https://arxiv.org/html/2603.19312v3#A4" target="_blank" rel="noopener">App. D</a>).</p>
 <p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c9" data-doc="rc" data-frag="c9" class="pub" target="_blank" rel="noopener">Where the planner scores a prediction</a></p>
 </section>
 <section class="pcard" id="pc-sample" aria-labelledby="pc-sample-title" tabindex="-1" hidden>
-<header><h4 id="pc-sample-title">Sampling a latent state</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<header><h4 id="pc-sample-title">Sampled latents</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p><a class="pl" data-label="DreamerPro" href="https://arxiv.org/abs/2110.14565" title="DreamerPro: Reconstruction-Free Model-Based Reinforcement Learning with Prototypical Representations — Fei Deng et al., 27 Oct 2021" target="_blank" rel="noopener">DreamerPro</a> carries part of its state forward deterministically and samples the rest. It can imagine several sequences of latent states without predicting the pixels of each frame (<a href="https://arxiv.org/html/2110.14565v1#S2.SS1" target="_blank" rel="noopener">Sec. 2.1</a>, <a href="https://arxiv.org/html/2110.14565v1#S3" target="_blank" rel="noopener">Sec. 3</a>).</p>
 <p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#pa/c5" data-doc="pa" data-frag="c5" class="pub" target="_blank" rel="noopener">How the model learns its predictions</a></p>
 </section>
 </div>
-<p class="tblnote" id="generative-examples-note">The puck positions and vector components are schematic. <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-lewm" data-doc="glossary" data-frag="g-lewm" target="_blank" rel="noopener" data-gloss-auto="">LeWM</a> qualifies as latent-only because its trained world model predicts embeddings. The authors trained a separate <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-decoder" data-doc="glossary" data-frag="g-decoder" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">decoder</a> afterward to inspect those predictions (<a href="https://arxiv.org/html/2603.19312v3#S5.F7" target="_blank" rel="noopener">Fig. 7</a>, <a href="https://arxiv.org/html/2603.19312v3#A4" target="_blank" rel="noopener">App. D</a>). Whether an agent renders images while choosing its actions is a separate question in <a href="https://hadivafaii.github.io/litrev-genwm.html#rb/c8" data-doc="rb" data-frag="c8" class="pub" target="_blank" rel="noopener">Chapter 8 of the robotics page</a>.</p>
+<p class="tblnote" id="generative-examples-note">The numbers in the latents are made up. Either kind of model can give one prediction or sample several possible futures. <a href="https://hadivafaii.github.io/litrev-genwm.html#rc/c2" data-doc="rc" data-frag="c2" class="pub" target="_blank" rel="noopener">Chapter 2 of the reconstruction page</a> lists the papers that argue for each kind.</p>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#guide/generative-examples" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
@@ -831,7 +878,7 @@ try{
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', e[0]);
         p.setAttribute('class', 'f-' + e[1]);
-        p.setAttribute('marker-end', 'url(#' + (e[1] === 'acc' ? accent : plain) + ')');
+        if (e[1] !== 'frame') p.setAttribute('marker-end', 'url(#' + (e[1] === 'acc' ? accent : plain) + ')');
         svg.appendChild(p);
       });
     }
