@@ -22,8 +22,8 @@ Hadi's workspaces.
 
 | Page | What it is | Last changed | Source |
 |---|---|---|---|
+| [The Push-T family](https://hadivafaii.github.io/results-push-t-family.html) | A guide to the Push-T simulators: how the published simulator behaves, how our version makes walls stop the pusher and the T, and which tasks, data and choices the family rests on. | Dec 25, 2026 | `proj-hsc/code/push-t-family/results/html-summary/site.html` |
 | [Value iteration on a frozen LeWM](https://hadivafaii.github.io/results-lewm-value-iter.html) | Planning with a frozen LeWM world model on Push-T by value iteration on a graph of its latent states, against LeWM's own planner and a planner that shortens its plans: the results so far. | Dec 24, 2026 | `proj-hsc/code/lewm-value-iter/results/html-summary/site.html` |
-| [The Push-T family](https://hadivafaii.github.io/results-push-t-family.html) | A guide to the Push-T simulators, the published one and our version with contact that holds: a pilot that answers what one action does and what a single frame leaves out. | Dec 17, 2026 | `proj-hsc/code/push-t-family/results/html-summary/site.html` |
 | [T-Gate introduction](https://hadivafaii.github.io/dataset-t-gate.html) | An introduction to the T-Gate dataset, a planning task in which one small visual detail decides which of two routes works: why it exists, how it was made, and what the first results say. | Dec 14, 2026 | `proj-hsc/code/diffusion-planning/results/html-tgate-intro/index.html` |
 | [Diffusion against JEPA](https://hadivafaii.github.io/results-diffusion-planning.html) | Planning with video diffusion against planning with a JEPA world model, trained on the same data and scored by the same test: the final results. | Dec 14, 2026 | `proj-hsc/code/diffusion-planning/results/html-summary/site.html` |
 
