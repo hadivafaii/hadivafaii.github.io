@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>LeWM · Methods · How we tried two planned moves in the simulator</title>
-<meta name="description" content="Choose a route. For The plan in pixels we use 50 Push-T tasks with goals 100 steps away and three expert models. Each graph has 4,000 nodes and 32 possible moves." data-kit-preview="">
+<title>LeWM · Methods · Plans on the graph and their films</title>
+<meta name="description" content="How we extract the safest and the quickest plan, and how we show a path as a film." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="LeWM · Methods · How we tried two planned moves in the simulator" data-kit-preview="">
-<meta property="og:description" content="Choose a route. For The plan in pixels we use 50 Push-T tasks with goals 100 steps away and three expert models. Each graph has 4,000 nodes and 32 possible moves." data-kit-preview="">
+<meta property="og:title" content="LeWM · Methods · Plans on the graph and their films" data-kit-preview="">
+<meta property="og:description" content="How we extract the safest and the quickest plan, and how we show a path as a film." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-lewm-value-iter--methods--routes.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-lewm-value-iter--methods--routes.png" data-kit-preview="">
-<meta property="og:image:alt" content="LeWM · Methods · How we tried two planned moves in the simulator" data-kit-preview="">
+<meta property="og:image:alt" content="LeWM · Methods · Plans on the graph and their films" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -1018,7 +1018,7 @@ table.grid .gv.wide{min-width:4.6em}
 .pl-part + .pl-part{margin-top:26px;padding-top:18px;border-top:1px solid var(--border)}
 .pl-h{font-weight:700;font-size:14px;line-height:20px;display:flex;align-items:flex-start;gap:8px}
 .pl-letter{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:12px;font-weight:700;flex:none}
-.pl-schem{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--faint);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.pl-schem{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--faint);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap;vertical-align:1px}
 .pl-sub{color:var(--muted);margin:4px 0 8px}
 .pl-hint{display:none;font-size:12px;color:var(--muted);font-style:italic;margin:-2px 0 8px}
 
@@ -1030,7 +1030,7 @@ table.grid .gv.wide{min-width:4.6em}
 .pl-lab i.sw{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);align-self:flex-start;flex:none;margin:4px -2px 0 0}
 .pl-lab .pl-d{flex:1 1 320px;min-width:0}
 .pl-lab .pl-seq{flex:0 0 100%;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.pl-axis{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-axis{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pl-axis-top{margin-top:2px}
 .pl-axis-bottom{margin-top:4px}
 .pl-ticks{position:relative;height:15px}
@@ -1088,9 +1088,9 @@ i.pl-sw.zone{width:16px;height:11px;border-radius:2px;border-left:1.5px solid va
 .pl-panel .pl-pn{font-family:var(--font-ui);font-size:12.5px;line-height:1.42;color:var(--muted);margin:6px 0 0}
 svg.pl-toy{max-width:360px}
 .pl-toy .pl-wall{fill:var(--border);fill:color-mix(in srgb,var(--fg) 13%,var(--card))}
-.pl-toy .pl-wtx{font-size:10.5px;font-weight:600;letter-spacing:.04em;fill:var(--muted)}
+.pl-toy .pl-wtx{font-size:12.1px;font-weight:600;letter-spacing:.04em;fill:var(--muted)}
 .pl-toy .pl-tx{font-size:12.5px;font-weight:650;fill:var(--fg)}
-.pl-toy .pl-say{font-size:11.5px;font-weight:600;fill:var(--muted)}
+.pl-toy .pl-say{font-size:12.1px;font-weight:600;fill:var(--muted)}
 .pl-toy .pl-dot{fill:var(--faint);stroke:var(--card);stroke-width:1.4}
 .pl-toy .pl-dot.mask{fill:var(--card);stroke:none}
 .pl-toy .pl-vdot{fill:var(--pl-val);stroke:var(--pl-val);stroke-width:.9;stroke-opacity:.55}
@@ -1355,6 +1355,41 @@ main.gloss-ready{--term-accent:var(--accent);padding:0;height:100vh;height:100dv
 .tbl.cmp small.where{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
 .tblnote{font-family:var(--font-ui);font-size:13px;line-height:1.5;color:var(--muted);margin:.5em 0 1.2em}
 
+/* The two-dot figure (kit/pairs.py): the baseline and the paper's method as two dots on one axis, one row per paper.
+   The values stand outside the dots, so the track keeps room for them on both sides. */
+.tbl.pairs{margin-bottom:.8em}
+.tbl.pairs td{vertical-align:middle}
+.tbl.pairs thead th{vertical-align:bottom}
+.tbl.pairs td.lab{width:8.5em;font-weight:600}
+.tbl.pairs small{display:block;color:var(--muted);font:400 12.5px/1.4 var(--font-ui)}
+.tbl.pairs :is(.axis,.dots){width:54%;padding-inline:0;text-align:center}
+.pairs :is(.track,.ticks){position:relative;margin-inline:72px}
+.pairs .ticks{height:1.5em;margin-top:3px;font:400 12px/1.5 var(--font-ui);color:var(--muted)}
+.pairs .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.pairs .track{height:28px;border-right:1px solid var(--border);
+  background:linear-gradient(to right,var(--border) 1px,transparent 1px) 0 0/calc(100%/var(--steps)) 100%}
+.pairs .track > :is(i,b){position:absolute;top:50%}
+.pairs .track > i{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.pairs .track > b{height:4px;margin-top:-2px}
+.pairs i.ring{background:var(--bg);border:3px solid var(--muted)}
+.pairs i.dot{background:var(--accent)}
+.pairs .track > i.dot{width:10px;height:10px;margin:-5px 0 0 -5px}
+.pairs .ahead{background:color-mix(in srgb,var(--key) 60%,var(--bg))}
+.pairs .behind{background:color-mix(in srgb,var(--warn) 60%,var(--bg))}
+.pairs .val{position:absolute;top:50%;transform:translateY(-50%);padding-inline:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pairs .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pairs > .legend{margin-top:0}
+.pairs .legend i{border-radius:50%}
+.pairs .legend i:is(.ahead,.behind){width:16px;height:4px;border-radius:0;vertical-align:3px}
+@media(max-width:560px){
+  .tbl.pairs :is(tr,td,th){display:block;width:auto;border:0}
+  .tbl.pairs tr{border-bottom:1px solid var(--border);padding:8px 0}
+  .tbl.pairs :is(td,th){padding:2px 0}
+  .tbl.pairs thead th:not(.axis){display:none}
+  .tbl.pairs :is(.lab,.axis,.dots){width:auto}
+  .tbl.pairs td.lab small{display:inline;margin-left:.5em}
+}
+
 /* In-text references to another page use the destination's palette and T-Gate's raised arrow. */
 a:is(.pub,[data-pub-panel]):any-link{color:var(--pub-light,var(--c))}
 @media (prefers-color-scheme:dark){
@@ -1458,8 +1493,8 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">LeWM · Methods · Section</div>
-<h1>How we tried two planned moves in the simulator</h1>
-<p><b>Choose a route.</b> For <a href="https://hadivafaii.github.io/results-lewm-value-iter.html#pixels" data-doc="pixels" data-frag="top" class="pub" target="_blank" rel="noopener">The plan in pixels</a> we use 50 Push-T tasks with goals 100 steps away and three expert models. Each graph has 4,000 nodes and 32 possible moves. We start with a budget of 200 steps. At each node we choose the move with the highest estimated chance of reaching the goal in the time left. We sample the next node from that move’s possible outcomes. We repeat this process to draw 32 routes per task and model.</p>
+<h1>Plans on the graph and their films</h1>
+<p>The value gives each node a score. For <a href="https://hadivafaii.github.io/results-lewm-value-iter.html#pixels" data-doc="pixels" data-frag="top" class="pub" target="_blank" rel="noopener">The plan in pixels</a>, we extract whole plans from the graph and show their paths as rows of pictures. We use <span class="cn" data-n="plan tasks">400</span> tasks with goals 100 steps away and one graph for each of the three expert models. The demonstrations that supply the tasks are not in the graphs.</p>
 <a class="original" href="https://hadivafaii.github.io/results-lewm-value-iter.html#methods/routes" target="_blank" rel="noopener">Open the original section ↗</a>
 </main>
 
