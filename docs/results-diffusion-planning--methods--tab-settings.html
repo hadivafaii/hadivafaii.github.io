@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Diffusion · Methods · The test conditions and the controls</title>
-<meta name="description" content="The rows down to the MNIST cyclers change the test, each in one way relative to the standard test. The last five rows keep the tests and change the training or the planner." data-kit-preview="">
+<meta name="description" content="\(\Delta\) is how many steps ahead the goal lies along the recorded episode, and \(B\) is the step limit. A control leaves the step limit of each test unchanged." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="Diffusion · Methods · The test conditions and the controls" data-kit-preview="">
-<meta property="og:description" content="The rows down to the MNIST cyclers change the test, each in one way relative to the standard test. The last five rows keep the tests and change the training or the planner." data-kit-preview="">
+<meta property="og:description" content="\(\Delta\) is how many steps ahead the goal lies along the recorded episode, and \(B\) is the step limit. A control leaves the step limit of each test unchanged." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-diffusion-planning--methods--tab-settings.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-diffusion-planning--methods--tab-settings.png" data-kit-preview="">
 <meta property="og:image:alt" content="Diffusion · Methods · The test conditions and the controls" data-kit-preview="">
@@ -415,13 +415,13 @@ details.production-notes > :last-child{margin-bottom:0}
 /* methods added on December 3: H-JEPA, LeWM variants and sizes, Cosmos, video planner sizes, MNIST reports */
 :root{--m-hj1:#0b5e6b;--m-hj2:#1a8fa0;--m-hj3:#63c2cf;--m-hjp:#c2185b;--m-hjpf:#e8a0bf;--m-l2x:#85858f;--m-l4x:#b9b9c2;
   --m-tcon:#8d6e63;--m-curv:#3f51b5;--m-tconly:#c8a99d;--m-cos2:#9e9d24;--m-cos14:#5d4037;--m-vp15:#f0a070;--m-vp250:#a33d0b;
-  --o-solved:#2e8b57;--o-missed:#9fd0ad;--o-stuck:#d0432f;--o-none:#c9c6bd;--heat0:#f4f2ee;--heat1:#c2342c}
+  --o-solved:#2e8b57;--o-missed:#9fd0ad;--o-stuck:#d0432f;--o-none:#c9c6bd;--heat0:#f4f2ee;--heat1:#c2342c;--o-on-a:#fff;--o-on-b:#1d1d1f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-hj1:#58c6d6;--m-hj2:#8fdbe6;--m-hj3:#c2eef4;--m-hjp:#ff6fa8;--m-hjpf:#f7b8d2;
   --m-l2x:#9a9aa3;--m-l4x:#6c6c75;--m-tcon:#c9a89c;--m-curv:#9fa8ff;--m-tconly:#7d6a63;--m-cos2:#d4d36a;--m-cos14:#bfa094;--m-vp15:#ffc9a3;--m-vp250:#d9661f;
-  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86}}
+  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86;--o-on-a:#101012;--o-on-b:#fff}}
 :root[data-theme="dark"]{--m-hj1:#58c6d6;--m-hj2:#8fdbe6;--m-hj3:#c2eef4;--m-hjp:#ff6fa8;--m-hjpf:#f7b8d2;
   --m-l2x:#9a9aa3;--m-l4x:#6c6c75;--m-tcon:#c9a89c;--m-curv:#9fa8ff;--m-tconly:#7d6a63;--m-cos2:#d4d36a;--m-cos14:#bfa094;--m-vp15:#ffc9a3;--m-vp250:#d9661f;
-  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86}
+  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86;--o-on-a:#101012;--o-on-b:#fff}
 .m-hj-flat{--c:var(--m-hj1)}.m-hj-l2{--c:var(--m-hj2)}.m-hj-l3{--c:var(--m-hj3)}.m-lewm-hjp{--c:var(--m-hjp)}.m-lewm-hjp-fixed{--c:var(--m-hjpf)}
 .m-lewm-2x{--c:var(--m-l2x)}.m-lewm-4x{--c:var(--m-l4x)}.m-lewm-tcon{--c:var(--m-tcon)}.m-lewm-curv{--c:var(--m-curv)}.m-lewm-tconly{--c:var(--m-tconly)}
 .m-cosmos2b{--c:var(--m-cos2)}.m-cosmos14b{--c:var(--m-cos14)}.m-vp-15m{--c:var(--m-vp15)}.m-vp-60m{--c:var(--m-vp)}.m-vp-250m{--c:var(--m-vp250)}
@@ -457,6 +457,7 @@ img.px{image-rendering:pixelated}
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 /* Keep values above both the bar and any seed dots or confidence interval. */
 svg.chart .bv{font:600 12px var(--font-ui);font-variant-numeric:tabular-nums;fill:var(--fg);stroke:var(--bg);stroke-width:3;paint-order:stroke;pointer-events:none}
+svg.chart .ev{font:650 12px var(--font-ui);font-variant-numeric:tabular-nums;fill:color-mix(in srgb,var(--c) 80%,var(--fg));stroke:var(--bg);stroke-width:3;paint-order:stroke;pointer-events:none}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
 svg.chart .tick{fill:var(--muted);font-size:12px}
 svg.chart .axl{fill:var(--muted);font-size:12px}
@@ -464,6 +465,22 @@ svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
 svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .rowl{fill:var(--fg);font-size:12.5px}
 svg.chart .val{fill:var(--muted);font-size:12px}
+svg.chart text.segv{fill:var(--o-on-a);font-size:12px;font-weight:600;pointer-events:none}svg.chart text.segv.b{fill:var(--o-on-b)}
+svg.chart .rowh{font-weight:650}
+svg.chart .reftick{fill:var(--fg)}
+svg.chart rect.bar.tstem{opacity:.45}
+/* the name and value of a dashed reference line, at its right end */
+svg.chart text.reflabel{fill:color-mix(in srgb,var(--c) 80%,var(--fg));font:650 12px var(--font-ui);font-variant-numeric:tabular-nums}
+/* the three rates of a row of the color chart, in columns under the shapes that mark them */
+svg.chart text.dv{fill:var(--fg);font-size:12px;font-variant-numeric:tabular-nums}
+svg.chart text.dvs{fill:var(--muted);font-size:12px}
+svg.chart .val.halo{stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+/* a second panel of one figure, under a thin rule */
+.figpart.ruled{border-top:1px solid var(--border);padding-top:.75em;margin-top:1em}
+svg.chart .bar.stem{opacity:.35}
+.legend i.reftick-key{display:inline-block;width:2px;height:15px;background:var(--fg)}
+/* a planner drawn as a thin tick beside the bars */
+.legend i.tick-sw{display:inline-block;width:12px;height:3px;border-radius:1px;background:var(--c)}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh{stroke:var(--c);stroke-width:1.6;opacity:.55}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
@@ -538,6 +555,52 @@ table.matrix tbody th a{color:var(--fg)}
 .sq.v-pending{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--faint) 3px 4px);border:1px solid var(--faint)}
 .sq.v-none{background:transparent;border:1px dotted var(--border)}
 .legend i.sq{width:12px;height:12px}
+/* labelled verdict grids: a row per test, a column per planner (Summary grid; Hard tests, expert against random walks) */
+.heat-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:6px 20px;align-items:start;margin:.4em 0}
+.heat-panels .tblwrap,.heat-panels .result-table{margin:0}
+table.heat{border-collapse:separate;border-spacing:2px;margin:0 auto;width:auto;font:12.5px/1.2 var(--font-ui)}
+table.heat th,table.heat td{padding:0;border:0;background:none;font-weight:400;text-align:left}
+table.heat thead th{vertical-align:bottom;padding-bottom:3px}
+table.heat .vt{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1.1;width:100%}
+table.heat .vt a{color:inherit;text-decoration:none}
+table.heat i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin:0 0 5px}
+table.heat td,table.heat th.vh{width:18px;min-width:18px;text-align:center}
+table.heat .gs{padding-left:5px}
+table.heat .sq{display:flex;align-items:center;justify-content:center;width:100%;height:17px;border-radius:3px;font:7.5px/1 var(--font-ui);color:var(--bg);cursor:pointer}
+.heat .sq.v-ahead::after,.heat-key .sq.v-ahead::after{content:"▲"}
+.heat .sq.v-behind::after,.heat-key .sq.v-behind::after{content:"▼"}
+table.heat .sq.v-none{border:0;background:none;cursor:default}
+table.heat .sq.v-none::after,.heat-key i.sq.v-none::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--faint)}
+.heat-key i.sq.v-none{border:0;background:none}
+table.heat tbody th[scope=row]{text-align:right;padding-right:6px;color:var(--muted);white-space:nowrap;font-size:12px}
+table.heat tbody th[scope=row] small{font-size:10.5px;color:var(--faint)}
+table.heat tr.hr th{padding:9px 0 2px;font-weight:650;color:var(--fg)}
+table.heat tbody:first-of-type tr.hr th{padding-top:2px}
+table.heat .corner{text-align:right;padding-right:7px;color:var(--faint)}
+table.heat.flat td,table.heat.flat th.vh{width:50px;min-width:38px}
+table.heat.flat .vt{writing-mode:horizontal-tb;transform:none;white-space:normal;color:var(--muted);font-size:11.5px}
+table.heat.flat i.sw{display:none}
+table.heat.flat tr.ht th{text-align:center;font-weight:650;padding-bottom:2px;line-height:1.15}
+table.heat.flat .sq{height:19px;font-size:8.5px}
+/* tiles that print the success rate; kind "ref" is LeWM's own rate, a plain number without a verdict */
+table.heat.nums td,table.heat.nums th.vh{width:34px;min-width:34px}
+table.heat.nums .sq{height:19px;gap:1px;font:600 12px/1 var(--font-ui);font-variant-numeric:tabular-nums}
+table.heat.nums .sq.v-level{color:var(--fg)}
+table.heat.nums .sq::after{font-size:7px}
+table.heat.nums .sq.v-ref{background:none;color:var(--muted);font-weight:400}
+table.heat.nums.flat td,table.heat.nums.flat th.vh{width:60px;min-width:46px}
+table.heat.nums.flat .vt{font-size:12px;line-height:1.15;white-space:nowrap}
+/* tables of different widths side by side, each as wide as its content */
+.heat-panels.fit{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-start}
+table.heat.nums.flat tr.ht th{font-size:12px}
+table.heat.nums.flat thead th.vh{padding-left:4px;padding-right:4px}
+@media (max-width:480px){table.heat.nums td,table.heat.nums th.vh{width:31px;min-width:31px}table.heat.nums.flat td,table.heat.nums.flat th.vh{width:40px;min-width:36px}}
+@media (max-width:480px){table.heat.nums.flat.eight td,table.heat.nums.flat.eight th.vh{width:27px;min-width:27px}table.heat.nums.flat.eight thead th.vh{padding-left:0;padding-right:0}table.heat.nums.flat.eight .gs,table.heat.nums.flat.eight thead th.vh.gs{padding-left:4px}table.heat.nums.flat.eight tbody th[scope=row]{padding-right:4px;font-size:11.5px}}
+/* a group title of a grid links to its chapter in one neutral color, so that a tab's color is not read as a verdict */
+table.heat tr.hr th a[data-doc]{--c:var(--fg)}
+.legend .keynote{color:var(--muted)}
+.heat-key i.sq{display:inline-flex;align-items:center;justify-content:center;width:18px;height:13px;font:7px/1 var(--font-ui);color:var(--bg)}
+@media (max-width:480px){table.heat td,table.heat th.vh{width:16px;min-width:16px}table.heat{font-size:12px}table.heat .gs{padding-left:4px}table.heat.flat td,table.heat.flat th.vh{width:32px;min-width:28px}table.heat.flat .vt{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px}table.heat.flat tr.ht th{font-size:11.5px}}
 /* a result block: the logic line that opens it */
 p.why{margin-top:1.6em}
 .shape{font-family:var(--font-mono);font-size:.88em;white-space:nowrap}
@@ -578,12 +641,27 @@ table.notation th[scope="row"]{white-space:nowrap;text-align:center}
 .genstrips .gl{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
 
 /* charts added on December 9: short goals, random-walk data, the learned cost, the search sweep, Wan's failures, the search on the cyclers */
-:root{--c-sg:#c99700;--c-gb:#11907f;--c-gb1:#7cc8bd;--c-dpsg:#9dbff0;--bud-s0:#b5ccee;--bud-s1:#7fa3dd;--bud-s2:#4c79c4;--bud-s3:#1b3f8f;--bud-i1:#e5a04f;--bud-i2:#b85c00;--sim-l:#63bfb2;--sim-s:#11907f;--sim-s2:#0b5e54;--dat-2:#7d7d86;--dat-4:#a6a6ae;--dat-8:#cdcdd4;--dat-fs:#3f51b5;--ms-none:#f0a070;--ms-pixel:#e0631f;--ms-scorer:#8a46c4;--ms-oracle:#11907f}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-sg:#ffd75e;--c-gb:#4fd0bd;--c-gb1:#2c8f82;--c-dpsg:#4a78c0;--bud-s0:#39507f;--bud-s1:#5b7fc0;--bud-s2:#8fb2ff;--bud-s3:#c9d9ff;--bud-i1:#c98a3a;--bud-i2:#ffbd75;--sim-l:#2c8f82;--sim-s:#4fd0bd;--sim-s2:#a8ece2;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--dat-fs:#9fa8ff;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}}
-:root[data-theme="dark"]{--c-sg:#ffd75e;--c-gb:#4fd0bd;--c-gb1:#2c8f82;--c-dpsg:#4a78c0;--bud-s0:#39507f;--bud-s1:#5b7fc0;--bud-s2:#8fb2ff;--bud-s3:#c9d9ff;--bud-i1:#c98a3a;--bud-i2:#ffbd75;--sim-l:#2c8f82;--sim-s:#4fd0bd;--sim-s2:#a8ece2;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--dat-fs:#9fa8ff;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}
-.c-sg{--c:var(--c-sg)}.c-gb{--c:var(--c-gb)}.c-gb1{--c:var(--c-gb1)}.c-dpsg{--c:var(--c-dpsg)}.bud-s0{--c:var(--bud-s0)}.bud-s1{--c:var(--bud-s1)}.bud-s2{--c:var(--bud-s2)}.bud-s3{--c:var(--bud-s3)}.bud-i1{--c:var(--bud-i1)}.bud-i2{--c:var(--bud-i2)}.sim-l{--c:var(--sim-l)}.sim-s{--c:var(--sim-s)}.sim-s2{--c:var(--sim-s2)}.dat-2{--c:var(--dat-2)}.dat-4{--c:var(--dat-4)}.dat-8{--c:var(--dat-8)}.dat-fs{--c:var(--dat-fs)}.ms-none{--c:var(--ms-none)}.ms-pixel{--c:var(--ms-pixel)}.ms-scorer{--c:var(--ms-scorer)}.ms-oracle{--c:var(--ms-oracle)}
+:root{--c-sg:#f2b48a;--c-dpsg:#9dbff0;--bud-s0:#d3d3d8;--bud-std:#adadb4;--bud-s1:#86868e;--bud-s2:#5f5f67;--bud-s3:#38383d;--sim-s:#d9a300;--sim-s2:#8f6900;--dat-2:#7d7d86;--dat-4:#a6a6ae;--dat-8:#cdcdd4;--ms-none:#f0a070;--ms-pixel:#e0631f;--ms-scorer:#8a46c4;--ms-oracle:#11907f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-sg:#b8683a;--c-dpsg:#4a78c0;--bud-s0:#55555d;--bud-std:#77777f;--bud-s1:#9a9aa2;--bud-s2:#bfbfc6;--bud-s3:#e6e6ea;--sim-s:#f0c030;--sim-s2:#fff0b8;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}}
+:root[data-theme="dark"]{--c-sg:#b8683a;--c-dpsg:#4a78c0;--bud-s0:#55555d;--bud-std:#77777f;--bud-s1:#9a9aa2;--bud-s2:#bfbfc6;--bud-s3:#e6e6ea;--sim-s:#f0c030;--sim-s2:#fff0b8;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}
+/* A variant of a planner keeps the planner's hue: a lighter tint for short training goals, a hatch for no goal, a hollow bar for no goal and one future.
+   LeWM's search budgets are a ramp of LeWM's grey, darker with more samples, hatched for more iterations.
+   The real simulator has a color that no planner uses: solid with the true state distance, hatched with another distance. */
+.c-sg{--c:var(--c-sg)}.c-gb,.c-gb1{--c:var(--m-vp)}.c-dpsg{--c:var(--c-dpsg)}.bud-s0{--c:var(--bud-s0)}.bud-std{--c:var(--bud-std)}.bud-s1,.bud-i1{--c:var(--bud-s1)}.bud-s2{--c:var(--bud-s2)}.bud-s3,.bud-i2{--c:var(--bud-s3)}.sim-s,.sim-l,.sim-px,.m-sim{--c:var(--sim-s)}.sim-s2{--c:var(--sim-s2)}.dat-2{--c:var(--dat-2)}.dat-4{--c:var(--dat-4)}.dat-8{--c:var(--dat-8)}.dat-fs{--c:var(--m-lewm)}.ms-none{--c:var(--ms-none)}.ms-pixel{--c:var(--ms-pixel)}.ms-scorer{--c:var(--ms-scorer)}.ms-oracle{--c:var(--ms-oracle)}
 svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 .legend i.sw.lc{background:color-mix(in srgb,var(--c) 38%,transparent);outline:1.2px solid var(--c);outline-offset:-1px}
+/* a hatched bar: the bar itself is hollow in its series color, and a second rect lays the hatch over it */
+svg.chart rect.bar.hatched{fill:var(--bg);stroke:var(--c);stroke-width:1.2}
+svg.chart rect.hatch{pointer-events:none}
+svg.chart .hatch-line{stroke:var(--c);stroke-width:2}
+.legend i.sw:is(.c-gb,.bud-i1,.bud-i2,.sim-l,.sim-px,.dat-fs){background:repeating-linear-gradient(135deg,var(--c) 0 2px,transparent 2px 4.6px);outline:1.2px solid var(--c);outline-offset:-1.2px}
+svg.chart rect.bar.c-gb1{fill:var(--bg);stroke:var(--c);stroke-width:1.6}
+.legend i.sw.c-gb1{background:var(--bg);outline:1.6px solid var(--c);outline-offset:-1.6px}
+/* a rule over the first row of a new group in a table of miniature bars */
+.tbl.finding-chart tr:has(+ tr.ruled)>:is(th,td){border-bottom-color:var(--muted)}
+.nb{white-space:nowrap}
+/* a title inside a legend, for entries that share a unit */
+.legend .lgt{color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -1046,23 +1124,23 @@ try{
 <body><main class="excerpt">
 <div class="origin">Diffusion · Methods · Table 2</div>
 <h1>The test conditions and the controls</h1>
-<div class="tblwrap"><table class="tbl" id="tab-settings">
-<caption>The rows down to the MNIST cyclers change the test, each in one way relative to the standard test. The last five rows keep the tests and change the training or the planner. \(\Delta\) is how many steps ahead the goal lies along the recorded episode, and \(B\) is the budget. A control leaves the budget of each test unchanged.</caption>
+<div class="tblwrap"><table class="tbl stack" id="tab-settings">
+<caption>\(\Delta\) is how many steps ahead the goal lies along the recorded episode, and \(B\) is the step limit. A control leaves the step limit of each test unchanged.</caption>
 <thead><tr><th scope="col">Condition</th><th scope="col">What changes</th><th scope="col">\(B\)</th><th scope="col">Environments</th><th scope="col">Tab</th></tr></thead>
 <tbody>
-<tr><th scope="row">Standard</th><td>The goal is the frame \(\Delta = 25\) steps later in the same episode.</td><td>50</td><td>all four</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#first/distance" data-doc="first" data-frag="distance" class="pub" target="_blank" rel="noopener">The first comparison</a></td></tr>
-<tr><th scope="row">Far goals</th><td>\(\Delta = 50\) or \(\Delta = 100\).</td><td>100 or 200</td><td>all four</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#first/distance" data-doc="first" data-frag="distance" class="pub" target="_blank" rel="noopener">The first comparison</a></td></tr>
-<tr><th scope="row">Goal from another episode</th><td>The goal is a frame drawn at random from a different episode.</td><td>200</td><td>all four</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/other-episode" data-doc="hard" data-frag="other-episode" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
-<tr><th scope="row">Unusual goal poses</th><td>The start and the goal come from the <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-anygoal" data-doc="glossary" data-frag="g-anygoal" target="_blank" rel="noopener" data-gloss-auto="">AnyGoal</a> benchmark (<a class="pl" data-label="AnyGoal" href="https://arxiv.org/abs/2610.26844" title="AnyGoal: On World Model Generalization Beyond Expert Rollouts — Nam et al., 2026-10" target="_blank" rel="noopener">AnyGoal</a>). Four of its six variants ask for goal poses unlike the ends of the expert episodes.</td><td>50</td><td>Push-T, TwoRoom, Cube</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/anygoal" data-doc="hard" data-frag="anygoal" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
-<tr><th scope="row">New colors</th><td>The agent or the background takes a new color, in the start and in the goal image.</td><td>50</td><td>all four</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/colours" data-doc="hard" data-frag="colours" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
-<tr><th scope="row">New objects</th><td>An obstacle appears, or an L or Z block replaces the T, or the T shrinks or grows. \(\Delta = 50\).</td><td>100</td><td>Push-T</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/objects" data-doc="hard" data-frag="objects" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
-<tr><th scope="row">T-Gate</th><td>A new environment with two gates. A disc as small as 1 px blocks one gate. The shorter route always leads through the blocked gate (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/tgate" target="_blank" rel="noopener">Chapter 4</a>).</td><td>120 to 268</td><td>T-Gate</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/tgate" data-doc="hard" data-frag="tgate" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
-<tr><th scope="row">MNIST cyclers</th><td>A new world of three handwritten digits, in five versions. Rules force detours away from the goal (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/mnist" target="_blank" rel="noopener">Chapter 5</a>).</td><td>twice the shortest path</td><td>MNIST cyclers</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#detours/results" data-doc="detours" data-frag="results" class="pub" target="_blank" rel="noopener">A world with detours</a></td></tr>
-<tr><th scope="row">Control: short training goals</th><td>The video planner and <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-diffusion-policy" data-doc="glossary" data-frag="g-diffusion-policy" target="_blank" rel="noopener" data-gloss-auto="">Diffusion Policy</a> train with goals at most 25 steps ahead. The tests are the standard test and the far goals (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/short-goals" target="_blank" rel="noopener">Chapter 18</a>).</td><td>unchanged</td><td>all four</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#copying/short-goals" data-doc="copying" data-frag="short-goals" class="pub" target="_blank" rel="noopener">Planning or copying</a></td></tr>
-<tr><th scope="row">Control: no goal in training</th><td>The video planner trains without a goal. At test time it generates 16 futures and keeps the one that comes closest to the goal image (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/short-goals" target="_blank" rel="noopener">Chapter 18</a>).</td><td>unchanged</td><td>Push-T</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#copying/goal-blind" data-doc="copying" data-frag="goal-blind" class="pub" target="_blank" rel="noopener">Planning or copying</a></td></tr>
-<tr><th scope="row">Control: random-walk training data</th><td>Every planner trains on a Push-T file of the same size whose actions follow no plan. In TwoRoom, the video planner, Diffusion Policy and LeWM train on such a file too. The tasks stay those of the released files. We also reran the Push-T hard tests on these models (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/random-walks" target="_blank" rel="noopener">Chapter 19</a>).</td><td>unchanged</td><td>Push-T, TwoRoom</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#copying/random-walks" data-doc="copying" data-frag="random-walks" class="pub" target="_blank" rel="noopener">Planning or copying</a></td></tr>
-<tr><th scope="row">Control: a shared learned cost</th><td>The search planners score their candidates by a learned estimate of the number of steps to the goal (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/learned-cost" target="_blank" rel="noopener">Chapter 20</a>).</td><td>unchanged</td><td>Push-T, MNIST cyclers</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#limits/cost" data-doc="limits" data-frag="cost" class="pub" target="_blank" rel="noopener">What limits the search</a></td></tr>
-<tr><th scope="row">Control: the search</th><td>LeWM's search gets up to ten times as many candidates or rounds. Or the real simulator takes the place of LeWM's predictor. Or we retrain LeWM on less data or with a finer time step (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/sim-search" target="_blank" rel="noopener">Chapter 21</a>).</td><td>unchanged</td><td>Push-T, and the simulator also in TwoRoom</td><td><a href="https://hadivafaii.github.io/results-diffusion-planning.html#limits/budget" data-doc="limits" data-frag="budget" class="pub" target="_blank" rel="noopener">What limits the search</a></td></tr>
+<tr><th scope="row">Standard</th><td data-h="What changes">goal \(\Delta = 25\) steps later in the same episode</td><td data-h="Step limit">50</td><td data-h="Environments">all four</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#first/distance" data-doc="first" data-frag="distance" class="pub" target="_blank" rel="noopener">The first comparison</a></td></tr>
+<tr><th scope="row">Far goals</th><td data-h="What changes">\(\Delta = 50\) or \(\Delta = 100\)</td><td data-h="Step limit">100 or 200</td><td data-h="Environments">all four</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#first/distance" data-doc="first" data-frag="distance" class="pub" target="_blank" rel="noopener">The first comparison</a></td></tr>
+<tr><th scope="row">Goal from another episode</th><td data-h="What changes">goal frame drawn at random from a different episode</td><td data-h="Step limit">200</td><td data-h="Environments">all four</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/other-episode" data-doc="hard" data-frag="other-episode" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
+<tr><th scope="row">Unusual goal poses</th><td data-h="What changes">start and goal from the <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-anygoal" data-doc="glossary" data-frag="g-anygoal" target="_blank" rel="noopener" data-gloss-auto="">AnyGoal</a> benchmark (<a class="pl" data-label="AnyGoal" href="https://arxiv.org/abs/2610.26844" title="AnyGoal: On World Model Generalization Beyond Expert Rollouts — Nam et al., 2026-10" target="_blank" rel="noopener">AnyGoal</a>). In four of its six variants, the goal poses are unlike the ends of the expert episodes</td><td data-h="Step limit">50</td><td data-h="Environments">Push-T, TwoRoom, Cube</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/anygoal" data-doc="hard" data-frag="anygoal" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
+<tr><th scope="row">New colors</th><td data-h="What changes">new color of the agent or the background, in the start and in the goal image</td><td data-h="Step limit">50</td><td data-h="Environments">all four</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/colours" data-doc="hard" data-frag="colours" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
+<tr><th scope="row">New objects</th><td data-h="What changes">an added obstacle, an L or Z shape in place of the T, or a smaller or larger T, with \(\Delta = 50\)</td><td data-h="Step limit">100</td><td data-h="Environments">Push-T</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/objects" data-doc="hard" data-frag="objects" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
+<tr><th scope="row">T-Gate</th><td data-h="What changes">new environment with two gates, where a disc as small as 1 px blocks the gate on the shorter route (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/tgate" target="_blank" rel="noopener">Chapter 4</a>)</td><td data-h="Step limit">120 to 268, twice the expert's steps</td><td data-h="Environments">T-Gate</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#hard/tgate" data-doc="hard" data-frag="tgate" class="pub" target="_blank" rel="noopener">Hard tests</a></td></tr>
+<tr><th scope="row">MNIST cyclers</th><td data-h="What changes">new world of three handwritten digits, in five versions, four of them with rules that can force detours away from the goal (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/mnist" target="_blank" rel="noopener">Chapter 5</a>)</td><td data-h="Step limit">twice the shortest path</td><td data-h="Environments">MNIST cyclers</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#detours/results" data-doc="detours" data-frag="results" class="pub" target="_blank" rel="noopener">A world with detours</a></td></tr>
+<tr><th scope="row">Control: short training goals</th><td data-h="What changes">short-goal video planner and <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-diffusion-policy" data-doc="glossary" data-frag="g-diffusion-policy" target="_blank" rel="noopener" data-gloss-auto="">Diffusion Policy</a>, trained with goals at most 25 steps ahead and tested on the standard test and the far goals (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/short-goals" target="_blank" rel="noopener">Chapter 18</a>)</td><td data-h="Step limit">unchanged</td><td data-h="Environments">all four</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#copying/short-goals" data-doc="copying" data-frag="short-goals" class="pub" target="_blank" rel="noopener">Planning or copying</a></td></tr>
+<tr><th scope="row">Control: no goal in training</th><td data-h="What changes">no-goal video planner, trained without a goal image. At test time it generates 16 futures and keeps the one that comes closest to the goal image (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/short-goals" target="_blank" rel="noopener">Chapter 18</a>)</td><td data-h="Step limit">unchanged</td><td data-h="Environments">Push-T</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#copying/goal-blind" data-doc="copying" data-frag="goal-blind" class="pub" target="_blank" rel="noopener">Planning or copying</a></td></tr>
+<tr><th scope="row">Control: random-walk training data</th><td data-h="What changes">a training file of the same size whose actions follow no plan. We retrain LeWM, the video planner, Diffusion Policy and the <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-diffusion-world-model" data-doc="glossary" data-frag="g-diffusion-world-model" target="_blank" rel="noopener" data-gloss-auto="">diffusion world model</a> in Push-T, and the first three in TwoRoom. The tasks stay those of the released files, and the Push-T hard tests are included (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/random-walks" target="_blank" rel="noopener">Chapter 19</a>)</td><td data-h="Step limit">unchanged</td><td data-h="Environments">Push-T, TwoRoom</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#copying/random-walks" data-doc="copying" data-frag="random-walks" class="pub" target="_blank" rel="noopener">Planning or copying</a></td></tr>
+<tr><th scope="row">Control: a shared <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-learned-cost" data-doc="glossary" data-frag="g-learned-cost" target="_blank" rel="noopener" data-gloss-auto="">learned cost</a></th><td data-h="What changes">planners that score candidates, among them the no-goal video planner, use a learned estimate of the number of steps to the goal as their <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-cost" data-doc="glossary" data-frag="g-cost" target="_blank" rel="noopener" data-gloss-auto="">cost</a> (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/learned-cost" target="_blank" rel="noopener">Chapter 20</a>)</td><td data-h="Step limit">unchanged</td><td data-h="Environments">Push-T, MNIST cyclers</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#limits/cost" data-doc="limits" data-frag="cost" class="pub" target="_blank" rel="noopener">What limits the search</a>, <a href="https://hadivafaii.github.io/results-diffusion-planning.html#detours/search" data-doc="detours" data-frag="search" class="pub" target="_blank" rel="noopener">A world with detours</a></td></tr>
+<tr><th scope="row">Control: the search</th><td data-h="What changes">up to ten times as many samples or iterations in <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-cem" data-doc="glossary" data-frag="g-cem" target="_blank" rel="noopener" data-gloss-auto="">LeWM's search</a>, or the real simulator in place of LeWM's predictor, or LeWM retrained on less data or with a finer time step (<a href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/sim-search" target="_blank" rel="noopener">Chapter 21</a>)</td><td data-h="Step limit">unchanged</td><td data-h="Environments">Push-T, and the simulator also in TwoRoom</td><td data-h="Tab"><a href="https://hadivafaii.github.io/results-diffusion-planning.html#limits/budget" data-doc="limits" data-frag="budget" class="pub" target="_blank" rel="noopener">What limits the search</a></td></tr>
 </tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-planning.html#methods/tab-settings" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>

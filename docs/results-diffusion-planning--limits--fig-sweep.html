@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Diffusion · Limits of search · Training the diffusion world model on its own rollouts in Push-T</title>
+<title>Diffusion · Limits of search · Trained on its own rollouts in Push-T, the diffusion world model predicts and plans…</title>
 <meta name="description" content="We fine-tuned each model from the same 60M base model for 10,000 steps." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Diffusion · Limits of search · Training the diffusion world model on its own rollouts in Push-T" data-kit-preview="">
+<meta property="og:title" content="Diffusion · Limits of search · Trained on its own rollouts in Push-T, the diffusion world model predicts and plans…" data-kit-preview="">
 <meta property="og:description" content="We fine-tuned each model from the same 60M base model for 10,000 steps." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-diffusion-planning--limits--fig-sweep.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-diffusion-planning--limits--fig-sweep.png" data-kit-preview="">
-<meta property="og:image:alt" content="Diffusion · Limits of search · Training the diffusion world model on its own rollouts in Push-T" data-kit-preview="">
+<meta property="og:image:alt" content="Diffusion · Limits of search · Trained on its own rollouts in Push-T, the diffusion world model predicts and plans…" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -415,13 +415,13 @@ details.production-notes > :last-child{margin-bottom:0}
 /* methods added on December 3: H-JEPA, LeWM variants and sizes, Cosmos, video planner sizes, MNIST reports */
 :root{--m-hj1:#0b5e6b;--m-hj2:#1a8fa0;--m-hj3:#63c2cf;--m-hjp:#c2185b;--m-hjpf:#e8a0bf;--m-l2x:#85858f;--m-l4x:#b9b9c2;
   --m-tcon:#8d6e63;--m-curv:#3f51b5;--m-tconly:#c8a99d;--m-cos2:#9e9d24;--m-cos14:#5d4037;--m-vp15:#f0a070;--m-vp250:#a33d0b;
-  --o-solved:#2e8b57;--o-missed:#9fd0ad;--o-stuck:#d0432f;--o-none:#c9c6bd;--heat0:#f4f2ee;--heat1:#c2342c}
+  --o-solved:#2e8b57;--o-missed:#9fd0ad;--o-stuck:#d0432f;--o-none:#c9c6bd;--heat0:#f4f2ee;--heat1:#c2342c;--o-on-a:#fff;--o-on-b:#1d1d1f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-hj1:#58c6d6;--m-hj2:#8fdbe6;--m-hj3:#c2eef4;--m-hjp:#ff6fa8;--m-hjpf:#f7b8d2;
   --m-l2x:#9a9aa3;--m-l4x:#6c6c75;--m-tcon:#c9a89c;--m-curv:#9fa8ff;--m-tconly:#7d6a63;--m-cos2:#d4d36a;--m-cos14:#bfa094;--m-vp15:#ffc9a3;--m-vp250:#d9661f;
-  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86}}
+  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86;--o-on-a:#101012;--o-on-b:#fff}}
 :root[data-theme="dark"]{--m-hj1:#58c6d6;--m-hj2:#8fdbe6;--m-hj3:#c2eef4;--m-hjp:#ff6fa8;--m-hjpf:#f7b8d2;
   --m-l2x:#9a9aa3;--m-l4x:#6c6c75;--m-tcon:#c9a89c;--m-curv:#9fa8ff;--m-tconly:#7d6a63;--m-cos2:#d4d36a;--m-cos14:#bfa094;--m-vp15:#ffc9a3;--m-vp250:#d9661f;
-  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86}
+  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86;--o-on-a:#101012;--o-on-b:#fff}
 .m-hj-flat{--c:var(--m-hj1)}.m-hj-l2{--c:var(--m-hj2)}.m-hj-l3{--c:var(--m-hj3)}.m-lewm-hjp{--c:var(--m-hjp)}.m-lewm-hjp-fixed{--c:var(--m-hjpf)}
 .m-lewm-2x{--c:var(--m-l2x)}.m-lewm-4x{--c:var(--m-l4x)}.m-lewm-tcon{--c:var(--m-tcon)}.m-lewm-curv{--c:var(--m-curv)}.m-lewm-tconly{--c:var(--m-tconly)}
 .m-cosmos2b{--c:var(--m-cos2)}.m-cosmos14b{--c:var(--m-cos14)}.m-vp-15m{--c:var(--m-vp15)}.m-vp-60m{--c:var(--m-vp)}.m-vp-250m{--c:var(--m-vp250)}
@@ -457,6 +457,7 @@ img.px{image-rendering:pixelated}
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 /* Keep values above both the bar and any seed dots or confidence interval. */
 svg.chart .bv{font:600 12px var(--font-ui);font-variant-numeric:tabular-nums;fill:var(--fg);stroke:var(--bg);stroke-width:3;paint-order:stroke;pointer-events:none}
+svg.chart .ev{font:650 12px var(--font-ui);font-variant-numeric:tabular-nums;fill:color-mix(in srgb,var(--c) 80%,var(--fg));stroke:var(--bg);stroke-width:3;paint-order:stroke;pointer-events:none}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
 svg.chart .tick{fill:var(--muted);font-size:12px}
 svg.chart .axl{fill:var(--muted);font-size:12px}
@@ -464,6 +465,22 @@ svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
 svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .rowl{fill:var(--fg);font-size:12.5px}
 svg.chart .val{fill:var(--muted);font-size:12px}
+svg.chart text.segv{fill:var(--o-on-a);font-size:12px;font-weight:600;pointer-events:none}svg.chart text.segv.b{fill:var(--o-on-b)}
+svg.chart .rowh{font-weight:650}
+svg.chart .reftick{fill:var(--fg)}
+svg.chart rect.bar.tstem{opacity:.45}
+/* the name and value of a dashed reference line, at its right end */
+svg.chart text.reflabel{fill:color-mix(in srgb,var(--c) 80%,var(--fg));font:650 12px var(--font-ui);font-variant-numeric:tabular-nums}
+/* the three rates of a row of the color chart, in columns under the shapes that mark them */
+svg.chart text.dv{fill:var(--fg);font-size:12px;font-variant-numeric:tabular-nums}
+svg.chart text.dvs{fill:var(--muted);font-size:12px}
+svg.chart .val.halo{stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+/* a second panel of one figure, under a thin rule */
+.figpart.ruled{border-top:1px solid var(--border);padding-top:.75em;margin-top:1em}
+svg.chart .bar.stem{opacity:.35}
+.legend i.reftick-key{display:inline-block;width:2px;height:15px;background:var(--fg)}
+/* a planner drawn as a thin tick beside the bars */
+.legend i.tick-sw{display:inline-block;width:12px;height:3px;border-radius:1px;background:var(--c)}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh{stroke:var(--c);stroke-width:1.6;opacity:.55}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
@@ -538,6 +555,52 @@ table.matrix tbody th a{color:var(--fg)}
 .sq.v-pending{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--faint) 3px 4px);border:1px solid var(--faint)}
 .sq.v-none{background:transparent;border:1px dotted var(--border)}
 .legend i.sq{width:12px;height:12px}
+/* labelled verdict grids: a row per test, a column per planner (Summary grid; Hard tests, expert against random walks) */
+.heat-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:6px 20px;align-items:start;margin:.4em 0}
+.heat-panels .tblwrap,.heat-panels .result-table{margin:0}
+table.heat{border-collapse:separate;border-spacing:2px;margin:0 auto;width:auto;font:12.5px/1.2 var(--font-ui)}
+table.heat th,table.heat td{padding:0;border:0;background:none;font-weight:400;text-align:left}
+table.heat thead th{vertical-align:bottom;padding-bottom:3px}
+table.heat .vt{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1.1;width:100%}
+table.heat .vt a{color:inherit;text-decoration:none}
+table.heat i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin:0 0 5px}
+table.heat td,table.heat th.vh{width:18px;min-width:18px;text-align:center}
+table.heat .gs{padding-left:5px}
+table.heat .sq{display:flex;align-items:center;justify-content:center;width:100%;height:17px;border-radius:3px;font:7.5px/1 var(--font-ui);color:var(--bg);cursor:pointer}
+.heat .sq.v-ahead::after,.heat-key .sq.v-ahead::after{content:"▲"}
+.heat .sq.v-behind::after,.heat-key .sq.v-behind::after{content:"▼"}
+table.heat .sq.v-none{border:0;background:none;cursor:default}
+table.heat .sq.v-none::after,.heat-key i.sq.v-none::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--faint)}
+.heat-key i.sq.v-none{border:0;background:none}
+table.heat tbody th[scope=row]{text-align:right;padding-right:6px;color:var(--muted);white-space:nowrap;font-size:12px}
+table.heat tbody th[scope=row] small{font-size:10.5px;color:var(--faint)}
+table.heat tr.hr th{padding:9px 0 2px;font-weight:650;color:var(--fg)}
+table.heat tbody:first-of-type tr.hr th{padding-top:2px}
+table.heat .corner{text-align:right;padding-right:7px;color:var(--faint)}
+table.heat.flat td,table.heat.flat th.vh{width:50px;min-width:38px}
+table.heat.flat .vt{writing-mode:horizontal-tb;transform:none;white-space:normal;color:var(--muted);font-size:11.5px}
+table.heat.flat i.sw{display:none}
+table.heat.flat tr.ht th{text-align:center;font-weight:650;padding-bottom:2px;line-height:1.15}
+table.heat.flat .sq{height:19px;font-size:8.5px}
+/* tiles that print the success rate; kind "ref" is LeWM's own rate, a plain number without a verdict */
+table.heat.nums td,table.heat.nums th.vh{width:34px;min-width:34px}
+table.heat.nums .sq{height:19px;gap:1px;font:600 12px/1 var(--font-ui);font-variant-numeric:tabular-nums}
+table.heat.nums .sq.v-level{color:var(--fg)}
+table.heat.nums .sq::after{font-size:7px}
+table.heat.nums .sq.v-ref{background:none;color:var(--muted);font-weight:400}
+table.heat.nums.flat td,table.heat.nums.flat th.vh{width:60px;min-width:46px}
+table.heat.nums.flat .vt{font-size:12px;line-height:1.15;white-space:nowrap}
+/* tables of different widths side by side, each as wide as its content */
+.heat-panels.fit{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-start}
+table.heat.nums.flat tr.ht th{font-size:12px}
+table.heat.nums.flat thead th.vh{padding-left:4px;padding-right:4px}
+@media (max-width:480px){table.heat.nums td,table.heat.nums th.vh{width:31px;min-width:31px}table.heat.nums.flat td,table.heat.nums.flat th.vh{width:40px;min-width:36px}}
+@media (max-width:480px){table.heat.nums.flat.eight td,table.heat.nums.flat.eight th.vh{width:27px;min-width:27px}table.heat.nums.flat.eight thead th.vh{padding-left:0;padding-right:0}table.heat.nums.flat.eight .gs,table.heat.nums.flat.eight thead th.vh.gs{padding-left:4px}table.heat.nums.flat.eight tbody th[scope=row]{padding-right:4px;font-size:11.5px}}
+/* a group title of a grid links to its chapter in one neutral color, so that a tab's color is not read as a verdict */
+table.heat tr.hr th a[data-doc]{--c:var(--fg)}
+.legend .keynote{color:var(--muted)}
+.heat-key i.sq{display:inline-flex;align-items:center;justify-content:center;width:18px;height:13px;font:7px/1 var(--font-ui);color:var(--bg)}
+@media (max-width:480px){table.heat td,table.heat th.vh{width:16px;min-width:16px}table.heat{font-size:12px}table.heat .gs{padding-left:4px}table.heat.flat td,table.heat.flat th.vh{width:32px;min-width:28px}table.heat.flat .vt{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px}table.heat.flat tr.ht th{font-size:11.5px}}
 /* a result block: the logic line that opens it */
 p.why{margin-top:1.6em}
 .shape{font-family:var(--font-mono);font-size:.88em;white-space:nowrap}
@@ -578,12 +641,27 @@ table.notation th[scope="row"]{white-space:nowrap;text-align:center}
 .genstrips .gl{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
 
 /* charts added on December 9: short goals, random-walk data, the learned cost, the search sweep, Wan's failures, the search on the cyclers */
-:root{--c-sg:#c99700;--c-gb:#11907f;--c-gb1:#7cc8bd;--c-dpsg:#9dbff0;--bud-s0:#b5ccee;--bud-s1:#7fa3dd;--bud-s2:#4c79c4;--bud-s3:#1b3f8f;--bud-i1:#e5a04f;--bud-i2:#b85c00;--sim-l:#63bfb2;--sim-s:#11907f;--sim-s2:#0b5e54;--dat-2:#7d7d86;--dat-4:#a6a6ae;--dat-8:#cdcdd4;--dat-fs:#3f51b5;--ms-none:#f0a070;--ms-pixel:#e0631f;--ms-scorer:#8a46c4;--ms-oracle:#11907f}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-sg:#ffd75e;--c-gb:#4fd0bd;--c-gb1:#2c8f82;--c-dpsg:#4a78c0;--bud-s0:#39507f;--bud-s1:#5b7fc0;--bud-s2:#8fb2ff;--bud-s3:#c9d9ff;--bud-i1:#c98a3a;--bud-i2:#ffbd75;--sim-l:#2c8f82;--sim-s:#4fd0bd;--sim-s2:#a8ece2;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--dat-fs:#9fa8ff;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}}
-:root[data-theme="dark"]{--c-sg:#ffd75e;--c-gb:#4fd0bd;--c-gb1:#2c8f82;--c-dpsg:#4a78c0;--bud-s0:#39507f;--bud-s1:#5b7fc0;--bud-s2:#8fb2ff;--bud-s3:#c9d9ff;--bud-i1:#c98a3a;--bud-i2:#ffbd75;--sim-l:#2c8f82;--sim-s:#4fd0bd;--sim-s2:#a8ece2;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--dat-fs:#9fa8ff;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}
-.c-sg{--c:var(--c-sg)}.c-gb{--c:var(--c-gb)}.c-gb1{--c:var(--c-gb1)}.c-dpsg{--c:var(--c-dpsg)}.bud-s0{--c:var(--bud-s0)}.bud-s1{--c:var(--bud-s1)}.bud-s2{--c:var(--bud-s2)}.bud-s3{--c:var(--bud-s3)}.bud-i1{--c:var(--bud-i1)}.bud-i2{--c:var(--bud-i2)}.sim-l{--c:var(--sim-l)}.sim-s{--c:var(--sim-s)}.sim-s2{--c:var(--sim-s2)}.dat-2{--c:var(--dat-2)}.dat-4{--c:var(--dat-4)}.dat-8{--c:var(--dat-8)}.dat-fs{--c:var(--dat-fs)}.ms-none{--c:var(--ms-none)}.ms-pixel{--c:var(--ms-pixel)}.ms-scorer{--c:var(--ms-scorer)}.ms-oracle{--c:var(--ms-oracle)}
+:root{--c-sg:#f2b48a;--c-dpsg:#9dbff0;--bud-s0:#d3d3d8;--bud-std:#adadb4;--bud-s1:#86868e;--bud-s2:#5f5f67;--bud-s3:#38383d;--sim-s:#d9a300;--sim-s2:#8f6900;--dat-2:#7d7d86;--dat-4:#a6a6ae;--dat-8:#cdcdd4;--ms-none:#f0a070;--ms-pixel:#e0631f;--ms-scorer:#8a46c4;--ms-oracle:#11907f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-sg:#b8683a;--c-dpsg:#4a78c0;--bud-s0:#55555d;--bud-std:#77777f;--bud-s1:#9a9aa2;--bud-s2:#bfbfc6;--bud-s3:#e6e6ea;--sim-s:#f0c030;--sim-s2:#fff0b8;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}}
+:root[data-theme="dark"]{--c-sg:#b8683a;--c-dpsg:#4a78c0;--bud-s0:#55555d;--bud-std:#77777f;--bud-s1:#9a9aa2;--bud-s2:#bfbfc6;--bud-s3:#e6e6ea;--sim-s:#f0c030;--sim-s2:#fff0b8;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}
+/* A variant of a planner keeps the planner's hue: a lighter tint for short training goals, a hatch for no goal, a hollow bar for no goal and one future.
+   LeWM's search budgets are a ramp of LeWM's grey, darker with more samples, hatched for more iterations.
+   The real simulator has a color that no planner uses: solid with the true state distance, hatched with another distance. */
+.c-sg{--c:var(--c-sg)}.c-gb,.c-gb1{--c:var(--m-vp)}.c-dpsg{--c:var(--c-dpsg)}.bud-s0{--c:var(--bud-s0)}.bud-std{--c:var(--bud-std)}.bud-s1,.bud-i1{--c:var(--bud-s1)}.bud-s2{--c:var(--bud-s2)}.bud-s3,.bud-i2{--c:var(--bud-s3)}.sim-s,.sim-l,.sim-px,.m-sim{--c:var(--sim-s)}.sim-s2{--c:var(--sim-s2)}.dat-2{--c:var(--dat-2)}.dat-4{--c:var(--dat-4)}.dat-8{--c:var(--dat-8)}.dat-fs{--c:var(--m-lewm)}.ms-none{--c:var(--ms-none)}.ms-pixel{--c:var(--ms-pixel)}.ms-scorer{--c:var(--ms-scorer)}.ms-oracle{--c:var(--ms-oracle)}
 svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 .legend i.sw.lc{background:color-mix(in srgb,var(--c) 38%,transparent);outline:1.2px solid var(--c);outline-offset:-1px}
+/* a hatched bar: the bar itself is hollow in its series color, and a second rect lays the hatch over it */
+svg.chart rect.bar.hatched{fill:var(--bg);stroke:var(--c);stroke-width:1.2}
+svg.chart rect.hatch{pointer-events:none}
+svg.chart .hatch-line{stroke:var(--c);stroke-width:2}
+.legend i.sw:is(.c-gb,.bud-i1,.bud-i2,.sim-l,.sim-px,.dat-fs){background:repeating-linear-gradient(135deg,var(--c) 0 2px,transparent 2px 4.6px);outline:1.2px solid var(--c);outline-offset:-1.2px}
+svg.chart rect.bar.c-gb1{fill:var(--bg);stroke:var(--c);stroke-width:1.6}
+.legend i.sw.c-gb1{background:var(--bg);outline:1.6px solid var(--c);outline-offset:-1.6px}
+/* a rule over the first row of a new group in a table of miniature bars */
+.tbl.finding-chart tr:has(+ tr.ruled)>:is(th,td){border-bottom-color:var(--muted)}
+.nb{white-space:nowrap}
+/* a title inside a legend, for entries that share a unit */
+.legend .lgt{color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -662,7 +740,7 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
 .box.interim .ic-fig{float:right;width:264px;margin:2px 0 8px 20px}
 .box.interim .ic-fig svg.chart{max-width:270px;margin:0 auto}
 .box.interim .ic-fig .legend{justify-content:center;margin-top:2px}
-.box.interim .ic-cap{font-family:var(--font-ui);font-size:12px;line-height:1.35;color:var(--muted);margin:.35em 0 0;text-align:center}
+.box.interim .ic-cap{font-family:var(--font-ui);font-size:12px;line-height:1.35;color:var(--muted);margin:.45em 0 0;text-align:left}
 .box.interim .ic-list{margin:.5em 0 .4em;padding-left:1.15em}
 .box.interim .ic-list li{margin:.5em 0}
 @media (max-width:700px){.box.interim .ic-fig{float:none;width:auto;max-width:290px;margin:8px auto 4px}}
@@ -672,6 +750,13 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
 .ic-fig .finding-chart th[scope="row"]{font-weight:400}
 .ic-fig .success-mark>i{display:block;height:5px;background:var(--border);margin-top:3px}
 .ic-fig .success-mark>i>i{display:block;height:100%;background:var(--c)}
+/* four columns of results: a wider figure with tighter cells */
+.box.interim .ic-fig:has(.ic-wide){width:340px}
+.ic-fig .finding-chart.ic-wide thead th:first-child{width:28%}
+.ic-fig .finding-chart.ic-wide :is(th,td){padding-inline:3px}
+.ic-fig .finding-chart.ic-wide thead th{font-size:12px}
+@media (max-width:700px){.box.interim .ic-fig:has(.ic-wide){width:auto;max-width:340px}}
+@media (max-width:420px){.ic-fig .finding-chart.ic-wide :is(th,td){padding-inline:2px}.ic-fig .finding-chart.ic-wide thead th{font-size:11.5px}.ic-fig .finding-chart.ic-wide thead th:first-child{width:25%}}
 
 /* A floated chart needs its link beside the caption, inside the right column. */
 @media (min-width:901px){
@@ -792,6 +877,12 @@ html:has(.paper-viewer[open]){overflow:hidden}
 @container(max-width:340px){
   .horizon svg.chart .costpt{stroke-width:1;width:3px;height:3px;transform:translate(-1.5px,1px)}
   .horizon svg.chart .now{r:2.5px}
+}
+
+/* A figure inside a collapsed box is 725px wide, just under the shared threshold of 750px for three panels in a row.
+   The random-walk cost figure keeps its three panels side by side there, like the figure it repeats in the main column. */
+@container (min-width:700px) and (max-width:749px){
+  #fig-cost-rw .panels:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));width:auto;margin-inline:0}
 }
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
@@ -1242,11 +1333,11 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">Diffusion · Limits of search · Figure 15</div>
-<h1>Training the diffusion world model on its own rollouts in Push-T</h1>
+<div class="origin">Diffusion · Limits of search · Figure</div>
+<h1>Trained on its own rollouts in Push-T, the diffusion world model predicts and plans…</h1>
 <figure id="fig-sweep">
-<div class="panels"><div class="sweep-item" data-legend-scope><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 300 240" role="group" aria-label="Open-loop error against rollout length"><text class="ptitle" x="150" y="16" text-anchor="middle">(a) Prediction error</text><line class="grid" x1="50" x2="288" y1="196.0" y2="196.0"/><text class="tick" x="44" y="200.0" text-anchor="end">0</text><line class="grid" x1="50" x2="288" y1="154.5" y2="154.5"/><text class="tick" x="44" y="158.5" text-anchor="end">25</text><line class="grid" x1="50" x2="288" y1="113.0" y2="113.0"/><text class="tick" x="44" y="117.0" text-anchor="end">50</text><line class="grid" x1="50" x2="288" y1="71.5" y2="71.5"/><text class="tick" x="44" y="75.5" text-anchor="end">75</text><line class="grid" x1="50" x2="288" y1="30.0" y2="30.0"/><text class="tick" x="44" y="34.0" text-anchor="end">100</text><text class="tick" x="50.0" y="211" text-anchor="middle">1</text><text class="tick" x="100.1" y="211" text-anchor="middle">5</text><text class="tick" x="162.7" y="211" text-anchor="middle">10</text><text class="tick" x="225.4" y="211" text-anchor="middle">15</text><text class="tick" x="288.0" y="211" text-anchor="middle">20</text><text class="axl" x="169.0" y="229" text-anchor="middle">predicted block (5 steps each)</text><text class="axl" transform="translate(14,113.0) rotate(-90)" text-anchor="middle">block position error</text><polyline data-condition="0" data-method="0" data-detail="Block 20 · 5.85 units, median of 256 windows" data-series="k0" data-swatch="var(--c)" role="button" tabindex="0" aria-label="k = 0, median block position error. Block 20 · 5.85 units, median of 256 windows" points="50.0,195.0 62.5,194.5 75.1,193.9 87.6,193.2 100.1,192.9 112.6,192.1 125.2,191.4 137.7,190.9 150.2,190.3 162.7,189.7 175.3,189.0 187.8,188.1 200.3,187.9 212.8,187.6 225.4,187.3 237.9,186.4 250.4,186.6 262.9,186.3 275.5,186.2 288.0,186.3" class="k0 ln"/><polyline data-condition="0" data-method="1" data-detail="Block 20 · 12.88 units, median of 256 windows" data-series="k1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 1, median block position error. Block 20 · 12.88 units, median of 256 windows" points="50.0,194.4 62.5,193.1 75.1,191.4 87.6,190.0 100.1,188.3 112.6,187.2 125.2,185.0 137.7,183.2 150.2,182.1 162.7,180.5 175.3,179.0 187.8,177.6 200.3,178.1 212.8,176.6 225.4,176.3 237.9,174.5 250.4,173.6 262.9,173.7 275.5,172.3 288.0,174.6" class="k1 ln"/><polyline data-condition="0" data-method="2" data-detail="Block 20 · 43.90 units, median of 256 windows" data-series="k2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 2, median block position error. Block 20 · 43.90 units, median of 256 windows" points="50.0,189.5 62.5,184.7 75.1,178.5 87.6,171.8 100.1,164.5 112.6,153.0 125.2,143.2 137.7,137.6 150.2,130.4 162.7,129.5 175.3,123.7 187.8,116.9 200.3,115.0 212.8,111.7 225.4,113.4 237.9,114.8 250.4,112.9 262.9,112.5 275.5,118.5 288.0,123.1" class="k2 ln"/><polyline data-condition="0" data-method="5" data-detail="Block 20 · 66.08 units, median of 256 windows" data-series="k5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 5, median block position error. Block 20 · 66.08 units, median of 256 windows" points="50.0,187.9 62.5,175.8 75.1,158.1 87.6,139.7 100.1,118.0 112.6,97.8 125.2,90.8 137.7,79.7 150.2,57.3 162.7,56.8 175.3,62.2 187.8,58.0 200.3,73.3 212.8,68.5 225.4,68.1 237.9,68.5 250.4,85.6 262.9,78.5 275.5,85.9 288.0,86.3" class="k5 ln"/><polyline data-condition="0" data-method="10" data-detail="Block 20 · 58.12 units, median of 256 windows" data-series="k10" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 10, median block position error. Block 20 · 58.12 units, median of 256 windows" points="50.0,187.1 62.5,178.3 75.1,154.6 87.6,134.4 100.1,118.8 112.6,90.5 125.2,74.5 137.7,58.9 150.2,39.0 162.7,40.7 175.3,57.0 187.8,51.4 200.3,69.8 212.8,70.2 225.4,67.4 237.9,65.7 250.4,77.8 262.9,85.2 275.5,87.4 288.0,99.5" class="k10 ln"/><polyline data-condition="0" data-method="20" data-detail="Block 20 · 59.81 units, median of 256 windows" data-series="k20" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 20, median block position error. Block 20 · 59.81 units, median of 256 windows" points="50.0,189.1 62.5,176.6 75.1,158.9 87.6,141.7 100.1,120.2 112.6,94.1 125.2,69.6 137.7,63.5 150.2,44.4 162.7,37.6 175.3,57.3 187.8,50.2 200.3,69.9 212.8,62.8 225.4,65.1 237.9,69.0 250.4,81.4 262.9,78.6 275.5,94.0 288.0,96.7" class="k20 ln"/></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="legend"><span class="lg" data-series="k0"><i class="ln-sw k0"></i>k = 0</span><span class="lg" data-series="k1"><i class="ln-sw k1"></i>k = 1</span><span class="lg" data-series="k2"><i class="ln-sw k2"></i>k = 2</span><span class="lg" data-series="k5"><i class="ln-sw k5"></i>k = 5</span><span class="lg" data-series="k10"><i class="ln-sw k10"></i>k = 10</span><span class="lg" data-series="k20"><i class="ln-sw k20"></i>k = 20</span></div></div><div class="sweep-item" data-legend-scope><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 300 240" role="group" aria-label="Planning success against k"><text class="ptitle" x="150" y="16" text-anchor="middle">(b) Planning</text><line class="grid" x1="50" x2="288" y1="196.0" y2="196.0"/><text class="tick" x="44" y="200.0" text-anchor="end">0</text><line class="grid" x1="50" x2="288" y1="154.5" y2="154.5"/><text class="tick" x="44" y="158.5" text-anchor="end">25</text><line class="grid" x1="50" x2="288" y1="113.0" y2="113.0"/><text class="tick" x="44" y="117.0" text-anchor="end">50</text><line class="grid" x1="50" x2="288" y1="71.5" y2="71.5"/><text class="tick" x="44" y="75.5" text-anchor="end">75</text><line class="grid" x1="50" x2="288" y1="30.0" y2="30.0"/><text class="tick" x="44" y="34.0" text-anchor="end">100</text><text class="axl" transform="translate(16,113) rotate(-90)" text-anchor="middle">% solved</text><g data-condition="0" data-method="0" data-rate="46.00" data-detail="23 of 50 solved" data-ci="95% CI 33.0–59.6%" data-series="bk0" role="button" tabindex="0" aria-label="k = 0, goal 25 steps ahead, 46.0%. 23 of 50 solved. 95% CI 33.0–59.6%"><rect class="result-slot" x="54.0" y="99.6" width="16" height="96.4"/><text class="bv" x="62.0" y="112.6" text-anchor="middle">46</text><rect class="bk0 bar" x="57.0" y="119.6" width="10" height="76.4"/></g><g data-condition="0" data-method="1" data-rate="30.00" data-detail="15 of 50 solved" data-ci="95% CI 19.1–43.8%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 0, goal 50 steps ahead, 30.0%. 15 of 50 solved. 95% CI 19.1–43.8%"><rect class="result-slot" x="70.0" y="126.2" width="16" height="69.8"/><text class="bv" x="78.0" y="139.2" text-anchor="middle">30</text><rect class="bk1 bar" x="73.0" y="146.2" width="10" height="49.8"/></g><text class="tick" x="70" y="211" text-anchor="middle">0</text><g data-condition="1" data-method="0" data-rate="48.00" data-detail="24 of 50 solved" data-ci="95% CI 34.8–61.5%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 1, goal 25 steps ahead, 48.0%. 24 of 50 solved. 95% CI 34.8–61.5%"><rect class="result-slot" x="92.0" y="96.3" width="16" height="99.7"/><text class="bv" x="100.0" y="109.3" text-anchor="middle">48</text><rect class="bk0 bar" x="95.0" y="116.3" width="10" height="79.7"/></g><g data-condition="1" data-method="1" data-rate="28.00" data-detail="14 of 50 solved" data-ci="95% CI 17.5–41.7%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 1, goal 50 steps ahead, 28.0%. 14 of 50 solved. 95% CI 17.5–41.7%"><rect class="result-slot" x="108.0" y="129.5" width="16" height="66.5"/><text class="bv" x="116.0" y="142.5" text-anchor="middle">28</text><rect class="bk1 bar" x="111.0" y="149.5" width="10" height="46.5"/></g><text class="tick" x="108" y="211" text-anchor="middle">1</text><g data-condition="2" data-method="0" data-rate="18.00" data-detail="9 of 50 solved" data-ci="95% CI 9.8–30.8%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 2, goal 25 steps ahead, 18.0%. 9 of 50 solved. 95% CI 9.8–30.8%"><rect class="result-slot" x="130.0" y="146.1" width="16" height="49.9"/><text class="bv" x="138.0" y="159.1" text-anchor="middle">18</text><rect class="bk0 bar" x="133.0" y="166.1" width="10" height="29.9"/></g><g data-condition="2" data-method="1" data-rate="8.00" data-detail="4 of 50 solved" data-ci="95% CI 3.2–18.8%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 2, goal 50 steps ahead, 8.0%. 4 of 50 solved. 95% CI 3.2–18.8%"><rect class="result-slot" x="146.0" y="152.0" width="16" height="44.0"/><text class="bv" x="154.0" y="175.7" text-anchor="middle">8</text><rect class="bk1 bar" x="149.0" y="182.7" width="10" height="13.3"/></g><text class="tick" x="146" y="211" text-anchor="middle">2</text><g data-condition="5" data-method="0" data-rate="8.00" data-detail="4 of 50 solved" data-ci="95% CI 3.2–18.8%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 5, goal 25 steps ahead, 8.0%. 4 of 50 solved. 95% CI 3.2–18.8%"><rect class="result-slot" x="168.0" y="152.0" width="16" height="44.0"/><text class="bv" x="176.0" y="175.7" text-anchor="middle">8</text><rect class="bk0 bar" x="171.0" y="182.7" width="10" height="13.3"/></g><g data-condition="5" data-method="1" data-rate="0.00" data-detail="0 of 50 solved" data-ci="95% CI 0.0–7.1%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 5, goal 50 steps ahead, 0.0%. 0 of 50 solved. 95% CI 0.0–7.1%"><rect class="result-slot" x="184.0" y="152.0" width="16" height="44.0"/><text class="bv" x="192.0" y="189.0" text-anchor="middle">0</text><rect class="bk1 bar" x="187.0" y="196.0" width="10" height="0.0"/></g><text class="tick" x="184" y="211" text-anchor="middle">5</text><g data-condition="10" data-method="0" data-rate="4.00" data-detail="2 of 50 solved" data-ci="95% CI 1.1–13.5%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 10, goal 25 steps ahead, 4.0%. 2 of 50 solved. 95% CI 1.1–13.5%"><rect class="result-slot" x="206.0" y="152.0" width="16" height="44.0"/><text class="bv" x="214.0" y="182.4" text-anchor="middle">4</text><rect class="bk0 bar" x="209.0" y="189.4" width="10" height="6.6"/></g><g data-condition="10" data-method="1" data-rate="0.00" data-detail="0 of 50 solved" data-ci="95% CI 0.0–7.1%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 10, goal 50 steps ahead, 0.0%. 0 of 50 solved. 95% CI 0.0–7.1%"><rect class="result-slot" x="222.0" y="152.0" width="16" height="44.0"/><text class="bv" x="230.0" y="189.0" text-anchor="middle">0</text><rect class="bk1 bar" x="225.0" y="196.0" width="10" height="0.0"/></g><text class="tick" x="222" y="211" text-anchor="middle">10</text><g data-condition="20" data-method="0" data-rate="2.00" data-detail="1 of 50 solved" data-ci="95% CI 0.4–10.5%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 20, goal 25 steps ahead, 2.0%. 1 of 50 solved. 95% CI 0.4–10.5%"><rect class="result-slot" x="244.0" y="152.0" width="16" height="44.0"/><text class="bv" x="252.0" y="185.7" text-anchor="middle">2</text><rect class="bk0 bar" x="247.0" y="192.7" width="10" height="3.3"/></g><g data-condition="20" data-method="1" data-rate="0.00" data-detail="0 of 50 solved" data-ci="95% CI 0.0–7.1%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 20, goal 50 steps ahead, 0.0%. 0 of 50 solved. 95% CI 0.0–7.1%"><rect class="result-slot" x="260.0" y="152.0" width="16" height="44.0"/><text class="bv" x="268.0" y="189.0" text-anchor="middle">0</text><rect class="bk1 bar" x="263.0" y="196.0" width="10" height="0.0"/></g><text class="tick" x="260" y="211" text-anchor="middle">20</text><text class="axl" x="169.0" y="229" text-anchor="middle">training rollout length (blocks)</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="legend"><span class="lg" data-series="bk0"><i class="sw bk0"></i>Goal 25 steps</span><span class="lg" data-series="bk1"><i class="sw bk1"></i>Goal 50 steps</span></div></div><div class="sweep-item" data-legend-scope><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 300 240" role="group" aria-label="Probe accuracy against k"><text class="ptitle" x="150" y="16" text-anchor="middle">(c) What the features encode</text><line class="grid" x1="59" x2="288" y1="196.0" y2="196.0"/><text class="tick" x="53" y="200.0" text-anchor="end">0</text><line class="grid" x1="59" x2="288" y1="154.5" y2="154.5"/><text class="tick" x="53" y="158.5" text-anchor="end">0.25</text><line class="grid" x1="59" x2="288" y1="113.0" y2="113.0"/><text class="tick" x="53" y="117.0" text-anchor="end">0.5</text><line class="grid" x1="59" x2="288" y1="71.5" y2="71.5"/><text class="tick" x="53" y="75.5" text-anchor="end">0.75</text><line class="grid" x1="59" x2="288" y1="30.0" y2="30.0"/><text class="tick" x="53" y="34.0" text-anchor="end">1.0</text><text class="axl" transform="translate(12,113.0) rotate(-90)" text-anchor="middle">variance explained</text><polyline data-legend-mark="pa" class="pa ln" points="70.0,35.1 108.0,35.5 146.0,37.7 184.0,39.0 222.0,38.8 260.0,38.6"/><circle data-condition="0" data-method="agent" data-detail="R² 0.9691" data-series="pa" role="button" tabindex="-1" aria-label="k = 0, agent. R² 0.9691" class="pa dot" cx="70.0" cy="35.1" r="3.5"/><circle data-condition="1" data-method="agent" data-detail="R² 0.9668" data-series="pa" role="button" tabindex="-1" aria-label="k = 1, agent. R² 0.9668" class="pa dot" cx="108.0" cy="35.5" r="3.5"/><circle data-condition="2" data-method="agent" data-detail="R² 0.9538" data-series="pa" role="button" tabindex="-1" aria-label="k = 2, agent. R² 0.9538" class="pa dot" cx="146.0" cy="37.7" r="3.5"/><circle data-condition="5" data-method="agent" data-detail="R² 0.9459" data-series="pa" role="button" tabindex="-1" aria-label="k = 5, agent. R² 0.9459" class="pa dot" cx="184.0" cy="39.0" r="3.5"/><circle data-condition="10" data-method="agent" data-detail="R² 0.9471" data-series="pa" role="button" tabindex="-1" aria-label="k = 10, agent. R² 0.9471" class="pa dot" cx="222.0" cy="38.8" r="3.5"/><circle data-condition="20" data-method="agent" data-detail="R² 0.9480" data-series="pa" role="button" tabindex="-1" aria-label="k = 20, agent. R² 0.9480" class="pa dot" cx="260.0" cy="38.6" r="3.5"/><polyline data-legend-mark="pb" class="pb ln" points="70.0,40.7 108.0,41.0 146.0,40.7 184.0,40.5 222.0,40.7 260.0,40.9"/><circle data-condition="0" data-method="block_position" data-detail="R² 0.9354" data-series="pb" role="button" tabindex="-1" aria-label="k = 0, block position. R² 0.9354" class="pb dot" cx="70.0" cy="40.7" r="3.5"/><circle data-condition="1" data-method="block_position" data-detail="R² 0.9339" data-series="pb" role="button" tabindex="-1" aria-label="k = 1, block position. R² 0.9339" class="pb dot" cx="108.0" cy="41.0" r="3.5"/><circle data-condition="2" data-method="block_position" data-detail="R² 0.9357" data-series="pb" role="button" tabindex="-1" aria-label="k = 2, block position. R² 0.9357" class="pb dot" cx="146.0" cy="40.7" r="3.5"/><circle data-condition="5" data-method="block_position" data-detail="R² 0.9366" data-series="pb" role="button" tabindex="-1" aria-label="k = 5, block position. R² 0.9366" class="pb dot" cx="184.0" cy="40.5" r="3.5"/><circle data-condition="10" data-method="block_position" data-detail="R² 0.9355" data-series="pb" role="button" tabindex="-1" aria-label="k = 10, block position. R² 0.9355" class="pb dot" cx="222.0" cy="40.7" r="3.5"/><circle data-condition="20" data-method="block_position" data-detail="R² 0.9345" data-series="pb" role="button" tabindex="-1" aria-label="k = 20, block position. R² 0.9345" class="pb dot" cx="260.0" cy="40.9" r="3.5"/><polyline data-legend-mark="pc" class="pc ln" points="70.0,93.7 108.0,94.8 146.0,90.9 184.0,90.0 222.0,88.5 260.0,90.1"/><circle data-condition="0" data-method="block_angle" data-detail="R² 0.6160" data-series="pc" role="button" tabindex="-1" aria-label="k = 0, block angle. R² 0.6160" class="pc dot" cx="70.0" cy="93.7" r="3.5"/><circle data-condition="1" data-method="block_angle" data-detail="R² 0.6098" data-series="pc" role="button" tabindex="-1" aria-label="k = 1, block angle. R² 0.6098" class="pc dot" cx="108.0" cy="94.8" r="3.5"/><circle data-condition="2" data-method="block_angle" data-detail="R² 0.6334" data-series="pc" role="button" tabindex="-1" aria-label="k = 2, block angle. R² 0.6334" class="pc dot" cx="146.0" cy="90.9" r="3.5"/><circle data-condition="5" data-method="block_angle" data-detail="R² 0.6383" data-series="pc" role="button" tabindex="-1" aria-label="k = 5, block angle. R² 0.6383" class="pc dot" cx="184.0" cy="90.0" r="3.5"/><circle data-condition="10" data-method="block_angle" data-detail="R² 0.6478" data-series="pc" role="button" tabindex="-1" aria-label="k = 10, block angle. R² 0.6478" class="pc dot" cx="222.0" cy="88.5" r="3.5"/><circle data-condition="20" data-method="block_angle" data-detail="R² 0.6382" data-series="pc" role="button" tabindex="-1" aria-label="k = 20, block angle. R² 0.6382" class="pc dot" cx="260.0" cy="90.1" r="3.5"/><text class="tick" x="70" y="211" text-anchor="middle">0</text><text class="tick" x="108" y="211" text-anchor="middle">1</text><text class="tick" x="146" y="211" text-anchor="middle">2</text><text class="tick" x="184" y="211" text-anchor="middle">5</text><text class="tick" x="222" y="211" text-anchor="middle">10</text><text class="tick" x="260" y="211" text-anchor="middle">20</text><text class="axl" x="169.0" y="229" text-anchor="middle">training rollout length (blocks)</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="legend"><span class="lg" data-series="pa"><i class="sw line-key pa"></i>Pusher position</span><span class="lg" data-series="pb"><i class="sw line-key pb"></i>Block position</span><span class="lg" data-series="pc"><i class="sw line-key pc"></i>Block angle</span></div></div></div>
-<figcaption>We fine-tuned each model from the same 60M base model for 10,000 steps. In every training example, the model first generates up to \(k\) blocks of its own, before the real target block. Panel (a) shows open-loop prediction. Given the recorded actions, each model rolls out 20 blocks from real frames on 256 held-out windows. The line shows the median error in the block's predicted position, in simulator units. The success tolerance is 20 units. Panel (b) shows planning. It gives the tasks solved out of 50 with LeWM's search, with the goal 25 steps ahead and 50 steps ahead. Panel (c) shows what the model's features encode. A linear probe predicts the pusher's position, the block's position and the block's angle from the denoiser's middle layer, at a low noise level. The panel gives the share of variance \(R^2\) that the probe explains. Prediction and planning break down from \(k = 2\) on. The features still encode the scene.</figcaption>
+<div class="panels"><div class="sweep-item" data-legend-scope><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 300 240" role="group" aria-label="Open-loop error against rollout length"><text class="ptitle" x="150" y="16" text-anchor="middle">(a) Prediction error</text><line class="grid" x1="50" x2="288" y1="196.0" y2="196.0"/><text class="tick" x="44" y="200.0" text-anchor="end">0</text><line class="grid" x1="50" x2="288" y1="154.5" y2="154.5"/><text class="tick" x="44" y="158.5" text-anchor="end">25</text><line class="grid" x1="50" x2="288" y1="113.0" y2="113.0"/><text class="tick" x="44" y="117.0" text-anchor="end">50</text><line class="grid" x1="50" x2="288" y1="71.5" y2="71.5"/><text class="tick" x="44" y="75.5" text-anchor="end">75</text><line class="grid" x1="50" x2="288" y1="30.0" y2="30.0"/><text class="tick" x="44" y="34.0" text-anchor="end">100</text><text class="tick" x="50.0" y="211" text-anchor="middle">1</text><text class="tick" x="100.1" y="211" text-anchor="middle">5</text><text class="tick" x="162.7" y="211" text-anchor="middle">10</text><text class="tick" x="225.4" y="211" text-anchor="middle">15</text><text class="tick" x="288.0" y="211" text-anchor="middle">20</text><text class="axl" x="169.0" y="229" text-anchor="middle">predicted block (5 steps each)</text><text class="axl" transform="translate(14,113.0) rotate(-90)" text-anchor="middle">error in the position of the T</text><polyline data-condition="0" data-method="0" data-detail="Block 20 · 5.85 units, median of 256 windows" data-series="k0" data-swatch="var(--c)" role="button" tabindex="0" aria-label="k = 0, median error in the position of the T. Block 20 · 5.85 units, median of 256 windows" points="50.0,195.0 62.5,194.5 75.1,193.9 87.6,193.2 100.1,192.9 112.6,192.1 125.2,191.4 137.7,190.9 150.2,190.3 162.7,189.7 175.3,189.0 187.8,188.1 200.3,187.9 212.8,187.6 225.4,187.3 237.9,186.4 250.4,186.6 262.9,186.3 275.5,186.2 288.0,186.3" class="k0 ln"/><polyline data-condition="0" data-method="1" data-detail="Block 20 · 12.88 units, median of 256 windows" data-series="k1" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 1, median error in the position of the T. Block 20 · 12.88 units, median of 256 windows" points="50.0,194.4 62.5,193.1 75.1,191.4 87.6,190.0 100.1,188.3 112.6,187.2 125.2,185.0 137.7,183.2 150.2,182.1 162.7,180.5 175.3,179.0 187.8,177.6 200.3,178.1 212.8,176.6 225.4,176.3 237.9,174.5 250.4,173.6 262.9,173.7 275.5,172.3 288.0,174.6" class="k1 ln"/><polyline data-condition="0" data-method="2" data-detail="Block 20 · 43.90 units, median of 256 windows" data-series="k2" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 2, median error in the position of the T. Block 20 · 43.90 units, median of 256 windows" points="50.0,189.5 62.5,184.7 75.1,178.5 87.6,171.8 100.1,164.5 112.6,153.0 125.2,143.2 137.7,137.6 150.2,130.4 162.7,129.5 175.3,123.7 187.8,116.9 200.3,115.0 212.8,111.7 225.4,113.4 237.9,114.8 250.4,112.9 262.9,112.5 275.5,118.5 288.0,123.1" class="k2 ln"/><polyline data-condition="0" data-method="5" data-detail="Block 20 · 66.08 units, median of 256 windows" data-series="k5" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 5, median error in the position of the T. Block 20 · 66.08 units, median of 256 windows" points="50.0,187.9 62.5,175.8 75.1,158.1 87.6,139.7 100.1,118.0 112.6,97.8 125.2,90.8 137.7,79.7 150.2,57.3 162.7,56.8 175.3,62.2 187.8,58.0 200.3,73.3 212.8,68.5 225.4,68.1 237.9,68.5 250.4,85.6 262.9,78.5 275.5,85.9 288.0,86.3" class="k5 ln"/><polyline data-condition="0" data-method="10" data-detail="Block 20 · 58.12 units, median of 256 windows" data-series="k10" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 10, median error in the position of the T. Block 20 · 58.12 units, median of 256 windows" points="50.0,187.1 62.5,178.3 75.1,154.6 87.6,134.4 100.1,118.8 112.6,90.5 125.2,74.5 137.7,58.9 150.2,39.0 162.7,40.7 175.3,57.0 187.8,51.4 200.3,69.8 212.8,70.2 225.4,67.4 237.9,65.7 250.4,77.8 262.9,85.2 275.5,87.4 288.0,99.5" class="k10 ln"/><polyline data-condition="0" data-method="20" data-detail="Block 20 · 59.81 units, median of 256 windows" data-series="k20" data-swatch="var(--c)" role="button" tabindex="-1" aria-label="k = 20, median error in the position of the T. Block 20 · 59.81 units, median of 256 windows" points="50.0,189.1 62.5,176.6 75.1,158.9 87.6,141.7 100.1,120.2 112.6,94.1 125.2,69.6 137.7,63.5 150.2,44.4 162.7,37.6 175.3,57.3 187.8,50.2 200.3,69.9 212.8,62.8 225.4,65.1 237.9,69.0 250.4,81.4 262.9,78.6 275.5,94.0 288.0,96.7" class="k20 ln"/></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="legend"><span class="lg" data-series="k0"><i class="ln-sw k0"></i>k = 0</span><span class="lg" data-series="k1"><i class="ln-sw k1"></i>k = 1</span><span class="lg" data-series="k2"><i class="ln-sw k2"></i>k = 2</span><span class="lg" data-series="k5"><i class="ln-sw k5"></i>k = 5</span><span class="lg" data-series="k10"><i class="ln-sw k10"></i>k = 10</span><span class="lg" data-series="k20"><i class="ln-sw k20"></i>k = 20</span></div></div><div class="sweep-item" data-legend-scope><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 300 240" role="group" aria-label="Planning success against k"><text class="ptitle" x="150" y="16" text-anchor="middle">(b) Planning</text><line class="grid" x1="50" x2="288" y1="196.0" y2="196.0"/><text class="tick" x="44" y="200.0" text-anchor="end">0</text><line class="grid" x1="50" x2="288" y1="154.5" y2="154.5"/><text class="tick" x="44" y="158.5" text-anchor="end">25</text><line class="grid" x1="50" x2="288" y1="113.0" y2="113.0"/><text class="tick" x="44" y="117.0" text-anchor="end">50</text><line class="grid" x1="50" x2="288" y1="71.5" y2="71.5"/><text class="tick" x="44" y="75.5" text-anchor="end">75</text><line class="grid" x1="50" x2="288" y1="30.0" y2="30.0"/><text class="tick" x="44" y="34.0" text-anchor="end">100</text><text class="axl" transform="translate(16,113) rotate(-90)" text-anchor="middle">% solved</text><g data-condition="0" data-method="0" data-rate="46.00" data-detail="23 of 50 solved" data-ci="95% CI 33.0–59.6%" data-series="bk0" role="button" tabindex="0" aria-label="k = 0, goal 25 steps ahead, 46.0%. 23 of 50 solved. 95% CI 33.0–59.6%"><rect class="result-slot" x="54.0" y="99.6" width="16" height="96.4"/><text class="bv" x="62.0" y="112.6" text-anchor="middle">46</text><rect class="bk0 bar" x="57.0" y="119.6" width="10" height="76.4"/></g><g data-condition="0" data-method="1" data-rate="30.00" data-detail="15 of 50 solved" data-ci="95% CI 19.1–43.8%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 0, goal 50 steps ahead, 30.0%. 15 of 50 solved. 95% CI 19.1–43.8%"><rect class="result-slot" x="70.0" y="126.2" width="16" height="69.8"/><text class="bv" x="78.0" y="139.2" text-anchor="middle">30</text><rect class="bk1 bar" x="73.0" y="146.2" width="10" height="49.8"/></g><text class="tick" x="70" y="211" text-anchor="middle">0</text><g data-condition="1" data-method="0" data-rate="48.00" data-detail="24 of 50 solved" data-ci="95% CI 34.8–61.5%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 1, goal 25 steps ahead, 48.0%. 24 of 50 solved. 95% CI 34.8–61.5%"><rect class="result-slot" x="92.0" y="96.3" width="16" height="99.7"/><text class="bv" x="100.0" y="109.3" text-anchor="middle">48</text><rect class="bk0 bar" x="95.0" y="116.3" width="10" height="79.7"/></g><g data-condition="1" data-method="1" data-rate="28.00" data-detail="14 of 50 solved" data-ci="95% CI 17.5–41.7%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 1, goal 50 steps ahead, 28.0%. 14 of 50 solved. 95% CI 17.5–41.7%"><rect class="result-slot" x="108.0" y="129.5" width="16" height="66.5"/><text class="bv" x="116.0" y="142.5" text-anchor="middle">28</text><rect class="bk1 bar" x="111.0" y="149.5" width="10" height="46.5"/></g><text class="tick" x="108" y="211" text-anchor="middle">1</text><g data-condition="2" data-method="0" data-rate="18.00" data-detail="9 of 50 solved" data-ci="95% CI 9.8–30.8%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 2, goal 25 steps ahead, 18.0%. 9 of 50 solved. 95% CI 9.8–30.8%"><rect class="result-slot" x="130.0" y="146.1" width="16" height="49.9"/><text class="bv" x="138.0" y="159.1" text-anchor="middle">18</text><rect class="bk0 bar" x="133.0" y="166.1" width="10" height="29.9"/></g><g data-condition="2" data-method="1" data-rate="8.00" data-detail="4 of 50 solved" data-ci="95% CI 3.2–18.8%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 2, goal 50 steps ahead, 8.0%. 4 of 50 solved. 95% CI 3.2–18.8%"><rect class="result-slot" x="146.0" y="152.0" width="16" height="44.0"/><text class="bv" x="154.0" y="175.7" text-anchor="middle">8</text><rect class="bk1 bar" x="149.0" y="182.7" width="10" height="13.3"/></g><text class="tick" x="146" y="211" text-anchor="middle">2</text><g data-condition="5" data-method="0" data-rate="8.00" data-detail="4 of 50 solved" data-ci="95% CI 3.2–18.8%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 5, goal 25 steps ahead, 8.0%. 4 of 50 solved. 95% CI 3.2–18.8%"><rect class="result-slot" x="168.0" y="152.0" width="16" height="44.0"/><text class="bv" x="176.0" y="175.7" text-anchor="middle">8</text><rect class="bk0 bar" x="171.0" y="182.7" width="10" height="13.3"/></g><g data-condition="5" data-method="1" data-rate="0.00" data-detail="0 of 50 solved" data-ci="95% CI 0.0–7.1%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 5, goal 50 steps ahead, 0.0%. 0 of 50 solved. 95% CI 0.0–7.1%"><rect class="result-slot" x="184.0" y="152.0" width="16" height="44.0"/><text class="bv" x="192.0" y="189.0" text-anchor="middle">0</text><rect class="bk1 bar" x="187.0" y="196.0" width="10" height="0.0"/></g><text class="tick" x="184" y="211" text-anchor="middle">5</text><g data-condition="10" data-method="0" data-rate="4.00" data-detail="2 of 50 solved" data-ci="95% CI 1.1–13.5%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 10, goal 25 steps ahead, 4.0%. 2 of 50 solved. 95% CI 1.1–13.5%"><rect class="result-slot" x="206.0" y="152.0" width="16" height="44.0"/><text class="bv" x="214.0" y="182.4" text-anchor="middle">4</text><rect class="bk0 bar" x="209.0" y="189.4" width="10" height="6.6"/></g><g data-condition="10" data-method="1" data-rate="0.00" data-detail="0 of 50 solved" data-ci="95% CI 0.0–7.1%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 10, goal 50 steps ahead, 0.0%. 0 of 50 solved. 95% CI 0.0–7.1%"><rect class="result-slot" x="222.0" y="152.0" width="16" height="44.0"/><text class="bv" x="230.0" y="189.0" text-anchor="middle">0</text><rect class="bk1 bar" x="225.0" y="196.0" width="10" height="0.0"/></g><text class="tick" x="222" y="211" text-anchor="middle">10</text><g data-condition="20" data-method="0" data-rate="2.00" data-detail="1 of 50 solved" data-ci="95% CI 0.4–10.5%" data-series="bk0" role="button" tabindex="-1" aria-label="k = 20, goal 25 steps ahead, 2.0%. 1 of 50 solved. 95% CI 0.4–10.5%"><rect class="result-slot" x="244.0" y="152.0" width="16" height="44.0"/><text class="bv" x="252.0" y="185.7" text-anchor="middle">2</text><rect class="bk0 bar" x="247.0" y="192.7" width="10" height="3.3"/></g><g data-condition="20" data-method="1" data-rate="0.00" data-detail="0 of 50 solved" data-ci="95% CI 0.0–7.1%" data-series="bk1" role="button" tabindex="-1" aria-label="k = 20, goal 50 steps ahead, 0.0%. 0 of 50 solved. 95% CI 0.0–7.1%"><rect class="result-slot" x="260.0" y="152.0" width="16" height="44.0"/><text class="bv" x="268.0" y="189.0" text-anchor="middle">0</text><rect class="bk1 bar" x="263.0" y="196.0" width="10" height="0.0"/></g><text class="tick" x="260" y="211" text-anchor="middle">20</text><text class="axl" x="169.0" y="229" text-anchor="middle">training rollout length (blocks)</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="legend"><span class="lg" data-series="bk0"><i class="sw bk0"></i>Goal 25 steps</span><span class="lg" data-series="bk1"><i class="sw bk1"></i>Goal 50 steps</span></div></div><div class="sweep-item" data-legend-scope><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 300 240" role="group" aria-label="Probe accuracy against k"><text class="ptitle" x="150" y="16" text-anchor="middle">(c) What the features encode</text><line class="grid" x1="59" x2="288" y1="196.0" y2="196.0"/><text class="tick" x="53" y="200.0" text-anchor="end">0</text><line class="grid" x1="59" x2="288" y1="154.5" y2="154.5"/><text class="tick" x="53" y="158.5" text-anchor="end">0.25</text><line class="grid" x1="59" x2="288" y1="113.0" y2="113.0"/><text class="tick" x="53" y="117.0" text-anchor="end">0.5</text><line class="grid" x1="59" x2="288" y1="71.5" y2="71.5"/><text class="tick" x="53" y="75.5" text-anchor="end">0.75</text><line class="grid" x1="59" x2="288" y1="30.0" y2="30.0"/><text class="tick" x="53" y="34.0" text-anchor="end">1.0</text><text class="axl" transform="translate(12,113.0) rotate(-90)" text-anchor="middle">variance explained</text><polyline data-legend-mark="pa" class="pa ln" points="70.0,35.1 108.0,35.5 146.0,37.7 184.0,39.0 222.0,38.8 260.0,38.6"/><circle data-condition="0" data-method="agent" data-detail="R² 0.9691" data-series="pa" role="button" tabindex="-1" aria-label="k = 0, position of the pusher. R² 0.9691" class="pa dot" cx="70.0" cy="35.1" r="3.5"/><circle data-condition="1" data-method="agent" data-detail="R² 0.9668" data-series="pa" role="button" tabindex="-1" aria-label="k = 1, position of the pusher. R² 0.9668" class="pa dot" cx="108.0" cy="35.5" r="3.5"/><circle data-condition="2" data-method="agent" data-detail="R² 0.9538" data-series="pa" role="button" tabindex="-1" aria-label="k = 2, position of the pusher. R² 0.9538" class="pa dot" cx="146.0" cy="37.7" r="3.5"/><circle data-condition="5" data-method="agent" data-detail="R² 0.9459" data-series="pa" role="button" tabindex="-1" aria-label="k = 5, position of the pusher. R² 0.9459" class="pa dot" cx="184.0" cy="39.0" r="3.5"/><circle data-condition="10" data-method="agent" data-detail="R² 0.9471" data-series="pa" role="button" tabindex="-1" aria-label="k = 10, position of the pusher. R² 0.9471" class="pa dot" cx="222.0" cy="38.8" r="3.5"/><circle data-condition="20" data-method="agent" data-detail="R² 0.9480" data-series="pa" role="button" tabindex="-1" aria-label="k = 20, position of the pusher. R² 0.9480" class="pa dot" cx="260.0" cy="38.6" r="3.5"/><polyline data-legend-mark="pb" class="pb ln" points="70.0,40.7 108.0,41.0 146.0,40.7 184.0,40.5 222.0,40.7 260.0,40.9"/><circle data-condition="0" data-method="block_position" data-detail="R² 0.9354" data-series="pb" role="button" tabindex="-1" aria-label="k = 0, position of the T. R² 0.9354" class="pb dot" cx="70.0" cy="40.7" r="3.5"/><circle data-condition="1" data-method="block_position" data-detail="R² 0.9339" data-series="pb" role="button" tabindex="-1" aria-label="k = 1, position of the T. R² 0.9339" class="pb dot" cx="108.0" cy="41.0" r="3.5"/><circle data-condition="2" data-method="block_position" data-detail="R² 0.9357" data-series="pb" role="button" tabindex="-1" aria-label="k = 2, position of the T. R² 0.9357" class="pb dot" cx="146.0" cy="40.7" r="3.5"/><circle data-condition="5" data-method="block_position" data-detail="R² 0.9366" data-series="pb" role="button" tabindex="-1" aria-label="k = 5, position of the T. R² 0.9366" class="pb dot" cx="184.0" cy="40.5" r="3.5"/><circle data-condition="10" data-method="block_position" data-detail="R² 0.9355" data-series="pb" role="button" tabindex="-1" aria-label="k = 10, position of the T. R² 0.9355" class="pb dot" cx="222.0" cy="40.7" r="3.5"/><circle data-condition="20" data-method="block_position" data-detail="R² 0.9345" data-series="pb" role="button" tabindex="-1" aria-label="k = 20, position of the T. R² 0.9345" class="pb dot" cx="260.0" cy="40.9" r="3.5"/><polyline data-legend-mark="pc" class="pc ln" points="70.0,93.7 108.0,94.8 146.0,90.9 184.0,90.0 222.0,88.5 260.0,90.1"/><circle data-condition="0" data-method="block_angle" data-detail="R² 0.6160" data-series="pc" role="button" tabindex="-1" aria-label="k = 0, angle of the T. R² 0.6160" class="pc dot" cx="70.0" cy="93.7" r="3.5"/><circle data-condition="1" data-method="block_angle" data-detail="R² 0.6098" data-series="pc" role="button" tabindex="-1" aria-label="k = 1, angle of the T. R² 0.6098" class="pc dot" cx="108.0" cy="94.8" r="3.5"/><circle data-condition="2" data-method="block_angle" data-detail="R² 0.6334" data-series="pc" role="button" tabindex="-1" aria-label="k = 2, angle of the T. R² 0.6334" class="pc dot" cx="146.0" cy="90.9" r="3.5"/><circle data-condition="5" data-method="block_angle" data-detail="R² 0.6383" data-series="pc" role="button" tabindex="-1" aria-label="k = 5, angle of the T. R² 0.6383" class="pc dot" cx="184.0" cy="90.0" r="3.5"/><circle data-condition="10" data-method="block_angle" data-detail="R² 0.6478" data-series="pc" role="button" tabindex="-1" aria-label="k = 10, angle of the T. R² 0.6478" class="pc dot" cx="222.0" cy="88.5" r="3.5"/><circle data-condition="20" data-method="block_angle" data-detail="R² 0.6382" data-series="pc" role="button" tabindex="-1" aria-label="k = 20, angle of the T. R² 0.6382" class="pc dot" cx="260.0" cy="90.1" r="3.5"/><text class="tick" x="70" y="211" text-anchor="middle">0</text><text class="tick" x="108" y="211" text-anchor="middle">1</text><text class="tick" x="146" y="211" text-anchor="middle">2</text><text class="tick" x="184" y="211" text-anchor="middle">5</text><text class="tick" x="222" y="211" text-anchor="middle">10</text><text class="tick" x="260" y="211" text-anchor="middle">20</text><text class="axl" x="169.0" y="229" text-anchor="middle">training rollout length (blocks)</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="legend"><span class="lg" data-series="pa"><i class="sw line-key pa"></i>Position of the pusher</span><span class="lg" data-series="pb"><i class="sw line-key pb"></i>Position of the T</span><span class="lg" data-series="pc"><i class="sw line-key pc"></i>Angle of the T</span></div></div></div>
+<figcaption><b class="fn">Figure 15. Trained on its own rollouts in Push-T, the diffusion world model predicts and plans much worse from \(k = 2\) on, and its features still encode the scene.</b> We fine-tuned each model from the same 60M base model for 10,000 steps. In every training example, the model first generates up to \(k\) blocks of its own, before the real target block. Panel (a) shows open-loop prediction. Given the recorded actions, each model rolls out 20 blocks from real frames on 256 held-out windows. The line shows the median error in the T's predicted position, in simulator units. The success tolerance is 20 units. Panel (b) gives the tasks solved out of 50 with LeWM's search, with the goal 25 steps ahead and 50 steps ahead. Panel (c) shows what the model's features encode. A linear probe predicts the pusher's position, the T's position and the T's angle from the <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-denoiser" data-doc="glossary" data-frag="g-denoiser" target="_blank" rel="noopener" data-gloss-auto="">denoiser</a>'s middle layer, at a low noise level. The panel gives the share of variance \(R^2\) that the probe explains.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-planning.html#limits/fig-sweep" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
@@ -1735,60 +1826,57 @@ const resultReadout = (() => {
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
   const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
 
-  function groupedBars(chart, svg, sets, refresh) {
+  // Every group of bars stays in view. Groups that do not fit in one row continue on the next row,
+  // each row with its own copy of the axis. Nothing sits behind a control.
+  function groupedBars(chart, svg, sets) {
     const titles = all(svg, '.ptitle'), xlabel = svg.querySelector('.xlabel');
     const count = sets[0].querySelectorAll(':scope > [data-method]').length;
-    const picker = document.createElement('div');
-    picker.className = 'result-picker';
-    picker.hidden = true;
-    let chosen = 0;
-    const select = document.createElement('select');
-    select.setAttribute('aria-label', 'Condition');
-    select.onchange = () => { chosen = select.selectedIndex; refresh(); };
-    const buttons = sets.map((set, i) => {
-      const label = set.dataset.label;
-      select.add(new Option(label, String(i)));
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = label;
-      button.onclick = () => { chosen = i; refresh(); };
-      return button;
-    });
-    picker.append(...buttons, select);
-    chart.prepend(picker);
-
-    return available => {
-      for (const set of sets) {
-        set.style.display = '';
-        for (const t of all(set, '.tick')) t.style.display = '';
-      }
-      if (svg.dataset.limit) available = Math.min(available, +svg.dataset.limit);
-      const labels = longest(all(svg, '.result-set .tick'));
+    const axis = all(svg, ':scope > .grid, :scope > .tick, :scope > .axl:not(.xlabel)');
+    const refs = all(svg, ':scope > .ref, :scope > .reflabel');
+    // A reference line may carry its name and value at its right end; data-pad reserves the room for it.
+    const pad = +svg.dataset.pad || 0;
+    const levels = all(svg, ':scope > .grid').map(line => +line.getAttribute('y1'));
+    const base = Math.max(...levels), top = Math.min(...levels);
+    const natural = svg.viewBox.baseVal.height;
+    const foot = natural - base - (xlabel ? 20 : 0);
+    const rowHeight = base - top + foot + 30;
+    let copies = [];
+    const sizes = () => {
       const coarse = matchMedia('(pointer:coarse)').matches;
-      const steps = sets.map(set => Math.max(longest(all(set,'.tick')) + 12,
+      return sets.map(set => Math.max(longest(all(set,'.tick')) + 12,
         count * Math.max(coarse ? 42 : 20, longest(all(set,'.bv')) + 4) + 10));
+    };
+    const fit = available => {
+      for (const copy of copies) copy.remove();
+      copies = [];
+      if (svg.dataset.limit) available = Math.min(available, +svg.dataset.limit);
+      available -= pad;
+      const labels = longest(all(svg, '.result-set .tick'));
+      const steps = sizes();
       const required = steps.reduce((a,b) => a+b,0);
-      const split = sets.length > 1 && required > available - 52;
-      picker.hidden = !split;
-      if (split) {
-        // Long condition names should not turn a short plot into a column of controls.
-        select.hidden = true;
-        for (const button of buttons) button.hidden = false;
-        const dropdown = sets.length > 4 || picker.offsetHeight > 2 * buttons[0].offsetHeight + 6;
-        if (dropdown) for (const button of buttons) button.hidden = true;
-        select.hidden = !dropdown;
-        select.selectedIndex = chosen;
+      let per = sets.length;
+      if (per > 1 && required > available - 52) {
+        per = Math.max(1, Math.min(per - 1, Math.floor((available - 52) / Math.max(...steps))));
+        per = Math.ceil(sets.length / Math.ceil(sets.length / per));
       }
-      const groups = split ? 1 : sets.length;
-      const width = Math.min(available, Math.max(250, 52 + groups * Math.max(count * 60 + 24, labels + 12),
+      const rows = Math.ceil(sets.length / per);
+      const width = Math.min(available, Math.max(250, 52 + per * Math.max(count * 60 + 24, labels + 12),
                                                 longest(titles) + 12, xlabel ? longest([xlabel]) + 54 : 0));
-      const extra = (width - 52 - required) / groups;
-      let left = 46;
+      const extra = (width - 52 - required) / per;
       const box = svg.viewBox.baseVal;
-      if (!svg.dataset.height) svg.dataset.height = box.height;
-      box.width = width;
-      box.height = +svg.dataset.height - (split ? 16 : 0);
-      svg.style.width = width + 'px';
+      box.width = width + pad;
+      box.height = natural + (rows - 1) * rowHeight;
+      svg.style.width = (width + pad) + 'px';
+      for (let row = 1; row < rows; row++) {
+        const under = document.createElementNS(svg.namespaceURI, 'g');
+        const over = document.createElementNS(svg.namespaceURI, 'g');
+        for (const group of [under, over]) group.setAttribute('transform', 'translate(0,' + row * rowHeight + ')');
+        under.append(...axis.map(node => node.cloneNode(true)));
+        over.append(...refs.map(node => node.cloneNode(true)));
+        svg.insertBefore(under, sets[0]);
+        svg.append(over);
+        copies.push(under, over);
+      }
       for (const title of titles) title.setAttribute('x', width / 2);
       if (xlabel) {
         const center = (width + Math.max(0, Math.min(40, width - longest([xlabel]) - 4))) / 2;
@@ -1796,16 +1884,16 @@ const resultReadout = (() => {
         xlabel.setAttribute('y', box.height - 8);
       }
       for (const grid of all(svg, '.grid,.ref')) grid.setAttribute('x2', width - 6);
+      for (const label of all(svg, '.reflabel')) label.setAttribute('x', width - 2);
+      let left = 46;
       sets.forEach((set, i) => {
-        buttons[i].setAttribute('aria-pressed', String(i === chosen));
-        set.style.display = split && i !== chosen ? 'none' : '';
-        const step = split ? width - 52 : steps[i] + extra;
+        if (i % per === 0) left = 46;
+        const step = rows > 1 ? (width - 52) / per : steps[i] + extra;
         const pitch = Math.min(60, (step - 10) / count, Math.max(20, (steps[i] - 10) / count, step / (count + .9)));
         const barWidth = Math.min(pitch - 3, 48);
         const mid = left + step / 2;
-        if (!split) left += step;
-        set.setAttribute('transform', 'translate(' + mid + ',0)');
-        for (const t of all(set, '.tick')) t.style.display = split ? 'none' : '';
+        left += step;
+        set.setAttribute('transform', 'translate(' + mid + ',' + Math.floor(i / per) * rowHeight + ')');
         all(set, ':scope > [data-method]').forEach((mark, j) => {
           mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
           for (const rect of all(mark, 'rect')) {
@@ -1819,6 +1907,26 @@ const resultReadout = (() => {
         });
       });
     };
+    // The width that shows every group in one row.
+    fit.need = () => 52 + pad + sizes().reduce((a,b) => a+b,0);
+    return fit;
+  }
+
+  // Side-by-side panels give way before a panel has to wrap its groups.
+  function reflow(panels) {
+    const charts = all(panels, ':scope > [data-compare]');
+    if (charts.length < 2 || charts.length !== panels.children.length) return;
+    const needs = charts.map(chart => chart.kitNeed ? chart.kitNeed() : 0);
+    if (!needs.every(need => need > 52)) return;
+    panels.style.gridTemplateColumns = '';
+    const style = getComputedStyle(panels), gap = parseFloat(style.columnGap) || 0;
+    const natural = style.gridTemplateColumns.split(' ').length, n = charts.length;
+    const fits = columns => (panels.clientWidth - gap * (columns - 1)) / columns >= Math.max(...needs);
+    if (natural < 2 || fits(natural)) return;
+    const choices = [];
+    for (let columns = natural - 1; columns > 1; columns--) if (n % columns === 0) choices.push(columns);
+    const columns = choices.find(fits) || 1;
+    panels.style.gridTemplateColumns = 'repeat(' + columns + ',minmax(0,1fr))';
   }
 
   // Reflow custom horizontal bars rather than shrinking the row labels with the SVG.
@@ -1826,8 +1934,10 @@ const resultReadout = (() => {
     const box = svg.viewBox.baseVal, natural = box.width;
     const grid = all(svg, '.grid'), labels = all(svg, '.rowl');
     const start = +grid[0].getAttribute('x1'), span = +grid.at(-1).getAttribute('x1') - start;
+    // A share printed on a segment (text.segv, right after its rect) moves with that segment.
     const bars = all(svg, 'rect').map(el => ({el, y:+el.getAttribute('y'),
-      x:(+el.getAttribute('x') - start) / span, width:+el.getAttribute('width') / span}));
+      x:(+el.getAttribute('x') - start) / span, width:+el.getAttribute('width') / span,
+      seg:el.nextElementSibling && el.nextElementSibling.classList.contains('segv') ? el.nextElementSibling : null}));
     const rows = labels.map((label, i) => {
       const y = +label.getAttribute('y'), next = labels[i+1];
       const marks = bars.filter(bar => bar.y > y - 18 && (!next || bar.y < +next.getAttribute('y') - 18));
@@ -1859,14 +1969,27 @@ const resultReadout = (() => {
           }
           y += 20;
         }
-        for (const {el, x, width} of marks) {
+        for (const {el, x, width, seg} of marks) {
+          const w = Math.max(1, width * (end - (stacked ? 10 : start)));
           el.setAttribute('x', sx(x));
-          el.setAttribute('width', Math.max(1, width * (end - (stacked ? 10 : start))));
+          el.setAttribute('width', w);
           el.setAttribute('y', y + (20 - (+el.getAttribute('height'))) / 2);
+          if (seg) {
+            seg.setAttribute('x', sx(x) + w / 2);
+            seg.setAttribute('y', y + 14);
+            seg.style.display = w < 28 ? 'none' : '';
+          }
         }
         if (values.length && marks.length) {
           const value = values[index++];
-          value.el.setAttribute('x', sx(value.x) + 5);
+          let at = sx(value.x) + 5;
+          // A value stands at the end of its bar. Where a reference tick would cross it, it stands just past the tick.
+          const tick = marks.find(mark => mark.el.classList.contains('reftick'));
+          if (tick) {
+            const line = +tick.el.getAttribute('x') + tick.el.getAttribute('width') / 2;
+            if (line > at - 5 && line < at + value.el.getComputedTextLength() + 4) at = line + 6;
+          }
+          value.el.setAttribute('x', at);
           value.el.setAttribute('y', y + 14);
         }
         if (!stacked || marks.length) y += 25;
@@ -1968,7 +2091,8 @@ const resultReadout = (() => {
     const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
     if (!svg || !tip) return;
     const sets = all(svg, '.result-set');
-    const fit = sets.length ? groupedBars(chart, svg, sets, layout) : customPlot(svg);
+    const fit = sets.length ? groupedBars(chart, svg, sets) : customPlot(svg);
+    if (fit && fit.need) chart.kitNeed = fit.need;
     const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
     let width = 0;
     if (svg.matches('.vp')) {
@@ -1979,6 +2103,8 @@ const resultReadout = (() => {
         panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
     }
     function layout() {
+      const group = chart.closest('.panels');
+      if (group && chart.clientWidth) reflow(group);
       width = chart.clientWidth;
       if (width && fit) fit(width);
       chart.dataset.space = measure();

@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Diffusion · Planning or copying · The short-goal recipe, each trained model&#x27;s count, and the goal 50 steps ahead</title>
-<meta name="description" content="The short-goal recipe changes one setting. For each training example, the full-range recipe draws the goal 5, 10, and so on up to 100 steps ahead, each with equal chance." data-kit-preview="">
+<meta name="description" content="The short-goal recipe changes one setting, the range of the training goals." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="Diffusion · Planning or copying · The short-goal recipe, each trained model&#x27;s count, and the goal 50 steps ahead" data-kit-preview="">
-<meta property="og:description" content="The short-goal recipe changes one setting. For each training example, the full-range recipe draws the goal 5, 10, and so on up to 100 steps ahead, each with equal chance." data-kit-preview="">
+<meta property="og:description" content="The short-goal recipe changes one setting, the range of the training goals." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-diffusion-planning--copying--details-short-goals-more-detailsthe-short-goal-recipe-each-trained-mod.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-diffusion-planning--copying--details-short-goals-more-detailsthe-short-goal-recipe-each-trained-mod.png" data-kit-preview="">
 <meta property="og:image:alt" content="Diffusion · Planning or copying · The short-goal recipe, each trained model&#x27;s count, and the goal 50 steps ahead" data-kit-preview="">
@@ -415,13 +415,13 @@ details.production-notes > :last-child{margin-bottom:0}
 /* methods added on December 3: H-JEPA, LeWM variants and sizes, Cosmos, video planner sizes, MNIST reports */
 :root{--m-hj1:#0b5e6b;--m-hj2:#1a8fa0;--m-hj3:#63c2cf;--m-hjp:#c2185b;--m-hjpf:#e8a0bf;--m-l2x:#85858f;--m-l4x:#b9b9c2;
   --m-tcon:#8d6e63;--m-curv:#3f51b5;--m-tconly:#c8a99d;--m-cos2:#9e9d24;--m-cos14:#5d4037;--m-vp15:#f0a070;--m-vp250:#a33d0b;
-  --o-solved:#2e8b57;--o-missed:#9fd0ad;--o-stuck:#d0432f;--o-none:#c9c6bd;--heat0:#f4f2ee;--heat1:#c2342c}
+  --o-solved:#2e8b57;--o-missed:#9fd0ad;--o-stuck:#d0432f;--o-none:#c9c6bd;--heat0:#f4f2ee;--heat1:#c2342c;--o-on-a:#fff;--o-on-b:#1d1d1f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-hj1:#58c6d6;--m-hj2:#8fdbe6;--m-hj3:#c2eef4;--m-hjp:#ff6fa8;--m-hjpf:#f7b8d2;
   --m-l2x:#9a9aa3;--m-l4x:#6c6c75;--m-tcon:#c9a89c;--m-curv:#9fa8ff;--m-tconly:#7d6a63;--m-cos2:#d4d36a;--m-cos14:#bfa094;--m-vp15:#ffc9a3;--m-vp250:#d9661f;
-  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86}}
+  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86;--o-on-a:#101012;--o-on-b:#fff}}
 :root[data-theme="dark"]{--m-hj1:#58c6d6;--m-hj2:#8fdbe6;--m-hj3:#c2eef4;--m-hjp:#ff6fa8;--m-hjpf:#f7b8d2;
   --m-l2x:#9a9aa3;--m-l4x:#6c6c75;--m-tcon:#c9a89c;--m-curv:#9fa8ff;--m-tconly:#7d6a63;--m-cos2:#d4d36a;--m-cos14:#bfa094;--m-vp15:#ffc9a3;--m-vp250:#d9661f;
-  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86}
+  --o-solved:#58c08a;--o-missed:#2f6b45;--o-stuck:#ff7a66;--o-none:#55555c;--heat0:#25272b;--heat1:#ff8f86;--o-on-a:#101012;--o-on-b:#fff}
 .m-hj-flat{--c:var(--m-hj1)}.m-hj-l2{--c:var(--m-hj2)}.m-hj-l3{--c:var(--m-hj3)}.m-lewm-hjp{--c:var(--m-hjp)}.m-lewm-hjp-fixed{--c:var(--m-hjpf)}
 .m-lewm-2x{--c:var(--m-l2x)}.m-lewm-4x{--c:var(--m-l4x)}.m-lewm-tcon{--c:var(--m-tcon)}.m-lewm-curv{--c:var(--m-curv)}.m-lewm-tconly{--c:var(--m-tconly)}
 .m-cosmos2b{--c:var(--m-cos2)}.m-cosmos14b{--c:var(--m-cos14)}.m-vp-15m{--c:var(--m-vp15)}.m-vp-60m{--c:var(--m-vp)}.m-vp-250m{--c:var(--m-vp250)}
@@ -457,6 +457,7 @@ img.px{image-rendering:pixelated}
 svg.chart{display:block;width:100%;height:auto;font-family:var(--font-ui);overflow:visible}
 /* Keep values above both the bar and any seed dots or confidence interval. */
 svg.chart .bv{font:600 12px var(--font-ui);font-variant-numeric:tabular-nums;fill:var(--fg);stroke:var(--bg);stroke-width:3;paint-order:stroke;pointer-events:none}
+svg.chart .ev{font:650 12px var(--font-ui);font-variant-numeric:tabular-nums;fill:color-mix(in srgb,var(--c) 80%,var(--fg));stroke:var(--bg);stroke-width:3;paint-order:stroke;pointer-events:none}
 svg.chart .grid{stroke:var(--grid);stroke-width:1}
 svg.chart .tick{fill:var(--muted);font-size:12px}
 svg.chart .axl{fill:var(--muted);font-size:12px}
@@ -464,6 +465,22 @@ svg.chart .ptitle{fill:var(--fg);font-size:13px;font-weight:650}
 svg.chart .note{fill:var(--faint);font-size:12px;font-style:italic}
 svg.chart .rowl{fill:var(--fg);font-size:12.5px}
 svg.chart .val{fill:var(--muted);font-size:12px}
+svg.chart text.segv{fill:var(--o-on-a);font-size:12px;font-weight:600;pointer-events:none}svg.chart text.segv.b{fill:var(--o-on-b)}
+svg.chart .rowh{font-weight:650}
+svg.chart .reftick{fill:var(--fg)}
+svg.chart rect.bar.tstem{opacity:.45}
+/* the name and value of a dashed reference line, at its right end */
+svg.chart text.reflabel{fill:color-mix(in srgb,var(--c) 80%,var(--fg));font:650 12px var(--font-ui);font-variant-numeric:tabular-nums}
+/* the three rates of a row of the color chart, in columns under the shapes that mark them */
+svg.chart text.dv{fill:var(--fg);font-size:12px;font-variant-numeric:tabular-nums}
+svg.chart text.dvs{fill:var(--muted);font-size:12px}
+svg.chart .val.halo{stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+/* a second panel of one figure, under a thin rule */
+.figpart.ruled{border-top:1px solid var(--border);padding-top:.75em;margin-top:1em}
+svg.chart .bar.stem{opacity:.35}
+.legend i.reftick-key{display:inline-block;width:2px;height:15px;background:var(--fg)}
+/* a planner drawn as a thin tick beside the bars */
+.legend i.tick-sw{display:inline-block;width:12px;height:3px;border-radius:1px;background:var(--c)}
 svg.chart .ln{fill:none;stroke:var(--c);stroke-width:2.2}
 svg.chart .wh{stroke:var(--c);stroke-width:1.6;opacity:.55}
 svg.chart .wh2{stroke:var(--fg);stroke-width:1.1;opacity:.55}
@@ -538,6 +555,52 @@ table.matrix tbody th a{color:var(--fg)}
 .sq.v-pending{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--faint) 3px 4px);border:1px solid var(--faint)}
 .sq.v-none{background:transparent;border:1px dotted var(--border)}
 .legend i.sq{width:12px;height:12px}
+/* labelled verdict grids: a row per test, a column per planner (Summary grid; Hard tests, expert against random walks) */
+.heat-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:6px 20px;align-items:start;margin:.4em 0}
+.heat-panels .tblwrap,.heat-panels .result-table{margin:0}
+table.heat{border-collapse:separate;border-spacing:2px;margin:0 auto;width:auto;font:12.5px/1.2 var(--font-ui)}
+table.heat th,table.heat td{padding:0;border:0;background:none;font-weight:400;text-align:left}
+table.heat thead th{vertical-align:bottom;padding-bottom:3px}
+table.heat .vt{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1.1;width:100%}
+table.heat .vt a{color:inherit;text-decoration:none}
+table.heat i.sw{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin:0 0 5px}
+table.heat td,table.heat th.vh{width:18px;min-width:18px;text-align:center}
+table.heat .gs{padding-left:5px}
+table.heat .sq{display:flex;align-items:center;justify-content:center;width:100%;height:17px;border-radius:3px;font:7.5px/1 var(--font-ui);color:var(--bg);cursor:pointer}
+.heat .sq.v-ahead::after,.heat-key .sq.v-ahead::after{content:"▲"}
+.heat .sq.v-behind::after,.heat-key .sq.v-behind::after{content:"▼"}
+table.heat .sq.v-none{border:0;background:none;cursor:default}
+table.heat .sq.v-none::after,.heat-key i.sq.v-none::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--faint)}
+.heat-key i.sq.v-none{border:0;background:none}
+table.heat tbody th[scope=row]{text-align:right;padding-right:6px;color:var(--muted);white-space:nowrap;font-size:12px}
+table.heat tbody th[scope=row] small{font-size:10.5px;color:var(--faint)}
+table.heat tr.hr th{padding:9px 0 2px;font-weight:650;color:var(--fg)}
+table.heat tbody:first-of-type tr.hr th{padding-top:2px}
+table.heat .corner{text-align:right;padding-right:7px;color:var(--faint)}
+table.heat.flat td,table.heat.flat th.vh{width:50px;min-width:38px}
+table.heat.flat .vt{writing-mode:horizontal-tb;transform:none;white-space:normal;color:var(--muted);font-size:11.5px}
+table.heat.flat i.sw{display:none}
+table.heat.flat tr.ht th{text-align:center;font-weight:650;padding-bottom:2px;line-height:1.15}
+table.heat.flat .sq{height:19px;font-size:8.5px}
+/* tiles that print the success rate; kind "ref" is LeWM's own rate, a plain number without a verdict */
+table.heat.nums td,table.heat.nums th.vh{width:34px;min-width:34px}
+table.heat.nums .sq{height:19px;gap:1px;font:600 12px/1 var(--font-ui);font-variant-numeric:tabular-nums}
+table.heat.nums .sq.v-level{color:var(--fg)}
+table.heat.nums .sq::after{font-size:7px}
+table.heat.nums .sq.v-ref{background:none;color:var(--muted);font-weight:400}
+table.heat.nums.flat td,table.heat.nums.flat th.vh{width:60px;min-width:46px}
+table.heat.nums.flat .vt{font-size:12px;line-height:1.15;white-space:nowrap}
+/* tables of different widths side by side, each as wide as its content */
+.heat-panels.fit{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-start}
+table.heat.nums.flat tr.ht th{font-size:12px}
+table.heat.nums.flat thead th.vh{padding-left:4px;padding-right:4px}
+@media (max-width:480px){table.heat.nums td,table.heat.nums th.vh{width:31px;min-width:31px}table.heat.nums.flat td,table.heat.nums.flat th.vh{width:40px;min-width:36px}}
+@media (max-width:480px){table.heat.nums.flat.eight td,table.heat.nums.flat.eight th.vh{width:27px;min-width:27px}table.heat.nums.flat.eight thead th.vh{padding-left:0;padding-right:0}table.heat.nums.flat.eight .gs,table.heat.nums.flat.eight thead th.vh.gs{padding-left:4px}table.heat.nums.flat.eight tbody th[scope=row]{padding-right:4px;font-size:11.5px}}
+/* a group title of a grid links to its chapter in one neutral color, so that a tab's color is not read as a verdict */
+table.heat tr.hr th a[data-doc]{--c:var(--fg)}
+.legend .keynote{color:var(--muted)}
+.heat-key i.sq{display:inline-flex;align-items:center;justify-content:center;width:18px;height:13px;font:7px/1 var(--font-ui);color:var(--bg)}
+@media (max-width:480px){table.heat td,table.heat th.vh{width:16px;min-width:16px}table.heat{font-size:12px}table.heat .gs{padding-left:4px}table.heat.flat td,table.heat.flat th.vh{width:32px;min-width:28px}table.heat.flat .vt{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px}table.heat.flat tr.ht th{font-size:11.5px}}
 /* a result block: the logic line that opens it */
 p.why{margin-top:1.6em}
 .shape{font-family:var(--font-mono);font-size:.88em;white-space:nowrap}
@@ -578,12 +641,27 @@ table.notation th[scope="row"]{white-space:nowrap;text-align:center}
 .genstrips .gl{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
 
 /* charts added on December 9: short goals, random-walk data, the learned cost, the search sweep, Wan's failures, the search on the cyclers */
-:root{--c-sg:#c99700;--c-gb:#11907f;--c-gb1:#7cc8bd;--c-dpsg:#9dbff0;--bud-s0:#b5ccee;--bud-s1:#7fa3dd;--bud-s2:#4c79c4;--bud-s3:#1b3f8f;--bud-i1:#e5a04f;--bud-i2:#b85c00;--sim-l:#63bfb2;--sim-s:#11907f;--sim-s2:#0b5e54;--dat-2:#7d7d86;--dat-4:#a6a6ae;--dat-8:#cdcdd4;--dat-fs:#3f51b5;--ms-none:#f0a070;--ms-pixel:#e0631f;--ms-scorer:#8a46c4;--ms-oracle:#11907f}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-sg:#ffd75e;--c-gb:#4fd0bd;--c-gb1:#2c8f82;--c-dpsg:#4a78c0;--bud-s0:#39507f;--bud-s1:#5b7fc0;--bud-s2:#8fb2ff;--bud-s3:#c9d9ff;--bud-i1:#c98a3a;--bud-i2:#ffbd75;--sim-l:#2c8f82;--sim-s:#4fd0bd;--sim-s2:#a8ece2;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--dat-fs:#9fa8ff;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}}
-:root[data-theme="dark"]{--c-sg:#ffd75e;--c-gb:#4fd0bd;--c-gb1:#2c8f82;--c-dpsg:#4a78c0;--bud-s0:#39507f;--bud-s1:#5b7fc0;--bud-s2:#8fb2ff;--bud-s3:#c9d9ff;--bud-i1:#c98a3a;--bud-i2:#ffbd75;--sim-l:#2c8f82;--sim-s:#4fd0bd;--sim-s2:#a8ece2;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--dat-fs:#9fa8ff;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}
-.c-sg{--c:var(--c-sg)}.c-gb{--c:var(--c-gb)}.c-gb1{--c:var(--c-gb1)}.c-dpsg{--c:var(--c-dpsg)}.bud-s0{--c:var(--bud-s0)}.bud-s1{--c:var(--bud-s1)}.bud-s2{--c:var(--bud-s2)}.bud-s3{--c:var(--bud-s3)}.bud-i1{--c:var(--bud-i1)}.bud-i2{--c:var(--bud-i2)}.sim-l{--c:var(--sim-l)}.sim-s{--c:var(--sim-s)}.sim-s2{--c:var(--sim-s2)}.dat-2{--c:var(--dat-2)}.dat-4{--c:var(--dat-4)}.dat-8{--c:var(--dat-8)}.dat-fs{--c:var(--dat-fs)}.ms-none{--c:var(--ms-none)}.ms-pixel{--c:var(--ms-pixel)}.ms-scorer{--c:var(--ms-scorer)}.ms-oracle{--c:var(--ms-oracle)}
+:root{--c-sg:#f2b48a;--c-dpsg:#9dbff0;--bud-s0:#d3d3d8;--bud-std:#adadb4;--bud-s1:#86868e;--bud-s2:#5f5f67;--bud-s3:#38383d;--sim-s:#d9a300;--sim-s2:#8f6900;--dat-2:#7d7d86;--dat-4:#a6a6ae;--dat-8:#cdcdd4;--ms-none:#f0a070;--ms-pixel:#e0631f;--ms-scorer:#8a46c4;--ms-oracle:#11907f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-sg:#b8683a;--c-dpsg:#4a78c0;--bud-s0:#55555d;--bud-std:#77777f;--bud-s1:#9a9aa2;--bud-s2:#bfbfc6;--bud-s3:#e6e6ea;--sim-s:#f0c030;--sim-s2:#fff0b8;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}}
+:root[data-theme="dark"]{--c-sg:#b8683a;--c-dpsg:#4a78c0;--bud-s0:#55555d;--bud-std:#77777f;--bud-s1:#9a9aa2;--bud-s2:#bfbfc6;--bud-s3:#e6e6ea;--sim-s:#f0c030;--sim-s2:#fff0b8;--dat-2:#a9a9b1;--dat-4:#7f7f88;--dat-8:#5a5a62;--ms-none:#b86a3a;--ms-pixel:#ff9a5c;--ms-scorer:#c49af0;--ms-oracle:#4fd0bd}
+/* A variant of a planner keeps the planner's hue: a lighter tint for short training goals, a hatch for no goal, a hollow bar for no goal and one future.
+   LeWM's search budgets are a ramp of LeWM's grey, darker with more samples, hatched for more iterations.
+   The real simulator has a color that no planner uses: solid with the true state distance, hatched with another distance. */
+.c-sg{--c:var(--c-sg)}.c-gb,.c-gb1{--c:var(--m-vp)}.c-dpsg{--c:var(--c-dpsg)}.bud-s0{--c:var(--bud-s0)}.bud-std{--c:var(--bud-std)}.bud-s1,.bud-i1{--c:var(--bud-s1)}.bud-s2{--c:var(--bud-s2)}.bud-s3,.bud-i2{--c:var(--bud-s3)}.sim-s,.sim-l,.sim-px,.m-sim{--c:var(--sim-s)}.sim-s2{--c:var(--sim-s2)}.dat-2{--c:var(--dat-2)}.dat-4{--c:var(--dat-4)}.dat-8{--c:var(--dat-8)}.dat-fs{--c:var(--m-lewm)}.ms-none{--c:var(--ms-none)}.ms-pixel{--c:var(--ms-pixel)}.ms-scorer{--c:var(--ms-scorer)}.ms-oracle{--c:var(--ms-oracle)}
 svg.chart rect.bar.lc{fill-opacity:.38;stroke:var(--c);stroke-width:1.2}
 .legend i.sw.lc{background:color-mix(in srgb,var(--c) 38%,transparent);outline:1.2px solid var(--c);outline-offset:-1px}
+/* a hatched bar: the bar itself is hollow in its series color, and a second rect lays the hatch over it */
+svg.chart rect.bar.hatched{fill:var(--bg);stroke:var(--c);stroke-width:1.2}
+svg.chart rect.hatch{pointer-events:none}
+svg.chart .hatch-line{stroke:var(--c);stroke-width:2}
+.legend i.sw:is(.c-gb,.bud-i1,.bud-i2,.sim-l,.sim-px,.dat-fs){background:repeating-linear-gradient(135deg,var(--c) 0 2px,transparent 2px 4.6px);outline:1.2px solid var(--c);outline-offset:-1.2px}
+svg.chart rect.bar.c-gb1{fill:var(--bg);stroke:var(--c);stroke-width:1.6}
+.legend i.sw.c-gb1{background:var(--bg);outline:1.6px solid var(--c);outline-offset:-1.6px}
+/* a rule over the first row of a new group in a table of miniature bars */
+.tbl.finding-chart tr:has(+ tr.ruled)>:is(th,td){border-bottom-color:var(--muted)}
+.nb{white-space:nowrap}
+/* a title inside a legend, for entries that share a unit */
+.legend .lgt{color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -662,7 +740,7 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
 .box.interim .ic-fig{float:right;width:264px;margin:2px 0 8px 20px}
 .box.interim .ic-fig svg.chart{max-width:270px;margin:0 auto}
 .box.interim .ic-fig .legend{justify-content:center;margin-top:2px}
-.box.interim .ic-cap{font-family:var(--font-ui);font-size:12px;line-height:1.35;color:var(--muted);margin:.35em 0 0;text-align:center}
+.box.interim .ic-cap{font-family:var(--font-ui);font-size:12px;line-height:1.35;color:var(--muted);margin:.45em 0 0;text-align:left}
 .box.interim .ic-list{margin:.5em 0 .4em;padding-left:1.15em}
 .box.interim .ic-list li{margin:.5em 0}
 @media (max-width:700px){.box.interim .ic-fig{float:none;width:auto;max-width:290px;margin:8px auto 4px}}
@@ -672,6 +750,13 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
 .ic-fig .finding-chart th[scope="row"]{font-weight:400}
 .ic-fig .success-mark>i{display:block;height:5px;background:var(--border);margin-top:3px}
 .ic-fig .success-mark>i>i{display:block;height:100%;background:var(--c)}
+/* four columns of results: a wider figure with tighter cells */
+.box.interim .ic-fig:has(.ic-wide){width:340px}
+.ic-fig .finding-chart.ic-wide thead th:first-child{width:28%}
+.ic-fig .finding-chart.ic-wide :is(th,td){padding-inline:3px}
+.ic-fig .finding-chart.ic-wide thead th{font-size:12px}
+@media (max-width:700px){.box.interim .ic-fig:has(.ic-wide){width:auto;max-width:340px}}
+@media (max-width:420px){.ic-fig .finding-chart.ic-wide :is(th,td){padding-inline:2px}.ic-fig .finding-chart.ic-wide thead th{font-size:11.5px}.ic-fig .finding-chart.ic-wide thead th:first-child{width:25%}}
 
 /* A floated chart needs its link beside the caption, inside the right column. */
 @media (min-width:901px){
@@ -685,6 +770,11 @@ svg.chart .ref[data-detail],svg.chart .chance[data-detail]{pointer-events:stroke
 .tblwrap.more-left{mask-image:linear-gradient(to right,transparent,#000 20px)}
 .tblwrap.more-left.more-right{mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
 
+/* Planning or copying only. */
+/* The size chart sits in a collapsed box, which is a little narrower than the page. Its three panels stay in one row there. */
+@container (min-width:680px){
+  #fig-sizes .panels{grid-template-columns:repeat(3,minmax(0,1fr));width:auto;margin-inline:0}
+}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -929,6 +1019,178 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
 </style><style>:root{--doc-summary:#000000;--doc-methods:#5f6670;--doc-first:#2a5fcb;--doc-copying:#7a3db8;--doc-limits:#0b8567;--doc-hard:#c2342c;--doc-pretrained:#8a6d00;--doc-detours:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-copying);--doc-solid:#7a3db8}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-first:#8fb2ff;--doc-copying:#c7a2f2;--doc-limits:#5fd6b0;--doc-hard:#ff8f86;--doc-pretrained:#e6c84f;--doc-detours:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-first:#8fb2ff;--doc-copying:#c7a2f2;--doc-limits:#5fd6b0;--doc-hard:#ff8f86;--doc-pretrained:#e6c84f;--doc-detours:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="summary"]{--c:var(--doc-summary)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="first"]{--c:var(--doc-first)}[data-doc="copying"]{--c:var(--doc-copying)}[data-doc="limits"]{--c:var(--doc-limits)}[data-doc="hard"]{--c:var(--doc-hard)}[data-doc="pretrained"]{--c:var(--doc-pretrained)}[data-doc="detours"]{--c:var(--doc-detours)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -964,14 +1226,569 @@ try{
 <div class="origin">Diffusion · Planning or copying · Details</div>
 <h1>The short-goal recipe, each trained model&#x27;s count, and the goal 50 steps ahead</h1>
 
-<p>The short-goal recipe changes one setting. For each training example, the full-range recipe draws the goal 5, 10, and so on up to 100 steps ahead, each with equal chance. A goal that would fall past the end of the episode becomes the episode's last frame. The short-goal recipe draws the goal 5, 10, 15, 20 or 25 steps ahead, each with equal chance. The network, the data, the number of training steps, the autoencoder and the <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-idm" data-doc="glossary" data-frag="g-idm" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">inverse-dynamics model</a> stay the same. In Push-T, each version of the 60M video planner has five training seeds, and so does each version of Diffusion Policy. In the other three environments, each version has one.</p>
-<p>No trained model departs from the pattern. With the goal 100 steps ahead, the five short-goal video planners solve <span class="cn" data-n="pusht S1-100 vp-sg-60m list">11, 4, 8, 8 and 10 of 50</span> tasks, and the five full-range ones solve <span class="cn" data-n="pusht S1-100 vp@60m list">28, 30, 33, 28 and 32 of 50</span>. The five short-goal Diffusion Policies solve <span class="cn" data-n="pusht S1-100 dp-sg list">4, 4, 4, 3 and 6 of 50</span>, and the five full-range ones solve <span class="cn" data-n="pusht S1-100 dp list">28, 29, 26, 25 and 26 of 50</span>. LeWM's four checkpoints solve <span class="cn" data-n="pusht S1-100 lewm all">7 to 8 of 50</span>. Pooled over its models, short-goal Diffusion Policy ends a little below LeWM.</p>
-<p>With the goal 50 steps ahead, the short-goal models already fall behind. The short-goal video planner solves <span class="cn" data-n="pusht S1-50 vp-sg-60m pct">52%</span> of the tasks, the full-range one <span class="cn" data-n="pusht S1-50 vp@60m pct">69%</span> and LeWM <span class="cn" data-n="pusht S1-50 lewm pct">59%</span>. Short-goal Diffusion Policy solves <span class="cn" data-n="pusht S1-50 dp-sg pct">42%</span>, and the full-range one <span class="cn" data-n="pusht S1-50 dp pct">64%</span>.</p>
-<p>In Cube, the short-goal video planner also falls behind at 50 steps. It solves <span class="cn" data-n="cube S1-50 vp-sg-60m pct">40%</span> of the tasks, about LeWM's <span class="cn" data-n="cube S1-50 lewm pct">44%</span>, while the full-range one solves <span class="cn" data-n="cube S1-50 vp pct">93%</span>. Short-goal Diffusion Policy solves <span class="cn" data-n="cube S1-50 dp-sg pct">67%</span>. In TwoRoom, the short-goal models lose little at 50 steps. The video planner solves <span class="cn" data-n="tworoom S1-50 vp-sg-60m pct">94%</span> and Diffusion Policy <span class="cn" data-n="tworoom S1-50 dp-sg pct">96%</span>, against <span class="cn" data-n="tworoom S1-50 lewm pct">50%</span> for LeWM.</p>
+<p>The short-goal recipe changes one setting, the range of the training goals. For each training example, the full-range recipe draws the goal 5, 10, and so on up to 100 steps ahead, each with equal chance. A goal that would fall past the end of the episode becomes the episode's last frame. The short-goal recipe draws the goal 5, 10, 15, 20 or 25 steps ahead, each with equal chance. The network, the training episodes, the number of training steps, the autoencoder and the <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-idm" data-doc="glossary" data-frag="g-idm" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">inverse-dynamics model</a> stay the same.</p>
+<p>No trained Push-T model departs from the pattern. With the goal 100 steps ahead, the five short-goal video planners solve <span class="cn" data-n="pusht S1-100 vp-sg-60m list">11, 4, 8, 8 and 10 of 50</span> tasks, and the five full-range ones solve <span class="cn" data-n="pusht S1-100 vp@60m list">28, 30, 33, 28 and 32 of 50</span>. The five short-goal Diffusion Policies solve <span class="cn" data-n="pusht S1-100 dp-sg list">4, 4, 4, 3 and 6 of 50</span>, and the five full-range ones solve <span class="cn" data-n="pusht S1-100 dp list">28, 29, 26, 25 and 26 of 50</span>. LeWM's four checkpoints solve <span class="cn" data-n="pusht S1-100 lewm all">7 to 8 of 50</span>. Pooled over its models, short-goal Diffusion Policy ends a little below LeWM.</p>
+<figure id="fig-capped-lines">
+<div class="panels"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 330 222" role="group" aria-label="Push-T: success against goal distance"><text class="ptitle" x="165.0" y="14" text-anchor="middle">Push-T</text><line class="grid" x1="47" x2="322" y1="182.0" y2="182.0"/><text class="tick" x="41" y="186.0" text-anchor="end">0</text><line class="grid" x1="47" x2="322" y1="144.0" y2="144.0"/><text class="tick" x="41" y="148.0" text-anchor="end">25</text><line class="grid" x1="47" x2="322" y1="106.0" y2="106.0"/><text class="tick" x="41" y="110.0" text-anchor="end">50</text><line class="grid" x1="47" x2="322" y1="68.0" y2="68.0"/><text class="tick" x="41" y="72.0" text-anchor="end">75</text><line class="grid" x1="47" x2="322" y1="30.0" y2="30.0"/><text class="tick" x="41" y="34.0" text-anchor="end">100</text><text class="axl" transform="translate(13,106) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="96" y="198" text-anchor="middle">25</text><text class="tick" x="170" y="198" text-anchor="middle">50</text><text class="tick" x="244" y="198" text-anchor="middle">100</text><text class="axl" x="170.0" y="216" text-anchor="middle">steps to the goal</text><circle data-condition="0" data-method="0" data-rate="98.00" data-detail="49 of 50 solved" data-ci="95% CI 89.5–99.6%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 98.0%. 49 of 50 solved. 95% CI 89.5–99.6%" data-point="1" class="m-lewm hollow" cx="88.5" cy="33.0" r="2.6"/><circle data-condition="0" data-method="0" data-rate="98.00" data-detail="49 of 50 solved" data-ci="95% CI 89.5–99.6%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 98.0%. 49 of 50 solved. 95% CI 89.5–99.6%" data-point="2" class="m-lewm hollow" cx="88.5" cy="33.0" r="2.6"/><circle data-condition="0" data-method="0" data-rate="94.00" data-detail="47 of 50 solved" data-ci="95% CI 83.8–97.9%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 94.0%. 47 of 50 solved. 95% CI 83.8–97.9%" data-point="3" class="m-lewm hollow" cx="88.5" cy="39.1" r="2.6"/><circle data-condition="0" data-method="0" data-rate="94.00" data-detail="47 of 50 solved" data-ci="95% CI 83.8–97.9%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 94.0%. 47 of 50 solved. 95% CI 83.8–97.9%" data-point="4" class="m-lewm hollow" cx="88.5" cy="39.1" r="2.6"/><circle data-condition="1" data-method="0" data-rate="58.00" data-detail="29 of 50 solved" data-ci="95% CI 44.2–70.6%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 58.0%. 29 of 50 solved. 95% CI 44.2–70.6%" data-point="1" class="m-lewm hollow" cx="162.5" cy="93.8" r="2.6"/><circle data-condition="1" data-method="0" data-rate="58.00" data-detail="29 of 50 solved" data-ci="95% CI 44.2–70.6%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 58.0%. 29 of 50 solved. 95% CI 44.2–70.6%" data-point="2" class="m-lewm hollow" cx="162.5" cy="93.8" r="2.6"/><circle data-condition="1" data-method="0" data-rate="60.00" data-detail="30 of 50 solved" data-ci="95% CI 46.2–72.4%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 60.0%. 30 of 50 solved. 95% CI 46.2–72.4%" data-point="3" class="m-lewm hollow" cx="162.5" cy="90.8" r="2.6"/><circle data-condition="1" data-method="0" data-rate="60.00" data-detail="30 of 50 solved" data-ci="95% CI 46.2–72.4%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 60.0%. 30 of 50 solved. 95% CI 46.2–72.4%" data-point="4" class="m-lewm hollow" cx="162.5" cy="90.8" r="2.6"/><circle data-condition="2" data-method="0" data-rate="14.00" data-detail="7 of 50 solved" data-ci="95% CI 7.0–26.2%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 14.0%. 7 of 50 solved. 95% CI 7.0–26.2%" data-point="1" class="m-lewm hollow" cx="236.5" cy="160.7" r="2.6"/><circle data-condition="2" data-method="0" data-rate="16.00" data-detail="8 of 50 solved" data-ci="95% CI 8.3–28.5%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 16.0%. 8 of 50 solved. 95% CI 8.3–28.5%" data-point="2" class="m-lewm hollow" cx="236.5" cy="157.7" r="2.6"/><circle data-condition="2" data-method="0" data-rate="14.00" data-detail="7 of 50 solved" data-ci="95% CI 7.0–26.2%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 14.0%. 7 of 50 solved. 95% CI 7.0–26.2%" data-point="3" class="m-lewm hollow" cx="236.5" cy="160.7" r="2.6"/><circle data-condition="2" data-method="0" data-rate="16.00" data-detail="8 of 50 solved" data-ci="95% CI 8.3–28.5%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 16.0%. 8 of 50 solved. 95% CI 8.3–28.5%" data-point="4" class="m-lewm hollow" cx="236.5" cy="157.7" r="2.6"/><polyline data-legend-mark="m-lewm" class="m-lewm ln" points="88.5,36.1 162.5,92.3 236.5,159.2"/><circle data-condition="0" data-method="0" data-rate="96.00" data-detail="192 of 200 solved" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, goal 25 steps ahead, 96%. 192 of 200 solved" class="m-lewm dot" cx="88.5" cy="36.1" r="4.2"/><circle data-condition="1" data-method="0" data-rate="59.00" data-detail="118 of 200 solved" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, goal 50 steps ahead, 59%. 118 of 200 solved" class="m-lewm dot" cx="162.5" cy="92.3" r="4.2"/><circle data-condition="2" data-method="0" data-rate="15.00" data-detail="30 of 200 solved" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, goal 100 steps ahead, 15%. 30 of 200 solved" class="m-lewm dot" cx="236.5" cy="159.2" r="4.2"/><circle data-condition="0" data-method="1" data-rate="86.00" data-detail="43 of 50 solved" data-ci="95% CI 73.8–93.0%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 25 steps ahead, 86.0%. 43 of 50 solved. 95% CI 73.8–93.0%" data-point="1" class="m-vp hollow" cx="93.5" cy="51.3" r="2.6"/><circle data-condition="0" data-method="1" data-rate="82.00" data-detail="41 of 50 solved" data-ci="95% CI 69.2–90.2%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 25 steps ahead, 82.0%. 41 of 50 solved. 95% CI 69.2–90.2%" data-point="2" class="m-vp hollow" cx="93.5" cy="57.4" r="2.6"/><circle data-condition="0" data-method="1" data-rate="82.00" data-detail="41 of 50 solved" data-ci="95% CI 69.2–90.2%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 25 steps ahead, 82.0%. 41 of 50 solved. 95% CI 69.2–90.2%" data-point="3" class="m-vp hollow" cx="93.5" cy="57.4" r="2.6"/><circle data-condition="0" data-method="1" data-rate="90.00" data-detail="45 of 50 solved" data-ci="95% CI 78.6–95.7%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 25 steps ahead, 90.0%. 45 of 50 solved. 95% CI 78.6–95.7%" data-point="4" class="m-vp hollow" cx="93.5" cy="45.2" r="2.6"/><circle data-condition="0" data-method="1" data-rate="84.00" data-detail="42 of 50 solved" data-ci="95% CI 71.5–91.7%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 25 steps ahead, 84.0%. 42 of 50 solved. 95% CI 71.5–91.7%" data-point="5" class="m-vp hollow" cx="93.5" cy="54.3" r="2.6"/><circle data-condition="1" data-method="1" data-rate="48.00" data-detail="24 of 50 solved" data-ci="95% CI 34.8–61.5%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 50 steps ahead, 48.0%. 24 of 50 solved. 95% CI 34.8–61.5%" data-point="1" class="m-vp hollow" cx="167.5" cy="109.0" r="2.6"/><circle data-condition="1" data-method="1" data-rate="56.00" data-detail="28 of 50 solved" data-ci="95% CI 42.3–68.8%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 50 steps ahead, 56.0%. 28 of 50 solved. 95% CI 42.3–68.8%" data-point="2" class="m-vp hollow" cx="167.5" cy="96.9" r="2.6"/><circle data-condition="1" data-method="1" data-rate="54.00" data-detail="27 of 50 solved" data-ci="95% CI 40.4–67.0%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 50 steps ahead, 54.0%. 27 of 50 solved. 95% CI 40.4–67.0%" data-point="3" class="m-vp hollow" cx="167.5" cy="99.9" r="2.6"/><circle data-condition="1" data-method="1" data-rate="46.00" data-detail="23 of 50 solved" data-ci="95% CI 33.0–59.6%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 50 steps ahead, 46.0%. 23 of 50 solved. 95% CI 33.0–59.6%" data-point="4" class="m-vp hollow" cx="167.5" cy="112.1" r="2.6"/><circle data-condition="1" data-method="1" data-rate="56.00" data-detail="28 of 50 solved" data-ci="95% CI 42.3–68.8%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 50 steps ahead, 56.0%. 28 of 50 solved. 95% CI 42.3–68.8%" data-point="5" class="m-vp hollow" cx="167.5" cy="96.9" r="2.6"/><circle data-condition="2" data-method="1" data-rate="22.00" data-detail="11 of 50 solved" data-ci="95% CI 12.8–35.2%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 100 steps ahead, 22.0%. 11 of 50 solved. 95% CI 12.8–35.2%" data-point="1" class="m-vp hollow" cx="241.5" cy="148.6" r="2.6"/><circle data-condition="2" data-method="1" data-rate="8.00" data-detail="4 of 50 solved" data-ci="95% CI 3.2–18.8%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 100 steps ahead, 8.0%. 4 of 50 solved. 95% CI 3.2–18.8%" data-point="2" class="m-vp hollow" cx="241.5" cy="169.8" r="2.6"/><circle data-condition="2" data-method="1" data-rate="16.00" data-detail="8 of 50 solved" data-ci="95% CI 8.3–28.5%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 100 steps ahead, 16.0%. 8 of 50 solved. 95% CI 8.3–28.5%" data-point="3" class="m-vp hollow" cx="241.5" cy="157.7" r="2.6"/><circle data-condition="2" data-method="1" data-rate="16.00" data-detail="8 of 50 solved" data-ci="95% CI 8.3–28.5%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 100 steps ahead, 16.0%. 8 of 50 solved. 95% CI 8.3–28.5%" data-point="4" class="m-vp hollow" cx="241.5" cy="157.7" r="2.6"/><circle data-condition="2" data-method="1" data-rate="20.00" data-detail="10 of 50 solved" data-ci="95% CI 11.2–33.0%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, one model, goal 100 steps ahead, 20.0%. 10 of 50 solved. 95% CI 11.2–33.0%" data-point="5" class="m-vp hollow" cx="241.5" cy="151.6" r="2.6"/><polyline data-legend-mark="m-vp" class="m-vp ln" points="93.5,53.1 167.5,103.0 241.5,157.1"/><circle data-condition="0" data-method="1" data-rate="84.80" data-detail="212 of 250 solved" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 25 steps ahead, 85%. 212 of 250 solved" class="m-vp dot" cx="93.5" cy="53.1" r="4.2"/><circle data-condition="1" data-method="1" data-rate="52.00" data-detail="130 of 250 solved" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 50 steps ahead, 52%. 130 of 250 solved" class="m-vp dot" cx="167.5" cy="103.0" r="4.2"/><circle data-condition="2" data-method="1" data-rate="16.40" data-detail="41 of 250 solved" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 100 steps ahead, 16%. 41 of 250 solved" class="m-vp dot" cx="241.5" cy="157.1" r="4.2"/><circle data-condition="0" data-method="2" data-rate="92.00" data-detail="46 of 50 solved" data-ci="95% CI 81.2–96.8%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 25 steps ahead, 92.0%. 46 of 50 solved. 95% CI 81.2–96.8%" data-point="1" class="m-dp hollow" cx="98.5" cy="42.2" r="2.6"/><circle data-condition="0" data-method="2" data-rate="84.00" data-detail="42 of 50 solved" data-ci="95% CI 71.5–91.7%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 25 steps ahead, 84.0%. 42 of 50 solved. 95% CI 71.5–91.7%" data-point="2" class="m-dp hollow" cx="98.5" cy="54.3" r="2.6"/><circle data-condition="0" data-method="2" data-rate="90.00" data-detail="45 of 50 solved" data-ci="95% CI 78.6–95.7%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 25 steps ahead, 90.0%. 45 of 50 solved. 95% CI 78.6–95.7%" data-point="3" class="m-dp hollow" cx="98.5" cy="45.2" r="2.6"/><circle data-condition="0" data-method="2" data-rate="86.00" data-detail="43 of 50 solved" data-ci="95% CI 73.8–93.0%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 25 steps ahead, 86.0%. 43 of 50 solved. 95% CI 73.8–93.0%" data-point="4" class="m-dp hollow" cx="98.5" cy="51.3" r="2.6"/><circle data-condition="0" data-method="2" data-rate="92.00" data-detail="46 of 50 solved" data-ci="95% CI 81.2–96.8%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 25 steps ahead, 92.0%. 46 of 50 solved. 95% CI 81.2–96.8%" data-point="5" class="m-dp hollow" cx="98.5" cy="42.2" r="2.6"/><circle data-condition="1" data-method="2" data-rate="38.00" data-detail="19 of 50 solved" data-ci="95% CI 25.9–51.8%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 50 steps ahead, 38.0%. 19 of 50 solved. 95% CI 25.9–51.8%" data-point="1" class="m-dp hollow" cx="172.5" cy="124.2" r="2.6"/><circle data-condition="1" data-method="2" data-rate="44.00" data-detail="22 of 50 solved" data-ci="95% CI 31.2–57.7%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 50 steps ahead, 44.0%. 22 of 50 solved. 95% CI 31.2–57.7%" data-point="2" class="m-dp hollow" cx="172.5" cy="115.1" r="2.6"/><circle data-condition="1" data-method="2" data-rate="42.00" data-detail="21 of 50 solved" data-ci="95% CI 29.4–55.8%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 50 steps ahead, 42.0%. 21 of 50 solved. 95% CI 29.4–55.8%" data-point="3" class="m-dp hollow" cx="172.5" cy="118.2" r="2.6"/><circle data-condition="1" data-method="2" data-rate="36.00" data-detail="18 of 50 solved" data-ci="95% CI 24.1–49.9%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 50 steps ahead, 36.0%. 18 of 50 solved. 95% CI 24.1–49.9%" data-point="4" class="m-dp hollow" cx="172.5" cy="127.3" r="2.6"/><circle data-condition="1" data-method="2" data-rate="52.00" data-detail="26 of 50 solved" data-ci="95% CI 38.5–65.2%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 50 steps ahead, 52.0%. 26 of 50 solved. 95% CI 38.5–65.2%" data-point="5" class="m-dp hollow" cx="172.5" cy="103.0" r="2.6"/><circle data-condition="2" data-method="2" data-rate="8.00" data-detail="4 of 50 solved" data-ci="95% CI 3.2–18.8%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 100 steps ahead, 8.0%. 4 of 50 solved. 95% CI 3.2–18.8%" data-point="1" class="m-dp hollow" cx="246.5" cy="169.8" r="2.6"/><circle data-condition="2" data-method="2" data-rate="8.00" data-detail="4 of 50 solved" data-ci="95% CI 3.2–18.8%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 100 steps ahead, 8.0%. 4 of 50 solved. 95% CI 3.2–18.8%" data-point="2" class="m-dp hollow" cx="246.5" cy="169.8" r="2.6"/><circle data-condition="2" data-method="2" data-rate="8.00" data-detail="4 of 50 solved" data-ci="95% CI 3.2–18.8%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 100 steps ahead, 8.0%. 4 of 50 solved. 95% CI 3.2–18.8%" data-point="3" class="m-dp hollow" cx="246.5" cy="169.8" r="2.6"/><circle data-condition="2" data-method="2" data-rate="6.00" data-detail="3 of 50 solved" data-ci="95% CI 2.1–16.2%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 100 steps ahead, 6.0%. 3 of 50 solved. 95% CI 2.1–16.2%" data-point="4" class="m-dp hollow" cx="246.5" cy="172.9" r="2.6"/><circle data-condition="2" data-method="2" data-rate="12.00" data-detail="6 of 50 solved" data-ci="95% CI 5.6–23.8%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, one model, goal 100 steps ahead, 12.0%. 6 of 50 solved. 95% CI 5.6–23.8%" data-point="5" class="m-dp hollow" cx="246.5" cy="163.8" r="2.6"/><polyline data-legend-mark="m-dp" class="m-dp ln" points="98.5,47.0 172.5,117.6 246.5,169.2"/><circle data-condition="0" data-method="2" data-rate="88.80" data-detail="222 of 250 solved" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 25 steps ahead, 89%. 222 of 250 solved" class="m-dp dot" cx="98.5" cy="47.0" r="4.2"/><circle data-condition="1" data-method="2" data-rate="42.40" data-detail="106 of 250 solved" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 50 steps ahead, 42%. 106 of 250 solved" class="m-dp dot" cx="172.5" cy="117.6" r="4.2"/><circle data-condition="2" data-method="2" data-rate="8.40" data-detail="21 of 250 solved" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 100 steps ahead, 8%. 21 of 250 solved" class="m-dp dot" cx="246.5" cy="169.2" r="4.2"/><circle data-condition="0" data-method="3" data-rate="46.00" data-detail="23 of 50 solved" data-ci="95% CI 33.0–59.6%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, one model, goal 25 steps ahead, 46.0%. 23 of 50 solved. 95% CI 33.0–59.6%" data-point="1" class="m-dwm hollow" cx="103.5" cy="112.1" r="2.6"/><circle data-condition="0" data-method="3" data-rate="48.00" data-detail="24 of 50 solved" data-ci="95% CI 34.8–61.5%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, one model, goal 25 steps ahead, 48.0%. 24 of 50 solved. 95% CI 34.8–61.5%" data-point="2" class="m-dwm hollow" cx="103.5" cy="109.0" r="2.6"/><circle data-condition="0" data-method="3" data-rate="48.00" data-detail="24 of 50 solved" data-ci="95% CI 34.8–61.5%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, one model, goal 25 steps ahead, 48.0%. 24 of 50 solved. 95% CI 34.8–61.5%" data-point="3" class="m-dwm hollow" cx="103.5" cy="109.0" r="2.6"/><circle data-condition="1" data-method="3" data-rate="30.00" data-detail="15 of 50 solved" data-ci="95% CI 19.1–43.8%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, one model, goal 50 steps ahead, 30.0%. 15 of 50 solved. 95% CI 19.1–43.8%" data-point="1" class="m-dwm hollow" cx="177.5" cy="136.4" r="2.6"/><circle data-condition="1" data-method="3" data-rate="28.00" data-detail="14 of 50 solved" data-ci="95% CI 17.5–41.7%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, one model, goal 50 steps ahead, 28.0%. 14 of 50 solved. 95% CI 17.5–41.7%" data-point="2" class="m-dwm hollow" cx="177.5" cy="139.4" r="2.6"/><circle data-condition="1" data-method="3" data-rate="28.00" data-detail="14 of 50 solved" data-ci="95% CI 17.5–41.7%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, one model, goal 50 steps ahead, 28.0%. 14 of 50 solved. 95% CI 17.5–41.7%" data-point="3" class="m-dwm hollow" cx="177.5" cy="139.4" r="2.6"/><polyline data-legend-mark="m-dwm" class="m-dwm ln" points="103.5,110.1 177.5,138.4 251.5,175.9"/><circle data-condition="0" data-method="3" data-rate="47.33" data-detail="71 of 150 solved" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 25 steps ahead, 47%. 71 of 150 solved" class="m-dwm dot" cx="103.5" cy="110.1" r="4.2"/><circle data-condition="1" data-method="3" data-rate="28.67" data-detail="43 of 150 solved" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 50 steps ahead, 29%. 43 of 150 solved" class="m-dwm dot" cx="177.5" cy="138.4" r="4.2"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="251.5" x2="251.5" y1="180.3" y2="161.5"/><circle data-condition="2" data-method="3" data-rate="4.00" data-detail="2 of 50 solved" data-ci="95% CI 1.1–13.5%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 100 steps ahead, 4%. 2 of 50 solved. 95% CI 1.1–13.5%" class="m-dwm dot" cx="251.5" cy="175.9" r="4.2"/><text data-legend-mark="m-lewm" class="ev m-lewm" x="78" y="40.1" text-anchor="end">96</text><text data-legend-mark="m-vp" class="ev m-vp" x="78" y="70.1" text-anchor="end">85</text><text data-legend-mark="m-dp" class="ev m-dp" x="78" y="55.1" text-anchor="end">89</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="78" y="114.1" text-anchor="end">47</text><text data-legend-mark="m-lewm" class="ev m-lewm" x="262" y="158.0" text-anchor="start">15</text><text data-legend-mark="m-vp" class="ev m-vp" x="262" y="143.0" text-anchor="start">16</text><text data-legend-mark="m-dp" class="ev m-dp" x="262" y="173.0" text-anchor="start">8</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="262" y="188.0" text-anchor="start">4</text><text data-legend-mark="m-lewm" class="ev m-lewm" x="168.0" y="77.8" text-anchor="start">59</text><text data-legend-mark="m-dp" class="ev m-dp" x="178.0" y="103.1" text-anchor="start">42</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="172.0" y="152.9" text-anchor="end">29</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 330 222" role="group" aria-label="TwoRoom: success against goal distance"><text class="ptitle" x="165.0" y="14" text-anchor="middle">TwoRoom</text><line class="grid" x1="47" x2="322" y1="182.0" y2="182.0"/><text class="tick" x="41" y="186.0" text-anchor="end">0</text><line class="grid" x1="47" x2="322" y1="144.0" y2="144.0"/><text class="tick" x="41" y="148.0" text-anchor="end">25</text><line class="grid" x1="47" x2="322" y1="106.0" y2="106.0"/><text class="tick" x="41" y="110.0" text-anchor="end">50</text><line class="grid" x1="47" x2="322" y1="68.0" y2="68.0"/><text class="tick" x="41" y="72.0" text-anchor="end">75</text><line class="grid" x1="47" x2="322" y1="30.0" y2="30.0"/><text class="tick" x="41" y="34.0" text-anchor="end">100</text><text class="axl" transform="translate(13,106) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="96" y="198" text-anchor="middle">25</text><text class="tick" x="170" y="198" text-anchor="middle">50</text><text class="tick" x="244" y="198" text-anchor="middle">100</text><text class="axl" x="170.0" y="216" text-anchor="middle">steps to the goal</text><circle data-condition="0" data-method="0" data-rate="89.13" data-detail="41 of 46 solved" data-ci="95% CI 77.0–95.3%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 89.1%. 41 of 46 solved. 95% CI 77.0–95.3%" data-point="1" class="m-lewm hollow" cx="88.5" cy="46.5" r="2.6"/><circle data-condition="0" data-method="0" data-rate="93.48" data-detail="43 of 46 solved" data-ci="95% CI 82.5–97.8%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 93.5%. 43 of 46 solved. 95% CI 82.5–97.8%" data-point="2" class="m-lewm hollow" cx="88.5" cy="39.9" r="2.6"/><circle data-condition="0" data-method="0" data-rate="93.48" data-detail="43 of 46 solved" data-ci="95% CI 82.5–97.8%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 93.5%. 43 of 46 solved. 95% CI 82.5–97.8%" data-point="3" class="m-lewm hollow" cx="88.5" cy="39.9" r="2.6"/><circle data-condition="0" data-method="0" data-rate="93.48" data-detail="43 of 46 solved" data-ci="95% CI 82.5–97.8%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 93.5%. 43 of 46 solved. 95% CI 82.5–97.8%" data-point="4" class="m-lewm hollow" cx="88.5" cy="39.9" r="2.6"/><circle data-condition="1" data-method="0" data-rate="48.00" data-detail="24 of 50 solved" data-ci="95% CI 34.8–61.5%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 48.0%. 24 of 50 solved. 95% CI 34.8–61.5%" data-point="1" class="m-lewm hollow" cx="162.5" cy="109.0" r="2.6"/><circle data-condition="1" data-method="0" data-rate="52.00" data-detail="26 of 50 solved" data-ci="95% CI 38.5–65.2%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 52.0%. 26 of 50 solved. 95% CI 38.5–65.2%" data-point="2" class="m-lewm hollow" cx="162.5" cy="103.0" r="2.6"/><circle data-condition="1" data-method="0" data-rate="50.00" data-detail="25 of 50 solved" data-ci="95% CI 36.6–63.4%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 50.0%. 25 of 50 solved. 95% CI 36.6–63.4%" data-point="3" class="m-lewm hollow" cx="162.5" cy="106.0" r="2.6"/><circle data-condition="1" data-method="0" data-rate="50.00" data-detail="25 of 50 solved" data-ci="95% CI 36.6–63.4%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 50.0%. 25 of 50 solved. 95% CI 36.6–63.4%" data-point="4" class="m-lewm hollow" cx="162.5" cy="106.0" r="2.6"/><circle data-condition="2" data-method="0" data-rate="12.00" data-detail="6 of 50 solved" data-ci="95% CI 5.6–23.8%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 12.0%. 6 of 50 solved. 95% CI 5.6–23.8%" data-point="1" class="m-lewm hollow" cx="236.5" cy="163.8" r="2.6"/><circle data-condition="2" data-method="0" data-rate="22.00" data-detail="11 of 50 solved" data-ci="95% CI 12.8–35.2%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 22.0%. 11 of 50 solved. 95% CI 12.8–35.2%" data-point="2" class="m-lewm hollow" cx="236.5" cy="148.6" r="2.6"/><circle data-condition="2" data-method="0" data-rate="20.00" data-detail="10 of 50 solved" data-ci="95% CI 11.2–33.0%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 20.0%. 10 of 50 solved. 95% CI 11.2–33.0%" data-point="3" class="m-lewm hollow" cx="236.5" cy="151.6" r="2.6"/><circle data-condition="2" data-method="0" data-rate="12.00" data-detail="6 of 50 solved" data-ci="95% CI 5.6–23.8%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 12.0%. 6 of 50 solved. 95% CI 5.6–23.8%" data-point="4" class="m-lewm hollow" cx="236.5" cy="163.8" r="2.6"/><polyline data-legend-mark="m-lewm" class="m-lewm ln" points="88.5,41.6 162.5,106.0 236.5,156.9"/><circle data-condition="0" data-method="0" data-rate="92.39" data-detail="170 of 184 solved" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, goal 25 steps ahead, 92%. 170 of 184 solved" class="m-lewm dot" cx="88.5" cy="41.6" r="4.2"/><circle data-condition="1" data-method="0" data-rate="50.00" data-detail="100 of 200 solved" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, goal 50 steps ahead, 50%. 100 of 200 solved" class="m-lewm dot" cx="162.5" cy="106.0" r="4.2"/><circle data-condition="2" data-method="0" data-rate="16.50" data-detail="33 of 200 solved" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, goal 100 steps ahead, 17%. 33 of 200 solved" class="m-lewm dot" cx="236.5" cy="156.9" r="4.2"/><polyline data-legend-mark="m-vp" class="m-vp ln" points="93.5,30.0 167.5,39.1 241.5,90.8"/><line data-legend-mark="m-vp" class="m-vp wh" x1="93.5" x2="93.5" y1="41.7" y2="30.0"/><circle data-condition="0" data-method="1" data-rate="100.00" data-detail="46 of 46 solved" data-ci="95% CI 92.3–100.0%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 25 steps ahead, 100%. 46 of 46 solved. 95% CI 92.3–100.0%" class="m-vp dot" cx="93.5" cy="30.0" r="4.2"/><line data-legend-mark="m-vp" class="m-vp wh" x1="167.5" x2="167.5" y1="54.6" y2="33.2"/><circle data-condition="1" data-method="1" data-rate="94.00" data-detail="47 of 50 solved" data-ci="95% CI 83.8–97.9%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 50 steps ahead, 94%. 47 of 50 solved. 95% CI 83.8–97.9%" class="m-vp dot" cx="167.5" cy="39.1" r="4.2"/><line data-legend-mark="m-vp" class="m-vp wh" x1="241.5" x2="241.5" y1="111.8" y2="72.0"/><circle data-condition="2" data-method="1" data-rate="60.00" data-detail="30 of 50 solved" data-ci="95% CI 46.2–72.4%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 100 steps ahead, 60%. 30 of 50 solved. 95% CI 46.2–72.4%" class="m-vp dot" cx="241.5" cy="90.8" r="4.2"/><polyline data-legend-mark="m-dp" class="m-dp ln" points="98.5,30.0 172.5,36.1 246.5,81.7"/><line data-legend-mark="m-dp" class="m-dp wh" x1="98.5" x2="98.5" y1="41.7" y2="30.0"/><circle data-condition="0" data-method="2" data-rate="100.00" data-detail="46 of 46 solved" data-ci="95% CI 92.3–100.0%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 25 steps ahead, 100%. 46 of 46 solved. 95% CI 92.3–100.0%" class="m-dp dot" cx="98.5" cy="30.0" r="4.2"/><line data-legend-mark="m-dp" class="m-dp wh" x1="172.5" x2="172.5" y1="50.5" y2="31.7"/><circle data-condition="1" data-method="2" data-rate="96.00" data-detail="48 of 50 solved" data-ci="95% CI 86.5–98.9%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 50 steps ahead, 96%. 48 of 50 solved. 95% CI 86.5–98.9%" class="m-dp dot" cx="172.5" cy="36.1" r="4.2"/><line data-legend-mark="m-dp" class="m-dp wh" x1="246.5" x2="246.5" y1="102.7" y2="64.0"/><circle data-condition="2" data-method="2" data-rate="66.00" data-detail="33 of 50 solved" data-ci="95% CI 52.2–77.6%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 100 steps ahead, 66%. 33 of 50 solved. 95% CI 52.2–77.6%" class="m-dp dot" cx="246.5" cy="81.7" r="4.2"/><polyline data-legend-mark="m-dwm" class="m-dwm ln" points="103.5,33.3 177.5,109.0 251.5,157.7"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="103.5" x2="103.5" y1="47.2" y2="30.6"/><circle data-condition="0" data-method="3" data-rate="97.83" data-detail="45 of 46 solved" data-ci="95% CI 88.7–99.6%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 25 steps ahead, 98%. 45 of 46 solved. 95% CI 88.7–99.6%" class="m-dwm dot" cx="103.5" cy="33.3" r="4.2"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="177.5" x2="177.5" y1="129.1" y2="88.5"/><circle data-condition="1" data-method="3" data-rate="48.00" data-detail="24 of 50 solved" data-ci="95% CI 34.8–61.5%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 50 steps ahead, 48%. 24 of 50 solved. 95% CI 34.8–61.5%" class="m-dwm dot" cx="177.5" cy="109.0" r="4.2"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="251.5" x2="251.5" y1="169.4" y2="138.7"/><circle data-condition="2" data-method="3" data-rate="16.00" data-detail="8 of 50 solved" data-ci="95% CI 8.3–28.5%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 100 steps ahead, 16%. 8 of 50 solved. 95% CI 8.3–28.5%" class="m-dwm dot" cx="251.5" cy="157.7" r="4.2"/><text data-legend-mark="m-lewm" class="ev m-lewm" x="78" y="81.0" text-anchor="end">92</text><text data-legend-mark="m-vp" class="ev m-vp" x="78" y="36.0" text-anchor="end">100</text><text data-legend-mark="m-dp" class="ev m-dp" x="78" y="51.0" text-anchor="end">100</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="78" y="66.0" text-anchor="end">98</text><text data-legend-mark="m-lewm" class="ev m-lewm" x="262" y="160.9" text-anchor="start">17</text><text data-legend-mark="m-vp" class="ev m-vp" x="262" y="100.7" text-anchor="start">60</text><text data-legend-mark="m-dp" class="ev m-dp" x="262" y="85.7" text-anchor="start">66</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="262" y="175.9" text-anchor="start">16</text><text data-legend-mark="m-lewm" class="ev m-lewm" x="157.0" y="120.5" text-anchor="end">50</text><text data-legend-mark="m-vp" class="ev m-vp" x="162.0" y="53.6" text-anchor="end">94</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="183.0" y="94.5" text-anchor="start">48</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 330 222" role="group" aria-label="Reacher: success against goal distance"><text class="ptitle" x="165.0" y="14" text-anchor="middle">Reacher</text><line class="grid" x1="47" x2="322" y1="182.0" y2="182.0"/><text class="tick" x="41" y="186.0" text-anchor="end">0</text><line class="grid" x1="47" x2="322" y1="144.0" y2="144.0"/><text class="tick" x="41" y="148.0" text-anchor="end">25</text><line class="grid" x1="47" x2="322" y1="106.0" y2="106.0"/><text class="tick" x="41" y="110.0" text-anchor="end">50</text><line class="grid" x1="47" x2="322" y1="68.0" y2="68.0"/><text class="tick" x="41" y="72.0" text-anchor="end">75</text><line class="grid" x1="47" x2="322" y1="30.0" y2="30.0"/><text class="tick" x="41" y="34.0" text-anchor="end">100</text><text class="axl" transform="translate(13,106) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="96" y="198" text-anchor="middle">25</text><text class="tick" x="170" y="198" text-anchor="middle">50</text><text class="tick" x="244" y="198" text-anchor="middle">100</text><text class="axl" x="170.0" y="216" text-anchor="middle">steps to the goal</text><circle data-condition="0" data-method="0" data-rate="76.00" data-detail="38 of 50 solved" data-ci="95% CI 62.6–85.7%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 76.0%. 38 of 50 solved. 95% CI 62.6–85.7%" data-point="1" class="m-lewm hollow" cx="88.5" cy="66.5" r="2.6"/><circle data-condition="0" data-method="0" data-rate="72.00" data-detail="36 of 50 solved" data-ci="95% CI 58.3–82.5%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 72.0%. 36 of 50 solved. 95% CI 58.3–82.5%" data-point="2" class="m-lewm hollow" cx="88.5" cy="72.6" r="2.6"/><circle data-condition="0" data-method="0" data-rate="78.00" data-detail="39 of 50 solved" data-ci="95% CI 64.8–87.2%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 78.0%. 39 of 50 solved. 95% CI 64.8–87.2%" data-point="3" class="m-lewm hollow" cx="88.5" cy="63.4" r="2.6"/><circle data-condition="0" data-method="0" data-rate="76.00" data-detail="38 of 50 solved" data-ci="95% CI 62.6–85.7%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 76.0%. 38 of 50 solved. 95% CI 62.6–85.7%" data-point="4" class="m-lewm hollow" cx="88.5" cy="66.5" r="2.6"/><circle data-condition="1" data-method="0" data-rate="90.00" data-detail="45 of 50 solved" data-ci="95% CI 78.6–95.7%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 90.0%. 45 of 50 solved. 95% CI 78.6–95.7%" data-point="1" class="m-lewm hollow" cx="162.5" cy="45.2" r="2.6"/><circle data-condition="1" data-method="0" data-rate="88.00" data-detail="44 of 50 solved" data-ci="95% CI 76.2–94.4%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 88.0%. 44 of 50 solved. 95% CI 76.2–94.4%" data-point="2" class="m-lewm hollow" cx="162.5" cy="48.2" r="2.6"/><circle data-condition="1" data-method="0" data-rate="86.00" data-detail="43 of 50 solved" data-ci="95% CI 73.8–93.0%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 86.0%. 43 of 50 solved. 95% CI 73.8–93.0%" data-point="3" class="m-lewm hollow" cx="162.5" cy="51.3" r="2.6"/><circle data-condition="1" data-method="0" data-rate="90.00" data-detail="45 of 50 solved" data-ci="95% CI 78.6–95.7%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 90.0%. 45 of 50 solved. 95% CI 78.6–95.7%" data-point="4" class="m-lewm hollow" cx="162.5" cy="45.2" r="2.6"/><circle data-condition="2" data-method="0" data-rate="78.00" data-detail="39 of 50 solved" data-ci="95% CI 64.8–87.2%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 78.0%. 39 of 50 solved. 95% CI 64.8–87.2%" data-point="1" class="m-lewm hollow" cx="236.5" cy="63.4" r="2.6"/><circle data-condition="2" data-method="0" data-rate="80.00" data-detail="40 of 50 solved" data-ci="95% CI 67.0–88.8%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 80.0%. 40 of 50 solved. 95% CI 67.0–88.8%" data-point="2" class="m-lewm hollow" cx="236.5" cy="60.4" r="2.6"/><circle data-condition="2" data-method="0" data-rate="76.00" data-detail="38 of 50 solved" data-ci="95% CI 62.6–85.7%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 76.0%. 38 of 50 solved. 95% CI 62.6–85.7%" data-point="3" class="m-lewm hollow" cx="236.5" cy="66.5" r="2.6"/><circle data-condition="2" data-method="0" data-rate="76.00" data-detail="38 of 50 solved" data-ci="95% CI 62.6–85.7%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 76.0%. 38 of 50 solved. 95% CI 62.6–85.7%" data-point="4" class="m-lewm hollow" cx="236.5" cy="66.5" r="2.6"/><polyline data-legend-mark="m-lewm" class="m-lewm ln" points="88.5,67.2 162.5,47.5 236.5,64.2"/><circle data-condition="0" data-method="0" data-rate="75.50" data-detail="151 of 200 solved" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, goal 25 steps ahead, 76%. 151 of 200 solved" class="m-lewm dot" cx="88.5" cy="67.2" r="4.2"/><circle data-condition="1" data-method="0" data-rate="88.50" data-detail="177 of 200 solved" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, goal 50 steps ahead, 89%. 177 of 200 solved" class="m-lewm dot" cx="162.5" cy="47.5" r="4.2"/><circle data-condition="2" data-method="0" data-rate="77.50" data-detail="155 of 200 solved" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, goal 100 steps ahead, 78%. 155 of 200 solved" class="m-lewm dot" cx="236.5" cy="64.2" r="4.2"/><polyline data-legend-mark="m-vp" class="m-vp ln" points="93.5,48.2 167.5,30.0 241.5,30.0"/><line data-legend-mark="m-vp" class="m-vp wh" x1="93.5" x2="93.5" y1="66.2" y2="38.5"/><circle data-condition="0" data-method="1" data-rate="88.00" data-detail="44 of 50 solved" data-ci="95% CI 76.2–94.4%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 25 steps ahead, 88%. 44 of 50 solved. 95% CI 76.2–94.4%" class="m-vp dot" cx="93.5" cy="48.2" r="4.2"/><line data-legend-mark="m-vp" class="m-vp wh" x1="167.5" x2="167.5" y1="40.8" y2="30.0"/><circle data-condition="1" data-method="1" data-rate="100.00" data-detail="50 of 50 solved" data-ci="95% CI 92.9–100.0%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 50 steps ahead, 100%. 50 of 50 solved. 95% CI 92.9–100.0%" class="m-vp dot" cx="167.5" cy="30.0" r="4.2"/><line data-legend-mark="m-vp" class="m-vp wh" x1="241.5" x2="241.5" y1="40.8" y2="30.0"/><circle data-condition="2" data-method="1" data-rate="100.00" data-detail="50 of 50 solved" data-ci="95% CI 92.9–100.0%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 100 steps ahead, 100%. 50 of 50 solved. 95% CI 92.9–100.0%" class="m-vp dot" cx="241.5" cy="30.0" r="4.2"/><polyline data-legend-mark="m-dp" class="m-dp ln" points="98.5,166.8 172.5,172.9 246.5,175.9"/><line data-legend-mark="m-dp" class="m-dp wh" x1="98.5" x2="98.5" y1="175.5" y2="149.5"/><circle data-condition="0" data-method="2" data-rate="10.00" data-detail="5 of 50 solved" data-ci="95% CI 4.3–21.4%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 25 steps ahead, 10%. 5 of 50 solved. 95% CI 4.3–21.4%" class="m-dp dot" cx="98.5" cy="166.8" r="4.2"/><line data-legend-mark="m-dp" class="m-dp wh" x1="172.5" x2="172.5" y1="178.8" y2="157.4"/><circle data-condition="1" data-method="2" data-rate="6.00" data-detail="3 of 50 solved" data-ci="95% CI 2.1–16.2%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 50 steps ahead, 6%. 3 of 50 solved. 95% CI 2.1–16.2%" class="m-dp dot" cx="172.5" cy="172.9" r="4.2"/><line data-legend-mark="m-dp" class="m-dp wh" x1="246.5" x2="246.5" y1="180.3" y2="161.5"/><circle data-condition="2" data-method="2" data-rate="4.00" data-detail="2 of 50 solved" data-ci="95% CI 1.1–13.5%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 100 steps ahead, 4%. 2 of 50 solved. 95% CI 1.1–13.5%" class="m-dp dot" cx="246.5" cy="175.9" r="4.2"/><polyline data-legend-mark="m-dwm" class="m-dwm ln" points="103.5,106.0 177.5,72.6 251.5,72.6"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="103.5" x2="103.5" y1="126.4" y2="85.6"/><circle data-condition="0" data-method="3" data-rate="50.00" data-detail="25 of 50 solved" data-ci="95% CI 36.6–63.4%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 25 steps ahead, 50%. 25 of 50 solved. 95% CI 36.6–63.4%" class="m-dwm dot" cx="103.5" cy="106.0" r="4.2"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="177.5" x2="177.5" y1="93.4" y2="56.6"/><circle data-condition="1" data-method="3" data-rate="72.00" data-detail="36 of 50 solved" data-ci="95% CI 58.3–82.5%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 50 steps ahead, 72%. 36 of 50 solved. 95% CI 58.3–82.5%" class="m-dwm dot" cx="177.5" cy="72.6" r="4.2"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="251.5" x2="251.5" y1="93.4" y2="56.6"/><circle data-condition="2" data-method="3" data-rate="72.00" data-detail="36 of 50 solved" data-ci="95% CI 58.3–82.5%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 100 steps ahead, 72%. 36 of 50 solved. 95% CI 58.3–82.5%" class="m-dwm dot" cx="251.5" cy="72.6" r="4.2"/><text data-legend-mark="m-lewm" class="ev m-lewm" x="78" y="71.2" text-anchor="end">76</text><text data-legend-mark="m-vp" class="ev m-vp" x="78" y="52.2" text-anchor="end">88</text><text data-legend-mark="m-dp" class="ev m-dp" x="78" y="170.8" text-anchor="end">10</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="78" y="110.0" text-anchor="end">50</text><text data-legend-mark="m-lewm" class="ev m-lewm" x="262" y="68.2" text-anchor="start">78</text><text data-legend-mark="m-vp" class="ev m-vp" x="262" y="36.0" text-anchor="start">100</text><text data-legend-mark="m-dp" class="ev m-dp" x="262" y="179.9" text-anchor="start">4</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="262" y="83.2" text-anchor="start">72</text><text data-legend-mark="m-vp" class="ev m-vp" x="173.0" y="44.5" text-anchor="start">100</text><text data-legend-mark="m-dp" class="ev m-dp" x="178.0" y="158.4" text-anchor="start">6</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="183.0" y="87.1" text-anchor="start">72</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart" viewBox="0 0 330 222" role="group" aria-label="Cube: success against goal distance"><text class="ptitle" x="165.0" y="14" text-anchor="middle">Cube</text><line class="grid" x1="47" x2="322" y1="182.0" y2="182.0"/><text class="tick" x="41" y="186.0" text-anchor="end">0</text><line class="grid" x1="47" x2="322" y1="144.0" y2="144.0"/><text class="tick" x="41" y="148.0" text-anchor="end">25</text><line class="grid" x1="47" x2="322" y1="106.0" y2="106.0"/><text class="tick" x="41" y="110.0" text-anchor="end">50</text><line class="grid" x1="47" x2="322" y1="68.0" y2="68.0"/><text class="tick" x="41" y="72.0" text-anchor="end">75</text><line class="grid" x1="47" x2="322" y1="30.0" y2="30.0"/><text class="tick" x="41" y="34.0" text-anchor="end">100</text><text class="axl" transform="translate(13,106) rotate(-90)" text-anchor="middle">% solved</text><text class="tick" x="96" y="198" text-anchor="middle">25</text><text class="tick" x="170" y="198" text-anchor="middle">50</text><text class="tick" x="244" y="198" text-anchor="middle">100</text><text class="axl" x="170.0" y="216" text-anchor="middle">steps to the goal</text><circle data-condition="0" data-method="0" data-rate="58.82" data-detail="20 of 34 solved" data-ci="95% CI 42.2–73.6%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 58.8%. 20 of 34 solved. 95% CI 42.2–73.6%" data-point="1" class="m-lewm hollow" cx="88.5" cy="92.6" r="2.6"/><circle data-condition="0" data-method="0" data-rate="64.71" data-detail="22 of 34 solved" data-ci="95% CI 47.9–78.5%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 64.7%. 22 of 34 solved. 95% CI 47.9–78.5%" data-point="2" class="m-lewm hollow" cx="88.5" cy="83.6" r="2.6"/><circle data-condition="0" data-method="0" data-rate="64.71" data-detail="22 of 34 solved" data-ci="95% CI 47.9–78.5%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 64.7%. 22 of 34 solved. 95% CI 47.9–78.5%" data-point="3" class="m-lewm hollow" cx="88.5" cy="83.6" r="2.6"/><circle data-condition="0" data-method="0" data-rate="58.82" data-detail="20 of 34 solved" data-ci="95% CI 42.2–73.6%" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, one model, goal 25 steps ahead, 58.8%. 20 of 34 solved. 95% CI 42.2–73.6%" data-point="4" class="m-lewm hollow" cx="88.5" cy="92.6" r="2.6"/><circle data-condition="1" data-method="0" data-rate="38.10" data-detail="16 of 42 solved" data-ci="95% CI 25.0–53.2%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 38.1%. 16 of 42 solved. 95% CI 25.0–53.2%" data-point="1" class="m-lewm hollow" cx="162.5" cy="124.1" r="2.6"/><circle data-condition="1" data-method="0" data-rate="52.38" data-detail="22 of 42 solved" data-ci="95% CI 37.7–66.6%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 52.4%. 22 of 42 solved. 95% CI 37.7–66.6%" data-point="2" class="m-lewm hollow" cx="162.5" cy="102.4" r="2.6"/><circle data-condition="1" data-method="0" data-rate="42.86" data-detail="18 of 42 solved" data-ci="95% CI 29.1–57.8%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 42.9%. 18 of 42 solved. 95% CI 29.1–57.8%" data-point="3" class="m-lewm hollow" cx="162.5" cy="116.9" r="2.6"/><circle data-condition="1" data-method="0" data-rate="42.86" data-detail="18 of 42 solved" data-ci="95% CI 29.1–57.8%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 50 steps ahead, 42.9%. 18 of 42 solved. 95% CI 29.1–57.8%" data-point="4" class="m-lewm hollow" cx="162.5" cy="116.9" r="2.6"/><circle data-condition="2" data-method="0" data-rate="42.86" data-detail="15 of 35 solved" data-ci="95% CI 28.0–59.1%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 42.9%. 15 of 35 solved. 95% CI 28.0–59.1%" data-point="1" class="m-lewm hollow" cx="236.5" cy="116.9" r="2.6"/><circle data-condition="2" data-method="0" data-rate="54.29" data-detail="19 of 35 solved" data-ci="95% CI 38.2–69.5%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 54.3%. 19 of 35 solved. 95% CI 38.2–69.5%" data-point="2" class="m-lewm hollow" cx="236.5" cy="99.5" r="2.6"/><circle data-condition="2" data-method="0" data-rate="48.57" data-detail="17 of 35 solved" data-ci="95% CI 33.0–64.4%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 48.6%. 17 of 35 solved. 95% CI 33.0–64.4%" data-point="3" class="m-lewm hollow" cx="236.5" cy="108.2" r="2.6"/><circle data-condition="2" data-method="0" data-rate="45.71" data-detail="16 of 35 solved" data-ci="95% CI 30.5–61.8%" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, one model, goal 100 steps ahead, 45.7%. 16 of 35 solved. 95% CI 30.5–61.8%" data-point="4" class="m-lewm hollow" cx="236.5" cy="112.5" r="2.6"/><polyline data-legend-mark="m-lewm" class="m-lewm ln" points="88.5,88.1 162.5,115.0 236.5,109.3"/><circle data-condition="0" data-method="0" data-rate="61.76" data-detail="84 of 136 solved" data-series="m-lewm" role="button" tabindex="0" aria-label="LeWM, goal 25 steps ahead, 62%. 84 of 136 solved" class="m-lewm dot" cx="88.5" cy="88.1" r="4.2"/><circle data-condition="1" data-method="0" data-rate="44.05" data-detail="74 of 168 solved" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, goal 50 steps ahead, 44%. 74 of 168 solved" class="m-lewm dot" cx="162.5" cy="115.0" r="4.2"/><circle data-condition="2" data-method="0" data-rate="47.86" data-detail="67 of 140 solved" data-series="m-lewm" role="button" tabindex="-1" aria-label="LeWM, goal 100 steps ahead, 48%. 67 of 140 solved" class="m-lewm dot" cx="236.5" cy="109.3" r="4.2"/><polyline data-legend-mark="m-vp" class="m-vp ln" points="93.5,34.5 167.5,120.5 241.5,60.4"/><line data-legend-mark="m-vp" class="m-vp wh" x1="93.5" x2="93.5" y1="52.6" y2="30.8"/><circle data-condition="0" data-method="1" data-rate="97.06" data-detail="33 of 34 solved" data-ci="95% CI 85.1–99.5%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 25 steps ahead, 97%. 33 of 34 solved. 95% CI 85.1–99.5%" class="m-vp dot" cx="93.5" cy="34.5" r="4.2"/><line data-legend-mark="m-vp" class="m-vp wh" x1="167.5" x2="167.5" y1="141.0" y2="97.6"/><circle data-condition="1" data-method="1" data-rate="40.48" data-detail="17 of 42 solved" data-ci="95% CI 27.0–55.5%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 50 steps ahead, 40%. 17 of 42 solved. 95% CI 27.0–55.5%" class="m-vp dot" cx="167.5" cy="120.5" r="4.2"/><line data-legend-mark="m-vp" class="m-vp wh" x1="241.5" x2="241.5" y1="84.6" y2="45.2"/><circle data-condition="2" data-method="1" data-rate="80.00" data-detail="28 of 35 solved" data-ci="95% CI 64.1–90.0%" data-series="m-vp" role="button" tabindex="-1" aria-label="Video planner, goals up to 25 steps, goal 100 steps ahead, 80%. 28 of 35 solved. 95% CI 64.1–90.0%" class="m-vp dot" cx="241.5" cy="60.4" r="4.2"/><polyline data-legend-mark="m-dp" class="m-dp ln" points="98.5,34.5 172.5,80.7 246.5,60.4"/><line data-legend-mark="m-dp" class="m-dp wh" x1="98.5" x2="98.5" y1="52.6" y2="30.8"/><circle data-condition="0" data-method="2" data-rate="97.06" data-detail="33 of 34 solved" data-ci="95% CI 85.1–99.5%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 25 steps ahead, 97%. 33 of 34 solved. 95% CI 85.1–99.5%" class="m-dp dot" cx="98.5" cy="34.5" r="4.2"/><line data-legend-mark="m-dp" class="m-dp wh" x1="172.5" x2="172.5" y1="103.6" y2="61.9"/><circle data-condition="1" data-method="2" data-rate="66.67" data-detail="28 of 42 solved" data-ci="95% CI 51.6–79.0%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 50 steps ahead, 67%. 28 of 42 solved. 95% CI 51.6–79.0%" class="m-dp dot" cx="172.5" cy="80.7" r="4.2"/><line data-legend-mark="m-dp" class="m-dp wh" x1="246.5" x2="246.5" y1="84.6" y2="45.2"/><circle data-condition="2" data-method="2" data-rate="80.00" data-detail="28 of 35 solved" data-ci="95% CI 64.1–90.0%" data-series="m-dp" role="button" tabindex="-1" aria-label="Diffusion Policy, goals up to 25 steps, goal 100 steps ahead, 80%. 28 of 35 solved. 95% CI 64.1–90.0%" class="m-dp dot" cx="246.5" cy="60.4" r="4.2"/><polyline data-legend-mark="m-dwm" class="m-dwm ln" points="103.5,132.8 177.5,127.7 251.5,116.9"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="103.5" x2="103.5" y1="153.0" y2="107.2"/><circle data-condition="0" data-method="3" data-rate="32.35" data-detail="11 of 34 solved" data-ci="95% CI 19.1–49.2%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 25 steps ahead, 32%. 11 of 34 solved. 95% CI 19.1–49.2%" class="m-dwm dot" cx="103.5" cy="132.8" r="4.2"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="177.5" x2="177.5" y1="147.0" y2="104.8"/><circle data-condition="1" data-method="3" data-rate="35.71" data-detail="15 of 42 solved" data-ci="95% CI 23.0–50.8%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 50 steps ahead, 36%. 15 of 42 solved. 95% CI 23.0–50.8%" class="m-dwm dot" cx="177.5" cy="127.7" r="4.2"/><line data-legend-mark="m-dwm" class="m-dwm wh" x1="251.5" x2="251.5" y1="139.4" y2="92.2"/><circle data-condition="2" data-method="3" data-rate="42.86" data-detail="15 of 35 solved" data-ci="95% CI 28.0–59.1%" data-series="m-dwm" role="button" tabindex="-1" aria-label="Diffusion world model, goal 100 steps ahead, 43%. 15 of 35 solved. 95% CI 28.0–59.1%" class="m-dwm dot" cx="251.5" cy="116.9" r="4.2"/><text data-legend-mark="m-lewm" class="ev m-lewm" x="78" y="92.1" text-anchor="end">62</text><text data-legend-mark="m-vp" class="ev m-vp" x="78" y="38.5" text-anchor="end">97</text><text data-legend-mark="m-dp" class="ev m-dp" x="78" y="53.5" text-anchor="end">97</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="78" y="136.8" text-anchor="end">32</text><text data-legend-mark="m-lewm" class="ev m-lewm" x="262" y="113.3" text-anchor="start">48</text><text data-legend-mark="m-vp" class="ev m-vp" x="262" y="64.4" text-anchor="start">80</text><text data-legend-mark="m-dp" class="ev m-dp" x="262" y="79.4" text-anchor="start">80</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="262" y="128.3" text-anchor="start">43</text><text data-legend-mark="m-dp" class="ev m-dp" x="178.0" y="66.2" text-anchor="start">67</text><text data-legend-mark="m-dwm" class="ev m-dwm" x="183.0" y="142.2" text-anchor="start">36</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="m-lewm"><i class="sw line-key m-lewm"></i>LeWM</span><span class="lg" data-series="m-vp"><i class="sw line-key m-vp"></i>Video planner</span><span class="lg" data-series="m-dp"><i class="sw line-key m-dp"></i>Diffusion Policy</span><span class="lg" data-series="m-dwm"><i class="sw line-key m-dwm"></i>Diffusion world model</span></div>
+<figcaption><b class="fn">Figure 3. Success against the steps to the goal, with training goals capped at 25 steps.</b> The video planner and Diffusion Policy are the short-goal models, and LeWM and the diffusion world model use no training goal. A line joins the rates pooled over a planner's trained models, and a hollow dot is one model. Where a planner has only one trained model, a vertical line gives the 95% Wilson interval. The <a class="gl" href="https://hadivafaii.github.io/results-diffusion-planning.html#glossary/g-step-limit" data-doc="glossary" data-frag="g-step-limit" target="_blank" rel="noopener" data-gloss-auto="">step limit</a> is twice the goal distance. A rate counts only the tasks that do not start solved.</figcaption>
+</figure>
+<p>With the goal 50 steps ahead, the short-goal models already fall behind the full-range models in Push-T (the 50-step bars of <a href="https://hadivafaii.github.io/results-diffusion-planning.html#copying/fig-copy-distance" target="_blank" rel="noopener">Figure 1</a>).</p>
+<p>In Cube, the short-goal video planner also falls behind at 50 steps. It solves <span class="cn" data-n="cube S1-50 vp-sg-60m pct">40%</span> of the tasks, about LeWM's <span class="cn" data-n="cube S1-50 lewm pct">44%</span>, and the full-range video planner solves <span class="cn" data-n="cube S1-50 vp pct">93%</span>. Short-goal Diffusion Policy solves <span class="cn" data-n="cube S1-50 dp-sg pct">67%</span>. In TwoRoom, the short-goal models lose little at 50 steps. The short-goal video planner solves <span class="cn" data-n="tworoom S1-50 vp-sg-60m pct">94%</span> and short-goal Diffusion Policy solves <span class="cn" data-n="tworoom S1-50 dp-sg pct">96%</span>. LeWM solves <span class="cn" data-n="tworoom S1-50 lewm pct">50%</span>.</p>
 
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-planning.html#copying/details-short-goals-more-detailsthe-short-goal-recipe-each-trained-mod" target="_blank" rel="noopener">Open the original details ↗</a>
 </main>
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip, keys} = selected;
+    for (const key of keys) key.classList.remove('is-pinned');
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('kit-legend-select', clear);
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
 
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.toggle('is-hollow', mark.matches('.cost-dot:not(.learned),.v-none,.probe-mark:not(.filled)'));
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    if (mark.matches('.sq')) {
+      const style = getComputedStyle(mark);
+      chip.style.backgroundColor = mark.matches('.v-none') ? style.borderColor : style.backgroundColor;
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
+      }
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  // Resolve series inside one figure. Two methods may use the same color,
+  // and a paired comparison may refer to both entries.
+  function seriesOf(node) {
+    if (node.dataset.series) return node.dataset.series.split(/\s+/);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function legendKeys(root) {
+    const scope = root.closest('[data-legend-scope],figure,.ic-fig');
+    const keys = new Map();
+    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
+      for (const id of seriesOf(item)) keys.set(id, item);
+    }
+    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+  }
+
+  function bind(root, tip, selector) {
+    const keysFor = legendKeys(root);
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const prefix = document.createElement('span');
+    prefix.className = 'result-ci-label';
+    prefix.textContent = '95% CI';
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      const interval = mark.dataset.ci || '';
+      if (interval.startsWith('95% CI ')) ci.replaceChildren(prefix, interval.slice(prefix.textContent.length));
+      else ci.textContent = interval;
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.matches('.sq') && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (window.kitLegend?.active() || selected?.pinned || selected?.mark === mark))) return;
+      if (pin) window.kitLegend?.clear();
+      clear();
+      fill(mark);
+      paint(mark);
+      const keys = pin ? keysFor(mark) : [];
+      for (const key of keys) key.classList.add('is-pinned');
+      selected = {mark, tip, keys, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table,.cost-marks')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      for (const mark of table.querySelectorAll('[data-fact]')) {
+        mark.tabIndex = -1;
+        if (mark.matches('.sq,.cost-dot')) {
+          mark.setAttribute('role','button');
+          if (!mark.hasAttribute('aria-label')) mark.setAttribute('aria-label', mark.dataset.fact);
+        }
+      }
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
+
+/* Show the direction of any data still outside the viewport, including on touch screens. */
+(function(){
+  'use strict';
+  if(!window.ResizeObserver) return;
+  const boxes = document.querySelectorAll('.tblwrap');
+  function edges(box){
+    box.classList.toggle('more-left', box.scrollLeft > 1);
+    box.classList.toggle('more-right', box.scrollWidth - box.clientWidth - box.scrollLeft > 1);
+  }
+  const resize = new ResizeObserver(entries => entries.forEach(entry => edges(entry.target)));
+  for(const box of boxes){
+    resize.observe(box);
+    box.addEventListener('scroll', () => edges(box), {passive:true});
+  }
+})();
+</script><script data-outline-script>
+/* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
+   The same script runs in the tab, the bundle and a standalone Outline excerpt. */
+(() => {
+  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
+  const longest = labels => Math.max(0, ...labels.map(t => Math.ceil(t.getComputedTextLength())));
+
+  // Every group of bars stays in view. Groups that do not fit in one row continue on the next row,
+  // each row with its own copy of the axis. Nothing sits behind a control.
+  function groupedBars(chart, svg, sets) {
+    const titles = all(svg, '.ptitle'), xlabel = svg.querySelector('.xlabel');
+    const count = sets[0].querySelectorAll(':scope > [data-method]').length;
+    const axis = all(svg, ':scope > .grid, :scope > .tick, :scope > .axl:not(.xlabel)');
+    const refs = all(svg, ':scope > .ref, :scope > .reflabel');
+    // A reference line may carry its name and value at its right end; data-pad reserves the room for it.
+    const pad = +svg.dataset.pad || 0;
+    const levels = all(svg, ':scope > .grid').map(line => +line.getAttribute('y1'));
+    const base = Math.max(...levels), top = Math.min(...levels);
+    const natural = svg.viewBox.baseVal.height;
+    const foot = natural - base - (xlabel ? 20 : 0);
+    const rowHeight = base - top + foot + 30;
+    let copies = [];
+    const sizes = () => {
+      const coarse = matchMedia('(pointer:coarse)').matches;
+      return sets.map(set => Math.max(longest(all(set,'.tick')) + 12,
+        count * Math.max(coarse ? 42 : 20, longest(all(set,'.bv')) + 4) + 10));
+    };
+    const fit = available => {
+      for (const copy of copies) copy.remove();
+      copies = [];
+      if (svg.dataset.limit) available = Math.min(available, +svg.dataset.limit);
+      available -= pad;
+      const labels = longest(all(svg, '.result-set .tick'));
+      const steps = sizes();
+      const required = steps.reduce((a,b) => a+b,0);
+      let per = sets.length;
+      if (per > 1 && required > available - 52) {
+        per = Math.max(1, Math.min(per - 1, Math.floor((available - 52) / Math.max(...steps))));
+        per = Math.ceil(sets.length / Math.ceil(sets.length / per));
+      }
+      const rows = Math.ceil(sets.length / per);
+      const width = Math.min(available, Math.max(250, 52 + per * Math.max(count * 60 + 24, labels + 12),
+                                                longest(titles) + 12, xlabel ? longest([xlabel]) + 54 : 0));
+      const extra = (width - 52 - required) / per;
+      const box = svg.viewBox.baseVal;
+      box.width = width + pad;
+      box.height = natural + (rows - 1) * rowHeight;
+      svg.style.width = (width + pad) + 'px';
+      for (let row = 1; row < rows; row++) {
+        const under = document.createElementNS(svg.namespaceURI, 'g');
+        const over = document.createElementNS(svg.namespaceURI, 'g');
+        for (const group of [under, over]) group.setAttribute('transform', 'translate(0,' + row * rowHeight + ')');
+        under.append(...axis.map(node => node.cloneNode(true)));
+        over.append(...refs.map(node => node.cloneNode(true)));
+        svg.insertBefore(under, sets[0]);
+        svg.append(over);
+        copies.push(under, over);
+      }
+      for (const title of titles) title.setAttribute('x', width / 2);
+      if (xlabel) {
+        const center = (width + Math.max(0, Math.min(40, width - longest([xlabel]) - 4))) / 2;
+        xlabel.setAttribute('x', center);
+        xlabel.setAttribute('y', box.height - 8);
+      }
+      for (const grid of all(svg, '.grid,.ref')) grid.setAttribute('x2', width - 6);
+      for (const label of all(svg, '.reflabel')) label.setAttribute('x', width - 2);
+      let left = 46;
+      sets.forEach((set, i) => {
+        if (i % per === 0) left = 46;
+        const step = rows > 1 ? (width - 52) / per : steps[i] + extra;
+        const pitch = Math.min(60, (step - 10) / count, Math.max(20, (steps[i] - 10) / count, step / (count + .9)));
+        const barWidth = Math.min(pitch - 3, 48);
+        const mid = left + step / 2;
+        left += step;
+        set.setAttribute('transform', 'translate(' + mid + ',' + Math.floor(i / per) * rowHeight + ')');
+        all(set, ':scope > [data-method]').forEach((mark, j) => {
+          mark.setAttribute('transform', 'translate(' + ((j - (count - 1)/2) * pitch) + ',0)');
+          for (const rect of all(mark, 'rect')) {
+            const w = rect.matches('.result-slot') ? pitch : barWidth;
+            rect.setAttribute('width', w);
+            rect.setAttribute('x', -w / 2);
+          }
+          const dots = all(mark, '.dotk');
+          dots.forEach((dot, k) => dot.setAttribute('cx',
+            (k - (dots.length - 1) / 2) * Math.min(8, (barWidth - 5) / Math.max(1, dots.length - 1))));
+        });
+      });
+    };
+    // The width that shows every group in one row.
+    fit.need = () => 52 + pad + sizes().reduce((a,b) => a+b,0);
+    return fit;
+  }
+
+  // Side-by-side panels give way before a panel has to wrap its groups.
+  function reflow(panels) {
+    const charts = all(panels, ':scope > [data-compare]');
+    if (charts.length < 2 || charts.length !== panels.children.length) return;
+    const needs = charts.map(chart => chart.kitNeed ? chart.kitNeed() : 0);
+    if (!needs.every(need => need > 52)) return;
+    panels.style.gridTemplateColumns = '';
+    const style = getComputedStyle(panels), gap = parseFloat(style.columnGap) || 0;
+    const natural = style.gridTemplateColumns.split(' ').length, n = charts.length;
+    const fits = columns => (panels.clientWidth - gap * (columns - 1)) / columns >= Math.max(...needs);
+    if (natural < 2 || fits(natural)) return;
+    const choices = [];
+    for (let columns = natural - 1; columns > 1; columns--) if (n % columns === 0) choices.push(columns);
+    const columns = choices.find(fits) || 1;
+    panels.style.gridTemplateColumns = 'repeat(' + columns + ',minmax(0,1fr))';
+  }
+
+  // Reflow custom horizontal bars rather than shrinking the row labels with the SVG.
+  function horizontalBars(svg) {
+    const box = svg.viewBox.baseVal, natural = box.width;
+    const grid = all(svg, '.grid'), labels = all(svg, '.rowl');
+    const start = +grid[0].getAttribute('x1'), span = +grid.at(-1).getAttribute('x1') - start;
+    // A share printed on a segment (text.segv, right after its rect) moves with that segment.
+    const bars = all(svg, 'rect').map(el => ({el, y:+el.getAttribute('y'),
+      x:(+el.getAttribute('x') - start) / span, width:+el.getAttribute('width') / span,
+      seg:el.nextElementSibling && el.nextElementSibling.classList.contains('segv') ? el.nextElementSibling : null}));
+    const rows = labels.map((label, i) => {
+      const y = +label.getAttribute('y'), next = labels[i+1];
+      const marks = bars.filter(bar => bar.y > y - 18 && (!next || bar.y < +next.getAttribute('y') - 18));
+      return {label, text:label.textContent, y, marks};
+    });
+    const values = all(svg, '.val').map(el => ({el, x:(+el.getAttribute('x') - start - 5) / span}));
+    return width => {
+      width = Math.min(width, natural + 120);
+      const stacked = width < natural;
+      const x = stacked ? 10 : start, end = width - (values.length ? longest(values.map(v=>v.el)) + 12 : 16);
+      const sx = f => x + f * (end - x);
+      let y = 6, index = 0;
+      for (const row of rows) {
+        const {label, text, marks} = row;
+        label.setAttribute('text-anchor', stacked ? 'start' : 'end');
+        label.setAttribute('x', stacked ? 5 : start - 8);
+        label.setAttribute('y', y + 14);
+        label.textContent = text;
+        if (stacked) {
+          if (label.getComputedTextLength() > width - 10) {
+            const split = text.lastIndexOf(' ', text.length * .66);
+            label.textContent = text.slice(0, split);
+            const second = document.createElementNS(svg.namespaceURI,'tspan');
+            second.textContent = text.slice(split + 1);
+            second.setAttribute('x',5);
+            second.setAttribute('dy',16);
+            label.append(second);
+            y += 16;
+          }
+          y += 20;
+        }
+        for (const {el, x, width, seg} of marks) {
+          const w = Math.max(1, width * (end - (stacked ? 10 : start)));
+          el.setAttribute('x', sx(x));
+          el.setAttribute('width', w);
+          el.setAttribute('y', y + (20 - (+el.getAttribute('height'))) / 2);
+          if (seg) {
+            seg.setAttribute('x', sx(x) + w / 2);
+            seg.setAttribute('y', y + 14);
+            seg.style.display = w < 28 ? 'none' : '';
+          }
+        }
+        if (values.length && marks.length) {
+          const value = values[index++];
+          let at = sx(value.x) + 5;
+          // A value stands at the end of its bar. Where a reference tick would cross it, it stands just past the tick.
+          const tick = marks.find(mark => mark.el.classList.contains('reftick'));
+          if (tick) {
+            const line = +tick.el.getAttribute('x') + tick.el.getAttribute('width') / 2;
+            if (line > at - 5 && line < at + value.el.getComputedTextLength() + 4) at = line + 6;
+          }
+          value.el.setAttribute('x', at);
+          value.el.setAttribute('y', y + 14);
+        }
+        if (!stacked || marks.length) y += 25;
+        else y += 4;
+      }
+      grid.forEach((line,i) => {
+        line.setAttribute('x1',sx(i / (grid.length - 1)));
+        line.setAttribute('x2',line.getAttribute('x1'));
+        line.setAttribute('y2', y - 3);
+        line.style.display = stacked ? 'none' : '';
+      });
+      all(svg, '.tick').forEach((tick,i) => {
+        tick.setAttribute('x',sx(i / (grid.length - 1)));
+        tick.setAttribute('y',y+12);
+      });
+      const axis = svg.querySelector('.axl');
+      if (axis) {
+        axis.setAttribute('x',(x + end)/2);
+        axis.setAttribute('y',y+30);
+      }
+      box.width = width;
+      box.height = y + (axis ? 38 : 20);
+      svg.style.width = width + 'px';
+    };
+  }
+
+  // Keep the original coordinates of lines, points and whiskers. Only labels that
+  // would shrink below 12 px need to grow. Long axis labels can wrap on a phone.
+  function customPlot(svg) {
+    const schedule = svg.querySelector('.schedule');
+    if (schedule) return width => {
+      schedule.setAttribute('width', width - (width < 540 ? 109 : 122));
+      schedule.setAttribute('x',width < 540 ? 48 : 56);
+    };
+    if (svg.querySelector('.rowl') && svg.querySelector('.bar')) return horizontalBars(svg);
+    const box = svg.viewBox.baseVal;
+    const labels = all(svg, 'text');
+    const {height, width:natural} = box;
+    const axis = svg.querySelector('[data-wrap]');
+    const title = axis?.textContent;
+    return width => {
+      const narrow = axis && width < natural;
+      const margin = narrow ? Math.max(0, 56 * (natural / width - 1)) : 0;
+      const scale = Math.max(1, (natural + margin) / width);
+      for (const label of labels) {
+        if (!label.dataset.size) label.dataset.size = parseFloat(getComputedStyle(label).fontSize);
+        label.style.fontSize = Math.max(+label.dataset.size, 12 * scale) + 'px';
+      }
+      // Stagger the accuracy ticks only when the neighboring percentages would touch.
+      if (svg.querySelector('.probe-label')) {
+        const ticks = all(svg, '.tick');
+        const extra = longest(ticks) + 5 > (+ticks[1].getAttribute('x') - +ticks[0].getAttribute('x')) ? 16 * scale : 0;
+        ticks.forEach((tick, i)=>tick.setAttribute('y',266 + (i % 2) * extra));
+        svg.querySelectorAll('.probe-axis')[1].setAttribute('y',286 + extra);
+        box.height = height + extra;
+      }
+      if (!axis) return;
+      box.x = -margin;
+      box.y = 0;
+      box.width = natural + margin;
+      box.height = height;
+      axis.textContent = title;
+      const side = svg.querySelector('.axl[transform],.axl[data-rotate]');
+      if (!side.dataset.rotate) side.dataset.rotate = side.getAttribute('transform');
+      if (narrow && side.getComputedTextLength() > height - 36) {
+        side.removeAttribute('transform');
+        side.setAttribute('x',(natural-margin)/2);
+        side.setAttribute('y',-4*scale);
+        box.y = -20 * scale;
+        box.height -= box.y;
+      } else {
+        side.setAttribute('transform', side.dataset.rotate);
+        side.setAttribute('x',0);
+        side.setAttribute('y',-margin + 12*(scale - 1));
+      }
+      const verticalTicks = all(svg, '.tick[text-anchor="end"]');
+      for (const tick of verticalTicks) tick.setAttribute('x', 56 - 6*scale);
+      for (const tick of all(svg, '.tick[text-anchor="middle"]')) {
+        if (!tick.dataset.y) tick.dataset.y = tick.getAttribute('y');
+        tick.setAttribute('y',+tick.dataset.y + 15 * (scale - 1));
+      }
+      if (!axis.dataset.y) axis.dataset.y = axis.getAttribute('y');
+      axis.setAttribute('y', +axis.dataset.y + 34 * (scale - 1));
+      axis.setAttribute('x', narrow ? (natural-margin)/2 : (natural + 36)/2);
+      box.height += 48 * (scale - 1);
+      if (axis.getComputedTextLength() > box.width - 12) {
+        const second = document.createElementNS(svg.namespaceURI,'tspan');
+        axis.textContent = axis.dataset.wrap;
+        second.textContent = title.slice(axis.dataset.wrap.length);
+        second.setAttribute('x',axis.getAttribute('x'));
+        second.setAttribute('dy',16 * scale);
+        axis.append(second);
+        box.height += 16 * scale;
+      }
+    };
+  }
+
+  function attach(chart) {
+    const svg = chart.querySelector('svg.chart'), tip = chart.querySelector('.result-tip');
+    if (!svg || !tip) return;
+    const sets = all(svg, '.result-set');
+    const fit = sets.length ? groupedBars(chart, svg, sets) : customPlot(svg);
+    if (fit && fit.need) chart.kitNeed = fit.need;
+    const measure = resultReadout(chart, tip, '[data-condition][data-method][data-detail]');
+    let width = 0;
+    if (svg.matches('.vp')) {
+      const size = svg.viewBox.baseVal.width;
+      svg.style.maxWidth = size + 'px';
+      const panels = chart.closest('.vpanels');
+      if (panels) panels.style.setProperty('--panel-width', Math.max(size, parseFloat(
+        panels.style.getPropertyValue('--panel-width')) || 0) + 'px');
+    }
+    function layout() {
+      const group = chart.closest('.panels');
+      if (group && chart.clientWidth) reflow(group);
+      width = chart.clientWidth;
+      if (width && fit) fit(width);
+      chart.dataset.space = measure();
+      // Keep neighboring axes aligned when the optional CI wraps.
+      const panels = chart.closest('.panels');
+      const peers = panels ? all(panels, '[data-compare]') : [chart];
+      const space = Math.max(...peers.map(panel => +panel.dataset.space || 0));
+      for (const peer of peers) peer.style.paddingTop = space + 'px';
+    }
+    layout();
+    new ResizeObserver(() => { if (width !== chart.clientWidth) layout(); }).observe(chart);
+    document.fonts.ready.then(layout);
+  }
+  const start = () => document.querySelectorAll('[data-compare]').forEach(attach);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
 <a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>
 <style>
 #site-home{position:fixed;z-index:2147483645;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#6b6f76;box-shadow:0 2px 12px rgba(0,0,0,.16);transition:color .2s}
