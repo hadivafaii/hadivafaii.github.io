@@ -655,6 +655,32 @@ a.nextpage .nd{display:block;color:var(--muted)}
 }
 .pagecard a.go{font-family:var(--font-ui);font-weight:650;font-size:14px}
 
+/* "This tab at a glance" (figure.ga#fig-glance): one row of three panels for each question of the tab. A panel has a
+   head (what we look at, what we compare it with, what we find), a small drawing of at most 250 units, and one sentence
+   that links its chapter. Three panels stand side by side when each drawing fits at its drawn size (868 px). Below
+   that they stack: with the drawing beside its sentence on a tablet, and above it on a phone. An arrow leads from
+   each panel to the next. A tab with two questions has two rows, each under its question (.ga-q). */
+figure.ga:has(> .ga-row){container-type:inline-size}
+.ga-row{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin:8px 0 0}
+.ga-row + .ga-q{margin-top:22px}
+.ga-q{font:650 14.5px/1.35 var(--font-ui);color:var(--fg);margin:14px 0 0}
+.ga-row > div{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;min-width:0;
+  border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:8px;background:var(--card);padding:8px 12px 10px}
+.ga-row .ga-h{font:700 12px/1.3 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--doc);margin:0 0 6px}
+.ga-row .ga-d{align-self:center;min-width:0}
+.ga-row .ga-d > .fp,.ga-row .ga-d .fig-plain{padding-top:0}
+.ga-row > div > p:not(.ga-h){font-size:.93em;line-height:1.42;margin:8px 0 0}
+.ga-row > div:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font:600 16px/1 var(--font-ui);color:var(--muted)}
+@container (min-width:560px) and (max-width:867.9px){
+  .ga-row > div{grid-template-columns:minmax(0,262px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px}
+  .ga-row > div > .ga-h{grid-column:1 / -1}
+  .ga-row > div > p:not(.ga-h){align-self:center;margin-top:0}
+}
+@container (min-width:868px){
+  .ga-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px}
+  .ga-row > div:not(:last-child)::after{content:"→";left:auto;right:-19px;bottom:auto;top:50%;transform:translateY(-50%)}
+}
+
 /* The Actions tab: the rule of one command as a 2 x 2 grid of coefficients. */
 .rule-grid{display:grid;grid-template-columns:minmax(92px,auto) repeat(2,minmax(0,1fr));gap:8px;max-width:620px;margin:0 auto;font-family:var(--font-ui)}
 .rule-grid .rh{font-size:13px;font-weight:650;text-align:center;align-self:end;padding-bottom:2px}
@@ -837,6 +863,14 @@ figure:has(> .ct-fr){container-type:inline-size}
 /* what stays unknown of the next move: two tiles side by side */
 .st-rec{max-width:560px;margin:1.2em auto}
 /* the key under a single centered drawing stands under it */
+/* this tab at a glance: two stills side by side, each under the name of its state */
+.st-gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;max-width:250px;margin:0 auto;font:400 12px/1.3 var(--font-ui);color:var(--fg);text-align:center}
+.st-gl b{font-weight:650}
+.st-gl .st-gi > b{display:block;margin-bottom:4px}
+.st-gl .st-im{position:relative}
+.st-gl .st-im > img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--border);background:#fff;image-rendering:pixelated}
+.st-gl .st-im::after{content:"";position:absolute;left:50%;top:1px;bottom:1px;border-left:1.5px dashed rgba(24,24,24,.6)}
+.st-gl > .st-gv{grid-column:1/-1;margin:3px 0 0;font-size:13px}
 
 /* The Summary tab. Class names start with sm-. */
 .sm-family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:780px;margin:14px auto 0}
@@ -1443,9 +1477,9 @@ try{
 files, 96.4%. 18,018 of 18,685 episodes"><rect class="result-slot" x="78.0" y="42.5" width="66.0" height="113.5"/><rect class="bar m-legacy-exact" x="94.0" y="61.5" width="34.0" height="94.5" rx="2"/><text class="bv" x="111.0" y="57.5" text-anchor="middle">96.4%</text><text class="tick" x="111.0" y="172" text-anchor="middle">video</text><text class="tick" x="111.0" y="188" text-anchor="middle">files</text></g><g data-condition="0" data-method="2" data-detail="18,154 of 18,685 episodes" data-series="m-legacy-exact" role="button" tabindex="-1" aria-label="decoded
 videos, 97.2%. 18,154 of 18,685 episodes"><rect class="result-slot" x="144.0" y="41.7" width="66.0" height="114.3"/><rect class="bar m-legacy-exact" x="160.0" y="60.7" width="34.0" height="95.3" rx="2"/><text class="bv" x="177.0" y="56.7" text-anchor="middle">97.2%</text><text class="tick" x="177.0" y="172" text-anchor="middle">decoded</text><text class="tick" x="177.0" y="188" text-anchor="middle">videos</text></g></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div><div class="legend"><span class="lg" data-series="m-legacy-exact"><i class="sw m-legacy-exact"></i>Matches exactly</span></div><p class="ic-cap">Share of the <span class="cn" data-n="pub episodes">18,685</span> released episodes in which <samp class="vn m-legacy">legacy</samp> gives the same states, the same video file, and a video that decodes to the same frames.</p></div>
 <ul class="ic-list">
-<li><b>A result on <samp class="vn m-legacy">legacy</samp> is a result on DINO-WM's copy of the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-published-simulator" data-doc="glossary" data-frag="g-published-simulator" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">published simulator</a>, as it ran under NumPy 1 when DINO-WM recorded the released data.</b> With float64 actions, <samp class="vn m-legacy">legacy</samp> also gives the same states as stable-worldmodel's evaluation code under NumPy 2. With float32 actions, <samp class="vn m-legacy">legacy-numpy2</samp> matches stable-worldmodel's evaluation code, because both compute the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-controller" data-doc="glossary" data-frag="g-controller" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">controller</a> in float32.</li>
+<li><b>A result on <samp class="vn m-legacy">legacy</samp> is a result on DINO-WM's copy of the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-published-simulator" data-doc="glossary" data-frag="g-published-simulator" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">published simulator</a>, as it ran under NumPy 1 when DINO-WM recorded the released data.</b> With float64 actions, <samp class="vn m-legacy">legacy</samp> also gives the same states as stable-worldmodel's evaluation code under NumPy 2. With float32 actions, <samp class="vn m-legacy">legacy-numpy2</samp> matches stable-worldmodel's evaluation code, because both compute the controller in float32.</li>
 <li><b>The frames of <samp class="vn m-legacy">legacy</samp>, encoded as video, decode to the same frames as the released videos in most episodes.</b> This holds in <span class="cn" data-n="pub decoded">18,154 of 18,685</span> episodes. In the other <span class="cn" data-n="pub neither">531</span>, the frames that <samp class="vn m-legacy">legacy</samp> draws differ from the decoded frames of the released video by no more than in the episodes whose files are equal.</li>
-<li><b>The number format of the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-controller" data-doc="glossary" data-frag="g-controller" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">controller</a> changed no outcome on <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-default-tasks" data-doc="glossary" data-frag="g-default-tasks" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">LeWM's default tasks</a>.</b> LeWM's released checkpoint solves <span class="cn" data-n="pub checkpoint legacy">49 of 50</span> tasks with <samp class="vn m-legacy">legacy</samp>, with <samp class="vn m-legacy">legacy-numpy2</samp> and with stable-worldmodel's evaluation code.</li>
+<li><b>The number format of the controller changed no outcome on <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-default-tasks" data-doc="glossary" data-frag="g-default-tasks" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">LeWM's default tasks</a>.</b> LeWM's released checkpoint solves <span class="cn" data-n="pub checkpoint legacy">49 of 50</span> tasks with <samp class="vn m-legacy">legacy</samp>, with <samp class="vn m-legacy">legacy-numpy2</samp> and with stable-worldmodel's evaluation code.</li>
 </ul>
 </div>
 <a class="original" href="https://hadivafaii.github.io/results-push-t-family.html#legacy/interim" target="_blank" rel="noopener">Open the original conclusion ↗</a>

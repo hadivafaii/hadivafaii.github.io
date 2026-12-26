@@ -655,6 +655,32 @@ a.nextpage .nd{display:block;color:var(--muted)}
 }
 .pagecard a.go{font-family:var(--font-ui);font-weight:650;font-size:14px}
 
+/* "This tab at a glance" (figure.ga#fig-glance): one row of three panels for each question of the tab. A panel has a
+   head (what we look at, what we compare it with, what we find), a small drawing of at most 250 units, and one sentence
+   that links its chapter. Three panels stand side by side when each drawing fits at its drawn size (868 px). Below
+   that they stack: with the drawing beside its sentence on a tablet, and above it on a phone. An arrow leads from
+   each panel to the next. A tab with two questions has two rows, each under its question (.ga-q). */
+figure.ga:has(> .ga-row){container-type:inline-size}
+.ga-row{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin:8px 0 0}
+.ga-row + .ga-q{margin-top:22px}
+.ga-q{font:650 14.5px/1.35 var(--font-ui);color:var(--fg);margin:14px 0 0}
+.ga-row > div{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;min-width:0;
+  border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:8px;background:var(--card);padding:8px 12px 10px}
+.ga-row .ga-h{font:700 12px/1.3 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--doc);margin:0 0 6px}
+.ga-row .ga-d{align-self:center;min-width:0}
+.ga-row .ga-d > .fp,.ga-row .ga-d .fig-plain{padding-top:0}
+.ga-row > div > p:not(.ga-h){font-size:.93em;line-height:1.42;margin:8px 0 0}
+.ga-row > div:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font:600 16px/1 var(--font-ui);color:var(--muted)}
+@container (min-width:560px) and (max-width:867.9px){
+  .ga-row > div{grid-template-columns:minmax(0,262px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px}
+  .ga-row > div > .ga-h{grid-column:1 / -1}
+  .ga-row > div > p:not(.ga-h){align-self:center;margin-top:0}
+}
+@container (min-width:868px){
+  .ga-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px}
+  .ga-row > div:not(:last-child)::after{content:"→";left:auto;right:-19px;bottom:auto;top:50%;transform:translateY(-50%)}
+}
+
 /* The Actions tab: the rule of one command as a 2 x 2 grid of coefficients. */
 .rule-grid{display:grid;grid-template-columns:minmax(92px,auto) repeat(2,minmax(0,1fr));gap:8px;max-width:620px;margin:0 auto;font-family:var(--font-ui)}
 .rule-grid .rh{font-size:13px;font-weight:650;text-align:center;align-self:end;padding-bottom:2px}
@@ -837,6 +863,14 @@ figure:has(> .ct-fr){container-type:inline-size}
 /* what stays unknown of the next move: two tiles side by side */
 .st-rec{max-width:560px;margin:1.2em auto}
 /* the key under a single centered drawing stands under it */
+/* this tab at a glance: two stills side by side, each under the name of its state */
+.st-gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;max-width:250px;margin:0 auto;font:400 12px/1.3 var(--font-ui);color:var(--fg);text-align:center}
+.st-gl b{font-weight:650}
+.st-gl .st-gi > b{display:block;margin-bottom:4px}
+.st-gl .st-im{position:relative}
+.st-gl .st-im > img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--border);background:#fff;image-rendering:pixelated}
+.st-gl .st-im::after{content:"";position:absolute;left:50%;top:1px;bottom:1px;border-left:1.5px dashed rgba(24,24,24,.6)}
+.st-gl > .st-gv{grid-column:1/-1;margin:3px 0 0;font-size:13px}
 
 /* The Summary tab. Class names start with sm-. */
 .sm-family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:780px;margin:14px auto 0}
@@ -1284,40 +1318,40 @@ try{
   <span class="fl" data-id="loop">10 physics steps of 0.01 s</span>
 </div>
 <div class="map-cards">
-<section class="pcard" id="pc-c-action" tabindex="-1" aria-labelledby="pc-title-c-action" hidden>
+<section class="pcard" id="pc-c-action" tabindex="-1" aria-labelledby="pc-title-c-action" data-outline-title="One command of the published simulator: the action" hidden>
 <header><h4 id="pc-title-c-action">Action</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>An action is two numbers, one per axis. stable-worldmodel's copy of the published simulator declares the range from −<span class="cn" data-n="action bound">1</span> to <span class="cn" data-n="action bound">1</span> and does not enforce it. It also applies an action outside this range.</p>
 </section>
-<section class="pcard" id="pc-c-target" tabindex="-1" aria-labelledby="pc-title-c-target" hidden>
+<section class="pcard" id="pc-c-target" tabindex="-1" aria-labelledby="pc-title-c-target" data-outline-title="One command of the published simulator: the target" data-outline-description="At the start of a command, the simulator places the target relative to the pusher's position. The target stays there for the whole command." hidden>
 <header><h4 id="pc-title-c-target">Target</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The simulator takes the pusher's position \(\bp_0\) at the start of the command and places the target at</p>
 <div class="eq">\[ \bp^\ast \;=\; \bp_0 \;+\; 100\,\ba~. \]</div>
 <p>The target stays there for the whole command. The next command places a new target, measured from the pusher's position at that moment. Therefore, the action is relative to the pusher. DINO-WM, stable-worldmodel and LeWM send such relative actions. Diffusion Policy's own environment differs in this step: its action is the position of the target itself.</p>
 </section>
-<section class="pcard fwd" id="pc-c-spring" tabindex="-1" aria-labelledby="pc-title-c-spring" hidden>
+<section class="pcard fwd" id="pc-c-spring" tabindex="-1" aria-labelledby="pc-title-c-spring" data-outline-title="One command of the published simulator: spring and damper" data-outline-description="At each physics step, a spring pulls the pusher toward the target and a damper slows it. Only this rule sets the pusher's velocity." hidden>
 <header><h4 id="pc-title-c-spring">Spring and damper</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>At each physics step the simulator sets the pusher's velocity \(\bv\). A spring pulls the pusher toward the target, and a damper slows it:</p>
 <div class="eq">\[ \bv \;\leftarrow\; \bv \;+\; \Delta t\,\bigl(k_p\,(\bp^\ast - \bp) - k_v\,\bv\bigr)~. \]</div>
 <p>Here \(\bp\) is the pusher's position, \(\Delta t\) is the length of a physics step, \(k_p\) is the stiffness of the spring, and \(k_v\) is the damping. Only this rule sets the pusher's velocity. The pusher can push the T, but no contact slows the pusher down or turns it aside.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/results-push-t-family.html#methods/tech-spring" target="_blank" rel="noopener">Critical damping of the pusher's spring</a></p>
 </section>
-<section class="pcard" id="pc-c-move" tabindex="-1" aria-labelledby="pc-title-c-move" hidden>
+<section class="pcard" id="pc-c-move" tabindex="-1" aria-labelledby="pc-title-c-move" data-outline-title="One command of the published simulator: the move" data-outline-description="The engine moves every body by its velocity. The T moves only with the velocity that the contacts of the previous physics step gave it." hidden>
 <header><h4 id="pc-title-c-move">Move</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The engine moves every body by \(\Delta t\) times its velocity. The pusher moves with the velocity that the spring has just set. The T moves with the velocity that the contacts of the previous physics step gave it. If nothing touched the T in that step, the T stays in place.</p>
 </section>
-<section class="pcard enc" id="pc-c-contact" tabindex="-1" aria-labelledby="pc-title-c-contact" hidden>
+<section class="pcard enc" id="pc-c-contact" tabindex="-1" aria-labelledby="pc-title-c-contact" data-outline-title="One command of the published simulator: the contacts" hidden>
 <header><h4 id="pc-title-c-contact">Contacts</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The engine then looks for shapes that overlap. It also sets the T's velocity to zero, so the T never glides on its own. Where the pusher or a wall overlaps the T, the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-solver" data-doc="glossary" data-frag="g-solver" target="_blank" rel="noopener" data-gloss-auto="">contact solver</a> of the engine gives the T a velocity that pushes the shapes apart. The solver improves this velocity in <span class="cn" data-n="legacy iterations">10</span> rounds. Contacts have no <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-friction" data-doc="glossary" data-frag="g-friction" target="_blank" rel="noopener" data-gloss-auto="">friction</a> and no bounce.</p>
 <p>A contact exists only once two shapes overlap, and one physics step removes only part of the overlap. The engine never pushes the pusher back, and it does not test the pusher against the walls at all.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/results-push-t-family.html#contact" data-doc="contact" data-frag="top" class="pub" target="_blank" rel="noopener">The Contact tab measures how deeply the bodies overlap</a></p>
 </section>
-<section class="pcard" id="pc-c-state" tabindex="-1" aria-labelledby="pc-title-c-state" hidden>
+<section class="pcard" id="pc-c-state" tabindex="-1" aria-labelledby="pc-title-c-state" data-outline-title="One command of the published simulator: the state" hidden>
 <header><h4 id="pc-title-c-state">State</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>After the tenth physics step, the simulator holds the new state, the <a href="https://hadivafaii.github.io/results-push-t-family.html#methods/state" target="_blank" rel="noopener">ten numbers of chapter 1</a>.</p>
 <p>The engine keeps more than these numbers. It also keeps the contact impulses, which are the forces of the last physics step, summed over that step. The solver starts the next physics step from them (warm starting). A run that <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-restart" data-doc="glossary" data-frag="g-restart" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">restarts</a> from its ten numbers starts without the impulses of the uninterrupted run, and it can continue differently. In <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-scratch-trial" data-doc="glossary" data-frag="g-scratch-trial" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">scratch trials</a>, which are informal checks that left no record, the missing impulses were not the only cause. No <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-recorded-run" data-doc="glossary" data-frag="g-recorded-run" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">recorded run</a> measures how much each cause contributes.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/results-push-t-family.html#state/restarts" data-doc="state" data-frag="restarts" class="pub" target="_blank" rel="noopener">The State and frames tab measures how often a restart continues differently</a></p>
 </section>
-<section class="pcard" id="pc-c-frame" tabindex="-1" aria-labelledby="pc-title-c-frame" hidden>
+<section class="pcard" id="pc-c-frame" tabindex="-1" aria-labelledby="pc-title-c-frame" data-outline-title="One command of the published simulator: the frame" hidden>
 <header><h4 id="pc-title-c-frame">Frame</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The published renderer draws the scene on a canvas of <span class="cn" data-n="arena">512</span> pixels and reduces it to <span class="cn" data-n="legacy size">224</span>. In every frame, it also draws a green T at one fixed pose. This T marks the fixed goal pose of Diffusion Policy's own <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-push-t" data-doc="glossary" data-frag="g-push-t" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">Push-T</a> task. It is not the goal of any task in this guide (<a href="https://hadivafaii.github.io/results-push-t-family.html#tasks" data-doc="tasks" data-frag="top" class="pub" target="_blank" rel="noopener">Tasks and data</a>). A frame does not show the goal of the task that a planner has to solve. The planner of LeWM's evaluation gets the goal as a second frame, the stored frame of the goal's step in <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-released-data" data-doc="glossary" data-frag="g-released-data" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">the released data</a>. The published renderer draws from the running simulator, and it marks every contact of the last physics step with a short red line.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/results-push-t-family.html#methods/renderers" target="_blank" rel="noopener">Chapter 4 compares it with our renderer</a></p>
@@ -1339,36 +1373,36 @@ try{
   <span class="fl" data-id="sloop">10 physics steps of 0.01 s</span>
 </div>
 <div class="map-cards">
-<section class="pcard" id="pc-s-action" tabindex="-1" aria-labelledby="pc-title-s-action" hidden>
+<section class="pcard" id="pc-s-action" tabindex="-1" aria-labelledby="pc-title-s-action" data-outline-title="One command of solid: the action" hidden>
 <header><h4 id="pc-title-s-action">Action</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p><samp class="vn m-solid">solid</samp> clips each number of the action to the range that stable-worldmodel declares, from −<span class="cn" data-n="action bound">1</span> to <span class="cn" data-n="action bound">1</span>, before it uses the action.</p>
 </section>
-<section class="pcard" id="pc-s-target" tabindex="-1" aria-labelledby="pc-title-s-target" hidden>
+<section class="pcard" id="pc-s-target" tabindex="-1" aria-labelledby="pc-title-s-target" data-outline-title="One command of solid: the target" data-outline-description="solid places the target as the published simulator does, and the target stays there for the whole command." hidden>
 <header><h4 id="pc-title-s-target">Target</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p><samp class="vn m-solid">solid</samp> places the target as the published simulator does, at \(\bp^\ast = \bp_0 + 100\,\ba\). The target stays there for the whole command.</p>
 </section>
-<section class="pcard fwd" id="pc-s-spring" tabindex="-1" aria-labelledby="pc-title-s-spring" hidden>
+<section class="pcard fwd" id="pc-s-spring" tabindex="-1" aria-labelledby="pc-title-s-spring" data-outline-title="One command of solid: spring and damper" hidden>
 <header><h4 id="pc-title-s-spring">Spring and damper</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The rule of the published simulator sets the pusher's velocity, with the same constants. While nothing touches, the pusher's position and velocity equal those of <samp class="vn m-legacy">legacy</samp> <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-bit-for-bit" data-doc="glossary" data-frag="g-bit-for-bit" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">bit for bit</a>.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/results-push-t-family.html#action/approach" data-doc="action" data-frag="approach" class="pub" target="_blank" rel="noopener">The Actions tab reports this comparison</a></p>
 </section>
-<section class="pcard enc" id="pc-s-contact" tabindex="-1" aria-labelledby="pc-title-s-contact" hidden>
+<section class="pcard enc" id="pc-s-contact" tabindex="-1" aria-labelledby="pc-title-s-contact" data-outline-title="One command of solid: the contacts" hidden>
 <header><h4 id="pc-title-s-contact">Contacts</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The pusher of <samp class="vn m-solid">solid</samp> has a mass of <span class="cn" data-n="pusher mass">20</span>, and the T has a mass of <span class="cn" data-n="T mass">1</span>. Therefore, the contact solver can push back on the pusher. A wall stops the pusher, and so does a T that is <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-wedged-t" data-doc="glossary" data-frag="g-wedged-t" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">wedged</a> against a wall.</p>
+<p>The pusher of <samp class="vn m-solid">solid</samp> has a mass of <span class="cn" data-n="pusher mass">20</span>, and the T has a mass of <span class="cn" data-n="T mass">1</span>. Therefore, the contact solver can push back on the pusher. A wall stops the pusher, and so does a T that is <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-wedged-t" data-doc="glossary" data-frag="g-wedged-t" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">wedged</a> against a wall. We chose this mass for two reasons. The T slows a lighter pusher more. In informal trials that left no record, heavier pushers made the T spin fast more often (<a href="https://hadivafaii.github.io/results-push-t-family.html#choices/glance" data-doc="choices" data-frag="glance" class="pub" target="_blank" rel="noopener">Choices tab</a>).</p>
 <p>When two bodies can touch during a command, the command begins with one extra engine step. This step moves nothing and only solves the contacts, so the solver corrects the velocities before the first motion. Each of the ten physics steps then moves the bodies and solves the contacts again, which corrects the velocities for the next motion. When the T touches the pusher and a wall in the same physics step, the solver runs <span class="cn" data-n="wedge iterations">300</span> rounds in place of <span class="cn" data-n="iterations">10</span>.</p>
 </section>
-<section class="pcard" id="pc-s-move" tabindex="-1" aria-labelledby="pc-title-s-move" hidden>
+<section class="pcard" id="pc-s-move" tabindex="-1" aria-labelledby="pc-title-s-move" data-outline-title="One command of solid: the guarded move" hidden>
 <header><h4 id="pc-title-s-move">Guarded move</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>The overlap guard is the part of <samp class="vn m-solid">solid</samp> that limits how deeply two bodies may overlap. Before the bodies move, the guard checks their motion in this physics step. When two bodies are about to meet, the guard shortens their motion, so that they overlap by at most <span class="cn" data-n="impact depth">0.05</span> units when the solver runs. When a sliding body would end the step deeper than that inside a wall or inside the T, the guard moves its end position back until at most <span class="cn" data-n="contact depth">0.05</span> units of overlap remain.</p>
 <p>Sometimes no such end position exists, for example when the T pinches the pusher against a wall. In that case, the guard halves the motion of the physics step until such an end position exists, up to <span class="cn" data-n="step halvings">8</span> times. The bodies then move less in this step, and the guard does not add the missing distance later. If the bodies already overlap too much when the step starts, all the halvings can fail. In that case, the guard drops the halvings and applies only the corrections that exist, so the bodies can still overlap by more than <span class="cn" data-n="contact depth">0.05</span> units after the step.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/results-push-t-family.html#methods/tab-guard" target="_blank" rel="noopener">Table 3 lists the guard's settings</a></p>
 </section>
-<section class="pcard" id="pc-s-state" tabindex="-1" aria-labelledby="pc-title-s-state" hidden>
+<section class="pcard" id="pc-s-state" tabindex="-1" aria-labelledby="pc-title-s-state" data-outline-title="One command of solid: the state" hidden>
 <header><h4 id="pc-title-s-state">State</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>For every command in which two bodies can touch, <samp class="vn m-solid">solid</samp> builds a fresh physics engine from the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-stored-state" data-doc="glossary" data-frag="g-stored-state" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">stored state</a> and discards the engine afterward. For every other command, <samp class="vn m-solid">solid</samp> computes the motion without the engine, with the same bits. Only the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-stored-state" data-doc="glossary" data-frag="g-stored-state" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">stored state</a> carries over to the next command. Therefore, a run that <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-restart" data-doc="glossary" data-frag="g-restart" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">restarts</a> from a <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-stored-state" data-doc="glossary" data-frag="g-stored-state" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">stored state</a> equals the uninterrupted run <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-bit-for-bit" data-doc="glossary" data-frag="g-bit-for-bit" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">bit for bit</a>.</p>
 <p><samp class="vn m-solid">solid</samp> also starts every command with the T at rest and does not use the T's stored velocity. Therefore, the next state depends on the action and on only seven of the ten numbers: the pusher's position and velocity, and the pose of the T.</p>
 </section>
-<section class="pcard" id="pc-s-frame" tabindex="-1" aria-labelledby="pc-title-s-frame" hidden>
+<section class="pcard" id="pc-s-frame" tabindex="-1" aria-labelledby="pc-title-s-frame" data-outline-title="One command of solid: the frame" hidden>
 <header><h4 id="pc-title-s-frame">Frame</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
 <p>Our renderer draws <span class="cn" data-n="solid size">256</span> pixels in flat colors, without outlines. With the frame, it returns a <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-mask" data-doc="glossary" data-frag="g-mask" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">mask</a> of each body. It draws no goal and no contact marks, so a frame depends on the state alone.</p>
 <p class="fails"><a href="https://hadivafaii.github.io/results-push-t-family.html#methods/renderers" target="_blank" rel="noopener">Chapter 4 compares the two renderers</a></p>

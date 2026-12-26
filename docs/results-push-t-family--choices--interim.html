@@ -655,6 +655,32 @@ a.nextpage .nd{display:block;color:var(--muted)}
 }
 .pagecard a.go{font-family:var(--font-ui);font-weight:650;font-size:14px}
 
+/* "This tab at a glance" (figure.ga#fig-glance): one row of three panels for each question of the tab. A panel has a
+   head (what we look at, what we compare it with, what we find), a small drawing of at most 250 units, and one sentence
+   that links its chapter. Three panels stand side by side when each drawing fits at its drawn size (868 px). Below
+   that they stack: with the drawing beside its sentence on a tablet, and above it on a phone. An arrow leads from
+   each panel to the next. A tab with two questions has two rows, each under its question (.ga-q). */
+figure.ga:has(> .ga-row){container-type:inline-size}
+.ga-row{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin:8px 0 0}
+.ga-row + .ga-q{margin-top:22px}
+.ga-q{font:650 14.5px/1.35 var(--font-ui);color:var(--fg);margin:14px 0 0}
+.ga-row > div{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;min-width:0;
+  border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:8px;background:var(--card);padding:8px 12px 10px}
+.ga-row .ga-h{font:700 12px/1.3 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--doc);margin:0 0 6px}
+.ga-row .ga-d{align-self:center;min-width:0}
+.ga-row .ga-d > .fp,.ga-row .ga-d .fig-plain{padding-top:0}
+.ga-row > div > p:not(.ga-h){font-size:.93em;line-height:1.42;margin:8px 0 0}
+.ga-row > div:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font:600 16px/1 var(--font-ui);color:var(--muted)}
+@container (min-width:560px) and (max-width:867.9px){
+  .ga-row > div{grid-template-columns:minmax(0,262px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px}
+  .ga-row > div > .ga-h{grid-column:1 / -1}
+  .ga-row > div > p:not(.ga-h){align-self:center;margin-top:0}
+}
+@container (min-width:868px){
+  .ga-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px}
+  .ga-row > div:not(:last-child)::after{content:"→";left:auto;right:-19px;bottom:auto;top:50%;transform:translateY(-50%)}
+}
+
 /* The Actions tab: the rule of one command as a 2 x 2 grid of coefficients. */
 .rule-grid{display:grid;grid-template-columns:minmax(92px,auto) repeat(2,minmax(0,1fr));gap:8px;max-width:620px;margin:0 auto;font-family:var(--font-ui)}
 .rule-grid .rh{font-size:13px;font-weight:650;text-align:center;align-self:end;padding-bottom:2px}
@@ -837,6 +863,14 @@ figure:has(> .ct-fr){container-type:inline-size}
 /* what stays unknown of the next move: two tiles side by side */
 .st-rec{max-width:560px;margin:1.2em auto}
 /* the key under a single centered drawing stands under it */
+/* this tab at a glance: two stills side by side, each under the name of its state */
+.st-gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;max-width:250px;margin:0 auto;font:400 12px/1.3 var(--font-ui);color:var(--fg);text-align:center}
+.st-gl b{font-weight:650}
+.st-gl .st-gi > b{display:block;margin-bottom:4px}
+.st-gl .st-im{position:relative}
+.st-gl .st-im > img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--border);background:#fff;image-rendering:pixelated}
+.st-gl .st-im::after{content:"";position:absolute;left:50%;top:1px;bottom:1px;border-left:1.5px dashed rgba(24,24,24,.6)}
+.st-gl > .st-gv{grid-column:1/-1;margin:3px 0 0;font-size:13px}
 
 /* The Summary tab. Class names start with sm-. */
 .sm-family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:780px;margin:14px auto 0}
@@ -1441,9 +1475,9 @@ try{
 <div class="box interim" id="interim" data-outline-title="The evidence for the choices">
 <div class="ic-fig"><div class="fp"><div class="fig-plain"><svg class="chart fig" viewBox="0 0 256 114" style="max-width:307px" role="img" aria-label="The 28 choices of the package, by the kind of evidence behind each"><text x="6.0" y="14.0" class="s">Measured in a recorded run</text><text x="250.0" y="14.0" class="s b" text-anchor="end">23</text><rect x="6.0" y="21.0" width="244.0" height="11.0" rx="2" class="edge thin k-fnt"/><rect x="6.0" y="21.0" width="200.4" height="11.0" rx="2" class="fill m-choices-run" data-legend-mark="m-choices-run"/><text x="6.0" y="52.0" class="s">By design</text><text x="250.0" y="52.0" class="s b" text-anchor="end">3</text><rect x="6.0" y="59.0" width="244.0" height="11.0" rx="2" class="edge thin k-fnt"/><rect x="6.0" y="59.0" width="26.1" height="11.0" rx="2" class="fill m-choices-design" data-legend-mark="m-choices-design"/><text x="6.0" y="90.0" class="s">Open</text><text x="250.0" y="90.0" class="s b" text-anchor="end">2</text><rect x="6.0" y="97.0" width="244.0" height="11.0" rx="2" class="edge thin k-fnt"/><rect x="6.0" y="97.0" width="17.4" height="11.0" rx="2" class="fill m-choices-open" data-legend-mark="m-choices-open"/></svg></div></div><p class="ic-cap">The <span class="cn" data-n="choice count">28</span> choices, by the evidence behind each.</p></div>
 <ul class="ic-list">
-<li><b>The evidence for most choices comes from a <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-recorded-run" data-doc="glossary" data-frag="g-recorded-run" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">recorded run</a>.</b></li>
+<li><b>The evidence for most choices comes from a recorded run.</b></li>
 <li><b>A few choices rest on an argument, without a run.</b></li>
-<li><b>The other choices are open.</b> For each claim that no <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-recorded-run" data-doc="glossary" data-frag="g-recorded-run" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">recorded run</a> supports, Table 7 describes the run that would settle it.</li>
+<li><b>The other choices are open.</b> For each claim that no recorded run supports, Table 7 describes the run that would settle it.</li>
 </ul>
 </div>
 <a class="original" href="https://hadivafaii.github.io/results-push-t-family.html#choices/interim" target="_blank" rel="noopener">Open the original conclusion ↗</a>
