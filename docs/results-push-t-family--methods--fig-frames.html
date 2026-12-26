@@ -421,9 +421,9 @@ svg.fig text.it{font-style:italic}
 /* the names of the family (legacy, solid, walled Push-T): one style wherever a name stands, in the colour of its series */
 samp.vn{font-family:var(--font-mono);font-size:.88em;font-weight:600;background:none;padding:0;border-radius:0;color:var(--c,inherit);white-space:nowrap}
 svg text tspan.vn{font-family:var(--font-mono);font-weight:600;fill:var(--c)}
-/* walled Push-T is a proper name of several words, not a code name: it keeps the font around it */
-samp.vn.m-walled{font-family:inherit;font-size:inherit;font-weight:650}
-svg text tspan.vn.m-walled{font-family:inherit;font-weight:650}
+/* walled Push-T and T-Gate are proper names of environments, not code names: each keeps the font around it */
+samp.vn.m-walled,samp.vn.m-tgate{font-family:inherit;font-size:inherit;font-weight:650}
+svg text tspan.vn.m-walled,svg text tspan.vn.m-tgate{font-family:inherit;font-weight:650}
 /* a label with math lies over its drawing as HTML (Drawing.tex); 100cqw / --fw is one unit of the drawing */
 .fig-ov{position:relative;container-type:inline-size}
 .result-plot .fig-ov{margin-inline:auto}
@@ -701,7 +701,7 @@ figure.ga:has(> .ga-row){container-type:inline-size}
 /* The Choices tab: the first figure with every choice (.ch-ga), the cards with a clip (.ch-cards) and the closed lines
    of the choices without one (.ch-lines). */
 
-/* ---- the first figure: four panels, each a sketch and the names of its choices as links ---- */
+/* ---- the first figure: five panels, each a sketch and the names of its choices as links ---- */
 figure.ga:has(> .ch-ga){container-type:inline-size}
 .ch-ga{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:8px 0 0}
 .ch-ga > div{min-width:0;border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:8px;background:var(--card);padding:8px 10px 10px}
@@ -712,8 +712,19 @@ figure.ga:has(> .ch-ga){container-type:inline-size}
 .ch-ga li{margin:0;padding:4px 0;border-top:1px solid var(--border)}
 .ch-ga li a{display:block;color:var(--fg);text-decoration:none}
 .ch-ga li a:is(:hover,:focus-visible){color:var(--doc);text-decoration:underline;text-underline-offset:2px}
-@container (min-width:500px){.ch-ga{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container (min-width:840px){.ch-ga{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* two columns, with the fifth panel across both; on a wide screen three panels above two, whose names stand in two columns */
+@container (min-width:500px){
+  .ch-ga{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch-ga > div:nth-child(5){grid-column:1 / -1}
+  .ch-ga > div:nth-child(5) ul{columns:2;column-gap:18px}
+}
+@container (min-width:840px){
+  .ch-ga{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ch-ga > div{grid-column:span 2}
+  .ch-ga > div:nth-child(n+4){grid-column:span 3}
+  .ch-ga > div:nth-child(n+4) ul{columns:2;column-gap:18px}
+}
+.ch-ga li{break-inside:avoid}
 
 /* ---- the cards: two in a row. The name, the clip with its sentence, and the box of a card share their three rows with
    the card beside it, so the two boxes stay on one line. A card that shares its rows always fills them, so it draws no
@@ -748,6 +759,7 @@ details.ch-line{border-top:1px solid var(--border);padding:8px 2px}
 .ch-line > summary > .ch-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);
   border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-right:2px}
 .ch-dl{margin:8px 0 0;font-size:.93em;line-height:1.45}
+.ch-dl dd > p{margin:6px 0 0}
 .ch-dl dt{font:700 12px/1.3 var(--font-ui);letter-spacing:.04em;color:var(--muted);margin:9px 0 1px}
 .ch-dl dd{margin:0}
 .ch-dl .ch-kind{font:650 .87em/1.4 var(--font-ui);color:var(--c)}
@@ -817,12 +829,33 @@ figure:has(> .ct-fr){container-type:inline-size}
   #fig-frames .im:nth-child(3){order:4}#fig-frames .im:nth-child(4){order:5}#fig-frames .im:nth-child(6){order:6}
 }
 #fig-layouts .panels{max-width:760px;margin-inline:auto}
+/* The checks of the two newest environments: four columns of prose, so each column gets a share of the width. */
+#tab-new-checks td{font-size:14px;line-height:1.45}
+#tab-new-checks td:first-child{font-weight:650}
+@media (min-width:641px){#tab-new-checks{table-layout:fixed;width:100%}#tab-new-checks th:nth-child(1){width:17%}#tab-new-checks th:nth-child(2){width:27%}#tab-new-checks th:nth-child(3){width:23%}#tab-new-checks th:nth-child(4){width:33%}}
+
+/* The tab on Push-T Pro's engine. Class names start with pro-. The full build loads this file on every tab, so each
+   rule carries a pro- class and touches nothing on another tab. */
+/* the drawing of the adapter beside one task of Push-T Pro */
+.pro-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px 28px;align-items:center;max-width:760px;margin:0 auto}
+.pro-pair > .pro-still{margin:0;text-align:center;font:400 12.5px/1.35 var(--font-ui);color:var(--muted)}
+.pro-pair > .pro-still > img{display:block;width:100%;max-width:250px;height:auto;margin:0 auto 6px;border-radius:4px;border:1px solid var(--border);background:#fff}
+.pro-pair .fig-plain > :is(svg,.fig-ov){margin-inline:auto}
+/* two drawings of 340 units: side by side only where each keeps its size */
+.pro-fig .panels{max-width:780px;margin-inline:auto;row-gap:26px}
+.pro-fig .fig-plain > :is(svg,.fig-ov){margin-inline:auto}
+.pro-fig .legend{justify-content:center}
+@media (max-width:640px){
+  #tab-horizons.pro-tight{font-size:13px}
+  #tab-horizons.pro-tight :is(th,td){padding-inline:4px}
+}
+svg.fig .pro-tag{fill:var(--bg);stroke:var(--border);stroke-width:1}
 
 /* Generated by data/ledger.py from SERIES of data/values_*.py. Do not edit. */
-:root{--m-choices-run:#2a5fcb;--m-choices-design:#4a4a50;--m-choices-open:#e0631f;--m-contact-friction:#8a6d00;--m-legacy-exact:#c2342c;--m-legacy-near:#8a6d00;--m-legacy-f32:#7a3db8;--m-legacy-code:#4a4a50;--m-methods-published:#c2342c;--m-methods-ours:#0b8567;--m-pusher:#2a5fcb;--m-target:#e0631f;--m-tee:#4a4a50;--m-legacy:#c2342c;--m-solid:#0b8567;--m-walled:#7a5230;--m-tasks-pass:#0f7b8a;--m-tasks-fail:#c2342c;--m-tasks-last:#9a9aa2;--m-tasks-copy:#8a6d00;--m-tasks-other:#7a3db8;--m-tasks-short:#2a5fcb;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-choices-run:#8fb2ff;--m-choices-design:#c9c9cf;--m-choices-open:#ff9a5c;--m-contact-friction:#e6c84f;--m-legacy-exact:#ff8f86;--m-legacy-near:#e6c84f;--m-legacy-f32:#c7a2f2;--m-legacy-code:#c9c9cf;--m-methods-published:#ff8f86;--m-methods-ours:#5fd6b0;--m-pusher:#8fb2ff;--m-target:#ff9a5c;--m-tee:#c9c9cf;--m-legacy:#ff8f86;--m-solid:#5fd6b0;--m-walled:#d6ab82;--m-tasks-pass:#6fd0de;--m-tasks-fail:#ff8f86;--m-tasks-last:#7f8087;--m-tasks-copy:#e6c84f;--m-tasks-other:#c7a2f2;--m-tasks-short:#8fb2ff;}}
-:root[data-theme="dark"]{--m-choices-run:#8fb2ff;--m-choices-design:#c9c9cf;--m-choices-open:#ff9a5c;--m-contact-friction:#e6c84f;--m-legacy-exact:#ff8f86;--m-legacy-near:#e6c84f;--m-legacy-f32:#c7a2f2;--m-legacy-code:#c9c9cf;--m-methods-published:#ff8f86;--m-methods-ours:#5fd6b0;--m-pusher:#8fb2ff;--m-target:#ff9a5c;--m-tee:#c9c9cf;--m-legacy:#ff8f86;--m-solid:#5fd6b0;--m-walled:#d6ab82;--m-tasks-pass:#6fd0de;--m-tasks-fail:#ff8f86;--m-tasks-last:#7f8087;--m-tasks-copy:#e6c84f;--m-tasks-other:#c7a2f2;--m-tasks-short:#8fb2ff;}
-.m-choices-run{--c:var(--m-choices-run)}.m-choices-design{--c:var(--m-choices-design)}.m-choices-open{--c:var(--m-choices-open)}.m-contact-friction{--c:var(--m-contact-friction)}.m-legacy-exact{--c:var(--m-legacy-exact)}.m-legacy-near{--c:var(--m-legacy-near)}.m-legacy-f32{--c:var(--m-legacy-f32)}.m-legacy-code{--c:var(--m-legacy-code)}.m-methods-published{--c:var(--m-methods-published)}.m-methods-ours{--c:var(--m-methods-ours)}.m-pusher{--c:var(--m-pusher)}.m-target{--c:var(--m-target)}.m-tee{--c:var(--m-tee)}.m-legacy{--c:var(--m-legacy)}.m-solid{--c:var(--m-solid)}.m-walled{--c:var(--m-walled)}.m-tasks-pass{--c:var(--m-tasks-pass)}.m-tasks-fail{--c:var(--m-tasks-fail)}.m-tasks-last{--c:var(--m-tasks-last)}.m-tasks-copy{--c:var(--m-tasks-copy)}.m-tasks-other{--c:var(--m-tasks-other)}.m-tasks-short{--c:var(--m-tasks-short)}
+:root{--m-choices-run:#2a5fcb;--m-choices-design:#4a4a50;--m-choices-open:#e0631f;--m-contact-friction:#8a6d00;--m-contact-level:#e0631f;--m-contact-off:#0f7b8a;--m-legacy-exact:#c2342c;--m-legacy-near:#8a6d00;--m-legacy-f32:#7a3db8;--m-legacy-code:#4a4a50;--m-methods-published:#c2342c;--m-methods-ours:#0b8567;--m-pro-adapter:#8a6d00;--m-pusher:#2a5fcb;--m-target:#e0631f;--m-tee:#4a4a50;--m-legacy:#c2342c;--m-solid:#0b8567;--m-walled:#7a5230;--m-tgate:#a82a6f;--m-pro:#56751a;--m-tasks-pass:#0f7b8a;--m-tasks-fail:#c2342c;--m-tasks-last:#9a9aa2;--m-tasks-copy:#8a6d00;--m-tasks-other:#7a3db8;--m-tasks-short:#2a5fcb;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-choices-run:#8fb2ff;--m-choices-design:#c9c9cf;--m-choices-open:#ff9a5c;--m-contact-friction:#e6c84f;--m-contact-level:#ff9a5c;--m-contact-off:#6fd0de;--m-legacy-exact:#ff8f86;--m-legacy-near:#e6c84f;--m-legacy-f32:#c7a2f2;--m-legacy-code:#c9c9cf;--m-methods-published:#ff8f86;--m-methods-ours:#5fd6b0;--m-pro-adapter:#e6c84f;--m-pusher:#8fb2ff;--m-target:#ff9a5c;--m-tee:#c9c9cf;--m-legacy:#ff8f86;--m-solid:#5fd6b0;--m-walled:#d6ab82;--m-tgate:#f29cc8;--m-pro:#b5d46b;--m-tasks-pass:#6fd0de;--m-tasks-fail:#ff8f86;--m-tasks-last:#7f8087;--m-tasks-copy:#e6c84f;--m-tasks-other:#c7a2f2;--m-tasks-short:#8fb2ff;}}
+:root[data-theme="dark"]{--m-choices-run:#8fb2ff;--m-choices-design:#c9c9cf;--m-choices-open:#ff9a5c;--m-contact-friction:#e6c84f;--m-contact-level:#ff9a5c;--m-contact-off:#6fd0de;--m-legacy-exact:#ff8f86;--m-legacy-near:#e6c84f;--m-legacy-f32:#c7a2f2;--m-legacy-code:#c9c9cf;--m-methods-published:#ff8f86;--m-methods-ours:#5fd6b0;--m-pro-adapter:#e6c84f;--m-pusher:#8fb2ff;--m-target:#ff9a5c;--m-tee:#c9c9cf;--m-legacy:#ff8f86;--m-solid:#5fd6b0;--m-walled:#d6ab82;--m-tgate:#f29cc8;--m-pro:#b5d46b;--m-tasks-pass:#6fd0de;--m-tasks-fail:#ff8f86;--m-tasks-last:#7f8087;--m-tasks-copy:#e6c84f;--m-tasks-other:#c7a2f2;--m-tasks-short:#8fb2ff;}
+.m-choices-run{--c:var(--m-choices-run)}.m-choices-design{--c:var(--m-choices-design)}.m-choices-open{--c:var(--m-choices-open)}.m-contact-friction{--c:var(--m-contact-friction)}.m-contact-level{--c:var(--m-contact-level)}.m-contact-off{--c:var(--m-contact-off)}.m-legacy-exact{--c:var(--m-legacy-exact)}.m-legacy-near{--c:var(--m-legacy-near)}.m-legacy-f32{--c:var(--m-legacy-f32)}.m-legacy-code{--c:var(--m-legacy-code)}.m-methods-published{--c:var(--m-methods-published)}.m-methods-ours{--c:var(--m-methods-ours)}.m-pro-adapter{--c:var(--m-pro-adapter)}.m-pusher{--c:var(--m-pusher)}.m-target{--c:var(--m-target)}.m-tee{--c:var(--m-tee)}.m-legacy{--c:var(--m-legacy)}.m-solid{--c:var(--m-solid)}.m-walled{--c:var(--m-walled)}.m-tgate{--c:var(--m-tgate)}.m-pro{--c:var(--m-pro)}.m-tasks-pass{--c:var(--m-tasks-pass)}.m-tasks-fail{--c:var(--m-tasks-fail)}.m-tasks-last{--c:var(--m-tasks-last)}.m-tasks-copy{--c:var(--m-tasks-copy)}.m-tasks-other{--c:var(--m-tasks-other)}.m-tasks-short{--c:var(--m-tasks-short)}
 
 /* The State tab. Class names start with st-. */
 /* the strip: the ten stored numbers in one row, and under it one row of dots per question. Every row is a grid with
@@ -977,6 +1010,54 @@ table.tk-m td:is(.current,:focus-visible){outline:2px solid var(--doc);outline-o
   table.tk-m th.tk-corner{width:118px}
   table.tk-m :is(th,td){padding:0 2px}
 }
+
+/* The T-Gate tab. Class names start with tg-. The full build loads this file on every tab, so each rule carries a tg-
+   class and touches nothing on another tab. */
+/* layouts drawn as our renderer shows them: the same colors in light and dark mode, like a frame */
+svg.fig .tg-floor{fill:#fff;stroke:#d3d3d3;stroke-width:2}
+svg.fig .tg-wall{fill:#d3d3d3}
+svg.fig .tg-tee{fill:#778899}
+svg.fig .tg-pusher{fill:#4169e1}
+.tg-lay{display:grid;grid-template-columns:minmax(100px,130px) repeat(4,minmax(0,1fr));gap:8px 10px;align-items:center;max-width:700px;margin:0 auto;font-family:var(--font-ui)}
+.tg-lay .tg-col{font-size:13px;font-weight:650;line-height:1.3;text-align:center;align-self:end}
+.tg-lay .tg-row > b{display:block;font-size:13px;line-height:1.3}
+.tg-lay .tg-row > span{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.tg-lay svg,.tg-all svg,.tg-zoom svg,.tg-four svg{max-width:100%!important}
+.tg-cap{font:650 13px/1.3 var(--font-ui);text-align:center;margin:18px 0 8px;color:var(--fg)}
+.tg-zoom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 12px;max-width:520px;margin:0 auto}
+.tg-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px 10px}
+.tg-four{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tg-zoom b,.tg-all b{display:block;font:500 12px/1.3 var(--font-ui);text-align:center;margin-top:4px;color:var(--fg)}
+@media (max-width:640px){
+.tg-lay{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tg-lay .tg-corner{display:none}
+.tg-lay .tg-col{font-size:12px}
+.tg-lay .tg-row{grid-column:1/-1;margin-top:6px}
+.tg-lay .tg-row > :is(b,span){display:inline}
+.tg-lay .tg-row > span{margin-left:8px}
+}
+/* a drawing narrower than its column stands in the middle, under its title */
+.tg-fig .fig-plain > :is(svg,.fig-ov){margin-inline:auto}
+.tg-fig .panels{row-gap:26px}
+.tg-lay .tg-col{text-wrap:balance}
+/* rendered frames: square pixels, a ring over the blocker */
+.tg-shot{position:relative;line-height:0;max-width:256px;margin:0 auto}
+.tg-shot img{width:100%;height:auto;display:block}
+.tg-big img{image-rendering:pixelated;outline:1px solid #d3d3d3}
+.tg-shot svg{position:absolute;inset:0;width:100%;height:100%}
+.tg-shot .tg-ring{fill:none;stroke:#a62a6d;stroke-width:5}
+.tg-pair{display:grid;grid-template-columns:repeat(2,256px);gap:18px 48px;justify-content:center}
+.tg-pair .tg-cap{margin-top:0}
+.tg-pair .tg-ring{stroke-width:3}
+@media (max-width:640px){.tg-pair{grid-template-columns:256px}}
+@media (max-width:640px){:is(#tab-gates,#tab-walks,#tab-scripted,#tab-faint) td:first-child{min-width:104px}}
+/* the shoves: what each way of pushing does, under the narrow grid, and a short bar in a table cell */
+.tg-ways{margin:8px 0 0;padding:0;list-style:none;font:400 12.5px/1.45 var(--font-ui);color:var(--muted)}
+.tg-ways b{color:var(--fg);font-weight:650}
+.tg-bar{min-width:84px}
+.tg-bar i{display:block;height:7px;margin-bottom:3px;border-radius:2px;background:#a62a6d;opacity:.75}
+#tab-shove-ways td:first-child{min-width:170px}
+@media (max-width:640px){:is(#tab-shove-gates,#tab-shove-pinch,#tab-level-gate) td:first-child{min-width:104px}}
 
 /* The Walled Push-T tab. Class names start with wl-. The full build loads this file on every tab, so each rule
    carries a wl- class and touches nothing on another tab. */
@@ -1286,7 +1367,7 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
-</style><style>:root{--doc-summary:#000000;--doc-methods:#5f6670;--doc-action:#2a5fcb;--doc-contact:#7a3db8;--doc-state:#0b8567;--doc-legacy:#c2342c;--doc-tasks:#8a6d00;--doc-walled:#7a5230;--doc-choices:#b4560b;--doc-glossary:#3d4654;--doc:var(--doc-methods);--doc-solid:#5f6670}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-action:#8fb2ff;--doc-contact:#c7a2f2;--doc-state:#5fd6b0;--doc-legacy:#ff8f86;--doc-tasks:#e6c84f;--doc-walled:#d6ab82;--doc-choices:#f5ab6a;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-action:#8fb2ff;--doc-contact:#c7a2f2;--doc-state:#5fd6b0;--doc-legacy:#ff8f86;--doc-tasks:#e6c84f;--doc-walled:#d6ab82;--doc-choices:#f5ab6a;--doc-glossary:#c3c9d2;}[data-doc="summary"]{--c:var(--doc-summary)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="action"]{--c:var(--doc-action)}[data-doc="contact"]{--c:var(--doc-contact)}[data-doc="state"]{--c:var(--doc-state)}[data-doc="legacy"]{--c:var(--doc-legacy)}[data-doc="tasks"]{--c:var(--doc-tasks)}[data-doc="walled"]{--c:var(--doc-walled)}[data-doc="choices"]{--c:var(--doc-choices)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+</style><style>:root{--doc-summary:#000000;--doc-methods:#5f6670;--doc-action:#2a5fcb;--doc-contact:#7a3db8;--doc-state:#0b8567;--doc-legacy:#c2342c;--doc-tasks:#8a6d00;--doc-walled:#7a5230;--doc-tgate:#a82a6f;--doc-pro:#56751a;--doc-choices:#b4560b;--doc-glossary:#3d4654;--doc:var(--doc-methods);--doc-solid:#5f6670}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-action:#8fb2ff;--doc-contact:#c7a2f2;--doc-state:#5fd6b0;--doc-legacy:#ff8f86;--doc-tasks:#e6c84f;--doc-walled:#d6ab82;--doc-tgate:#f29cc8;--doc-pro:#b5d46b;--doc-choices:#f5ab6a;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-action:#8fb2ff;--doc-contact:#c7a2f2;--doc-state:#5fd6b0;--doc-legacy:#ff8f86;--doc-tasks:#e6c84f;--doc-walled:#d6ab82;--doc-tgate:#f29cc8;--doc-pro:#b5d46b;--doc-choices:#f5ab6a;--doc-glossary:#c3c9d2;}[data-doc="summary"]{--c:var(--doc-summary)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="action"]{--c:var(--doc-action)}[data-doc="contact"]{--c:var(--doc-contact)}[data-doc="state"]{--c:var(--doc-state)}[data-doc="legacy"]{--c:var(--doc-legacy)}[data-doc="tasks"]{--c:var(--doc-tasks)}[data-doc="walled"]{--c:var(--doc-walled)}[data-doc="tgate"]{--c:var(--doc-tgate)}[data-doc="pro"]{--c:var(--doc-pro)}[data-doc="choices"]{--c:var(--doc-choices)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -1319,7 +1400,7 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">Push-T family · Methods · Figure 3</div>
+<div class="origin">Push-T family · Methods · Figure 4</div>
 <h1>Frames of one state from both renderers</h1>
 <figure id="fig-frames">
 <div class="imgrid" style="--cols:3">
