@@ -569,6 +569,12 @@ figure.vid video,.clip2 video{width:auto;max-width:100%;margin-left:auto;margin-
 .clip-heads{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));column-gap:8px;margin-bottom:5px;font-family:var(--font-ui);font-size:13px;font-weight:650;line-height:1.3;text-align:center;color:var(--fg)}
 .clip-heads small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
 .clip-heads.below{margin:5px 0 0}
+/* several clips in one figure: two in a row where each stays large enough, and each with a title over its panels */
+.clip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:24px 20px;align-items:start}
+.clip-grid > .clip{margin-top:0}
+.clip-t{width:0;min-width:100%;box-sizing:border-box;margin:0 0 7px;padding-bottom:4px;border-bottom:1px solid var(--border);font-family:var(--font-ui);font-size:13.5px;font-weight:650;line-height:1.3;text-align:center;color:var(--doc)}
+.clip + .tiles{margin-top:16px}
+details.more > figure{margin:8px 0 10px}
 .clip-note{margin:5px 0 0;font-family:var(--font-ui);font-size:12.5px;line-height:1.35;color:var(--muted);text-align:center}
 .clip-note i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 14px;vertical-align:-1px}
 .clip-note i:first-child{margin-left:0}
@@ -692,52 +698,60 @@ figure.ga:has(> .ga-row){container-type:inline-size}
 .rule-grid .rc.weak{border-style:dashed;background:none}
 @media (max-width:480px){.rule-grid{grid-template-columns:84px repeat(2,minmax(0,1fr));gap:6px}.rule-grid .rc{padding:9px 4px}.rule-grid .rc > b{font-size:16px}}
 
-/* The Choices tab. The matrix of topics by kinds of evidence (.ch-mx), and the tables under it (.ch-tbl). */
+/* The Choices tab: the first figure with every choice (.ch-ga), the cards with a clip (.ch-cards) and the closed lines
+   of the choices without one (.ch-lines). */
 
-/* ---- the matrix: a grid on a wide screen ---- */
-.ch-mx{font-family:var(--font-ui);color:var(--fg);margin:0}
-.ch-hd,.ch-row{display:grid;grid-template-columns:minmax(8.5em,1fr) minmax(0,1.75fr) minmax(0,1.5fr) minmax(0,1.3fr);column-gap:22px}
-.ch-row{border-top:1px solid var(--border);padding:11px 0 12px}
-.ch-corner{align-self:end;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-bottom:9px}
-.ch-kh{border-top:3px solid var(--c);padding:7px 0 9px 12px}
-.ch-kh > b{display:block;font-size:13.5px;line-height:1.25}
-.ch-kh > span{display:block;font-size:12.5px;line-height:1.2;color:var(--muted);margin-top:3px}
-.ch-kh > span > i{font-style:normal;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--c);margin-right:2px}
-.ch-th{font-size:13.5px;font-weight:700;line-height:1.3;padding-top:2px}
-.ch-c{align-self:start;border-left:3px solid var(--c);padding-left:9px;min-width:0}
-.ch-c.ch-empty{border-left-color:transparent}
-.ch-c > a{display:block;font-size:13.5px;line-height:1.3;padding:2px 0}
-.ch-mx a{color:var(--fg);text-decoration:none}
-.ch-mx a:hover,.ch-mx a:focus-visible{text-decoration:underline;text-underline-offset:2px}
+/* ---- the first figure: four panels, each a sketch and the names of its choices as links ---- */
+figure.ga:has(> .ch-ga){container-type:inline-size}
+.ch-ga{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:8px 0 0}
+.ch-ga > div{min-width:0;border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:8px;background:var(--card);padding:8px 10px 10px}
+.ch-ga .ga-h{font:700 12px/1.3 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--doc);margin:0 0 4px}
+.ch-ga .ga-d > .fp,.ch-ga .ga-d .fig-plain{padding-top:0}
+.ch-ga .ga-d svg{max-width:186px;margin-inline:auto}
+.ch-ga ul{list-style:none;margin:8px 0 0;padding:0;font:400 13.5px/1.32 var(--font-ui)}
+.ch-ga li{margin:0;padding:4px 0;border-top:1px solid var(--border)}
+.ch-ga li a{display:block;color:var(--fg);text-decoration:none}
+.ch-ga li a:is(:hover,:focus-visible){color:var(--doc);text-decoration:underline;text-underline-offset:2px}
+@container (min-width:500px){.ch-ga{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:840px){.ch-ga{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* ---- the same matrix on a phone: one block per topic, and in it one labelled list per kind of evidence ---- */
+/* ---- the cards: two in a row. The name, the clip with its sentence, and the box of a card share their three rows with
+   the card beside it, so the two boxes stay on one line, also when one of them is open. ---- */
+.ch-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:8px 0 -10px}
+.ch-card{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 3;margin-bottom:18px;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:12px 14px 10px}
+.ch-card.ch-wide{grid-column:1 / -1}
+.ch-card > h3{font:700 16px/1.3 var(--font-ui);margin:0;color:var(--fg)}
+.ch-body > .clip{margin-top:9px}
+.ch-card .clip-heads small.ch-ours{font-weight:700;color:var(--doc)}
+.ch-card .clip-heads small.ch-ours::before{content:"\2713\00a0"}
+.ch-body > p.ch-say{font-size:.95em;line-height:1.42;margin:9px 0 0}
+video.ch-crop{object-fit:cover}
+.ch-pair{width:100%;max-width:420px}
+.ch-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch-two :is(img,video){display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border);background:#fff}
+
+/* ---- the closed box of a card, and the closed lines of the other choices ---- */
+details.ch-more{margin:9px 0 0;border-top:1px solid var(--border);padding-top:5px}
+:is(.ch-more,.ch-line) > summary{cursor:pointer;font-family:var(--font-ui)}
+:is(.ch-more,.ch-line) > summary::marker{color:var(--doc)}
+.ch-more > summary{font-size:13.5px;font-weight:600;color:var(--doc)}
+.ch-lines{margin:14px 0 0;border-bottom:1px solid var(--border)}
+details.ch-line{border-top:1px solid var(--border);padding:8px 2px}
+.ch-line > summary{font-size:14.5px;line-height:1.4}
+.ch-line > summary > span{color:var(--muted)}
+.ch-line > summary > .ch-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);
+  border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-right:2px}
+.ch-dl{margin:8px 0 0;font-size:.93em;line-height:1.45}
+.ch-dl dt{font:700 12px/1.3 var(--font-ui);letter-spacing:.04em;color:var(--muted);margin:9px 0 1px}
+.ch-dl dd{margin:0}
+.ch-dl .ch-kind{font:650 .87em/1.4 var(--font-ui);color:var(--c)}
+p.ch-go{margin:9px 0 3px;font:600 13.5px/1.4 var(--font-ui)}
 @media (max-width:700px){
-  .ch-hd,.ch-row{display:block}
-  .ch-hd{padding-bottom:8px}
-  .ch-corner{display:none}
-  .ch-kh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;border-top:0;border-left:3px solid var(--c);padding:1px 0 1px 9px;margin:6px 0}
-  .ch-kh > b{font-size:13.5px}
-  .ch-kh > span{margin-top:0}
-  .ch-row{padding:11px 0 5px}
-  .ch-th{font-size:14.5px;padding:0 0 3px}
-  .ch-c{margin:5px 0 9px}
-  .ch-c.ch-empty{display:none}
-  .ch-c::before{content:attr(data-k);display:block;font-size:12px;line-height:1.3;font-weight:700;color:var(--muted);padding-bottom:1px}
-  .ch-c > a{font-size:14px;padding:2.5px 0}
+  .ch-cards{grid-template-columns:minmax(0,1fr)}
 }
 
-/* ---- the tables: one row per choice ---- */
+/* ---- the table of open claims ---- */
 .ch-tbl .ch-name{display:block;font-family:var(--font-ui);margin-bottom:2px}
-.ch-tbl .ch-kind{font-family:var(--font-ui);color:var(--c)}
-.ch-tbl .ch-nb{white-space:nowrap}
-.ch-tbl tr{scroll-margin-top:14px}
-.ch-tbl tr:target > td{background:var(--code)}
-@media (min-width:701px){
-  .ch-tbl{table-layout:fixed}
-  .ch-tbl th:nth-child(1){width:29%}
-  .ch-tbl th:nth-child(2){width:25%}
-  .ch-tbl th:nth-child(4){width:15%}
-}
 
 /* The Contact tab ("Pushing and walls"). Class names start with ct-. The full build loads this file on every tab, so
    each rule carries a ct- class and touches nothing on another tab. */
@@ -1474,7 +1488,7 @@ try{
 <h1>LeWM&#x27;s 50 default tasks under six success tests</h1>
 <figure id="fig-tests">
 <div class="fp"><div data-compare data-gloss-ignore><div class="result-plot"><svg class="chart fig" viewBox="0 0 350 310" style="max-width:420px" role="group" aria-label="Of the same 50 runs, those that pass each success test. Use arrow keys to inspect a result."><text x="8.0" y="13.0" class="s mut">Success test</text><text x="342.0" y="13.0" class="s mut" text-anchor="end">Runs that pass, of 50</text><text x="8.0" y="39.0" class="s b">Position and angle within a tolerance</text><text x="8.0" y="59.0" class="s">LeWM&#x27;s pose test (LeWM and DINO-WM)</text><text x="342.0" y="59.0" class="s b" text-anchor="end">49</text><rect x="8.0" y="66.0" width="334.0" height="11.0" rx="2" class="edge thin k-fnt"/><g data-condition="0" data-method="0" data-detail="the run that fails ends with its pusher 29.8 units from the goal&#x27;s" data-series="m-tasks-pass" data-swatch="var(--m-tasks-pass)" data-ci="95% CI 90–100%" role="button" tabindex="0" aria-label="LeWM&#x27;s pose test (LeWM and DINO-WM): 49 of 50 runs pass. the run that fails ends with its pusher 29.8 units from the goal&#x27;s. 95% CI 90–100%"><rect class="result-slot" x="8.0" y="47.0" width="334.0" height="32.0"/><rect x="8.0" y="66.0" width="327.3" height="11.0" rx="2" class="fill m-tasks-pass" data-legend-mark="m-tasks-pass"/></g><text x="8.0" y="95.0" class="s">The T&#x27;s part of the pose test</text><text x="342.0" y="95.0" class="s b" text-anchor="end">50</text><rect x="8.0" y="102.0" width="334.0" height="11.0" rx="2" class="edge thin k-fnt"/><g data-condition="1" data-method="0" data-detail="in 14 of these runs, the T is in place before the first command" data-series="m-tasks-pass" data-swatch="var(--m-tasks-pass)" data-ci="95% CI 93–100%" role="button" tabindex="-1" aria-label="The T&#x27;s part of the pose test: 50 of 50 runs pass. in 14 of these runs, the T is in place before the first command. 95% CI 93–100%"><rect class="result-slot" x="8.0" y="83.0" width="334.0" height="32.0"/><rect x="8.0" y="102.0" width="334.0" height="11.0" rx="2" class="fill m-tasks-pass" data-legend-mark="m-tasks-pass"/></g><text x="8.0" y="131.0" class="s">The pusher&#x27;s part of the pose test</text><text x="342.0" y="131.0" class="s b" text-anchor="end">49</text><rect x="8.0" y="138.0" width="334.0" height="11.0" rx="2" class="edge thin k-fnt"/><g data-condition="2" data-method="0" data-detail="the same runs pass this part and the whole pose test" data-series="m-tasks-pass" data-swatch="var(--m-tasks-pass)" data-ci="95% CI 90–100%" role="button" tabindex="-1" aria-label="The pusher&#x27;s part of the pose test: 49 of 50 runs pass. the same runs pass this part and the whole pose test. 95% CI 90–100%"><rect class="result-slot" x="8.0" y="119.0" width="334.0" height="32.0"/><rect x="8.0" y="138.0" width="327.3" height="11.0" rx="2" class="fill m-tasks-pass" data-legend-mark="m-tasks-pass"/></g><text x="8.0" y="167.0" class="s">The T&#x27;s center alone, at any angle</text><text x="342.0" y="167.0" class="s b" text-anchor="end">50</text><rect x="8.0" y="174.0" width="334.0" height="11.0" rx="2" class="edge thin k-fnt"/><g data-condition="3" data-method="0" data-detail="49 runs pass at their last state" data-series="m-tasks-pass" data-swatch="var(--m-tasks-pass)" data-ci="95% CI 93–100%" role="button" tabindex="-1" aria-label="The T&#x27;s center alone, at any angle: 50 of 50 runs pass. 49 runs pass at their last state. 95% CI 93–100%"><rect class="result-slot" x="8.0" y="155.0" width="334.0" height="32.0"/><rect x="8.0" y="174.0" width="334.0" height="11.0" rx="2" class="fill m-tasks-pass" data-legend-mark="m-tasks-pass"/></g><text x="8.0" y="211.0" class="s b">Overlap of the T with the goal&#x27;s T</text><text x="8.0" y="231.0" class="s">95% coverage (Diffusion Policy)</text><text x="342.0" y="231.0" class="s b" text-anchor="end">7</text><rect x="8.0" y="238.0" width="334.0" height="11.0" rx="2" class="edge thin k-fnt"/><g data-condition="4" data-method="0" data-detail="6 runs pass at their last state" data-series="m-tasks-pass" data-swatch="var(--m-tasks-pass)" data-ci="95% CI 7–26%" role="button" tabindex="-1" aria-label="95% coverage (Diffusion Policy): 7 of 50 runs pass. 6 runs pass at their last state. 95% CI 7–26%"><rect class="result-slot" x="8.0" y="219.0" width="334.0" height="32.0"/><rect x="8.0" y="238.0" width="46.8" height="11.0" rx="2" class="fill m-tasks-pass" data-legend-mark="m-tasks-pass"/></g><text x="8.0" y="267.0" class="s">95% overlap, IoU (<tspan class="vn m-walled">walled Push-T</tspan>)</text><text x="342.0" y="267.0" class="s b" text-anchor="end">5</text><rect x="8.0" y="274.0" width="334.0" height="11.0" rx="2" class="edge thin k-fnt"/><g data-condition="5" data-method="0" data-detail="3 runs pass at their last state" data-series="m-tasks-pass" data-swatch="var(--m-tasks-pass)" data-ci="95% CI 4–21%" role="button" tabindex="-1" aria-label="95% overlap, IoU (walled Push-T): 5 of 50 runs pass. 3 runs pass at their last state. 95% CI 4–21%"><rect class="result-slot" x="8.0" y="255.0" width="334.0" height="32.0"/><rect x="8.0" y="274.0" width="33.4" height="11.0" rx="2" class="fill m-tasks-pass" data-legend-mark="m-tasks-pass"/></g><line x1="8.0" y1="287.0" x2="8.0" y2="291.0" class="ax"/><text x="8.0" y="304.0" class="s mut">0</text><line x1="175.0" y1="287.0" x2="175.0" y2="291.0" class="ax"/><text x="175.0" y="304.0" class="s mut" text-anchor="middle">25</text><line x1="342.0" y1="287.0" x2="342.0" y2="291.0" class="ax"/><text x="342.0" y="304.0" class="s mut" text-anchor="end">50 runs</text></svg></div><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div></div></div><div class="legend"><span class="lg" data-series="m-tasks-pass"><i class="sw m-tasks-pass"></i>Passes</span></div>
-<figcaption><b class="fn">Figure 2. LeWM's <span class="cn" data-n="task runs">50</span> default tasks under six success tests.</b> Each run is LeWM's released checkpoint on one of LeWM's default tasks, with <span class="cn" data-n="task run goal">25</span> steps to goal and a budget of <span class="cn" data-n="task run budget">50</span> commands. A run passes a test when the test holds after any of its commands, as stable-worldmodel's evaluation code counts. LeWM's pose test passes when the position errors of the pusher and the T, combined, are under <span class="cn" data-n="task tolerance">20</span> units and the T's angle is within <span class="cn" data-n="task angle tolerance">20°</span> of the goal's. The next three tests check one body each, with the same tolerances. <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-coverage" data-doc="glossary" data-frag="g-coverage" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">Coverage</a> is the share of the goal's T that the T covers. IoU (intersection over union) is the area that the two Ts share, divided by the area that they cover together. The IoU test is the success test of <samp class="vn m-walled"><a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-walled" data-doc="glossary" data-frag="g-walled" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">walled Push-T</a></samp>. It uses only the poses of the two Ts, so it applies to these runs too.</figcaption>
+<figcaption><b class="fn">Figure 3. LeWM's <span class="cn" data-n="task runs">50</span> default tasks under six success tests.</b> Each run is LeWM's released checkpoint on one of LeWM's default tasks, with <span class="cn" data-n="task run goal">25</span> steps to goal and a budget of <span class="cn" data-n="task run budget">50</span> commands. A run passes a test when the test holds after any of its commands, as stable-worldmodel's evaluation code counts. LeWM's pose test passes when the position errors of the pusher and the T, combined, are under <span class="cn" data-n="task tolerance">20</span> units and the T's angle is within <span class="cn" data-n="task angle tolerance">20°</span> of the goal's. The next three tests check one body each, with the same tolerances. <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-coverage" data-doc="glossary" data-frag="g-coverage" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">Coverage</a> is the share of the goal's T that the T covers. IoU (intersection over union) is the area that the two Ts share, divided by the area that they cover together. The IoU test is the success test of <samp class="vn m-walled"><a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-walled" data-doc="glossary" data-frag="g-walled" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">walled Push-T</a></samp>. It uses only the poses of the two Ts, so it applies to these runs too.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-push-t-family.html#tasks/fig-tests" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>

@@ -569,6 +569,12 @@ figure.vid video,.clip2 video{width:auto;max-width:100%;margin-left:auto;margin-
 .clip-heads{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));column-gap:8px;margin-bottom:5px;font-family:var(--font-ui);font-size:13px;font-weight:650;line-height:1.3;text-align:center;color:var(--fg)}
 .clip-heads small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
 .clip-heads.below{margin:5px 0 0}
+/* several clips in one figure: two in a row where each stays large enough, and each with a title over its panels */
+.clip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:24px 20px;align-items:start}
+.clip-grid > .clip{margin-top:0}
+.clip-t{width:0;min-width:100%;box-sizing:border-box;margin:0 0 7px;padding-bottom:4px;border-bottom:1px solid var(--border);font-family:var(--font-ui);font-size:13.5px;font-weight:650;line-height:1.3;text-align:center;color:var(--doc)}
+.clip + .tiles{margin-top:16px}
+details.more > figure{margin:8px 0 10px}
 .clip-note{margin:5px 0 0;font-family:var(--font-ui);font-size:12.5px;line-height:1.35;color:var(--muted);text-align:center}
 .clip-note i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 14px;vertical-align:-1px}
 .clip-note i:first-child{margin-left:0}
@@ -692,52 +698,60 @@ figure.ga:has(> .ga-row){container-type:inline-size}
 .rule-grid .rc.weak{border-style:dashed;background:none}
 @media (max-width:480px){.rule-grid{grid-template-columns:84px repeat(2,minmax(0,1fr));gap:6px}.rule-grid .rc{padding:9px 4px}.rule-grid .rc > b{font-size:16px}}
 
-/* The Choices tab. The matrix of topics by kinds of evidence (.ch-mx), and the tables under it (.ch-tbl). */
+/* The Choices tab: the first figure with every choice (.ch-ga), the cards with a clip (.ch-cards) and the closed lines
+   of the choices without one (.ch-lines). */
 
-/* ---- the matrix: a grid on a wide screen ---- */
-.ch-mx{font-family:var(--font-ui);color:var(--fg);margin:0}
-.ch-hd,.ch-row{display:grid;grid-template-columns:minmax(8.5em,1fr) minmax(0,1.75fr) minmax(0,1.5fr) minmax(0,1.3fr);column-gap:22px}
-.ch-row{border-top:1px solid var(--border);padding:11px 0 12px}
-.ch-corner{align-self:end;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-bottom:9px}
-.ch-kh{border-top:3px solid var(--c);padding:7px 0 9px 12px}
-.ch-kh > b{display:block;font-size:13.5px;line-height:1.25}
-.ch-kh > span{display:block;font-size:12.5px;line-height:1.2;color:var(--muted);margin-top:3px}
-.ch-kh > span > i{font-style:normal;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--c);margin-right:2px}
-.ch-th{font-size:13.5px;font-weight:700;line-height:1.3;padding-top:2px}
-.ch-c{align-self:start;border-left:3px solid var(--c);padding-left:9px;min-width:0}
-.ch-c.ch-empty{border-left-color:transparent}
-.ch-c > a{display:block;font-size:13.5px;line-height:1.3;padding:2px 0}
-.ch-mx a{color:var(--fg);text-decoration:none}
-.ch-mx a:hover,.ch-mx a:focus-visible{text-decoration:underline;text-underline-offset:2px}
+/* ---- the first figure: four panels, each a sketch and the names of its choices as links ---- */
+figure.ga:has(> .ch-ga){container-type:inline-size}
+.ch-ga{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:8px 0 0}
+.ch-ga > div{min-width:0;border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:8px;background:var(--card);padding:8px 10px 10px}
+.ch-ga .ga-h{font:700 12px/1.3 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--doc);margin:0 0 4px}
+.ch-ga .ga-d > .fp,.ch-ga .ga-d .fig-plain{padding-top:0}
+.ch-ga .ga-d svg{max-width:186px;margin-inline:auto}
+.ch-ga ul{list-style:none;margin:8px 0 0;padding:0;font:400 13.5px/1.32 var(--font-ui)}
+.ch-ga li{margin:0;padding:4px 0;border-top:1px solid var(--border)}
+.ch-ga li a{display:block;color:var(--fg);text-decoration:none}
+.ch-ga li a:is(:hover,:focus-visible){color:var(--doc);text-decoration:underline;text-underline-offset:2px}
+@container (min-width:500px){.ch-ga{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:840px){.ch-ga{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* ---- the same matrix on a phone: one block per topic, and in it one labelled list per kind of evidence ---- */
+/* ---- the cards: two in a row. The name, the clip with its sentence, and the box of a card share their three rows with
+   the card beside it, so the two boxes stay on one line, also when one of them is open. ---- */
+.ch-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:8px 0 -10px}
+.ch-card{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 3;margin-bottom:18px;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:12px 14px 10px}
+.ch-card.ch-wide{grid-column:1 / -1}
+.ch-card > h3{font:700 16px/1.3 var(--font-ui);margin:0;color:var(--fg)}
+.ch-body > .clip{margin-top:9px}
+.ch-card .clip-heads small.ch-ours{font-weight:700;color:var(--doc)}
+.ch-card .clip-heads small.ch-ours::before{content:"\2713\00a0"}
+.ch-body > p.ch-say{font-size:.95em;line-height:1.42;margin:9px 0 0}
+video.ch-crop{object-fit:cover}
+.ch-pair{width:100%;max-width:420px}
+.ch-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch-two :is(img,video){display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border);background:#fff}
+
+/* ---- the closed box of a card, and the closed lines of the other choices ---- */
+details.ch-more{margin:9px 0 0;border-top:1px solid var(--border);padding-top:5px}
+:is(.ch-more,.ch-line) > summary{cursor:pointer;font-family:var(--font-ui)}
+:is(.ch-more,.ch-line) > summary::marker{color:var(--doc)}
+.ch-more > summary{font-size:13.5px;font-weight:600;color:var(--doc)}
+.ch-lines{margin:14px 0 0;border-bottom:1px solid var(--border)}
+details.ch-line{border-top:1px solid var(--border);padding:8px 2px}
+.ch-line > summary{font-size:14.5px;line-height:1.4}
+.ch-line > summary > span{color:var(--muted)}
+.ch-line > summary > .ch-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);
+  border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-right:2px}
+.ch-dl{margin:8px 0 0;font-size:.93em;line-height:1.45}
+.ch-dl dt{font:700 12px/1.3 var(--font-ui);letter-spacing:.04em;color:var(--muted);margin:9px 0 1px}
+.ch-dl dd{margin:0}
+.ch-dl .ch-kind{font:650 .87em/1.4 var(--font-ui);color:var(--c)}
+p.ch-go{margin:9px 0 3px;font:600 13.5px/1.4 var(--font-ui)}
 @media (max-width:700px){
-  .ch-hd,.ch-row{display:block}
-  .ch-hd{padding-bottom:8px}
-  .ch-corner{display:none}
-  .ch-kh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;border-top:0;border-left:3px solid var(--c);padding:1px 0 1px 9px;margin:6px 0}
-  .ch-kh > b{font-size:13.5px}
-  .ch-kh > span{margin-top:0}
-  .ch-row{padding:11px 0 5px}
-  .ch-th{font-size:14.5px;padding:0 0 3px}
-  .ch-c{margin:5px 0 9px}
-  .ch-c.ch-empty{display:none}
-  .ch-c::before{content:attr(data-k);display:block;font-size:12px;line-height:1.3;font-weight:700;color:var(--muted);padding-bottom:1px}
-  .ch-c > a{font-size:14px;padding:2.5px 0}
+  .ch-cards{grid-template-columns:minmax(0,1fr)}
 }
 
-/* ---- the tables: one row per choice ---- */
+/* ---- the table of open claims ---- */
 .ch-tbl .ch-name{display:block;font-family:var(--font-ui);margin-bottom:2px}
-.ch-tbl .ch-kind{font-family:var(--font-ui);color:var(--c)}
-.ch-tbl .ch-nb{white-space:nowrap}
-.ch-tbl tr{scroll-margin-top:14px}
-.ch-tbl tr:target > td{background:var(--code)}
-@media (min-width:701px){
-  .ch-tbl{table-layout:fixed}
-  .ch-tbl th:nth-child(1){width:29%}
-  .ch-tbl th:nth-child(2){width:25%}
-  .ch-tbl th:nth-child(4){width:15%}
-}
 
 /* The Contact tab ("Pushing and walls"). Class names start with ct-. The full build loads this file on every tab, so
    each rule carries a ct- class and touches nothing on another tab. */
@@ -1472,7 +1486,7 @@ try{
 <body><main class="excerpt">
 <div class="origin">Push-T family · Tasks and data · Table</div>
 <h1>Test tasks with a near-copy, by training set: 25 steps to goal</h1>
-<div class="tblwrap"><table class="tbl full compact" id="tab-counts-nearcopy_tasks-copy-25" data-outline-title="Test tasks with a near-copy, by training set: 25 steps to goal"><caption><b class="fn">Table 3. 25 steps to goal.</b> Each cell counts test tasks out of 49.</caption><thead><tr><th scope="col">Training set</th><th scope="col"><span class="column-label">Any training episode</span></th><th scope="col"><span class="column-label">An episode of another demonstration</span></th><th scope="col"><span class="column-label">Any training episode, within Push-T Pro&#x27;s window</span></th></tr></thead><tbody><tr><th scope="row"><span class="row-label">The released data</span></th><td data-fact="96% tasks with a near-copy" data-ci="95% CI 86–99%">47</td><td data-fact="73% tasks with a near-copy" data-ci="95% CI 60–84%">36</td><td data-fact="96% tasks with a near-copy" data-ci="95% CI 86–99%">47</td></tr><tr><th scope="row"><span class="row-label">Random walk in stable-worldmodel&#x27;s environment</span></th><td data-fact="59% tasks with a near-copy" data-ci="95% CI 45–72%">29</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Random walk on <samp class="vn m-solid">solid</samp></span></th><td data-fact="65% tasks with a near-copy" data-ci="95% CI 51–77%">32</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">The explorer&#x27;s episodes on <samp class="vn m-solid">solid</samp></span></th><td data-fact="22% tasks with a near-copy" data-ci="95% CI 13–36%">11</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Push-T Pro&#x27;s play data</span></th><td data-fact="20% tasks with a near-copy" data-ci="95% CI 11–34%">10</td><td class="na">·</td><td class="na">·</td></tr></tbody></table></div>
+<div class="tblwrap"><table class="tbl full compact" id="tab-counts-nearcopy_tasks-copy-25" data-outline-title="Test tasks with a near-copy, by training set: 25 steps to goal"><caption><b class="fn">Table 4. 25 steps to goal.</b> Each cell counts test tasks out of 49.</caption><thead><tr><th scope="col">Training set</th><th scope="col"><span class="column-label">Any training episode</span></th><th scope="col"><span class="column-label">An episode of another demonstration</span></th><th scope="col"><span class="column-label">Any training episode, within Push-T Pro&#x27;s window</span></th></tr></thead><tbody><tr><th scope="row"><span class="row-label">The released data</span></th><td data-fact="96% tasks with a near-copy" data-ci="95% CI 86–99%">47</td><td data-fact="73% tasks with a near-copy" data-ci="95% CI 60–84%">36</td><td data-fact="96% tasks with a near-copy" data-ci="95% CI 86–99%">47</td></tr><tr><th scope="row"><span class="row-label">Random walk in stable-worldmodel&#x27;s environment</span></th><td data-fact="59% tasks with a near-copy" data-ci="95% CI 45–72%">29</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Random walk on <samp class="vn m-solid">solid</samp></span></th><td data-fact="65% tasks with a near-copy" data-ci="95% CI 51–77%">32</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">The explorer&#x27;s episodes on <samp class="vn m-solid">solid</samp></span></th><td data-fact="22% tasks with a near-copy" data-ci="95% CI 13–36%">11</td><td class="na">·</td><td class="na">·</td></tr><tr><th scope="row"><span class="row-label">Push-T Pro&#x27;s play data</span></th><td data-fact="20% tasks with a near-copy" data-ci="95% CI 11–34%">10</td><td class="na">·</td><td class="na">·</td></tr></tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/results-push-t-family.html#tasks/tab-counts-nearcopy_tasks-copy-25" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>
 <script data-outline-script data-result-readout>
