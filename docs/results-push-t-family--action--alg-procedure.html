@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Push-T family · Actions · What we do in each test of the pusher alone</title>
-<meta name="description" content="Send the next action. The simulator places the target and runs 10 physics steps. Record the pusher&#x27;s position and velocity after every physics step." data-kit-preview="">
+<meta name="description" content="Send the next action. The simulator places a new target relative to the pusher and runs 10 physics steps. Record the pusher&#x27;s position and velocity after every physics step." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="Push-T family · Actions · What we do in each test of the pusher alone" data-kit-preview="">
-<meta property="og:description" content="Send the next action. The simulator places the target and runs 10 physics steps. Record the pusher&#x27;s position and velocity after every physics step." data-kit-preview="">
+<meta property="og:description" content="Send the next action. The simulator places a new target relative to the pusher and runs 10 physics steps. Record the pusher&#x27;s position and velocity after every physics step." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-push-t-family--action--alg-procedure.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-push-t-family--action--alg-procedure.png" data-kit-preview="">
 <meta property="og:image:alt" content="Push-T family · Actions · What we do in each test of the pusher alone" data-kit-preview="">
@@ -716,11 +716,17 @@ figure.ga:has(> .ch-ga){container-type:inline-size}
 @container (min-width:840px){.ch-ga{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ---- the cards: two in a row. The name, the clip with its sentence, and the box of a card share their three rows with
-   the card beside it, so the two boxes stay on one line, also when one of them is open. ---- */
+   the card beside it, so the two boxes stay on one line. A card that shares its rows always fills them, so it draws no
+   frame itself: ::before draws the frame of the first two rows, and .ch-foot its lower end, below the card's own box. The
+   two overlap by 2px, so that no gap shows between them on a zoomed page.
+   Opening a box then makes that card longer and leaves the card beside it as it was. ---- */
 .ch-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:8px 0 -10px}
-.ch-card{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 3;margin-bottom:18px;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:12px 14px 10px}
+.ch-card{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 3;margin-bottom:18px;padding:13px 15px 0}
+.ch-card::before{content:"";grid-area:1 / 1 / 3 / 2;margin:-13px -15px -2px;border:1px solid var(--border);border-bottom:0;border-radius:10px 10px 0 0;background:var(--card)}
 .ch-card.ch-wide{grid-column:1 / -1}
-.ch-card > h3{font:700 16px/1.3 var(--font-ui);margin:0;color:var(--fg)}
+.ch-card > h3{grid-area:1 / 1;font:700 16px/1.3 var(--font-ui);margin:0;color:var(--fg)}
+.ch-body{grid-area:2 / 1}
+.ch-foot{grid-area:3 / 1;align-self:start;margin:0 -15px;padding:0 14px 10px;border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px;background:var(--card) padding-box}
 .ch-body > .clip{margin-top:9px}
 .ch-card .clip-heads small.ch-ours{font-weight:700;color:var(--doc)}
 .ch-card .clip-heads small.ch-ours::before{content:"\2713\00a0"}
@@ -1315,7 +1321,7 @@ try{
 <div class="origin">Push-T family · Actions · Algorithm 1</div>
 <h1>What we do in each test of the pusher alone</h1>
 <div class="alg" id="alg-procedure" data-outline-title="What we do in each test of the pusher alone"><div class="alg-title"><b>Algorithm 1</b> What we do in each test</div><div class="alg-io"><b>Given:</b> a list of ten actions, and the pusher at rest, away from the T and the walls.</div><ol>
-<li><span class="st">Send the next action. The simulator places the target and runs <span class="cn" data-n="substeps">10</span> <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-physics-step" data-doc="glossary" data-frag="g-physics-step" target="_blank" rel="noopener" data-gloss-auto="">physics steps</a>.</span></li>
+<li><span class="st">Send the next action. The simulator places a new target relative to the pusher and runs <span class="cn" data-n="substeps">10</span> <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-physics-step" data-doc="glossary" data-frag="g-physics-step" target="_blank" rel="noopener" data-gloss-auto="">physics steps</a>.</span></li>
 <li><span class="st">Record the pusher's position and velocity after every physics step.</span></li>
 <li><span class="st">Repeat the first two steps for all ten actions.</span></li>
 <li><span class="st">Run the same ten actions in <samp class="vn m-legacy">legacy</samp> and in <samp class="vn m-solid">solid</samp>, and compare the two results <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-bit-for-bit" data-doc="glossary" data-frag="g-bit-for-bit" target="_blank" rel="noopener" data-gloss-auto="">bit for bit</a>.</span></li>

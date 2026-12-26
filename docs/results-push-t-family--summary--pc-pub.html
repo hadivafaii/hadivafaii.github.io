@@ -716,11 +716,17 @@ figure.ga:has(> .ch-ga){container-type:inline-size}
 @container (min-width:840px){.ch-ga{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ---- the cards: two in a row. The name, the clip with its sentence, and the box of a card share their three rows with
-   the card beside it, so the two boxes stay on one line, also when one of them is open. ---- */
+   the card beside it, so the two boxes stay on one line. A card that shares its rows always fills them, so it draws no
+   frame itself: ::before draws the frame of the first two rows, and .ch-foot its lower end, below the card's own box. The
+   two overlap by 2px, so that no gap shows between them on a zoomed page.
+   Opening a box then makes that card longer and leaves the card beside it as it was. ---- */
 .ch-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:8px 0 -10px}
-.ch-card{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 3;margin-bottom:18px;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:12px 14px 10px}
+.ch-card{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 3;margin-bottom:18px;padding:13px 15px 0}
+.ch-card::before{content:"";grid-area:1 / 1 / 3 / 2;margin:-13px -15px -2px;border:1px solid var(--border);border-bottom:0;border-radius:10px 10px 0 0;background:var(--card)}
 .ch-card.ch-wide{grid-column:1 / -1}
-.ch-card > h3{font:700 16px/1.3 var(--font-ui);margin:0;color:var(--fg)}
+.ch-card > h3{grid-area:1 / 1;font:700 16px/1.3 var(--font-ui);margin:0;color:var(--fg)}
+.ch-body{grid-area:2 / 1}
+.ch-foot{grid-area:3 / 1;align-self:start;margin:0 -15px;padding:0 14px 10px;border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px;background:var(--card) padding-box}
 .ch-body > .clip{margin-top:9px}
 .ch-card .clip-heads small.ch-ours{font-weight:700;color:var(--doc)}
 .ch-card .clip-heads small.ch-ours::before{content:"\2713\00a0"}
@@ -1318,7 +1324,7 @@ try{
 <h1>The published simulator</h1>
 <section class="pcard" id="pc-pub" tabindex="-1">
 
-<p>The published simulator is the Push-T code of the paper <a class="pl" data-label="Diffusion-Policy" href="https://arxiv.org/abs/2303.04137" title="Diffusion Policy: Visuomotor Policy Learning via Action Diffusion — Chi et al., 2023-03" target="_blank" rel="noopener">Diffusion Policy</a>. <a class="pl" data-label="DINO-WM" href="https://arxiv.org/abs/2411.04983" title="DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning — Zhou et al., 2024-11" target="_blank" rel="noopener">DINO-WM</a> and <a class="pl" data-label="SWM" href="https://arxiv.org/abs/2605.21800" title="stable-worldmodel — Maes et al., 2026-05" target="_blank" rel="noopener">stable-worldmodel</a> each keep a copy of this code, and <a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Maes et al., 2026-03" target="_blank" rel="noopener">LeWM</a> uses the copy of stable-worldmodel. The copies take relative actions, and Diffusion Policy's own environment takes the position of the target. This guide measures how the simulator moves the pusher and the T.</p>
+<p>The published simulator is the Push-T code of the paper <a class="pl" data-label="Diffusion-Policy" href="https://arxiv.org/abs/2303.04137" title="Diffusion Policy: Visuomotor Policy Learning via Action Diffusion — Chi et al., 2023-03" target="_blank" rel="noopener">Diffusion Policy</a>. <a class="pl" data-label="DINO-WM" href="https://arxiv.org/abs/2411.04983" title="DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning — Zhou et al., 2024-11" target="_blank" rel="noopener">DINO-WM</a> and <a class="pl" data-label="SWM" href="https://arxiv.org/abs/2605.21800" title="stable-worldmodel — Maes et al., 2026-05" target="_blank" rel="noopener">stable-worldmodel</a> each keep a copy of this code, and <a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Maes et al., 2026-03" target="_blank" rel="noopener">LeWM</a> uses the copy of stable-worldmodel. The copies take relative actions, which are displacements from the pusher, and Diffusion Policy's own environment takes the position of the target itself. This guide measures how the simulator moves the pusher and the T.</p>
 <p class="fails">More: <a href="https://hadivafaii.github.io/results-push-t-family.html#legacy" data-doc="legacy" data-frag="top" class="pub" target="_blank" rel="noopener">Published Push-T tab</a></p>
 </section>
 <a class="original" href="https://hadivafaii.github.io/results-push-t-family.html#summary/pc-pub" target="_blank" rel="noopener">Open the original explanation ↗</a>
