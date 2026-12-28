@@ -742,32 +742,404 @@ details.more .card{background:var(--bg)}
 @media(max-width:660px){
   .tbl.stack th[scope="rowgroup"]{display:block}
   .tbl.stack .where{padding:.3em 0}
+  .tbl.stack td[data-h=""]::before{content:none}
+  .tbl.stack td.num{text-align:left}
 }
 
-/* Chapter diagrams use a compact second layout below the wide breakpoint. */
+/* Graphical abstracts. Every one has a title line, a numbered badge on each box and the same key of colors. */
 figure.lesson{container-type:inline-size;margin:1.65em 0}
-figure.lesson .flow{margin-inline:auto}
-figure.lesson .map-heading{justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
-figure.lesson .map-heading b{color:var(--fg)}
-figure.lesson .map-heading span{font-size:12.5px}
-figure.lesson .fn.aux .fn-b{border-color:var(--bridge);background:var(--bridge-soft)}
-figure.lesson .fn.aux .fn-b.active{box-shadow:0 0 0 2px var(--bridge)}
+figure.map .flow{margin-inline:auto}
+figure.map .map-heading{justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
+figure.map .map-heading b{color:var(--fg)}
+figure.map .map-heading span{font-size:12.5px}
+.fn.aux .fn-b{border-color:var(--bridge);background:var(--bridge-soft)}
+.fn.aux .fn-b.active{box-shadow:0 0 0 2px var(--bridge)}
+.fn.io .fn-b{background:transparent;border-style:dashed}
+.fn.circle .fn-b{border-radius:50%}
+.ga-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font:12.5px/1.4 var(--font-ui);color:var(--muted)}
+.ga-key i{display:inline-block;width:15px;height:11px;margin-right:6px;border:1.5px solid var(--border);border-radius:3px;background:var(--card);vertical-align:-1px}
+.ga-key i.enc{border-color:var(--enc)}
+.ga-key i.fwd{border-color:var(--fwd)}
+.ga-key i.hl{border-color:var(--accent);background:var(--accent-soft)}
+.ga-key i.aux{border-color:var(--bridge);background:var(--bridge-soft)}
 @container (max-width:599px){
   figure.lesson .flow{max-width:430px}
-  /* Reserve space between two-line titles and the card control on phones. */
-  :is(#fig-mpc,#fig-routes,#fig-diagnose) .fn-b{padding-top:.8em}
-  :is(#fig-mpc,#fig-routes) .nt,#fig-diagnose [data-card="why-price"] .nt{text-wrap:balance}
 }
-@container (min-width:600px) and (max-width:690px){
-  #fig-mpc .fn-b{padding-top:.7em}
+.badge{width:auto;min-width:1.5em;padding:0 .4em;border-radius:1em;background:var(--doc-solid);color:#fff}
+span.badge.step{cursor:inherit}
+/* The maze of Parts I and III (html/figures.py, html/mazes.js) */
+:root{--ep-a:#257de0;--ep-b:#f47230;--ep-c:#00b894;--ep-d:#4a3aa7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ep-a:#338ced;--ep-b:#e76624;--ep-c:#00a888;--ep-d:#7d72e6}}
+:root[data-theme="dark"]{--ep-a:#338ced;--ep-b:#e76624;--ep-c:#00a888;--ep-d:#7d72e6}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 28px;max-width:660px;margin:1.6em auto}
+.panels.one{max-width:350px}
+.sim .panels{margin:.4em auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 26px;align-items:start}
+.split .panels.one{max-width:380px;width:100%;margin:.4em 0}
+.panels.three{max-width:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.split .panel>svg{max-width:none}
+.split .try{margin-top:10px}
+@media (max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+b.mz-warn{color:var(--warn)}
+.panels>figcaption{grid-column:1/-1;margin:0}
+.panel{font:14px/1.4 var(--font-ui);color:var(--muted);text-align:center;min-width:0}
+.panel>b{display:block;color:var(--fg);margin-bottom:7px}
+.panel>svg{display:block;width:100%;max-width:330px;margin:0 auto}
+.panel>span{display:block;margin-top:7px}
+.mz-floor{fill:var(--card)}
+.mz-wall{fill:color-mix(in srgb,var(--wall) 34%,var(--bg))}
+.ep-a{--ep:var(--ep-a)}.ep-b{--ep:var(--ep-b)}.ep-c{--ep:var(--ep-c)}.ep-d{--ep:var(--ep-d)}
+marker path[class^="ep-"]{fill:var(--ep)}
+.mz-ep{fill:none;stroke:var(--ep);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.mz-tag circle{fill:var(--fg)}
+.mz-tag text,.mz-t,.mz-num,.mz-axis{font:650 11px var(--font-ui);text-anchor:middle;fill:var(--fg)}
+.mz-tag text{fill:var(--bg)}
+.mz-tag[class*="ep-"] circle{fill:var(--ep)}
+.mz-tag[class*="ep-"] text{fill:#fff}
+.mz-tag.sub circle{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.mz-tag.sub text{fill:var(--accent)}
+.mz-tag.sub.off{opacity:.5}
+.mz-num{font-weight:650;paint-order:stroke;stroke:var(--card);stroke-width:2.6px;stroke-linejoin:round}
+.mz-axis{font-size:9.5px;font-weight:500;fill:var(--muted)}
+.mz-heat{fill:var(--accent)}
+[data-maze="distances"] [data-cell]{cursor:pointer}
+[data-maze="distances"] svg:focus-visible{outline:2px solid var(--doc);outline-offset:3px}
+[data-maze="distances"] .mz-goal{pointer-events:none}
+[data-maze="distances"] .mz-goal text{font-size:15px;transform:translateY(1.4px)}
+#fig-chunks .mz-word{font-size:12.8px}
+.mz-ring{fill:none;stroke:var(--fg);stroke-width:2.4;pointer-events:none}
+.mz-chain{fill:none;stroke:var(--accent);stroke-width:2.6}
+.mz-link{fill:var(--bg);stroke:var(--accent);stroke-width:1.6}
+.mz-step{fill:none;stroke:var(--ep);stroke-width:1.8;opacity:.85}
+.mz-node{fill:var(--ep)}
+.mz-near{fill:none;stroke:var(--fg);stroke-width:1.5}
+.mz-near.bad{stroke:var(--warn);stroke-dasharray:4 3}
+.mz-route{fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.mz-route.bad{stroke:var(--warn);stroke-dasharray:6 5}
+.mz-headr{fill:var(--accent)}
+.mz-later{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:3 4;opacity:.8}
+.mz-hop{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:7 5}
+.mz-piece{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke:var(--ep-a)}
+.mz-piece.two{stroke:var(--ep-b)}
+.mz-piece.three{stroke:var(--ep-c)}
+.mz-mean{fill:none;stroke:var(--muted);stroke-width:1.6}
+.mz-sub{fill:var(--accent)}
+.mz-bad{fill:none;stroke:var(--warn);stroke-width:3.2;stroke-linecap:round}
+.mz-plan{fill:none;stroke:var(--sample);stroke-width:1.7;stroke-linejoin:round;opacity:.75}
+.mz-plan.bad{stroke:var(--warn);opacity:.5}
+.mz-tip{fill:var(--accent)}
+.mz-err{fill:none;stroke:var(--muted);stroke-width:1.6}
+.mz-best{fill:var(--accent)}
+.mz-rest{fill:var(--sample)}
+.mz-hole{fill:var(--warn);opacity:.2}
+.mz-bump{fill:none;stroke:var(--accent);stroke-width:4}
+.mz-arrow{fill:none;stroke:var(--accent);stroke-width:2.2}
+.f-plain{stroke:var(--muted);stroke-width:1.6;fill:none;marker-end:none}
+.legend i.lg-rec{background:linear-gradient(90deg,var(--ep-a) 25%,var(--ep-b) 25% 50%,var(--ep-c) 50% 75%,var(--ep-d) 75%)}
+.legend i.lg-near{background:var(--fg);height:2px}
+.legend i.lg-route{background:var(--accent);height:4px}
+.legend i.lg-bad{background:repeating-linear-gradient(90deg,var(--warn) 0 4px,transparent 4px 6px);height:4px}
+.legend i.lg-plan{background:var(--sample)}
+.legend i.lg-badplan{background:var(--warn);opacity:.6}
+.badge[data-doc]{background:var(--c);color:var(--bg)!important}
+.badge[data-doc]::after{content:none}
+.mz-agent{fill:var(--accent);stroke:var(--card);stroke-width:2.4}
+.tg-link{fill:none;stroke:var(--muted);stroke-width:1.6}
+.tg-link.on{stroke:var(--accent);stroke-width:3.4}
+.tg-node circle{fill:var(--card);stroke:var(--muted);stroke-width:1.6}
+.tg-node.on circle{stroke:var(--accent);stroke-width:3}
+.tg-node text{font:650 12.5px var(--font-ui);text-anchor:middle;fill:var(--fg)}
+.pr-cost{fill:none;stroke:var(--warn);stroke-width:2.2}
+.pr-prior{fill:var(--sample);fill-opacity:.28;stroke:var(--sample);stroke-width:1.6}
+.pr-post{fill:var(--accent);fill-opacity:.3;stroke:var(--accent);stroke-width:2.4}
+.pr-top{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 4}
+.pr-t{font:500 13.5px var(--font-ui);fill:var(--muted)}
+.pr-t.mid{text-anchor:middle}.pr-t.end{text-anchor:end}
+.legend i.lg-prior{background:var(--sample)}.legend i.lg-post{background:var(--accent)}.legend i.lg-cost{background:var(--warn)}
+/* Drawings of Parts II, IV, V and VI */
+.panels.four{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px}
+.panels.five{max-width:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 16px}
+@media (max-width:700px){.panels:is(.four,.five){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panels.glance{max-width:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.glance .panel{display:flex;flex-direction:column;gap:6px;padding:9px 10px 8px;border:1px solid var(--border);border-radius:9px;background:var(--card);text-decoration:none}
+.glance .panel:hover{border-color:var(--doc)}
+.glance .panel>b{font-size:12.5px;line-height:1.3;text-align:left;margin:0;min-height:2.6em}
+.glance .panel>b i{font-style:normal;color:var(--doc)}
+.glance .panel>svg{margin-top:auto}
+.tb-goal{fill:none;stroke:var(--goal);stroke-width:1.8;stroke-dasharray:4 3}
+.tb-block{fill:color-mix(in srgb,var(--muted) 62%,var(--bg))}
+.tb-cell{fill:var(--card);stroke:var(--border);stroke-width:.8}
+.tb-num{font:600 9.4px var(--font-ui);text-anchor:middle;fill:var(--fg)}
+.tb-word{font:500 10.5px var(--font-ui);fill:var(--muted)}
+.mz-word{font:500 11px var(--font-ui);text-anchor:middle;fill:var(--muted)}
+.tg-t{font:650 12.5px var(--font-ui);text-anchor:middle;fill:var(--fg)}
+.fu-true{fill:var(--sample);opacity:.45}
+.me-frame{fill:var(--card);stroke:var(--fg);stroke-width:1.4}
+.me-frame.off{stroke:var(--muted);stroke-dasharray:3 3;opacity:.65}
+.me-state{fill:var(--card);stroke:var(--accent);stroke-width:2.2}
+.me-state.guess{stroke-dasharray:4 3}
+.me-arrow{fill:none;stroke:var(--muted);stroke-width:1.6}
+.mz-heada{fill:var(--muted)}
+.me-window{fill:none;stroke:var(--accent);stroke-width:2.2}
+.no-dot{fill:var(--accent);opacity:.72}
+.dk-walk{stroke:var(--accent);stroke-width:2;opacity:.9}
+.ho-train{fill:color-mix(in srgb,var(--accent) 22%,var(--card));stroke:var(--accent);stroke-width:1.4}
+.ho-test{fill:var(--card);stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3}
+.ch-grid{fill:none;stroke:var(--border);stroke-width:1}
+.ch-line{fill:none;stroke-width:2.4;stroke:var(--accent)}.ch-line.two{stroke:var(--sample)}
+.ch-dot{stroke:var(--card);stroke-width:1.6;fill:var(--accent)}.ch-dot.two,.ch-dot.base{fill:var(--sample)}.ch-dot.bad{fill:var(--warn)}
+.ch-span{stroke:var(--border);stroke-width:4;stroke-linecap:round}
+.ch-v{font:650 13px var(--font-ui);text-anchor:middle;fill:var(--fg)}
+.ch-name{font:600 13.5px var(--font-ui);fill:var(--fg)}
+.gl-true{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gl-pred{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.gl-pred.thin{stroke-width:1.7}
+.gl-dot{fill:var(--accent)}.gl-gray{fill:var(--sample)}.gl-bar{fill:var(--sample)}
+.gl-ring{fill:var(--card);stroke:var(--fg);stroke-width:2}
+.legend i.lg-base{background:var(--sample);height:9px;width:9px;border-radius:50%}.legend i.lg-size{background:var(--accent);height:9px;width:9px;border-radius:0}
+.legend i.lg-shape{background:var(--warn);height:9px;width:9px;border-radius:0;transform:rotate(45deg)}
+.panels>.legend{grid-column:1/-1;justify-content:center;margin:-6px 0 0}
+.legend i.lg-one{background:var(--accent)}.legend i.lg-two{background:var(--sample)}
+/* Plans of two actions: CEM and MPPI */
+.ps-ring{fill:none;stroke:var(--border);stroke-width:1}
+.ps-dot{fill:var(--sample);opacity:.8}.ps-dot.elite{fill:var(--elite);opacity:.9}
+.ps-next{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3.4 2.6}
+.ps-mean{fill:none;stroke:var(--accent);stroke-width:2}
+.ps-t{font:500 6.4px var(--font-ui);text-anchor:middle;fill:var(--muted)}
+.ps-guide{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+.ct-push{fill:none;stroke:var(--accent);stroke-width:2.6}
+.mz-word.start{text-anchor:start}
+.legend i.lg-next{background:none;border:1.6px dashed var(--accent);height:9px;width:14px;border-radius:6px}
+/* Parts and chapters (html/contents.py) */
+h2.part{font-size:2.05em;line-height:1.14;letter-spacing:-.4px;margin:2.9em 0 .35em;padding-top:.62em;border-top:4px solid var(--doc)}
+h2.part .pn{font-size:12.5px;letter-spacing:.1em;margin-bottom:7px}
+h3.ch{font-size:1.46em;line-height:1.24;margin:2.1em 0 .45em;padding-top:.75em;border-top:1px solid var(--border)}
+h3.ch .no{color:var(--doc);font-variant-numeric:tabular-nums;margin-right:.18em}
+h2.part+h3.ch,h2.part+.lede+h3.ch{border-top:0;padding-top:0;margin-top:1.3em}
+nav.toc .toc-number,.mobile-toc .toc-number{min-width:35px}
+nav.toc ol .part a,.mobile-toc ol .part a{display:block;font-size:inherit;line-height:1.4;padding:0;color:inherit}
+nav.toc ol .part a:hover,nav.toc ol .part a.active,.mobile-toc ol .part a:hover{color:var(--doc)}
+nav.toc .part,.mobile-toc .part{margin:15px 0 4px}
+nav.toc ol a{padding:3.5px 0}
+.st-grid{fill:none;stroke:var(--muted);stroke-width:.8;opacity:.75}
+.st-one,.st-two{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:3 2}.st-two{stroke:var(--ep-b)}
+.ac-push{fill:none;stroke:var(--accent);stroke-width:2.2}
+/* a chapter about one failure opens with its drawing beside the symptom */
+.mode{display:grid;grid-template-columns:176px minmax(0,1fr);gap:4px 22px;align-items:start;margin:.6em 0 .9em}
+.mode p{margin:0 0 .6em}
+.mode-w{font-family:var(--font-ui);font-size:.86em;color:var(--doc);margin-right:.3em}
+.mode+details.more{margin-top:.2em}
+.mode-fig{border:1px solid var(--border);border-radius:9px;background:var(--card);padding:7px 9px 8px;font:500 12px/1.35 var(--font-ui);color:var(--muted)}
+.mode-fig svg{display:block;width:100%;height:auto;margin-bottom:4px}
+.bg{font:500 13px/1.45 var(--font-ui);color:var(--muted)}
+@media (max-width:600px){.mode{grid-template-columns:1fr}.mode-fig{max-width:210px}}
+/* the eight tabs fit in one row, and the title of a tab card lines up with its text */
+@media (min-width:901px){
+  .sitenav{gap:5px 4px;font-size:12.5px;letter-spacing:-.05px}
+  .sitenav a{gap:5px;padding:2px 8px 2px 3px}
+  .sitenav .docicon{width:16px;height:16px}
+  .pagecard{column-gap:30px}
+  .pagecard .kit-link-label{padding-inline-start:0}
 }
-#fig-partial .flow{max-width:650px}
-#fig-partial .fn.circle .fn-b{border-radius:50%}
-#fig-partial .fn.circle .fn-b::after{right:45%;top:.12em;font-size:.72em}
-#fig-partial .fn.hl .fn-b{border-color:var(--accent);background:var(--accent-soft)}
-@container (max-width:599px){#fig-partial .flow{max-width:425px}}
+/* the grid of tests and failures: a dot marks a failure that a test should reveal */
+.tbl.dots{width:auto;margin-inline:auto}
+.tbl.dots :is(th,td){padding:5px 4px;text-align:center}
+.tbl.dots thead th{min-width:31px;font-size:13px}
+.tbl.dots thead a{text-decoration:none}
+.tbl.dots th[scope="row"]{text-align:left;font-family:var(--font-ui);font-weight:500;padding-right:16px}
+.tbl.dots th[scope="rowgroup"]{text-align:left}
+.tbl.dots td{color:var(--accent);font-size:17px;line-height:1}
+.tbl.dots colgroup+colgroup{border-left:1px solid var(--border)}
+@media (max-width:600px){
+  .tbl.dots :is(th,td){padding:5px 1px}
+  .tbl.dots thead th{min-width:19px;font-size:12px}
+  .tbl.dots thead tr+tr th{font-family:var(--font-ui);letter-spacing:-.3px}
+  .tbl.dots th[scope="row"]{min-width:5.3em;padding-right:4px;font-size:12.5px}
+  .tbl.dots td{font-size:15px}
+}
+/* drawings of the protocols, action chunks, objectives and clones */
+.ck-seen{fill:var(--sample)}
+.ck-done{fill:var(--accent)}
+.ck-rest{fill:var(--card);stroke:var(--accent);stroke-width:1.2}
+.legend i.lg-seen{background:var(--sample);height:10px;width:9px}.legend i.lg-done{background:var(--accent);height:10px;width:9px}
+.legend i.lg-rest{background:var(--card);border:1.2px solid var(--accent);height:10px;width:9px}
+.oj-push{fill:none;stroke:var(--warn);stroke-width:2.2}
+.oj-head{fill:var(--warn)}
+.ps-t.oj{font-size:9.4px}
+.cl-room{fill:var(--card);stroke:var(--muted);stroke-width:1.4}
+.cl-room.same{fill:color-mix(in srgb,var(--ep-b) 24%,var(--card));stroke:var(--ep-b)}
+.tg-node.same circle{fill:color-mix(in srgb,var(--ep-b) 24%,var(--card));stroke:var(--ep-b)}
+.cl-sub{font-size:9.5px;baseline-shift:-3px}
+.en-box{fill:var(--card);stroke:var(--accent);stroke-width:2}.en-box.off{fill:var(--border);stroke:var(--muted);stroke-width:1.4}
+.en-t{font:600 12px var(--font-ui);text-anchor:middle;fill:var(--fg)}
+.en-learn{fill:none;stroke:var(--accent);stroke-width:2}
+.ch-span.thin{stroke-width:1.6}.ch-dot.vid{fill:var(--ep-b)}.ch-v.start{text-anchor:start}
+.legend i.lg-latent,.legend i.lg-video,.legend i.lg-policy{height:9px;width:9px;border-radius:50%}
+.legend i.lg-latent{background:var(--accent)}.legend i.lg-video{background:var(--ep-b)}.legend i.lg-policy{background:var(--sample)}
+.co-gap{stroke-dasharray:3 4}.co-state{fill:var(--card);stroke:var(--accent);stroke-width:2}
+.ex-plan{fill:var(--fg);opacity:.55}
+.vu-cell{fill:var(--card);stroke:var(--muted);stroke-width:1.2}
+.vu-move{fill:none;stroke:var(--muted);stroke-width:2}.vu-move.gap{stroke-dasharray:3 3}
+.vu-best{font:700 13px var(--font-ui);fill:var(--fg);text-anchor:middle}
+.fo-bar{fill:none;stroke:var(--border);stroke-width:1}.fo-fill{fill:var(--muted);opacity:.7}
+.sr-scale{fill:none;stroke:var(--muted);stroke-width:1.5}
+.ds-head{font:700 13px/1 var(--font-ui);fill:var(--fg)}.ds-row{font:500 13px/1 var(--font-ui);fill:var(--fg)}
+.tt-new{fill:var(--card);stroke:var(--fg);stroke-width:1.6;vector-effect:non-scaling-stroke}.gl-true.thin{stroke-width:1.5}
+.tt-letter{font:700 24px var(--font-ui);text-anchor:middle;fill:color-mix(in srgb,var(--muted) 62%,var(--bg))}
+.tt-letter.new{fill:var(--card);stroke:var(--fg);stroke-width:1.4}.tt-letter.ink{font-size:20px;fill:var(--fg)}
+#fig-eleven-tests{max-width:740px;grid-template-columns:repeat(4,1fr)}#fig-eleven-tests .panel[href="#S1"]{grid-column-start:1}
+@media(max-width:640px){#fig-eleven-tests{grid-template-columns:repeat(2,1fr)}}
+/* A displayed equation that is wider than the screen breaks between its terms. A \\ in the source marks
+   the preferred break on a narrow screen and is ignored on a wide one. */
+.eq .katex-display>.katex{white-space:normal}
+.eq .katex-display .katex-html>.newline{display:none}
+@media(max-width:700px){.eq .katex-display .katex-html>.newline{display:block}.eq .katex-display>.katex>.katex-html>.base{margin:.2em 0}
+  .eq .katex-display .katex-html>.base>.mspace[style*="margin-right:2em"]:last-child{margin-right:0!important}
+  .eq .katex-display>.katex>.katex-html>.tag{position:static;display:block;text-align:right}}
+/* The label of an equation inside a box keeps the type of the equation. */
+.box .eq .katex-html>.tag{font:inherit;color:inherit;letter-spacing:normal;text-transform:none;margin:0}
 
-</style><style>:root{--doc-orientation:#0f766e;--doc-essentials:#2a5fcb;--doc-models:#7a3db8;--doc-benchmarks:#b4560b;--doc-methods:#36713c;--doc-failures:#c2342c;--doc-reference:#7a5230;--doc-glossary:#5f6670;--doc:var(--doc-methods);--doc-solid:#36713c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-orientation:#5eead4;--doc-essentials:#8fb2ff;--doc-models:#c7a2f2;--doc-benchmarks:#f5ab6a;--doc-methods:#90db8b;--doc-failures:#ff8f86;--doc-reference:#d6ab82;--doc-glossary:#b4bac2;}}:root[data-theme="dark"]{--doc-orientation:#5eead4;--doc-essentials:#8fb2ff;--doc-models:#c7a2f2;--doc-benchmarks:#f5ab6a;--doc-methods:#90db8b;--doc-failures:#ff8f86;--doc-reference:#d6ab82;--doc-glossary:#b4bac2;}[data-doc="orientation"]{--c:var(--doc-orientation)}[data-doc="essentials"]{--c:var(--doc-essentials)}[data-doc="models"]{--c:var(--doc-models)}[data-doc="benchmarks"]{--c:var(--doc-benchmarks)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="failures"]{--c:var(--doc-failures)}[data-doc="reference"]{--c:var(--doc-reference)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+/* Demos: the drawing on one side, numbered experiments on the other, and own settings below. */
+.bench{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px 26px;align-items:start}
+.bench.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.bench .panels{margin:.2em 0}
+.bench .panels.one{max-width:none;grid-template-columns:minmax(0,1fr)}
+.bench .panel>svg{max-width:none}
+@media (min-width:831px) and (max-width:1150px){.bench:not(.even){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:10px 20px}}
+@media (max-width:830px){.bench,.bench.even{grid-template-columns:minmax(0,1fr)}.bench>div:first-child>:is(.panels.one,[data-demo]){max-width:460px;margin-inline:auto;width:100%}}
+.runs-title{margin:0 0 7px;font-size:13px;color:var(--muted)}
+.runs{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5}
+.runs>li{margin:0 0 7px;padding:0}
+.runs p{margin:.45em 0 .8em;padding-left:33px}
+.runs.live>li:not(.on)>:not(.run){display:none}
+.sim button.run i{flex:none;width:18px;font-style:normal;font-weight:700;text-align:center;color:var(--doc)}
+.sim button.run:hover{border-color:var(--doc)}
+.runs>li.on>button.run{border-color:var(--doc);box-shadow:inset 3px 0 0 var(--doc);background:var(--card)}
+.own{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 16px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.own>b{font-size:13px;font-weight:600;color:var(--fg)}
+.own>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.own .grp{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.own .grp button{border:0;border-radius:0;border-right:1px solid var(--border)}
+.own .grp button:last-child{border-right:0}
+@media (max-width:560px){.own{grid-template-columns:minmax(0,1fr);gap:5px}.own>div{margin-bottom:7px}}
+.sim .readout{min-height:1.5em}
+.sim svg.live{touch-action:manipulation}
+.meter{position:relative;flex:none;width:110px;height:9px;align-self:center;border-radius:5px;background:var(--code);overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--goal)}
+.meter::after{content:"";position:absolute;top:0;bottom:0;left:95%;width:2px;background:var(--fg)}
+.mz-num.corner{font-size:8.6px;text-anchor:end;stroke-width:2.2px}
+.panel>span b{color:var(--fg);font-weight:600}
+.legend[hidden]{display:none}
+.bench .panels[data-maze="distances"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+#distSim .bench{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media (max-width:830px){#distSim .bench{grid-template-columns:minmax(0,1fr)}}
+.legend i.lg-reach{background:color-mix(in srgb,var(--accent) 16%,var(--card));height:11px;border:1px solid var(--border)}
+.legend i.lg-hop{background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 8px)}
+/* Charts and drawings of the demos. The words grow on a phone, where the drawing is small. */
+.dm,.ru{display:block;width:100%;height:auto}
+.dm text{font-size:12.5px}
+.ru text{font-size:8.4px}
+@media (max-width:950px){.dm text{font-size:14.5px}}
+@media (max-width:760px){.dm text{font-size:19px}.ru text{font-size:12.4px}#priorSim .pr-t{font-size:16px}}
+.panels.one>.panel+.panel{margin-top:2px}
+.ru :is(.ru-t,.ru-d){cursor:grab;touch-action:none}
+.ru :is(.ru-t,.ru-d):active{cursor:grabbing}
+.ru :is(.ru-t,.ru-d):focus{outline:none}
+.ru :is(.ru-t,.ru-d):focus-visible>*{stroke:var(--fg);stroke-width:1.6}
+.ru .tb-goal{pointer-events:none;stroke-width:1.4}
+.verdicts{display:grid;gap:7px;margin-top:10px;font-size:13px;line-height:1.4}
+.verdicts>div{display:grid;grid-template-columns:104px minmax(0,1fr) max-content;gap:1px 12px;align-items:baseline;padding:7px 10px;border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;color:var(--muted)}
+.verdicts>div>b{color:var(--fg)}
+.verdicts .now{grid-column:2}
+.verdicts .now b{color:var(--fg);font-variant-numeric:tabular-nums}
+.verdicts .is{grid-column:3;grid-row:1/3;align-self:center;font-style:normal;font-weight:700;color:var(--warn)}
+.verdicts>.yes{border-left-color:var(--goal)}
+.verdicts>.yes .is{color:var(--goal)}
+@media (max-width:560px){.verdicts>div{grid-template-columns:minmax(0,1fr) max-content}.verdicts>div>span{grid-column:1/-1}.verdicts .is{grid-column:2;grid-row:1}}
+.sc-a{fill:var(--accent);opacity:.72}.sc-b{fill:var(--elite);opacity:.72}
+.sc-span-a,.sc-span-b{fill:none;stroke-width:5;stroke-linecap:round}.sc-span-a{stroke:var(--accent)}.sc-span-b{stroke:var(--elite)}
+.mz-word.end{text-anchor:end}
+.sc-mark.a{fill:var(--accent)}.sc-mark.b{fill:var(--elite)}
+.legend i.lg-a{background:var(--accent);height:10px;width:10px}.legend i.lg-b{background:var(--elite);height:10px;width:10px}
+.legend i.lg-span{background:var(--muted);height:5px;border-radius:3px}
+.legend i.lg-pred{background:var(--accent);height:3px}.legend i.lg-true{background:var(--muted);height:3px}
+.legend i.lg-tried{background:var(--fg);opacity:.55;height:7px;width:7px;border-radius:50%}
+.legend i.lg-code{background:var(--accent);height:7px;width:7px;border-radius:50%}.legend i.lg-bars{background:var(--sample);height:10px;width:9px}
+.co-frame{fill:var(--bg);stroke:var(--border);stroke-width:1}
+#regulatorSim .panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media (max-width:560px){#regulatorSim .panels{grid-template-columns:minmax(0,300px);justify-content:center}}
+/* Examples that light a way through a map */
+.runs.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px;font-family:var(--font-ui)}
+.runs.row>li{display:contents}
+.runs.row p{grid-column:1/-1;grid-row:2;margin:.2em 0 0;padding:0}
+.runs.row:not(.live)>li{display:block;grid-column:1/-1}
+@media (max-width:700px){.runs.row{grid-template-columns:minmax(0,1fr)}.runs.row p{grid-row:auto;padding-left:33px;margin-bottom:.5em}}
+.map button.run{font-family:var(--font-ui);border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+.sim button.run,.map button.run{display:flex;align-items:baseline;gap:9px;width:100%;padding:7px 11px 7px 8px;text-align:left;font-weight:600;font-size:14px;line-height:1.35}
+.map button.run i{flex:none;width:18px;font-style:normal;font-weight:700;text-align:center;color:var(--doc)}
+.map button.run:hover{border-color:var(--doc)}
+.flow .fn.dim{opacity:.34}
+.flow .fn.lit{outline:2px solid var(--doc);outline-offset:3px;border-radius:9px}
+.flow .fn.lit.end{outline-width:4px}
+.vu-pick{fill:none;stroke:var(--accent);stroke-width:1.8}
+.pt-way{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:8 6}.pt-aim{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.pt-name text{font:500 21px var(--font-ui);fill:var(--fg)}
+.pt-aim.under{stroke:var(--card);stroke-width:11}
+.f-cut{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 5;fill:none;marker-end:none;opacity:.7}.f-frame{stroke:var(--muted);stroke-width:1;fill:none;marker-end:none;opacity:.55}
+.pt-aim.small{stroke-width:3}.mz-route.thin{stroke-width:2.6}
+.du-bar{fill:color-mix(in srgb,var(--accent) 34%,var(--card))}.du-bar.start{fill:var(--accent)}
+.ap-post{fill:color-mix(in srgb,var(--muted) 26%,var(--card));stroke:none}.ap-elite{fill:var(--elite)}.ap-mean{fill:none;stroke:var(--accent);stroke-width:2.6}.ct-push.thin{stroke-width:2.2}
+.br.one{fill:var(--accent)}.br.two{fill:var(--sample)}
+.ep-dot.a{fill:var(--ep-a)}.ep-dot.b{fill:var(--ep-b)}
+.tbl.heat td{background:color-mix(in srgb,var(--accent) calc(var(--v)*.42%),var(--card));text-align:center;white-space:nowrap}
+.sp-line{fill:none;stroke:var(--muted);stroke-width:2.4}.sp-com{fill:var(--card);stroke:var(--fg);stroke-width:2}
+.legend i.lg-com{width:10px!important;height:10px!important;border-radius:50%!important;box-sizing:border-box;background:var(--card);border:2px solid var(--fg)}.lg-after{height:0!important;border-top:2.4px solid var(--accent)}
+.ps-digit{font:700 34px var(--sans,system-ui);fill:var(--fg);text-anchor:middle}.ps-gone{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:3 3}
+.pw-cell{fill:var(--card);stroke:var(--rule,var(--border));stroke-width:1}.pw-target{fill:var(--good,#2e9e5b)}.ch-v.start{text-anchor:start}
+.ch-line.gray{stroke:var(--muted);opacity:.6}.ch-dot.gray{fill:var(--muted)}.br.gray{fill:color-mix(in srgb,var(--muted) 60%,var(--bg))}
+.br.bad{fill:var(--warn)}.wi-open{fill:none;stroke:var(--muted);stroke-width:3;stroke-dasharray:7 5}.wi-tag{fill:var(--bg)}
+/* Failures: scenes, thresholds and the disks behind a screen */
+.sn-letter{font:700 22px/1 var(--font-ui);fill:var(--fg);text-anchor:middle}
+.sn-n{font:700 12.5px/1 var(--font-ui);fill:var(--warn);text-anchor:middle}
+.th-bad{fill:color-mix(in srgb,var(--warn) 26%,var(--card))}.th-mid{fill:color-mix(in srgb,var(--sample) 30%,var(--card))}.th-good{fill:color-mix(in srgb,var(--goal) 26%,var(--card))}
+.ch-name.mid{text-anchor:middle}
+.ts-miss{fill:none;stroke:var(--muted);stroke-width:1.4}
+.hi-a{fill:var(--fg)}.hi-b{fill:var(--sample)}
+.hi-screen{fill:color-mix(in srgb,var(--wall) 45%,var(--bg));fill-opacity:.88}
+.hi-trail circle{fill:var(--accent)}
+.hi-rings circle{fill:none;stroke:var(--accent);stroke-width:2.2}
+.hi-strip .me-frame{stroke-width:1.1}
+.legend i.lg-ring{background:none;border:2px solid var(--accent);border-radius:50%;width:11px;height:11px}
+.legend i.lg-cell{background:radial-gradient(circle,var(--accent) 0 2.4px,transparent 2.9px);border:1.2px solid var(--fg);border-radius:2px;width:12px;height:12px}
+.legend i.lg-window{background:none;border:2px solid var(--accent);border-radius:3px;width:24px;height:12px}
+/* Questions with a choice of answers */
+.quiz{border:1px solid var(--border);border-left:4px solid var(--doc);border-radius:10px;background:var(--card);padding:14px 18px 12px;margin:1.1em 0}
+.quiz .ask{margin:0 0 .75em;font:600 15px/1.45 var(--font-ui)}
+.quiz .ask b{color:var(--doc);margin-right:.25em}
+.quiz .options{list-style:none;margin:0 0 .4em;padding:0;display:flex;flex-wrap:wrap;gap:8px;font:14px/1.4 var(--font-ui)}
+.quiz .options li{margin:0;padding:0}
+.quiz .options button{font:inherit;padding:7px 13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);text-align:left;cursor:pointer}
+.quiz .options button:hover{border-color:var(--doc)}
+.quiz .options button.mine{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.quiz.done .options button.best{border-color:var(--goal);background:color-mix(in srgb,var(--goal) 16%,var(--card))}
+.quiz .answer{margin-top:.8em}
+.quiz .answer p{margin:.5em 0}
+.quiz .verdict{font:600 14px/1.4 var(--font-ui)}
+@media (max-width:560px){.quiz .options{flex-direction:column}.quiz .options button{width:100%}}
+/* The demo with a small error in every step, and the one push against four blocks */
+.dr-disk{fill:var(--fg)}.dr-ring{fill:none;stroke:var(--accent);stroke-width:2.2}.dr-ring.bad{stroke:var(--warn)}
+.dr-path path{fill:none;stroke:var(--accent);stroke-width:1.5}.dr-path circle{fill:var(--accent)}
+.dr-t.hit{stroke:var(--warn);stroke-width:3}
+.legend i.lg-hit{background:none;border:2px solid var(--warn);border-radius:50%;width:11px;height:11px}
+.bk-before{fill:color-mix(in srgb,var(--muted) 38%,var(--bg))}
+.bk-after,.bk-model{fill:none;stroke-width:1.9;stroke-linejoin:round;vector-effect:non-scaling-stroke}.bk-after{stroke:var(--fg)}.bk-model{stroke:var(--accent);stroke-dasharray:5 3.5;stroke-width:2.2}
+.legend i.lg-before{background:color-mix(in srgb,var(--muted) 38%,var(--bg));width:14px;height:11px;border-radius:2px}
+.legend i.lg-shape-after,.legend i.lg-shape-model{background:none;border:2px solid var(--fg);width:14px;height:11px;border-radius:2px;box-sizing:border-box}.legend i.lg-shape-model{border:2px dashed var(--accent)}
+.bench .panels.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.pd-touch{fill:var(--fg)}.legend i.lg-touch{background:var(--fg);width:8px;height:8px;border-radius:50%}
+.fs-way{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.55}.fs-go{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}.fs-dot{fill:var(--accent)}.fs-goal{fill:none;stroke:var(--fg);stroke-width:2}
+
+</style><style>:root{--doc-orientation:#0f766e;--doc-essentials:#2a5fcb;--doc-models:#7a3db8;--doc-far-goals:#a3286f;--doc-benchmarks:#b4560b;--doc-methods:#36713c;--doc-failures:#c2342c;--doc-reference:#7a5230;--doc-glossary:#5f6670;--doc:var(--doc-methods);--doc-solid:#36713c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-orientation:#5eead4;--doc-essentials:#8fb2ff;--doc-models:#c7a2f2;--doc-far-goals:#f59cc8;--doc-benchmarks:#f5ab6a;--doc-methods:#90db8b;--doc-failures:#ff8f86;--doc-reference:#d6ab82;--doc-glossary:#b4bac2;}}:root[data-theme="dark"]{--doc-orientation:#5eead4;--doc-essentials:#8fb2ff;--doc-models:#c7a2f2;--doc-far-goals:#f59cc8;--doc-benchmarks:#f5ab6a;--doc-methods:#90db8b;--doc-failures:#ff8f86;--doc-reference:#d6ab82;--doc-glossary:#b4bac2;}[data-doc="orientation"]{--c:var(--doc-orientation)}[data-doc="essentials"]{--c:var(--doc-essentials)}[data-doc="models"]{--c:var(--doc-models)}[data-doc="far-goals"]{--c:var(--doc-far-goals)}[data-doc="benchmarks"]{--c:var(--doc-benchmarks)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="failures"]{--c:var(--doc-failures)}[data-doc="reference"]{--c:var(--doc-reference)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -805,18 +1177,18 @@ try{
 <div class="tblwrap"><table class="tbl stack" id="tab-video">
 <caption>How planners use video models</caption><thead>
 <tr><th scope="col">Paper</th><th scope="col">Mode</th><th scope="col">What it does</th><th scope="col">Headline, as reported</th></tr></thead><tbody>
-<tr><td data-h="Paper"><b><a class="pl" data-label="Visual-Foresight" href="https://arxiv.org/abs/1812.00568" title="Visual Foresight: Model-Based Deep Reinforcement Learning for Vision-Based Robotic Control — Frederik Ebert et al., 3 Dec 2018" target="_blank" rel="noopener">Visual Foresight</a></b> (<a class="pl" data-label="Deep-Visual-Foresight" href="https://arxiv.org/abs/1610.00696" title="Deep Visual Foresight for Planning Robot Motion — Chelsea Finn et al., 3 Oct 2016" target="_blank" rel="noopener">Finn and Levine</a> 2017, Ebert et al. 2018) <small class="where"><a href="https://arxiv.org/pdf/1812.00568v1#page=11" target="_blank" rel="noopener">Table 3</a></small></td><td data-h="Mode">A</td><td data-h="What it does">Finn and Levine train an action-conditioned pixel predictor (conv-LSTM) on 50k unlabeled pushes. CEM searches for actions that maximize the probability that a user-chosen pixel reaches its target.</td><td data-h="Headline, as reported">In the 2018 study, the final pixel distance is below 15 pixels in 75% of trials vs 18.75% for a calibrated-camera baseline across 16 tasks (10 pushing and grasping, 6 cloth folding).</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="UniPi" href="https://arxiv.org/abs/2302.00111" title="Learning Universal Policies via Text-Guided Video Generation — Yilun Du et al., 31 Jan 2023" target="_blank" rel="noopener">UniPi</a></b> (Du et al. 2023) <small class="where"><a href="https://arxiv.org/pdf/2302.00111v3#page=6" target="_blank" rel="noopener">Table 1</a> · <a href="https://arxiv.org/pdf/2302.00111v3#page=10" target="_blank" rel="noopener">p. 10</a></small></td><td data-h="Mode">C</td><td data-h="What it does">A text-conditioned <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-diffusion" data-doc="glossary" data-frag="g-diffusion" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">diffusion model</a> generates a video of the plan. An inverse-dynamics model infers the actions, and the agent executes them <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-loop" data-doc="glossary" data-frag="g-loop" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">open loop</a>.</td><td data-h="Headline, as reported">On combinatorial tasks, UniPi scores about 46–60% and <a class="pl" data-label="Diffuser" href="https://arxiv.org/abs/2205.09991" title="Planning with Diffusion for Flexible Behavior Synthesis — Michael Janner et al., 20 May 2022" target="_blank" rel="noopener">Diffuser</a> scores 9–13%. A photorealistic video can take a minute.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="AVDC" href="https://arxiv.org/abs/2310.08576" title="Learning to Act from Actionless Videos through Dense Correspondences — Po-Chen Ko et al., 12 Oct 2023" target="_blank" rel="noopener">AVDC</a></b> (Ko et al. 2024) <small class="where"><a class="pl" data-label="AVDC" href="https://arxiv.org/abs/2310.08576" title="Learning to Act from Actionless Videos through Dense Correspondences — Po-Chen Ko et al., 12 Oct 2023" target="_blank" rel="noopener">AVDC</a> <a href="https://arxiv.org/pdf/2310.08576v1#page=7" target="_blank" rel="noopener">Table 1</a> · <a href="https://arxiv.org/pdf/2310.08576v1#page=14" target="_blank" rel="noopener">p. 14</a> · <a href="https://arxiv.org/pdf/2310.08576v1#page=16" target="_blank" rel="noopener">p. 16</a></small></td><td data-h="Mode">C</td><td data-h="What it does">Generates 8 frames, then recovers a rigid object motion from optical flow and depth. It uses no action labels at all.</td><td data-h="Headline, as reported">On <a class="pl" data-label="Meta-World" href="https://arxiv.org/abs/1910.10897" title="Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning — Tianhe Yu et al., 24 Oct 2019" target="_blank" rel="noopener">Meta-World</a>, AVDC achieves 43.1% with ground-truth object masks. <a class="pl" data-label="UniPi" href="https://arxiv.org/abs/2302.00111" title="Learning Universal Policies via Text-Guided Video Generation — Yilun Du et al., 31 Jan 2023" target="_blank" rel="noopener">UniPi</a> with replanning achieves 6.1%. Each AVDC planning round takes about 18 s, including 10.6 s to generate the video.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="VLP" href="https://arxiv.org/abs/2310.10625" title="Video Language Planning — Yilun Du et al., 16 Oct 2023" target="_blank" rel="noopener">Video Language Planning</a></b> (Du et al. 2024) <small class="where"><a href="https://arxiv.org/pdf/2310.10625v1#page=5" target="_blank" rel="noopener">Table 1</a> · <a href="https://arxiv.org/pdf/2310.10625v1#page=16" target="_blank" rel="noopener">p. 16</a></small></td><td data-h="Mode">C + search</td><td data-h="What it does">During tree search, a vision-language model (VLM) proposes subgoals in text. A video model predicts the outcome and a VLM scores progress.</td><td data-h="Headline, as reported">In Language Table simulation, judges rate 58%, 98% and 66% of video plans correct for Move to Area, Group by Color and Make Line, respectively. <a class="pl" data-label="UniPi" href="https://arxiv.org/abs/2302.00111" title="Learning Universal Policies via Text-Guided Video Generation — Yilun Du et al., 31 Jan 2023" target="_blank" rel="noopener">UniPi</a> scores 2%, 4% and 2%. These scores assess videos before execution. A plan at horizon 16 takes about 30 minutes.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="UniSim" href="https://arxiv.org/abs/2310.06114" title="Learning Interactive Real-World Simulators — Sherry Yang et al., 9 Oct 2023" target="_blank" rel="noopener">UniSim</a></b> (Yang et al. 2024) <small class="where"><a href="https://arxiv.org/pdf/2310.06114v3#page=7" target="_blank" rel="noopener">Table 3</a></small></td><td data-h="Mode">B</td><td data-h="What it does">The authors train a 5.6B action-conditioned simulator on pooled robot, human and internet video. It uses 4 frames of context. The authors train <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-rl" data-doc="glossary" data-frag="g-rl" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">RL</a> policies in this simulator and deploy them zero-shot.</td><td data-h="Headline, as reported">Across 48 simulated Language Table tasks, <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-rl" data-doc="glossary" data-frag="g-rl" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">RL</a> success is 0.81 vs 0.58 for <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-bc" data-doc="glossary" data-frag="g-bc" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">behavior cloning</a>.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="DIAMOND" href="https://arxiv.org/abs/2405.12399" title="Diffusion for World Modeling: Visual Details Matter in Atari — Eloi Alonso et al., 20 May 2024" target="_blank" rel="noopener">DIAMOND</a></b> (Alonso et al. 2024) <small class="where"><a href="https://arxiv.org/pdf/2405.12399v2#page=6" target="_blank" rel="noopener">Table 1</a></small></td><td data-h="Mode">B</td><td data-h="What it does">A small pixel diffusion world model (last 4 frames, 3 denoising steps). The <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-actor" data-doc="glossary" data-frag="g-actor" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">actor-critic</a> learns entirely from imagined trajectories.</td><td data-h="Headline, as reported">On Atari 100k, the mean human-normalized score is 1.46 for DIAMOND and 1.10 for <a class="pl" data-label="DreamerV3" href="https://arxiv.org/abs/2301.04104" title="Mastering Diverse Domains through World Models — Danijar Hafner et al., 10 Jan 2023" target="_blank" rel="noopener">DreamerV3</a>.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="GameNGen" href="https://arxiv.org/abs/2408.14837" title="Diffusion Models Are Real-Time Game Engines — Dani Valevski et al., 27 Aug 2024" target="_blank" rel="noopener">GameNGen</a></b> (Valevski et al. 2025) <small class="where"><a href="https://arxiv.org/pdf/2408.14837v2#page=7" target="_blank" rel="noopener">p. 7</a></small></td><td data-h="Mode">simulator</td><td data-h="What it does">Stable Diffusion turned into a playable DOOM engine (64 frames of context).</td><td data-h="Headline, as reported">The model runs at 20 fps. Raters can barely distinguish short generated clips from the original game. The context covers "a little over 3 seconds of history."</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="Genie" href="https://arxiv.org/abs/2402.15391" title="Genie: Generative Interactive Environments — Jake Bruce et al., 23 Feb 2024" target="_blank" rel="noopener">Genie</a> and <a href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/" target="_blank" rel="noopener">Genie 3</a></b> (DeepMind 2024–25) <small class="where"><a href="https://arxiv.org/pdf/2402.15391v1#page=22" target="_blank" rel="noopener">Table 4</a></small></td><td data-h="Mode">simulator</td><td data-h="What it does">The original Genie learns an 8-code <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-latent-action" data-doc="glossary" data-frag="g-latent-action" target="_blank" rel="noopener" data-gloss-auto="">latent action</a> space from 30k hours of unlabeled game video. Genie 3 is a real-time, text-prompted world.</td><td data-h="Headline, as reported">DeepMind reports that Genie 3 stays largely consistent for several minutes and recalls visual details for up to one minute.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="NWM" href="https://arxiv.org/abs/2412.03572" title="Navigation World Models — Amir Bar et al., 4 Dec 2024" target="_blank" rel="noopener">Navigation World Models</a></b> (Bar et al. 2025) <small class="where"><a href="https://arxiv.org/pdf/2412.03572v2#page=7" target="_blank" rel="noopener">Table 2</a> · <a href="https://arxiv.org/pdf/2412.03572v2#page=12" target="_blank" rel="noopener">p. 12</a></small></td><td data-h="Mode">A</td><td data-h="What it does">A 1B conditional <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-dit" data-doc="glossary" data-frag="g-dit" target="_blank" rel="noopener" data-gloss-auto="">diffusion transformer</a> over egocentric video. Planning uses CEM with 120 candidates. The cost is the perceptual distance (LPIPS) between the imagined final frame and the goal image.</td><td data-h="Headline, as reported">On <a class="pl" data-label="RECON" href="https://arxiv.org/abs/2104.05859" title="Rapid Exploration for Open-World Navigation with Latent Goal Models — Dhruv Shah et al., 12 Apr 2021" target="_blank" rel="noopener">RECON</a>, absolute trajectory error over two seconds is 1.13 for NWM and 1.93 for the <a class="pl" data-label="NoMaD" href="https://arxiv.org/abs/2310.07896" title="NoMaD: Goal Masked Diffusion Policies for Navigation and Exploration — Ajay Sridhar et al., 11 Oct 2023" target="_blank" rel="noopener">NoMaD</a> navigation policy.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="Dreamer-4" href="https://arxiv.org/abs/2509.24527" title="Training Agents Inside of Scalable World Models — Danijar Hafner et al., 29 Sep 2025" target="_blank" rel="noopener">Dreamer 4</a></b> (Hafner et al. 2025) <small class="where"><a href="https://arxiv.org/pdf/2509.24527v1#page=12" target="_blank" rel="noopener">p. 12</a></small></td><td data-h="Mode">B</td><td data-h="What it does">The authors train a transformer with "shortcut forcing" on 2.5k hours of recorded Minecraft play. The agent learns from imagined trajectories.</td><td data-h="Headline, as reported">The agent obtains diamonds in 0.7% of episodes after training without online interaction. Its context spans 192 frames, about 9.6 s.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="Cosmos" href="https://arxiv.org/abs/2501.03575" title="Cosmos World Foundation Model Platform for Physical AI — NVIDIA et al., 7 Jan 2025" target="_blank" rel="noopener">Cosmos</a></b> (NVIDIA 2025) and <b><a class="pl" data-label="Cosmos-Policy" href="https://arxiv.org/abs/2601.16163" title="Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning — Moo Jin Kim et al., 22 Jan 2026" target="_blank" rel="noopener">Cosmos Policy</a></b> (2026) <small class="where"><a class="pl" data-label="Cosmos-Policy" href="https://arxiv.org/abs/2601.16163" title="Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning — Moo Jin Kim et al., 22 Jan 2026" target="_blank" rel="noopener">Cosmos-Policy</a> <a href="https://arxiv.org/pdf/2601.16163v1#page=8" target="_blank" rel="noopener">Table 1</a> · <a href="https://arxiv.org/pdf/2601.16163v1#page=10" target="_blank" rel="noopener">p. 10</a></small></td><td data-h="Mode">D, or best-of-N A</td><td data-h="What it does">Open video foundation models. Cosmos Policy fine-tunes one of them into a policy, a world model and a <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-values" data-doc="glossary" data-frag="g-values" target="_blank" rel="noopener" data-gloss-auto="">value function</a> at once.</td><td data-h="Headline, as reported">Cosmos Policy scores 98.5% on <a class="pl" data-label="LIBERO" href="https://arxiv.org/abs/2306.03310" title="LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning — Bo Liu et al., 5 Jun 2023" target="_blank" rel="noopener">LIBERO</a>. Planning adds 12.5 points on average across two hard real-world ALOHA tasks, at about 5 s per action chunk.</td></tr>
-<tr><td data-h="Paper"><b><a class="pl" data-label="UVA" href="https://arxiv.org/abs/2503.00200" title="Unified Video Action Model — Shuang Li et al., 28 Feb 2025" target="_blank" rel="noopener">UVA</a></b>, <b><a class="pl" data-label="UWM" href="https://arxiv.org/abs/2504.02792" title="Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets — Chuning Zhu et al., 3 Apr 2025" target="_blank" rel="noopener">UWM</a></b> (2025) <small class="where"><a href="https://arxiv.org/pdf/2503.00200v3#page=5" target="_blank" rel="noopener">Table I</a></small></td><td data-h="Mode">D</td><td data-h="What it does">Jointly denoise video and actions. By masking, one model serves as a policy, a forward dynamics model and an inverse dynamics model.</td><td data-h="Headline, as reported">On Push-T, UVA reports 0.98 vs 0.91 for <a class="pl" data-label="Diffusion-Policy" href="https://arxiv.org/abs/2303.04137" title="Diffusion Policy: Visuomotor Policy Learning via Action Diffusion — Cheng Chi et al., 7 Mar 2023" target="_blank" rel="noopener">Diffusion Policy</a> (<a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-imitation" data-doc="glossary" data-frag="g-imitation" target="_blank" rel="noopener" data-gloss-auto="">imitation protocol</a>).</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="Visual-Foresight" href="https://arxiv.org/abs/1812.00568" title="Visual Foresight: Model-Based Deep Reinforcement Learning for Vision-Based Robotic Control — Frederik Ebert et al., 3 Dec 2018" target="_blank" rel="noopener">Visual Foresight</a></b> (<a class="pl" data-label="Deep-Visual-Foresight" href="https://arxiv.org/abs/1610.00696" title="Deep Visual Foresight for Planning Robot Motion — Chelsea Finn et al., 3 Oct 2016" target="_blank" rel="noopener">Finn and Levine</a> 2017, Ebert et al. 2018) <small class="where"><a href="https://arxiv.org/pdf/1812.00568v1#page=11" target="_blank" rel="noopener">Table 3</a></small></td><td data-h="Mode">A</td><td data-h="What it does">Finn and Levine train an action-conditioned pixel predictor (conv-LSTM) on 50k unlabeled pushes. CEM searches for actions that maximize the probability that a user-chosen pixel reaches its target.</td><td data-h="Headline, as reported">The 2018 study covers 16 tasks (10 pushing and grasping, 6 cloth folding). The final pixel distance is below 15 pixels in 75% of trials, compared with 18.75% for a baseline with a calibrated camera.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="UniPi" href="https://arxiv.org/abs/2302.00111" title="Learning Universal Policies via Text-Guided Video Generation — Yilun Du et al., 31 Jan 2023" target="_blank" rel="noopener">UniPi</a></b> (Du et al. 2023) <small class="where"><a href="https://arxiv.org/pdf/2302.00111v3#page=6" target="_blank" rel="noopener">Table 1</a> · <a href="https://arxiv.org/pdf/2302.00111v3#page=10" target="_blank" rel="noopener">p. 10</a></small></td><td data-h="Mode">C</td><td data-h="What it does">A text-conditioned <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-diffusion" data-doc="glossary" data-frag="g-diffusion" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">diffusion model</a> generates a video of the plan. An <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-inverse" data-doc="glossary" data-frag="g-inverse" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">inverse-dynamics model</a> infers the actions, and the agent executes them <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-loop" data-doc="glossary" data-frag="g-loop" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">open loop</a>.</td><td data-h="Headline, as reported">On combinatorial tasks, UniPi scores about 46–60% and <a class="pl" data-label="Diffuser" href="https://arxiv.org/abs/2205.09991" title="Planning with Diffusion for Flexible Behavior Synthesis — Michael Janner et al., 20 May 2022" target="_blank" rel="noopener">Diffuser</a> scores 9–13%. Generating a photorealistic video can take a minute.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="AVDC" href="https://arxiv.org/abs/2310.08576" title="Learning to Act from Actionless Videos through Dense Correspondences — Po-Chen Ko et al., 12 Oct 2023" target="_blank" rel="noopener">AVDC</a></b> (Ko et al. 2024) <small class="where"><a class="pl" data-label="AVDC" href="https://arxiv.org/abs/2310.08576" title="Learning to Act from Actionless Videos through Dense Correspondences — Po-Chen Ko et al., 12 Oct 2023" target="_blank" rel="noopener">AVDC</a> <a href="https://arxiv.org/pdf/2310.08576v1#page=7" target="_blank" rel="noopener">Table 1</a> · <a href="https://arxiv.org/pdf/2310.08576v1#page=14" target="_blank" rel="noopener">p. 14</a> · <a href="https://arxiv.org/pdf/2310.08576v1#page=16" target="_blank" rel="noopener">p. 16</a></small></td><td data-h="Mode">C</td><td data-h="What it does">AVDC generates 8 frames. It then recovers a rigid motion of the object from optical flow and depth. It uses no action labels at all.</td><td data-h="Headline, as reported">On <a class="pl" data-label="Meta-World" href="https://arxiv.org/abs/1910.10897" title="Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning — Tianhe Yu et al., 24 Oct 2019" target="_blank" rel="noopener">Meta-World</a>, AVDC achieves 43.1% with ground-truth object masks. <a class="pl" data-label="UniPi" href="https://arxiv.org/abs/2302.00111" title="Learning Universal Policies via Text-Guided Video Generation — Yilun Du et al., 31 Jan 2023" target="_blank" rel="noopener">UniPi</a> with replanning achieves 6.1%. Each AVDC planning round takes about 18 s, including 10.6 s to generate the video.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="VLP" href="https://arxiv.org/abs/2310.10625" title="Video Language Planning — Yilun Du et al., 16 Oct 2023" target="_blank" rel="noopener">Video Language Planning</a></b> (Du et al. 2024) <small class="where"><a href="https://arxiv.org/pdf/2310.10625v1#page=5" target="_blank" rel="noopener">Table 1</a> · <a href="https://arxiv.org/pdf/2310.10625v1#page=16" target="_blank" rel="noopener">p. 16</a></small></td><td data-h="Mode">C + search</td><td data-h="What it does">During tree search, a vision-language model (VLM) proposes subgoals in text. A video model predicts the outcome and a VLM scores progress.</td><td data-h="Headline, as reported">In Language Table simulation, judges rate 58% of the video plans as correct for Move to Area, 98% for Group by Color and 66% for Make Line. On the same tasks, <a class="pl" data-label="UniPi" href="https://arxiv.org/abs/2302.00111" title="Learning Universal Policies via Text-Guided Video Generation — Yilun Du et al., 31 Jan 2023" target="_blank" rel="noopener">UniPi</a> scores 2%, 4% and 2%. These scores assess the videos before execution. A plan with a horizon of 16 takes about 30 minutes.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="UniSim" href="https://arxiv.org/abs/2310.06114" title="Learning Interactive Real-World Simulators — Sherry Yang et al., 9 Oct 2023" target="_blank" rel="noopener">UniSim</a></b> (Yang et al. 2024) <small class="where"><a href="https://arxiv.org/pdf/2310.06114v3#page=7" target="_blank" rel="noopener">Table 3</a></small></td><td data-h="Mode">B</td><td data-h="What it does">The authors train a 5.6B action-conditioned simulator on pooled robot, human and internet video. The simulator uses 4 frames of context. The authors then train <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-rl" data-doc="glossary" data-frag="g-rl" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">RL</a> policies in this simulator and deploy them zero-shot.</td><td data-h="Headline, as reported">Across 48 simulated Language Table tasks, <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-rl" data-doc="glossary" data-frag="g-rl" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">RL</a> success is 0.81 vs 0.58 for <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-bc" data-doc="glossary" data-frag="g-bc" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">behavior cloning</a>.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="DIAMOND" href="https://arxiv.org/abs/2405.12399" title="Diffusion for World Modeling: Visual Details Matter in Atari — Eloi Alonso et al., 20 May 2024" target="_blank" rel="noopener">DIAMOND</a></b> (Alonso et al. 2024) <small class="where"><a href="https://arxiv.org/pdf/2405.12399v2#page=6" target="_blank" rel="noopener">Table 1</a></small></td><td data-h="Mode">B</td><td data-h="What it does">DIAMOND is a small diffusion world model that predicts pixels. It receives the last 4 frames and uses 3 denoising steps. The <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-actor" data-doc="glossary" data-frag="g-actor" target="_blank" rel="noopener" data-gloss-auto="">actor-critic</a> learns entirely from imagined trajectories.</td><td data-h="Headline, as reported">On Atari 100k, the mean human-normalized score is 1.46 for DIAMOND and 1.10 for <a class="pl" data-label="DreamerV3" href="https://arxiv.org/abs/2301.04104" title="Mastering Diverse Domains through World Models — Danijar Hafner et al., 10 Jan 2023" target="_blank" rel="noopener">DreamerV3</a>.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="GameNGen" href="https://arxiv.org/abs/2408.14837" title="Diffusion Models Are Real-Time Game Engines — Dani Valevski et al., 27 Aug 2024" target="_blank" rel="noopener">GameNGen</a></b> (Valevski et al. 2025) <small class="where"><a href="https://arxiv.org/pdf/2408.14837v2#page=7" target="_blank" rel="noopener">p. 7</a></small></td><td data-h="Mode">simulator</td><td data-h="What it does">The authors turn Stable Diffusion into a playable engine for the game DOOM. The model receives 64 frames of context.</td><td data-h="Headline, as reported">The model runs at 20 fps. Raters can barely distinguish short generated clips from the original game. The context covers "a little over 3 seconds of history."</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="Genie" href="https://arxiv.org/abs/2402.15391" title="Genie: Generative Interactive Environments — Jake Bruce et al., 23 Feb 2024" target="_blank" rel="noopener">Genie</a> and <a href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/" target="_blank" rel="noopener">Genie 3</a></b> (DeepMind 2024–25) <small class="where"><a href="https://arxiv.org/pdf/2402.15391v1#page=22" target="_blank" rel="noopener">Table 4</a></small></td><td data-h="Mode">simulator</td><td data-h="What it does">The original Genie learns a set of 8 <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-latent-action" data-doc="glossary" data-frag="g-latent-action" target="_blank" rel="noopener" data-gloss-auto="">latent actions</a> from 30k hours of unlabeled game video. Genie 3 generates a world in real time from a text prompt.</td><td data-h="Headline, as reported">DeepMind reports that Genie 3 stays largely consistent for several minutes and recalls visual details for up to one minute.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="NWM" href="https://arxiv.org/abs/2412.03572" title="Navigation World Models — Amir Bar et al., 4 Dec 2024" target="_blank" rel="noopener">Navigation World Models</a></b> (Bar et al. 2025) <small class="where"><a href="https://arxiv.org/pdf/2412.03572v2#page=7" target="_blank" rel="noopener">Table 2</a> · <a href="https://arxiv.org/pdf/2412.03572v2#page=12" target="_blank" rel="noopener">p. 12</a></small></td><td data-h="Mode">A</td><td data-h="What it does">The model is a conditional <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-dit" data-doc="glossary" data-frag="g-dit" target="_blank" rel="noopener" data-gloss-auto="">diffusion transformer</a> with 1B parameters for egocentric video. Planning uses CEM with 120 candidates. The cost is the perceptual distance (LPIPS) between the imagined final frame and the goal image.</td><td data-h="Headline, as reported">On <a class="pl" data-label="RECON" href="https://arxiv.org/abs/2104.05859" title="Rapid Exploration for Open-World Navigation with Latent Goal Models — Dhruv Shah et al., 12 Apr 2021" target="_blank" rel="noopener">RECON</a>, absolute trajectory error over two seconds is 1.13 for NWM and 1.93 for the <a class="pl" data-label="NoMaD" href="https://arxiv.org/abs/2310.07896" title="NoMaD: Goal Masked Diffusion Policies for Navigation and Exploration — Ajay Sridhar et al., 11 Oct 2023" target="_blank" rel="noopener">NoMaD</a> navigation policy.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="Dreamer-4" href="https://arxiv.org/abs/2509.24527" title="Training Agents Inside of Scalable World Models — Danijar Hafner et al., 29 Sep 2025" target="_blank" rel="noopener">Dreamer 4</a></b> (Hafner et al. 2025) <small class="where"><a href="https://arxiv.org/pdf/2509.24527v1#page=12" target="_blank" rel="noopener">p. 12</a></small></td><td data-h="Mode">B</td><td data-h="What it does">The authors train a transformer on recorded Minecraft play. The agent then learns from imagined trajectories (<a href="https://hadivafaii.github.io/tutorial-planning.html#methods/s13-4" target="_blank" rel="noopener">Chapter <span class="cn" data-n="no:s13-4">5.10</span></a>).</td><td data-h="Headline, as reported">The agent obtains diamonds in 0.7% of episodes after training without online interaction.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="Cosmos" href="https://arxiv.org/abs/2501.03575" title="Cosmos World Foundation Model Platform for Physical AI — NVIDIA et al., 7 Jan 2025" target="_blank" rel="noopener">Cosmos</a></b> (NVIDIA 2025) and <b><a class="pl" data-label="Cosmos-Policy" href="https://arxiv.org/abs/2601.16163" title="Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning — Moo Jin Kim et al., 22 Jan 2026" target="_blank" rel="noopener">Cosmos Policy</a></b> (2026) <small class="where"><a class="pl" data-label="Cosmos-Policy" href="https://arxiv.org/abs/2601.16163" title="Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning — Moo Jin Kim et al., 22 Jan 2026" target="_blank" rel="noopener">Cosmos-Policy</a> <a href="https://arxiv.org/pdf/2601.16163v1#page=8" target="_blank" rel="noopener">Table 1</a> · <a href="https://arxiv.org/pdf/2601.16163v1#page=10" target="_blank" rel="noopener">p. 10</a></small></td><td data-h="Mode">D, or A with <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-best-of-n" data-doc="glossary" data-frag="g-best-of-n" target="_blank" rel="noopener" data-gloss-auto="">best-of-N</a></td><td data-h="What it does">The Cosmos models are open video foundation models. Cosmos Policy fine-tunes one of them into a policy, a world model and a <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-values" data-doc="glossary" data-frag="g-values" target="_blank" rel="noopener" data-gloss-auto="">value function</a> at once.</td><td data-h="Headline, as reported">Cosmos Policy scores 98.5% on <a class="pl" data-label="LIBERO" href="https://arxiv.org/abs/2306.03310" title="LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning — Bo Liu et al., 5 Jun 2023" target="_blank" rel="noopener">LIBERO</a>. On two hard real-world ALOHA tasks, planning adds 12.5 points on average and takes about 5 s per action chunk.</td></tr>
+<tr><td data-h="Paper"><b><a class="pl" data-label="UVA" href="https://arxiv.org/abs/2503.00200" title="Unified Video Action Model — Shuang Li et al., 28 Feb 2025" target="_blank" rel="noopener">UVA</a></b>, <b><a class="pl" data-label="UWM" href="https://arxiv.org/abs/2504.02792" title="Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets — Chuning Zhu et al., 3 Apr 2025" target="_blank" rel="noopener">UWM</a></b> (2025) <small class="where"><a href="https://arxiv.org/pdf/2503.00200v3#page=5" target="_blank" rel="noopener">Table I</a></small></td><td data-h="Mode">D</td><td data-h="What it does">Each paper trains one model to generate video and actions. The same model can serve as a policy, a forward dynamics model or an <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-inverse" data-doc="glossary" data-frag="g-inverse" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">inverse dynamics model</a>. UVA selects the role by masking its inputs, and UWM selects it through the noise level of each part.</td><td data-h="Headline, as reported">On Push-T under the <a class="gl" href="https://hadivafaii.github.io/tutorial-planning.html#glossary/g-imitation" data-doc="glossary" data-frag="g-imitation" target="_blank" rel="noopener" data-gloss-auto="">imitation protocol</a>, the authors of UVA report 0.98 for UVA and 0.91 for <a class="pl" data-label="Diffusion-Policy" href="https://arxiv.org/abs/2303.04137" title="Diffusion Policy: Visuomotor Policy Learning via Action Diffusion — Cheng Chi et al., 7 Mar 2023" target="_blank" rel="noopener">Diffusion Policy</a>.</td></tr>
 </tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/tutorial-planning.html#methods/tab-video" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>

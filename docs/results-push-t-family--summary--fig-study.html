@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Push-T family · Summary · The Push-T family at a glance</title>
-<meta name="description" content="The two boxes on the left stand for simulators that other groups wrote: the published simulator and Push-T Pro&#x27;s engine." data-kit-preview="">
+<meta name="description" content="Select a member to read about it. The sign = says that legacy gives the same states as the published simulator. An arrow leads from a simulator to what we built on it." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="Push-T family · Summary · The Push-T family at a glance" data-kit-preview="">
-<meta property="og:description" content="The two boxes on the left stand for simulators that other groups wrote: the published simulator and Push-T Pro&#x27;s engine." data-kit-preview="">
+<meta property="og:description" content="Select a member to read about it. The sign = says that legacy gives the same states as the published simulator. An arrow leads from a simulator to what we built on it." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-push-t-family--summary--fig-study.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-push-t-family--summary--fig-study.png" data-kit-preview="">
 <meta property="og:image:alt" content="Push-T family · Summary · The Push-T family at a glance" data-kit-preview="">
@@ -834,6 +834,122 @@ figure:has(> .ct-fr){container-type:inline-size}
 #tab-new-checks td:first-child{font-weight:650}
 @media (min-width:641px){#tab-new-checks{table-layout:fixed;width:100%}#tab-new-checks th:nth-child(1){width:17%}#tab-new-checks th:nth-child(2){width:27%}#tab-new-checks th:nth-child(3){width:23%}#tab-new-checks th:nth-child(4){width:33%}}
 
+/* The box in which the reader moves the pusher (Summary, #fig-play). Class names start with pb-. */
+#fig-play{scroll-margin-top:14px}
+.pb{container-type:inline-size;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:14px;font:14px/1.42 var(--font-ui);text-align:left}
+.pb :is(p,label,output){margin:0}
+.pb button,.pb select{font:600 13px/1.25 var(--font-ui);color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:7px;padding:7px 11px;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+.pb select{padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-size:5px 5px;background-position:right 13px center,right 8px center;background-repeat:no-repeat;max-width:100%}
+.pb select.is-changed{color:var(--project);border-color:var(--project)}
+.pb button:hover{border-color:var(--muted)}
+.pb :is(button,select,input,canvas,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pb canvas[data-quiet]{outline:none}
+.pb .pb-go{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+/* the members of the family */
+.pb-envs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pb .pb-env{border-radius:999px;padding:7px 13px 7px 11px;font-size:14px;white-space:nowrap}
+.pb-env::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.pb .pb-env[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--card));box-shadow:0 0 0 1px var(--c)}
+
+/* the arena: the canvas shows 40 of its 592 units on each side of it. What the box says stands in this frame, so nothing
+   ever covers the arena: the counter or the result above it, and the hint or the next steps below it. */
+.pb-main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.pb-view{position:relative}
+.pb canvas{display:block;width:100%;aspect-ratio:1;border-radius:8px;background:color-mix(in srgb,var(--fg) 5%,var(--card));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[data-state="solved"] .pb-view canvas{background:var(--key-soft)}
+[data-state="failed"] .pb-view canvas{background:var(--project-soft)}
+:is([data-state="held"],[data-mode="click"]) .pb-view canvas{cursor:crosshair}
+:is([data-state="solved"],[data-state="failed"]) .pb-view canvas{cursor:auto}
+[data-mode="click"] .pb-view canvas{touch-action:manipulation}
+.pb-view > :not(canvas){position:absolute;height:6.757%;display:flex;align-items:center;white-space:nowrap}
+.pb-view > span{font-size:12.5px;color:var(--muted);pointer-events:none;font-variant-numeric:tabular-nums}
+.pb-view > :is(.pb-count,.pb-end){left:6.8%;top:0}
+.pb-view > .pb-act{right:6.8%;top:0}
+.pb-view > :is(.pb-hint,.pb-next){left:0;right:0;bottom:0;justify-content:center;gap:8px}
+.pb-view > .pb-hint{color:var(--fg);font-weight:600}
+.pb-view > .pb-end{font-size:14.5px;font-weight:700}
+[data-state="solved"] .pb-end{color:var(--key)}
+[data-state="failed"] .pb-end{color:var(--project)}
+.pb .pb-next button{position:relative;height:80%;padding:0 13px;border-radius:999px;font-size:12.5px;line-height:1}
+/* a finger also hits them a little above and below; a mouse does not, because it may still be clicking in the arena */
+@media (pointer:coarse){.pb-next button::after{content:"";position:absolute;inset:-14px -4px -5px}}
+
+/* the legend of the arena, whose entries also switch their marks off; an entry without its mark keeps its place, so that no
+   slider moves away from under a finger */
+.pb-key{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:7px;font-size:13px}
+.pb-key label{display:flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
+.pb-key .is-off{visibility:hidden}
+.pb-key svg{flex:none}
+
+.pb-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:7px;font-size:13px}
+.pb-mode{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.pb-seg{display:flex}
+.pb .pb-seg button{border-radius:0;margin-left:-1px}
+.pb .pb-seg button:first-child{border-radius:7px 0 0 7px;margin-left:0}
+.pb .pb-seg button:last-child{border-radius:0 7px 7px 0}
+.pb .pb-seg button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);z-index:1}
+/* one text per mode, in the same place, so that nothing moves when the mode changes */
+.pb-how{display:grid;margin-top:9px;font-size:13px}
+.pb-how > p{grid-area:1 / 1;visibility:hidden}
+[data-mode="move"] .pb-how [data-how="move"],[data-mode="click"] .pb-how [data-how="click"]{visibility:visible}
+.pb-how label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;font-weight:600;vertical-align:bottom}
+.pb-keys{margin-top:5px !important;font-size:12.5px;color:var(--muted)}
+@media (hover:none){.pb-keys{display:none}}
+.pb input[type="checkbox"]{accent-color:var(--accent);width:16px;height:16px;margin:0}
+
+/* what to try, the task and the settings */
+.pb-side{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;min-width:0}
+.pb-side > :not([hidden]) ~ *{border-top:1px solid var(--border);padding-top:12px}
+.pb-h{font:700 12px/1.35 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pb-h > span{letter-spacing:0;text-transform:none;font-size:13px;font-weight:600;color:var(--fg)}
+.pb-h .pb-which{font-weight:400;color:var(--muted);margin-left:.3em}
+.pb-h .pb-badge{float:right;font-size:12px;padding:0 7px;border-radius:999px;line-height:1.55;color:var(--key);background:var(--key-soft)}
+.pb-h .pb-badge.is-changed{color:var(--project);background:var(--project-soft)}
+.pb .pb-test{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:8px;color:var(--muted);font-size:13px}
+.pb-test select{flex:1 1 auto}
+.pb-meters{margin-top:7px}
+.pb-meters > div{display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:4px;align-items:baseline;padding:2px 0;font-size:13px}
+.pb-meters i{align-self:center;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--faint);font:700 9px/9.5px var(--font-ui);text-align:center;color:var(--card)}
+.pb-meters .ok i{background:var(--key);border-color:var(--key)}
+.pb-meters .ok i::before{content:"✓"}
+.pb-meters b{font-variant-numeric:tabular-nums}
+.pb-meters small{grid-column:2 / -1;font-size:12px;font-weight:400;color:var(--muted);line-height:1.2}
+.pb .pb-meters select{padding:0 12px 0 3px;margin-right:3px;border-width:0 0 1px;border-radius:0;font-size:12px;background-color:transparent;background-size:4px 4px;background-position:right 4px center,right 0 center}
+.pb-budget{height:6px;border-radius:3px;background:var(--code);margin-top:9px;overflow:hidden}
+.pb-budget i{display:block;height:100%;width:0;background:var(--accent)}
+.pb-load{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;margin-top:10px}
+.pb .pb-load button{padding:7px 10px}
+.pb-from{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.pb-tally{margin-top:8px !important;font-size:13px;color:var(--muted)}
+.pb-tally:empty{display:none}
+.pb-physics > summary{cursor:pointer;margin:-5px 0;padding:5px 0}
+.pb-physics > summary:hover{color:var(--fg)}
+.pb-engine{margin:9px 0 5px !important;font-size:13px;color:var(--muted)}
+.pb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;font-size:13px;padding:3px 0}
+.pb-row output{font-weight:650;font-variant-numeric:tabular-nums}
+.pb-row.is-changed output{color:var(--project)}
+.pb-row.pb-gates{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;padding-bottom:8px}
+.pb-gates select{margin-left:auto}
+.pb-track{position:relative;grid-column:1 / -1;display:block;height:22px}
+.pb-track::before{content:"";position:absolute;left:calc(8px + (100% - 16px)*var(--at,0));top:3px;bottom:3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--key);opacity:.75}
+.pb-track input{position:relative;display:block;width:100%;height:22px;margin:0;accent-color:var(--accent);cursor:pointer}
+.pb-why{font-size:13px;color:var(--muted);margin-top:4px !important}
+.pb-back{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.pb-mark{font-size:13px;color:var(--muted)}
+.pb-mark::before{content:"";display:inline-block;width:2px;height:15px;border-radius:1px;background:var(--key);opacity:.75;margin-right:7px;vertical-align:-3px}
+
+@container (min-width:560px){
+  .pb-main{grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);gap:20px}
+}
+@container (max-width:460px){
+  .pb-view > span,.pb .pb-next button{font-size:12px}
+  .pb-view > .pb-end{font-size:13px}
+  .pb .pb-env{font-size:13px;padding:6px 11px 6px 9px}
+}
+@media (max-width:640px){.pb{padding:10px}}
+@media (pointer:coarse){.pb select,.pb .pb-meters select{font-size:16px}}  /* below 16 px, a phone zooms into the page when a menu opens */
+
 /* The tab on Push-T Pro's engine. Class names start with pro-. The full build loads this file on every tab, so each
    rule carries a pro- class and touches nothing on another tab. */
 /* the drawing of the adapter beside one task of Push-T Pro */
@@ -926,17 +1042,58 @@ svg.fig .pro-tag{fill:var(--bg);stroke:var(--border);stroke-width:1}
 .st-gl > .st-gv{grid-column:1/-1;margin:3px 0 0;font-size:13px}
 
 /* The Summary tab. Class names start with sm-. */
-.sm-family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:780px;margin:14px auto 0}
-.sm-family .fm{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;font-family:var(--font-ui);min-width:0}
-.sm-family .fm img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border);border-top:4px solid var(--c)}
-.sm-family .fm > b{display:block;margin:8px 0 2px;font-size:15px;line-height:1.3;color:var(--fg)}
-.sm-family .fm > span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
-@media (max-width:560px){
-  .sm-family{grid-template-columns:minmax(0,1fr);gap:12px}
-  .sm-family .fm{grid-template-columns:112px minmax(0,1fr);column-gap:12px}
-  .sm-family .fm img{grid-row:1 / span 2}
-  .sm-family .fm > b{margin-top:2px}
+/* The family: a row of tiles, each with its picture, and the card of the chosen member under them. Between two tiles stands
+   the sign that says how the right one comes from the left one. On a phone, the environments built on solid stand in a
+   second row. */
+#fig-study{container-type:inline-size}
+.fam{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:24px;font-family:var(--font-ui)}
+.fam-l{grid-row:1;grid-column:var(--at) / span var(--n);align-self:end;border-bottom:2px solid var(--border);margin-bottom:9px;padding-bottom:5px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.fn-b.fam-tile{grid-row:2;grid-column:var(--at);position:relative;justify-content:flex-start;align-items:stretch;gap:0;height:auto;padding:0 0 15px;border:0;border-radius:8px;background:none;text-align:left;font-size:12px;line-height:1.32}
+.fam-tile img{display:block;width:100%;aspect-ratio:1;border-radius:7px;border:1px solid var(--border);border-top:4px solid var(--c);background:#fff}
+.fam-tile > b{display:block;margin:7px 0 2px;font-size:13.5px;line-height:1.25;color:var(--fg);text-wrap:balance}
+.fam-tile samp.vn{white-space:normal}
+.fam-tile > b span{white-space:nowrap}
+.fam-tile > span{display:block;color:var(--muted);text-wrap:balance}
+.fam-tile:hover img{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
+.fam-tile[aria-selected="true"] img{box-shadow:0 0 0 3px var(--c)}
+.fam-tile[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:-1px;border:9px solid transparent;border-top:0;border-bottom-color:var(--c);transform:translateX(-50%)}
+.fam-s{position:absolute;top:0;left:-24px;width:100%;aspect-ratio:1;display:flex;align-items:center;pointer-events:none;font:600 18px/1 var(--font-ui);color:var(--muted)}
+.fam-s span{width:24px;text-align:center}
+.fam-cards{display:grid}
+.pcard.fam-card{display:grid;grid-template:auto 1fr / 256px minmax(0,1fr);column-gap:22px;margin:0;border:1px solid var(--border);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px}
+.pcard.fam-card[hidden]{display:none}
+.fam-card > header{grid-column:2;margin:0 0 7px}
+.fam-in{display:contents}
+.fam-img{grid-column:1;grid-row:1 / span 2}
+.fam-img img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border)}
+.fam-img small{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:var(--muted)}
+.fam-t{grid-column:2;display:flex;flex-direction:column}
+.fam-t p{font:16.5px/1.5 var(--font-body);margin:0 0 .6em}
+.fam-f{display:flex;flex-wrap:wrap;gap:6px 28px;margin:auto 0 0;padding-top:9px;border-top:1px solid var(--border);font-size:13px;line-height:1.35}
+.fam-f dt{font-size:12px;color:var(--muted)}
+.fam-f dd{margin:0;font-weight:650}
+.fam-t .fam-go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:12px 0 0;font:650 14px/1.3 var(--font-ui)}
+.fam-go [data-play]{padding:7px 13px;border-radius:7px;background:var(--accent);color:var(--bg)}
+.fam-go [data-play] samp.vn{color:inherit}
+.fam-go [data-play]::before{content:"▶";content:"▶" / "";font-size:.8em;margin-right:.6em}
+@container (max-width:800px){
+  .fam-tile > span{display:none}
 }
+@container (max-width:639px){
+  .fam{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:14px}
+  .fam-l{grid-row:var(--row);grid-column:var(--col) / span var(--n);font-size:12px}
+  .fn-b.fam-tile{grid-row:calc(var(--row) + 1);grid-column:var(--col)}
+  .fam-tile > b{font-size:12.5px}
+  .fam-tile::after{display:none}
+  .fam-s{left:-14px;font-size:14px}
+  .fam-s span{width:14px}
+  .pcard.fam-card:not([hidden]){display:block;padding:12px 14px 14px}
+  .fam-img{float:right;width:40%;margin:2px 0 8px 14px}
+  .fam-t{display:block}
+  .fam-t p{font-size:16px}
+  .fam-f{clear:both}
+}
+
 /* the questions of a tab on its card: each question in bold, its answer under it */
 .sm-qa{margin:.2em 0 .6em}
 .sm-qa dt{font-weight:650;margin-top:.55em}
@@ -1088,8 +1245,6 @@ svg.fig .tg-pusher{fill:#4169e1}
   #tab-widths.wl-widths :is(th,td){padding-inline:6px}
 }
 
-#fig-study{container-type:inline-size}
-@container (max-width:639px){#fig-study .flow{max-width:450px;margin-inline:auto}}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -1401,211 +1556,134 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">Push-T family · Summary · Figure</div>
+<div class="origin">Push-T family · Summary · Graphical abstract 1</div>
 <h1>The Push-T family at a glance</h1>
 <figure class="map" id="fig-study">
-<div class="flow" role="group" aria-label="The Push-T family. Four papers share the published simulator. legacy is our copy of it and gives the same states bit for bit. solid keeps the actions and the controller of legacy and changes how bodies touch, so that walls hold. Three environments are solid with another layout: walled Push-T has one wall and a doorway, and T-Gate has two gates in the wall, with the T or with the pusher alone. An adapter runs the engine of Push-T Pro, another group&#x27;s simulator, behind the same interface.">
-  <script type="application/json" class="flow-spec">{"id":"study","layouts":[{"min":640,"w":800,"h":236,"nodes":{"pub":[6,8,196,78],"legacy":[234,8,150,78],"solid":[426,8,176,78],"pro":[6,150,196,78],"walled":[234,150,176,78],"tgate":[426,150,176,78],"tgatep":[618,150,176,78]},"labels":{"same":[218,53,"c"]},"edges":[["M384,47 H424","line"],["M514,86 V148","line"],["M514,86 V118 H322 V148","line"],["M514,86 V118 H706 V148","line"]]},{"min":0,"w":360,"h":624,"nodes":{"pub":[50,6,260,66],"legacy":[50,104,260,66],"solid":[50,206,260,66],"walled":[86,304,224,62],"tgate":[86,380,224,62],"tgatep":[86,456,224,62],"pro":[50,552,260,66]},"labels":{"same":[180,94,"c"]},"edges":[["M180,170 V204","line"],["M68,272 V335 H84","line"],["M68,272 V411 H84","line"],["M68,272 V487 H84","line"]]}]}</script>
-  <svg class="wires" aria-hidden="true"></svg>
-  <div class="fn square" data-id="pub"><button type="button" class="fn-b" data-card="pub" aria-expanded="false" aria-controls="pc-pub"><span class="nt">The published simulator</span><span class="ns">one simulator, four papers</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/results-push-t-family.html#summary/t-legacy" title="Chapter 5: Published Push-T, reproduced" aria-label="Chapter 5: Published Push-T, reproduced" target="_blank" rel="noopener">5</a></span></div>
-  <div class="fn " data-id="legacy"><button type="button" class="fn-b" data-card="legacy" aria-expanded="false" aria-controls="pc-legacy"><span class="nt"><samp class="vn m-legacy">legacy</samp></span><span class="ns">our copy, bit for bit</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/results-push-t-family.html#summary/t-legacy" title="Chapter 5: Published Push-T, reproduced" aria-label="Chapter 5: Published Push-T, reproduced" target="_blank" rel="noopener">5</a></span></div>
-  <div class="fn hl" data-id="solid"><button type="button" class="fn-b" data-card="solid" aria-expanded="false" aria-controls="pc-solid"><span class="nt"><samp class="vn m-solid">solid</samp></span><span class="ns">same actions, walls that hold</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/results-push-t-family.html#summary/t-contact" title="Chapter 3: Contact: pushing and walls" aria-label="Chapter 3: Contact: pushing and walls" target="_blank" rel="noopener">3</a></span></div>
-  <div class="fn " data-id="walled"><button type="button" class="fn-b" data-card="walled" aria-expanded="false" aria-controls="pc-walled"><span class="nt"><samp class="vn m-walled">Walled Push-T</samp></span><span class="ns"><samp class="vn m-solid">solid</samp> with a wall and a doorway</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/results-push-t-family.html#summary/t-walled" title="Chapter 7: Walled Push-T" aria-label="Chapter 7: Walled Push-T" target="_blank" rel="noopener">7</a></span></div>
-  <div class="fn " data-id="tgate"><button type="button" class="fn-b" data-card="tgate" aria-expanded="false" aria-controls="pc-tgate"><span class="nt"><samp class="vn m-tgate">T-Gate</samp></span><span class="ns">two gates, one can be shut</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/results-push-t-family.html#summary/t-tgate" title="Chapter 8: T-Gate" aria-label="Chapter 8: T-Gate" target="_blank" rel="noopener">8</a></span></div>
-  <div class="fn " data-id="tgatep"><button type="button" class="fn-b" data-card="tgatep" aria-expanded="false" aria-controls="pc-tgatep"><span class="nt"><samp class="vn m-tgate">T-Gate</samp> without the T</span><span class="ns">the pusher alone</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/results-push-t-family.html#summary/t-tgate" title="Chapter 8: T-Gate" aria-label="Chapter 8: T-Gate" target="_blank" rel="noopener">8</a></span></div>
-  <div class="fn square" data-id="pro"><button type="button" class="fn-b" data-card="pro" aria-expanded="false" aria-controls="pc-pro"><span class="nt">Push-T Pro's engine</span><span class="ns">another group's physics, behind an adapter</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/results-push-t-family.html#summary/t-pro" title="Chapter 9: Push-T Pro&#x27;s engine" aria-label="Chapter 9: Push-T Pro&#x27;s engine" target="_blank" rel="noopener">9</a></span></div>
-  <span class="fl" data-id="same">=</span>
+<div class="fam" role="tablist" aria-label="The members of the Push-T family">
+<div class="fam-l" role="presentation" style="--at:1;--col:1;--row:1;--n:1">Published code</div><button type="button" class="fn-b fam-tile m-legacy" role="tab" id="fam-pub" aria-controls="pc-pub" aria-selected="true" style="--at:1;--col:1;--row:1"><img src="data:image/webp;base64,UklGRpoFAABXRUJQVlA4TI4FAAAv38A3AFcFO7Jt09a4Nv/0mITzz8X2e2uOhyTgRpKk2KrHTBIZ8Bx6/stPpM9/d7rcRpKkSH34LDOT/zaxzLjTNf91UKqopSzCQKGSXvlqD989KBwmabnEEvv+TyIak+TrSyLSTQTw3YNBexVao8JhjJh/X1QQQVDBvy8r+P9D+7MCFaxABXvi74d/X1EeftpeRh8X/7n2a+jmq+vtCoAICkAERaEQAFAEKAKEiELxn0QAUEQAiMREBCgNxGEQoCg0QwSgAhBhgMZAINOkwCBT/U8EAFABYEYEAJAMYjTE83fPZy+8PgZ2aGgM8N4qn4eJ13sfQgQQTa2SACqh8iemIqYWTa0xDK1RaTGfOrpdLVdPtbsQ+W7Jx++PQWIVQ6kyxdd/AlCkUBUSGKuy82Ph7rLUG+50Z5nxvrAa7jGpNBYtDYRZQ3PZBmq3th2bmyu2jffNvDOTDK/yjm3btnW0qYO6fWLbGPVvvs97P/cTXPe3TkT/J0AieFzUisi4sVE7rmxo/2gdmtZforV/p/86/dfpv//BsuV25NyEo1ujBnYdBgZGy0Bwzq0GbkQKKW7qPOB5jziZV1Z+HOjVNTa2gvPdCIwaFBfHWOvl3JLD8OxeRNyGqRmcmwGceB0NjzjtQh7cC9sHRkE/WBbEuQWrgRsRMApc8MlrgOfmg+Phyo8DvWz3DJbk4txGYIzlZBSwMRfnlgAv+9hNpBdwfHEezs0Azty2m4g8B/bOzME5twGgr91Ehu0DVubh3JzdwA27iQy8A+zKwzm3FE48t5uI9DwAzJiSg3PuONDLbiJyD1iSi3MbAQwnjwF2TsvDuSWw1XCwcBbAqjzmgZjjv/dnAMx2zu0CTs0LhkGKWvfe7OOgS11wFFi9LNRAa5RUtfF9gZlpzk1eA+yaHeA4iDEKWt78fjwA57uZ8hlTs8BNYxQ0vf69gLVe8FzuASsWeW0EsUVJK9e/ByPB+c6HISIy6hns2ehxhOe2KKpvc35kOA2S2nMwcDxtMfQwxXj1b8yrF8zwmQwv0spfAPOcc2tALFHUrHU5Ac53HXTzkX43gPVT4ZYlSpq9Ma8lXoBkHUh5V0vUBNDmPJ6D850OwzOJyFbuiiWkJoDW5wAbvXaBfDw/YlIVQOuDDQPnDfdNJNUBtDnUPk56rQWxkdQG0MYw3cF5w1YrSXUArQtyJ8M8EDPJhADaGAKWeu01ldQE0OZsPWGuFwy0lNQE0PpMB9jjfBeDmEqqAmh9FljrdZaHxpLqANrsdx+cN3SzltQG0EYv2OB1iP1iLqkOoHUeI8D5zoHRBpMJAbSxEhmWgFisEEKb03rBDC/YZrGChq1PAZzvDOhlsJKGrk9b4gWIvYoavlnkCUzNMNJe4zXPRoFNzncXiLmKmu8rWOwF98xV0py/4ZTzXQ59rFXQnD8D5w1bxVgFzfvLDDNAjFXSgFUZYLXXIXMVNWCHVPt9Acd9YLCtxmvAVhGp9VL99tw55qXNhb6mKmrAFimv9vk6Kf+O1WXHeSqWKmnAdkmfUOnHJPnt0qUkuQy7nIOblipowDapXJP2Q/Lv1fJ/kmQHwAkxVEEDtohvTdnnSXI1/c/kmtyD54YqacBW8a9S1a+S8xWuJomIjBI7FTVgh2StVk2Sq5V/L/tYf5TGa8BWyV5ruKIGbJGQ1d8nP1f6y1QlDdguYa8nf1e4mFiqoAHbJPSV5HzKL0nyzk4FDdgi4a8kf1y4evXXJHkjZippwFbJM0l/K2YqasAOybf3T0nSu4uYabwGbJVP/kelqAFbJCZKGrBdokKasrVJZMikLC0SHTLRr1UiRBp8OiRKpKFSq0SKTExrkWiRSWXtEjHSpNomUSOTWiRyjNnpv07/dfrv/3QM7R+tQ9OidpyIjItaiWA=" alt=""><b>Published simulator</b><span>one simulator, four papers</span></button><div class="fam-l" role="presentation" style="--at:2;--col:2;--row:1;--n:2">Our simulators</div><button type="button" class="fn-b fam-tile m-legacy" role="tab" id="fam-legacy" aria-controls="pc-legacy" aria-selected="false" style="--at:2;--col:2;--row:1"><i class="fam-s" aria-hidden="true"><span>=</span></i><img src="data:image/webp;base64,UklGRpoFAABXRUJQVlA4TI4FAAAv38A3AFcFO7Jt09a4Nv/0mITzz8X2e2uOhyTgRpKk2KrHTBIZ8Bx6/stPpM9/d7rcRpKkSH34LDOT/zaxzLjTNf91UKqopSzCQKGSXvlqD989KBwmabnEEvv+TyIak+TrSyLSTQTw3YNBexVao8JhjJh/X1QQQVDBvy8r+P9D+7MCFaxABXvi74d/X1EeftpeRh8X/7n2a+jmq+vtCoAICkAERaEQAFAEKAKEiELxn0QAUEQAiMREBCgNxGEQoCg0QwSgAhBhgMZAINOkwCBT/U8EAFABYEYEAJAMYjTE83fPZy+8PgZ2aGgM8N4qn4eJ13sfQgQQTa2SACqh8iemIqYWTa0xDK1RaTGfOrpdLVdPtbsQ+W7Jx++PQWIVQ6kyxdd/AlCkUBUSGKuy82Ph7rLUG+50Z5nxvrAa7jGpNBYtDYRZQ3PZBmq3th2bmyu2jffNvDOTDK/yjm3btnW0qYO6fWLbGPVvvs97P/cTXPe3TkT/J0AieFzUisi4sVE7rmxo/2gdmtZforV/p/86/dfpv//BsuV25NyEo1ujBnYdBgZGy0Bwzq0GbkQKKW7qPOB5jziZV1Z+HOjVNTa2gvPdCIwaFBfHWOvl3JLD8OxeRNyGqRmcmwGceB0NjzjtQh7cC9sHRkE/WBbEuQWrgRsRMApc8MlrgOfmg+Phyo8DvWz3DJbk4txGYIzlZBSwMRfnlgAv+9hNpBdwfHEezs0Azty2m4g8B/bOzME5twGgr91Ehu0DVubh3JzdwA27iQy8A+zKwzm3FE48t5uI9DwAzJiSg3PuONDLbiJyD1iSi3MbAQwnjwF2TsvDuSWw1XCwcBbAqjzmgZjjv/dnAMx2zu0CTs0LhkGKWvfe7OOgS11wFFi9LNRAa5RUtfF9gZlpzk1eA+yaHeA4iDEKWt78fjwA57uZ8hlTs8BNYxQ0vf69gLVe8FzuASsWeW0EsUVJK9e/ByPB+c6HISIy6hns2ehxhOe2KKpvc35kOA2S2nMwcDxtMfQwxXj1b8yrF8zwmQwv0spfAPOcc2tALFHUrHU5Ac53HXTzkX43gPVT4ZYlSpq9Ma8lXoBkHUh5V0vUBNDmPJ6D850OwzOJyFbuiiWkJoDW5wAbvXaBfDw/YlIVQOuDDQPnDfdNJNUBtDnUPk56rQWxkdQG0MYw3cF5w1YrSXUArQtyJ8M8EDPJhADaGAKWeu01ldQE0OZsPWGuFwy0lNQE0PpMB9jjfBeDmEqqAmh9FljrdZaHxpLqANrsdx+cN3SzltQG0EYv2OB1iP1iLqkOoHUeI8D5zoHRBpMJAbSxEhmWgFisEEKb03rBDC/YZrGChq1PAZzvDOhlsJKGrk9b4gWIvYoavlnkCUzNMNJe4zXPRoFNzncXiLmKmu8rWOwF98xV0py/4ZTzXQ59rFXQnD8D5w1bxVgFzfvLDDNAjFXSgFUZYLXXIXMVNWCHVPt9Acd9YLCtxmvAVhGp9VL99tw55qXNhb6mKmrAFimv9vk6Kf+O1WXHeSqWKmnAdkmfUOnHJPnt0qUkuQy7nIOblipowDapXJP2Q/Lv1fJ/kmQHwAkxVEEDtohvTdnnSXI1/c/kmtyD54YqacBW8a9S1a+S8xWuJomIjBI7FTVgh2StVk2Sq5V/L/tYf5TGa8BWyV5ruKIGbJGQ1d8nP1f6y1QlDdguYa8nf1e4mFiqoAHbJPSV5HzKL0nyzk4FDdgi4a8kf1y4evXXJHkjZippwFbJM0l/K2YqasAOybf3T0nSu4uYabwGbJVP/kelqAFbJCZKGrBdokKasrVJZMikLC0SHTLRr1UiRBp8OiRKpKFSq0SKTExrkWiRSWXtEjHSpNomUSOTWiRyjNnpv07/dfrv/3QM7R+tQ9OidpyIjItaiWA=" alt=""><b><samp class="vn m-legacy">legacy</samp></b><span>our copy, bit for bit</span></button><button type="button" class="fn-b fam-tile m-solid" role="tab" id="fam-solid" aria-controls="pc-solid" aria-selected="false" style="--at:3;--col:3;--row:1"><i class="fam-s" aria-hidden="true"><span>→</span></i><img src="data:image/webp;base64,UklGRgwEAABXRUJQVlA4TP8DAAAv/8A/ANfmIJIkSamZ3TtwgH8vCEHC/8NUBLsiYEWy7VpZJ72EBvz/IgcFOMhhNcRGkhRJ2cf0FqD/7jFPzL+AoFggNyRiQkAMiAkwISiIMCACMShAmCAGixCICahisIgqApgg1UUowGQKCIWggCoEZQAsCkEZgioEG0IVUYWgEJAqoroIRVgIVYSiBRFVhBh+u0xKxFAFGQFhMRFjbP61TKTCuBoSxPD/nRYNiAFp6+j4du/38SxcxEzOkSuRxBw5EzO5Rt+JOfpJ2yNn2h6b+4g52srueW9zH5vbRj/ZPm20PXKln7F9jLZH3yNXlsuIkX5GzLQ9YiRGYozr+4vX9zdxe39XXZ5fX4SfV4fXD/uXO9iqUg3y++P3H2GjQMJt26be7Fi1bdu2bdu2bdt82bVt27a+v5Mv73x5xa5fRP8nAPrHP3kq/GMAT14q/wLA05fPnsr+8mWQp5Dd95/vP99/vv98SnTsnEe7NBuZOLpKlHCNmXRpu2yyzQxC7hhcNkyy4nQ7v3l6wfq7Irf0KapWpm0GktMapJKqJUO5vls+nSIWhoTkuOoxIpVn6Fd0yC7RsBQgnWHlI+TJ4aQIyYUtM4nTgSm/rX9xZaJXeIDkzMZpZEHBXhu9QG7sWUAVIG2TWV4gOal2nChAWIkB27xAru6cWxQAmVst8gKZOLpylChAZIXhjgdILmmXVRQAOTuu8AK5Y1CZMFGA2BrjvUByXrP0ogDI332DF8jNfYqoAqTu4QmSU+tHioIRXuF0iJLT8UxDVTrSq+tTixK7yjPdIUpNeja/KhNMnbqsCdF4iJKf1s3pkVBnckhqqNLd1AdJC/baZFoRK0rqDabCQYC0TWcbOkKURrROhcuwkgO2u3ByqjLDVM8NgMytFyUzHKIUo3VdKgMQWXG4k6SCKn1NXRHKnB1XclGkKBm3mvKFBIitWROitKB1LL7NPzARC0zV1CpH6/IYtYaYOkCs7DstO7Or1Z7WoRArepmpnFpVaV0QodYYU0uIlTfRsjWTWl1o7QexEtaaiqlVl9YZUGuKqbFahWjdkEat3qYeECvdJlMBtZrSOhFihc0x1VKrFK2r4tQaaOoEsbJstzi51WpD6yiIFbnYVEmtSrQujlJrpKktxMrlWLZnVStDq0WGgVALiHw1wnFTWq1HF098DHzas3tXMnPDxLp5NBD8zevxQZpCq1tvA8l/vJa/+3puSq9V+PGA2733kLphK2h1OeD+PL6TPxRnDEcEO2T48kCvd4bAXb0OGz4/1Ouc4Rj0umq4IBhOuTp4X7E7B1x8uA7FcPtkMkduQDPgytn97/edvvQIsn2Hff/5/vP95/vP99//hUgP4PEL5Z7jN0AA" alt=""><b><samp class="vn m-solid">solid</samp></b><span>same actions, walls that hold</span></button><div class="fam-l" role="presentation" style="--at:4;--col:2;--row:3;--n:3">Our environments, built on <samp class="vn m-solid">solid</samp></div><button type="button" class="fn-b fam-tile m-walled" role="tab" id="fam-walled" aria-controls="pc-walled" aria-selected="false" style="--at:4;--col:2;--row:3"><i class="fam-s" aria-hidden="true"><span>→</span></i><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4TBsEAAAv/8A/AP8FMZIkR0rP3msB/vuBbRo6UUY4cNvGkZzM9V7efl/d3WsShEaSHEnZdxQO2PPn4U3F/JtN22ZPUvUNGiNJiBH+cpIEJkaIEWJkwiGEMBwmPf2FIRFGAKSAkcRwGMKQSAWUIUBCYsoQhgBCSIEDCoQQElMgZQoJTIQUCMOJIcyfBVRAGSAwkV/EP3kZUMEwf5I/pxAikBgiiUj+fXr6vdmtz1RWZ43z+HxanelMZbc+t+vTdKYyyW5zprJbn9XZb8/02a2yrU4q2zhTmc5+faZzOjyskd36bOPMyDYydXbrTJ1UXuZ3z9MH8vX/V+b986PM1//fx/cXeXq9IEjh40PM+5vXaUqQ/imBRNm2TTtasW3btpO2bdu29d5u27ZtI+/jcPfLDVb7RvR/AsB/yLPnxCcDePaO+bcAnr979bzXfunizfPe+907F8/Raz918Qq9t+U/y3+WSx5fOnLw0PEr3rRd/eJw+eEWaec6HW6/X6bsRqfD4LfbjH1wGD5M2E2H8c57fJ1UOC7ydUxzhq8TmrN8XdDc4Ov+D2Nfn/CFo8ZOgbCHn4zsf8IY7r53d+ABKMOj05+dPp73BmkA7ly7fhc9a5+rB7b891e8ktnV/txNE1k/LJW42F0iIva5tUGsdYjbjcPTKfNa6U7EPr8umK9iUW7qT9dkjQxmK2anZl8iW+2inQl14FPnaF5WqCp0vX9PVyjadb5sTVQNAVlROzS2JLbaRDsLbC1XVbGVJ9r1/myNVw0FWZHbNbYUtlpFOwdsLVXVspUj2g0BbI1TDQNZEds09lS2mkU7H2wtVtWxlS3ajUFsjVENB1lhW1UZbDWKdiHYWqSqZytLtJuC2RqtGgWygjerslgpiPBUvWgXgZTQLdvG5XhmoaqRlQYRkWWtkbpM0W4JZWWhk8j28fmaEaoxICVTDC5vizIStFGVzcpIIyI7JhW6qxPtYpAStMmYiKxoj3ExX9XESp14cOeUYi+k2TXbwlmZ7wkRWdkxVrTjQEq63UOezGFluJh1CUgJ2GCaFlZqxazbI1mZa5rxICVogWkmJJICpA/faA7ZN7PCjxMgqG6e3Qwism5IEicAUodtMIWIbVa1PydAQM1smxlEZP3QFE4ApAxdbwoR29zaAE4A/8pZNjOIyIZhaZwASBqy1hQi9vl1QZwAvhUz95lBRDYOD+UEQOKgNaaQlV60AD7lM/aaoAPEAEgYsLqrdseSA/iUTd/TJdNAD4C4fqu6oJQiwKt06i4PrfIiCUBsx0qP9ANPgFfR5J2qPfFUAYhpX6GYDrYAFEzcYaSMMSCqbbmb1T6cAcgdv91pIGgDIluXyN4E5gDktIK8vmjvF/3K+QVxT985v7L8Z/nP8p/lP8t//wlHPYDkt8y9xm+AAA==" alt=""><b><samp class="vn m-walled">Walled Push-T</samp></b><span>a wall and a doorway</span></button><button type="button" class="fn-b fam-tile m-tgate" role="tab" id="fam-tgate" aria-controls="pc-tgate" aria-selected="false" style="--at:5;--col:3;--row:3"><img src="data:image/webp;base64,UklGRsADAABXRUJQVlA4TLQDAAAv/8A/AIflOrZtJzkYG8h2Yv/t5PDncNfoA2pwHEmSo9QhfdCYg/9/fID3cZOuIkmylLr3AdLwb4BPLBBMzj/BJM0BY25nYEREREQJRESJCIhARBAIlAgkiKEJiDAARBQIFEOCAAGIiAgAEDMKkQRpgABIA7ScAaCGBERIAkjNIGb8kROuVlAIlNrGjz3YSKBmQAQUgAhApDAYRxJgUAwCIqMblEBpxsfn7fMb/Z/z+2V7PWwuu9Pr4PS1PB66ZbE+X+b7Ta23yOX7UTP67e+7/gAkSrZt2s5+tm3btm3btm37vdjJfra/8WrdnKpbM3q5Ef2H5DaSI4kaP7N7c5Uo1AMY/rSvLoF3LXL1jLwnkcvn+0uF7ULCowLfPz9LuGQK242Ee6a4Kf2nTIiip/Tf//w9S/XyD/7/O5X++/8f/OcuKP33wsrt2enp2S1udydHx6KOTu5AOz88lurwHLK7w2MZHd4hdnIssxPAbo9kO7rF6+yY6AyvU8opfvif4P8I/G+E//8u+P93w193oV934587Kf334gT+cwdeNmkpdVeBzuw751t1wRq4pXCJXnfEGoLWz6X7MphhBZjeRy6zHzOFLmhFcbr16gA1pFq5XO23RumhpLbP5e1jf4oZRAH8Z/o+me+ITzX/2VYqfVSxWecCtNsUroOLCxeo9z2JJqAUcuH6Np5rh8gMF7bFck8VMNQ7XnGh264P1cTyEY2guk0udK+74g3BzF3cS+e50H0dzrQGM3eyyR77ygXux1yxA5i5m3FC9zsucPl45o5aYQ07gnKENHdV9a5YFswKrrnzmFAqYTH4LBQfWGK4QHZVYekQSiNDReMVZW36u5zCYQnilBxmmT7wWZ6luA4stSRbJko/uv2A0sNg2aQsyPh5DKzZlCkRFjdOKWMycy2ekx7DmMBSQvKgV2iZI19Fxhks85QtFSZHhvFdb3JhseGUOrlXaLqwZJFC4O67GSVnbBpoGX2ldDK04jklDq5uyhdDtLTeUoYYWmGckgFXAzlbt0JLZYcyy9Dy4pQiuCpILnAtUTYYWvacUg1XHikArgnKgRpapt8obQytZE6JgquP8kkfLZ0PlH6GViSnpMLVTG66NkdLbY8yydDyozdVwVVFcoJ77sAqvakKLWd6UxVcBSRfuKboTVVoWXynNDG00jglAq4BelMVXN6VK7L1Qj53yDF/8ru0JNTnLpml9H+U3FQF/NwpvajWfT4B/twtNf8A/OeuKf2HCPAkXD8h98B+/2M=" alt=""><b><samp class="vn m-tgate">T-Gate</samp></b><span>two gates, one can be shut</span></button><button type="button" class="fn-b fam-tile m-tgate" role="tab" id="fam-tgatep" aria-controls="pc-tgatep" aria-selected="false" style="--at:6;--col:4;--row:3"><img src="data:image/webp;base64,UklGRhgBAABXRUJQVlA4TAwBAAAv/8A/AKegKAAIh95yKsFzc6OGmjaSHP4gDtHhyF99eVlpIykQngqw9F8b+u745j/+/dOjg+4sXAdnqsu/t9Um5e25s7bav1cvKQ+hxgj2z+1HEOC4kSRFqmFcXv+N5ddcHXdE/92wkaRIrmOK7x5z8E/5QDyz8R3z6iZ0KTRbPCgNz7vuIKDZ9EFCu4n/xH/iv2ut98dHd+r3D//7zp8//N93E/+J//6tsf0w9JY3N87L1jw60tZpOTWtlLlpuWhyjI3LZSNhdr42W7765aaer+HOwB//Ff6H0L8Q//su+vfd9J+72D9383/dSfwn/vsjCQAAiP+Avz//uy7+E/+J/x4C4h2YylzG6x8A" alt=""><b><samp class="vn m-tgate">T-Gate</samp> without the T</b><span>the pusher alone</span></button><div class="fam-l" role="presentation" style="--at:7;--col:4;--row:1;--n:1">Another group</div><button type="button" class="fn-b fam-tile m-pro" role="tab" id="fam-pro" aria-controls="pc-pro" aria-selected="false" style="--at:7;--col:4;--row:1"><img src="data:image/webp;base64,UklGRhQEAABXRUJQVlA4TAcEAAAv/8A/AFfmMJJkVdnvHycS8k/M5bqKRxCOG0lSpNrdY3qdNee/SQxTAbGRJEVSLBx5d/67wfDfOf9ncKCBJJBFkAwhIiSBgBCNJBBIBCRBEiBEI5BAEoHqaJVqklRTY5REgBACJGBAkyJC5DsGgSSgSUKgOiAJCapJUk37aH651qiOtgwkARE0/xGhxiDA0BAhaJ8Sovll//qBhASBJJAEQkSICK26fK9qpArc7iOopgafX77/wPsTACABwOV2Ma4Xmegm9pfNuGFcL/p5kYndedUvDKvFtFkMK87X3bRdjCv6ZTGsGFaLYVl0M91Ev9DPi3m36GZuz5vn54NcHw/V8Xi/EUi4rcmQpG9s21rbtm3btm17tzvWtm1bf2t7Kqqjz4lYV0T/JwD2j//02fAfAXz6bvlvAD5///LZ7N+/B/gMs3v+8/zn+c/zn+c/z3+e/zz//bmR1HZ6tOVqjNxF1MhsaZ1X0I/TbBZeZ8IBCnwo22B5vdaQ057istWXPN1HzleHi4ptOttXpj2sIG5tQeWDNhPRIPV1Zo2TktR2AQXcHKu9tAOc/akiaozcRZU31R4mcKhT8NI6LyfHs9RXh7UsSOF1xh8gpi9fe+FrOFQ9GHm91pCLfbSHXqzhrsU0nu4jV9dGaC/Px9mZ6E7xwI3kej3tYTqH2riQ2HoeBXOS+hqz5rOqDd9BwT2Yob2YjRwqdZTScRkFv6v2MJA1sLKw2mP3kcSV6ithbYoJkNV9NQndW6Q9zONQEyC64dRDJHRJ+2SorzVrRmG/DSR0+9Cq0KukxB0cv59k+ue2TIBmJWE4R+iG/kVQrqhq8g5NaxQN9YrCMmGre+ZAw7I6Sto/rnY4dCwrZb+YZZ1SoWZZGCtj54jq0LSw2hLmt0mEroWFrQ7WpoGlULcw9AiKb2aTGChcWtYh99b0zoPOpWGqSwcm1g2H1sU1dGVFl3QoXlz0BtbuUTWhe3HozxoM7csr9HO2xFoLcznUzFwtWHPMlbCN4yuwFoZwqI+5qrDWRVgLizlU31ztWZPNlbyHczDTWhjDoW7mqsVaGWatsFUcqmUtdGONNlfmQc6eZGthCofamasBa5G5ItZzqMJa6MsaYq4CP2dbnLUwh0MtzNWcsbRDirlitzrYMawaFB86GFzJvFaJUH0Ilf+wcUAxtB9CWOib3jga+g+lqrkwYShZ0fOf57+/Inx49c5ykY+OXLp69fStl1Z7fexq4PMPbfbu5FWHD0x286rTi88N9vyKo6s3DHbvqvPz7+11jXH1mb0Oc57Y6wbnhb3uM85G2uvNBWe3YS/cdXTmrcWirjk49wQWw4fblwOdeAqbAS/uHD11/PrjDzCbgSsxPYCP3yz3Fb8BAgA=" alt=""><b><span>Push-T</span> Pro's engine</b><span>another group's physics, behind an adapter</span></button>
 </div>
-<div class="sm-family" role="group" aria-label="One frame of each member of the family"><div class="fm m-legacy"><img src="data:image/webp;base64,UklGRpoFAABXRUJQVlA4TI4FAAAv38A3AFcFO7Jt09a4Nv/0mITzz8X2e2uOhyTgRpKk2KrHTBIZ8Bx6/stPpM9/d7rcRpKkSH34LDOT/zaxzLjTNf91UKqopSzCQKGSXvlqD989KBwmabnEEvv+TyIak+TrSyLSTQTw3YNBexVao8JhjJh/X1QQQVDBvy8r+P9D+7MCFaxABXvi74d/X1EeftpeRh8X/7n2a+jmq+vtCoAICkAERaEQAFAEKAKEiELxn0QAUEQAiMREBCgNxGEQoCg0QwSgAhBhgMZAINOkwCBT/U8EAFABYEYEAJAMYjTE83fPZy+8PgZ2aGgM8N4qn4eJ13sfQgQQTa2SACqh8iemIqYWTa0xDK1RaTGfOrpdLVdPtbsQ+W7Jx++PQWIVQ6kyxdd/AlCkUBUSGKuy82Ph7rLUG+50Z5nxvrAa7jGpNBYtDYRZQ3PZBmq3th2bmyu2jffNvDOTDK/yjm3btnW0qYO6fWLbGPVvvs97P/cTXPe3TkT/J0AieFzUisi4sVE7rmxo/2gdmtZforV/p/86/dfpv//BsuV25NyEo1ujBnYdBgZGy0Bwzq0GbkQKKW7qPOB5jziZV1Z+HOjVNTa2gvPdCIwaFBfHWOvl3JLD8OxeRNyGqRmcmwGceB0NjzjtQh7cC9sHRkE/WBbEuQWrgRsRMApc8MlrgOfmg+Phyo8DvWz3DJbk4txGYIzlZBSwMRfnlgAv+9hNpBdwfHEezs0Azty2m4g8B/bOzME5twGgr91Ehu0DVubh3JzdwA27iQy8A+zKwzm3FE48t5uI9DwAzJiSg3PuONDLbiJyD1iSi3MbAQwnjwF2TsvDuSWw1XCwcBbAqjzmgZjjv/dnAMx2zu0CTs0LhkGKWvfe7OOgS11wFFi9LNRAa5RUtfF9gZlpzk1eA+yaHeA4iDEKWt78fjwA57uZ8hlTs8BNYxQ0vf69gLVe8FzuASsWeW0EsUVJK9e/ByPB+c6HISIy6hns2ehxhOe2KKpvc35kOA2S2nMwcDxtMfQwxXj1b8yrF8zwmQwv0spfAPOcc2tALFHUrHU5Ac53HXTzkX43gPVT4ZYlSpq9Ma8lXoBkHUh5V0vUBNDmPJ6D850OwzOJyFbuiiWkJoDW5wAbvXaBfDw/YlIVQOuDDQPnDfdNJNUBtDnUPk56rQWxkdQG0MYw3cF5w1YrSXUArQtyJ8M8EDPJhADaGAKWeu01ldQE0OZsPWGuFwy0lNQE0PpMB9jjfBeDmEqqAmh9FljrdZaHxpLqANrsdx+cN3SzltQG0EYv2OB1iP1iLqkOoHUeI8D5zoHRBpMJAbSxEhmWgFisEEKb03rBDC/YZrGChq1PAZzvDOhlsJKGrk9b4gWIvYoavlnkCUzNMNJe4zXPRoFNzncXiLmKmu8rWOwF98xV0py/4ZTzXQ59rFXQnD8D5w1bxVgFzfvLDDNAjFXSgFUZYLXXIXMVNWCHVPt9Acd9YLCtxmvAVhGp9VL99tw55qXNhb6mKmrAFimv9vk6Kf+O1WXHeSqWKmnAdkmfUOnHJPnt0qUkuQy7nIOblipowDapXJP2Q/Lv1fJ/kmQHwAkxVEEDtohvTdnnSXI1/c/kmtyD54YqacBW8a9S1a+S8xWuJomIjBI7FTVgh2StVk2Sq5V/L/tYf5TGa8BWyV5ruKIGbJGQ1d8nP1f6y1QlDdguYa8nf1e4mFiqoAHbJPSV5HzKL0nyzk4FDdgi4a8kf1y4evXXJHkjZippwFbJM0l/K2YqasAOybf3T0nSu4uYabwGbJVP/kelqAFbJCZKGrBdokKasrVJZMikLC0SHTLRr1UiRBp8OiRKpKFSq0SKTExrkWiRSWXtEjHSpNomUSOTWiRyjNnpv07/dfrv/3QM7R+tQ9OidpyIjItaiWA=" alt="A frame of legacy"><b><samp class="vn m-legacy">legacy</samp></b><span>Our copy of the published simulator. Its walls do not stop the pusher.</span></div><div class="fm m-solid"><img src="data:image/webp;base64,UklGRgwEAABXRUJQVlA4TP8DAAAv/8A/ANfmIJIkSamZ3TtwgH8vCEHC/8NUBLsiYEWy7VpZJ72EBvz/IgcFOMhhNcRGkhRJ2cf0FqD/7jFPzL+AoFggNyRiQkAMiAkwISiIMCACMShAmCAGixCICahisIgqApgg1UUowGQKCIWggCoEZQAsCkEZgioEG0IVUYWgEJAqoroIRVgIVYSiBRFVhBh+u0xKxFAFGQFhMRFjbP61TKTCuBoSxPD/nRYNiAFp6+j4du/38SxcxEzOkSuRxBw5EzO5Rt+JOfpJ2yNn2h6b+4g52srueW9zH5vbRj/ZPm20PXKln7F9jLZH3yNXlsuIkX5GzLQ9YiRGYozr+4vX9zdxe39XXZ5fX4SfV4fXD/uXO9iqUg3y++P3H2GjQMJt26be7Fi1bdu2bdu2bdt82bVt27a+v5Mv73x5xa5fRP8nAPrHP3kq/GMAT14q/wLA05fPnsr+8mWQp5Dd95/vP99/vv98SnTsnEe7NBuZOLpKlHCNmXRpu2yyzQxC7hhcNkyy4nQ7v3l6wfq7Irf0KapWpm0GktMapJKqJUO5vls+nSIWhoTkuOoxIpVn6Fd0yC7RsBQgnWHlI+TJ4aQIyYUtM4nTgSm/rX9xZaJXeIDkzMZpZEHBXhu9QG7sWUAVIG2TWV4gOal2nChAWIkB27xAru6cWxQAmVst8gKZOLpylChAZIXhjgdILmmXVRQAOTuu8AK5Y1CZMFGA2BrjvUByXrP0ogDI332DF8jNfYqoAqTu4QmSU+tHioIRXuF0iJLT8UxDVTrSq+tTixK7yjPdIUpNeja/KhNMnbqsCdF4iJKf1s3pkVBnckhqqNLd1AdJC/baZFoRK0rqDabCQYC0TWcbOkKURrROhcuwkgO2u3ByqjLDVM8NgMytFyUzHKIUo3VdKgMQWXG4k6SCKn1NXRHKnB1XclGkKBm3mvKFBIitWROitKB1LL7NPzARC0zV1CpH6/IYtYaYOkCs7DstO7Or1Z7WoRArepmpnFpVaV0QodYYU0uIlTfRsjWTWl1o7QexEtaaiqlVl9YZUGuKqbFahWjdkEat3qYeECvdJlMBtZrSOhFihc0x1VKrFK2r4tQaaOoEsbJstzi51WpD6yiIFbnYVEmtSrQujlJrpKktxMrlWLZnVStDq0WGgVALiHw1wnFTWq1HF098DHzas3tXMnPDxLp5NBD8zevxQZpCq1tvA8l/vJa/+3puSq9V+PGA2733kLphK2h1OeD+PL6TPxRnDEcEO2T48kCvd4bAXb0OGz4/1Ouc4Rj0umq4IBhOuTp4X7E7B1x8uA7FcPtkMkduQDPgytn97/edvvQIsn2Hff/5/vP95/vP99//hUgP4PEL5Z7jN0AA" alt="A frame of solid"><b><samp class="vn m-solid">solid</samp></b><span>The same actions and the same spring as <samp class="vn m-legacy">legacy</samp>. Walls stop the pusher, and so does a wedged T, which is a T held between the pusher and a wall.</span></div><div class="fm m-walled"><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4TBsEAAAv/8A/AP8FMZIkR0rP3msB/vuBbRo6UUY4cNvGkZzM9V7efl/d3WsShEaSHEnZdxQO2PPn4U3F/JtN22ZPUvUNGiNJiBH+cpIEJkaIEWJkwiGEMBwmPf2FIRFGAKSAkcRwGMKQSAWUIUBCYsoQhgBCSIEDCoQQElMgZQoJTIQUCMOJIcyfBVRAGSAwkV/EP3kZUMEwf5I/pxAikBgiiUj+fXr6vdmtz1RWZ43z+HxanelMZbc+t+vTdKYyyW5zprJbn9XZb8/02a2yrU4q2zhTmc5+faZzOjyskd36bOPMyDYydXbrTJ1UXuZ3z9MH8vX/V+b986PM1//fx/cXeXq9IEjh40PM+5vXaUqQ/imBRNm2TTtasW3btpO2bdu29d5u27ZtI+/jcPfLDVb7RvR/AsB/yLPnxCcDePaO+bcAnr979bzXfunizfPe+907F8/Raz918Qq9t+U/y3+WSx5fOnLw0PEr3rRd/eJw+eEWaec6HW6/X6bsRqfD4LfbjH1wGD5M2E2H8c57fJ1UOC7ydUxzhq8TmrN8XdDc4Ov+D2Nfn/CFo8ZOgbCHn4zsf8IY7r53d+ABKMOj05+dPp73BmkA7ly7fhc9a5+rB7b891e8ktnV/txNE1k/LJW42F0iIva5tUGsdYjbjcPTKfNa6U7EPr8umK9iUW7qT9dkjQxmK2anZl8iW+2inQl14FPnaF5WqCp0vX9PVyjadb5sTVQNAVlROzS2JLbaRDsLbC1XVbGVJ9r1/myNVw0FWZHbNbYUtlpFOwdsLVXVspUj2g0BbI1TDQNZEds09lS2mkU7H2wtVtWxlS3ajUFsjVENB1lhW1UZbDWKdiHYWqSqZytLtJuC2RqtGgWygjerslgpiPBUvWgXgZTQLdvG5XhmoaqRlQYRkWWtkbpM0W4JZWWhk8j28fmaEaoxICVTDC5vizIStFGVzcpIIyI7JhW6qxPtYpAStMmYiKxoj3ExX9XESp14cOeUYi+k2TXbwlmZ7wkRWdkxVrTjQEq63UOezGFluJh1CUgJ2GCaFlZqxazbI1mZa5rxICVogWkmJJICpA/faA7ZN7PCjxMgqG6e3Qwism5IEicAUodtMIWIbVa1PydAQM1smxlEZP3QFE4ApAxdbwoR29zaAE4A/8pZNjOIyIZhaZwASBqy1hQi9vl1QZwAvhUz95lBRDYOD+UEQOKgNaaQlV60AD7lM/aaoAPEAEgYsLqrdseSA/iUTd/TJdNAD4C4fqu6oJQiwKt06i4PrfIiCUBsx0qP9ANPgFfR5J2qPfFUAYhpX6GYDrYAFEzcYaSMMSCqbbmb1T6cAcgdv91pIGgDIluXyN4E5gDktIK8vmjvF/3K+QVxT985v7L8Z/nP8p/lP8t//wlHPYDkt8y9xm+AAA==" alt="A frame of Walled Push-T"><b><samp class="vn m-walled">Walled Push-T</samp></b><span><samp class="vn m-solid">solid</samp> with one wall and a doorway, which splits the arena into two rooms.</span></div><div class="fm m-tgate"><img src="data:image/webp;base64,UklGRsADAABXRUJQVlA4TLQDAAAv/8A/AIflOrZtJzkYG8h2Yv/t5PDncNfoA2pwHEmSo9QhfdCYg/9/fID3cZOuIkmylLr3AdLwb4BPLBBMzj/BJM0BY25nYEREREQJRESJCIhARBAIlAgkiKEJiDAARBQIFEOCAAGIiAgAEDMKkQRpgABIA7ScAaCGBERIAkjNIGb8kROuVlAIlNrGjz3YSKBmQAQUgAhApDAYRxJgUAwCIqMblEBpxsfn7fMb/Z/z+2V7PWwuu9Pr4PS1PB66ZbE+X+b7Ta23yOX7UTP67e+7/gAkSrZt2s5+tm3btm3btm37vdjJfra/8WrdnKpbM3q5Ef2H5DaSI4kaP7N7c5Uo1AMY/rSvLoF3LXL1jLwnkcvn+0uF7ULCowLfPz9LuGQK242Ee6a4Kf2nTIiip/Tf//w9S/XyD/7/O5X++/8f/OcuKP33wsrt2enp2S1udydHx6KOTu5AOz88lurwHLK7w2MZHd4hdnIssxPAbo9kO7rF6+yY6AyvU8opfvif4P8I/G+E//8u+P93w193oV934587Kf334gT+cwdeNmkpdVeBzuw751t1wRq4pXCJXnfEGoLWz6X7MphhBZjeRy6zHzOFLmhFcbr16gA1pFq5XO23RumhpLbP5e1jf4oZRAH8Z/o+me+ITzX/2VYqfVSxWecCtNsUroOLCxeo9z2JJqAUcuH6Np5rh8gMF7bFck8VMNQ7XnGh264P1cTyEY2guk0udK+74g3BzF3cS+e50H0dzrQGM3eyyR77ygXux1yxA5i5m3FC9zsucPl45o5aYQ07gnKENHdV9a5YFswKrrnzmFAqYTH4LBQfWGK4QHZVYekQSiNDReMVZW36u5zCYQnilBxmmT7wWZ6luA4stSRbJko/uv2A0sNg2aQsyPh5DKzZlCkRFjdOKWMycy2ekx7DmMBSQvKgV2iZI19Fxhks85QtFSZHhvFdb3JhseGUOrlXaLqwZJFC4O67GSVnbBpoGX2ldDK04jklDq5uyhdDtLTeUoYYWmGckgFXAzlbt0JLZYcyy9Dy4pQiuCpILnAtUTYYWvacUg1XHikArgnKgRpapt8obQytZE6JgquP8kkfLZ0PlH6GViSnpMLVTG66NkdLbY8yydDyozdVwVVFcoJ77sAqvakKLWd6UxVcBSRfuKboTVVoWXynNDG00jglAq4BelMVXN6VK7L1Qj53yDF/8ru0JNTnLpml9H+U3FQF/NwpvajWfT4B/twtNf8A/OeuKf2HCPAkXD8h98B+/2M=" alt="A frame of T-Gate"><b><samp class="vn m-tgate">T-Gate</samp></b><span><samp class="vn m-solid">solid</samp> with two gates in the wall. Here a blocker of 8 × 8 pixels shuts the upper gate.</span></div><div class="fm m-tgate"><img src="data:image/webp;base64,UklGRhgBAABXRUJQVlA4TAwBAAAv/8A/AKegKAAIh95yKsFzc6OGmjaSHP4gDtHhyF99eVlpIykQngqw9F8b+u745j/+/dOjg+4sXAdnqsu/t9Um5e25s7bav1cvKQ+hxgj2z+1HEOC4kSRFqmFcXv+N5ddcHXdE/92wkaRIrmOK7x5z8E/5QDyz8R3z6iZ0KTRbPCgNz7vuIKDZ9EFCu4n/xH/iv2ut98dHd+r3D//7zp8//N93E/+J//6tsf0w9JY3N87L1jw60tZpOTWtlLlpuWhyjI3LZSNhdr42W7765aaer+HOwB//Ff6H0L8Q//su+vfd9J+72D9383/dSfwn/vsjCQAAiP+Avz//uy7+E/+J/x4C4h2YylzG6x8A" alt="A frame of T-Gate without the T"><b><samp class="vn m-tgate">T-Gate</samp> without the T</b><span>The pusher alone, with narrower gates. Here too a blocker of 8 × 8 pixels shuts the upper gate.</span></div><div class="fm m-pro"><img src="data:image/webp;base64,UklGRhQEAABXRUJQVlA4TAcEAAAv/8A/AFfmMJJkVdnvHycS8k/M5bqKRxCOG0lSpNrdY3qdNee/SQxTAbGRJEVSLBx5d/67wfDfOf9ncKCBJJBFkAwhIiSBgBCNJBBIBCRBEiBEI5BAEoHqaJVqklRTY5REgBACJGBAkyJC5DsGgSSgSUKgOiAJCapJUk37aH651qiOtgwkARE0/xGhxiDA0BAhaJ8Sovll//qBhASBJJAEQkSICK26fK9qpArc7iOopgafX77/wPsTACABwOV2Ma4Xmegm9pfNuGFcL/p5kYndedUvDKvFtFkMK87X3bRdjCv6ZTGsGFaLYVl0M91Ev9DPi3m36GZuz5vn54NcHw/V8Xi/EUi4rcmQpG9s21rbtm3btm17tzvWtm1bf2t7Kqqjz4lYV0T/JwD2j//02fAfAXz6bvlvAD5///LZ7N+/B/gMs3v+8/zn+c/zn+c/z3+e/zz//bmR1HZ6tOVqjNxF1MhsaZ1X0I/TbBZeZ8IBCnwo22B5vdaQ057istWXPN1HzleHi4ptOttXpj2sIG5tQeWDNhPRIPV1Zo2TktR2AQXcHKu9tAOc/akiaozcRZU31R4mcKhT8NI6LyfHs9RXh7UsSOF1xh8gpi9fe+FrOFQ9GHm91pCLfbSHXqzhrsU0nu4jV9dGaC/Px9mZ6E7xwI3kej3tYTqH2riQ2HoeBXOS+hqz5rOqDd9BwT2Yob2YjRwqdZTScRkFv6v2MJA1sLKw2mP3kcSV6ithbYoJkNV9NQndW6Q9zONQEyC64dRDJHRJ+2SorzVrRmG/DSR0+9Cq0KukxB0cv59k+ue2TIBmJWE4R+iG/kVQrqhq8g5NaxQN9YrCMmGre+ZAw7I6Sto/rnY4dCwrZb+YZZ1SoWZZGCtj54jq0LSw2hLmt0mEroWFrQ7WpoGlULcw9AiKb2aTGChcWtYh99b0zoPOpWGqSwcm1g2H1sU1dGVFl3QoXlz0BtbuUTWhe3HozxoM7csr9HO2xFoLcznUzFwtWHPMlbCN4yuwFoZwqI+5qrDWRVgLizlU31ztWZPNlbyHczDTWhjDoW7mqsVaGWatsFUcqmUtdGONNlfmQc6eZGthCofamasBa5G5ItZzqMJa6MsaYq4CP2dbnLUwh0MtzNWcsbRDirlitzrYMawaFB86GFzJvFaJUH0Ilf+wcUAxtB9CWOib3jga+g+lqrkwYShZ0fOf57+/Inx49c5ykY+OXLp69fStl1Z7fexq4PMPbfbu5FWHD0x286rTi88N9vyKo6s3DHbvqvPz7+11jXH1mb0Oc57Y6wbnhb3uM85G2uvNBWe3YS/cdXTmrcWirjk49wQWw4fblwOdeAqbAS/uHD11/PrjDzCbgSsxPYCP3yz3Fb8BAgA=" alt="A frame of Push-T Pro&#x27;s engine"><b>Push-T Pro's engine</b><span>The physics code of another group's benchmark, which an adapter runs with the functions of <samp class="vn m-solid">solid</samp>. The frame shows the start of one of its tasks.</span></div></div>
-<figcaption><b class="fn">Graphical abstract 1. <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-family" data-doc="glossary" data-frag="g-family" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">The Push-T family</a> at a glance.</b> The two boxes on the left stand for simulators that other groups wrote: the published simulator and <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-pro-engine" data-doc="glossary" data-frag="g-pro-engine" target="_blank" rel="noopener" data-gloss-auto="">Push-T Pro's engine</a>. The other boxes are <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-family" data-doc="glossary" data-frag="g-family" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">our package</a>: <samp class="vn m-legacy"><a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-legacy" data-doc="glossary" data-frag="g-legacy" target="_blank" rel="noopener" data-gloss-auto="">legacy</a></samp> and <samp class="vn m-solid">solid</samp> are its two simulators, and <samp class="vn m-walled"><a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-walled" data-doc="glossary" data-frag="g-walled" target="_blank" rel="noopener" data-gloss-auto="">walled Push-T</a></samp> and the two versions of <samp class="vn m-tgate">T-Gate</samp> are environments built on <samp class="vn m-solid">solid</samp>. The sign = says that <samp class="vn m-legacy">legacy</samp> gives the same states as the published simulator. An arrow leads from a simulator to what we built on it. <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-pro-engine" data-doc="glossary" data-frag="g-pro-engine" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">Push-T Pro's engine</a> has no arrow, because we only run it. Each image below the boxes is a frame of the simulator or environment named under it. The names <samp class="vn m-legacy">legacy</samp>, <samp class="vn m-solid">solid</samp>, <samp class="vn m-walled">walled Push-T</samp> and <samp class="vn m-tgate">T-Gate</samp> keep this style and these colors throughout the guide. The green T in the first frame marks the fixed goal <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-pose" data-doc="glossary" data-frag="g-pose" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">pose</a> of Diffusion Policy's own task. The <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-renderer" data-doc="glossary" data-frag="g-renderer" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">published renderer</a> paints it at the same <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-pose" data-doc="glossary" data-frag="g-pose" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">pose</a> in every frame, so it is not the goal of any task in this guide. <b>Select a box</b> for a short description of that simulator, or the number on the box for its card in chapter 2.</figcaption>
-<div class="map-cards">
-<section class="pcard" id="pc-pub" tabindex="-1" aria-labelledby="pc-title-pub" hidden>
-<header><h4 id="pc-title-pub">The published simulator</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<div class="fam-cards">
+<section class="pcard fam-card m-legacy" id="pc-pub" role="tabpanel" aria-labelledby="fam-pub" tabindex="-1">
+<header><h4>The published simulator</h4></header>
+<div class="fam-in">
+<div class="fam-img"><img src="data:image/webp;base64,UklGRpoFAABXRUJQVlA4TI4FAAAv38A3AFcFO7Jt09a4Nv/0mITzz8X2e2uOhyTgRpKk2KrHTBIZ8Bx6/stPpM9/d7rcRpKkSH34LDOT/zaxzLjTNf91UKqopSzCQKGSXvlqD989KBwmabnEEvv+TyIak+TrSyLSTQTw3YNBexVao8JhjJh/X1QQQVDBvy8r+P9D+7MCFaxABXvi74d/X1EeftpeRh8X/7n2a+jmq+vtCoAICkAERaEQAFAEKAKEiELxn0QAUEQAiMREBCgNxGEQoCg0QwSgAhBhgMZAINOkwCBT/U8EAFABYEYEAJAMYjTE83fPZy+8PgZ2aGgM8N4qn4eJ13sfQgQQTa2SACqh8iemIqYWTa0xDK1RaTGfOrpdLVdPtbsQ+W7Jx++PQWIVQ6kyxdd/AlCkUBUSGKuy82Ph7rLUG+50Z5nxvrAa7jGpNBYtDYRZQ3PZBmq3th2bmyu2jffNvDOTDK/yjm3btnW0qYO6fWLbGPVvvs97P/cTXPe3TkT/J0AieFzUisi4sVE7rmxo/2gdmtZforV/p/86/dfpv//BsuV25NyEo1ujBnYdBgZGy0Bwzq0GbkQKKW7qPOB5jziZV1Z+HOjVNTa2gvPdCIwaFBfHWOvl3JLD8OxeRNyGqRmcmwGceB0NjzjtQh7cC9sHRkE/WBbEuQWrgRsRMApc8MlrgOfmg+Phyo8DvWz3DJbk4txGYIzlZBSwMRfnlgAv+9hNpBdwfHEezs0Azty2m4g8B/bOzME5twGgr91Ehu0DVubh3JzdwA27iQy8A+zKwzm3FE48t5uI9DwAzJiSg3PuONDLbiJyD1iSi3MbAQwnjwF2TsvDuSWw1XCwcBbAqjzmgZjjv/dnAMx2zu0CTs0LhkGKWvfe7OOgS11wFFi9LNRAa5RUtfF9gZlpzk1eA+yaHeA4iDEKWt78fjwA57uZ8hlTs8BNYxQ0vf69gLVe8FzuASsWeW0EsUVJK9e/ByPB+c6HISIy6hns2ehxhOe2KKpvc35kOA2S2nMwcDxtMfQwxXj1b8yrF8zwmQwv0spfAPOcc2tALFHUrHU5Ac53HXTzkX43gPVT4ZYlSpq9Ma8lXoBkHUh5V0vUBNDmPJ6D850OwzOJyFbuiiWkJoDW5wAbvXaBfDw/YlIVQOuDDQPnDfdNJNUBtDnUPk56rQWxkdQG0MYw3cF5w1YrSXUArQtyJ8M8EDPJhADaGAKWeu01ldQE0OZsPWGuFwy0lNQE0PpMB9jjfBeDmEqqAmh9FljrdZaHxpLqANrsdx+cN3SzltQG0EYv2OB1iP1iLqkOoHUeI8D5zoHRBpMJAbSxEhmWgFisEEKb03rBDC/YZrGChq1PAZzvDOhlsJKGrk9b4gWIvYoavlnkCUzNMNJe4zXPRoFNzncXiLmKmu8rWOwF98xV0py/4ZTzXQ59rFXQnD8D5w1bxVgFzfvLDDNAjFXSgFUZYLXXIXMVNWCHVPt9Acd9YLCtxmvAVhGp9VL99tw55qXNhb6mKmrAFimv9vk6Kf+O1WXHeSqWKmnAdkmfUOnHJPnt0qUkuQy7nIOblipowDapXJP2Q/Lv1fJ/kmQHwAkxVEEDtohvTdnnSXI1/c/kmtyD54YqacBW8a9S1a+S8xWuJomIjBI7FTVgh2StVk2Sq5V/L/tYf5TGa8BWyV5ruKIGbJGQ1d8nP1f6y1QlDdguYa8nf1e4mFiqoAHbJPSV5HzKL0nyzk4FDdgi4a8kf1y4evXXJHkjZippwFbJM0l/K2YqasAOybf3T0nSu4uYabwGbJVP/kelqAFbJCZKGrBdokKasrVJZMikLC0SHTLRr1UiRBp8OiRKpKFSq0SKTExrkWiRSWXtEjHSpNomUSOTWiRyjNnpv07/dfrv/3QM7R+tQ9OidpyIjItaiWA=" alt="A frame of the published simulator: the pusher, the T and a green T at a fixed pose"><small>The green T marks the fixed goal of Diffusion Policy's own task. It is not the goal of any task in this guide.</small></div>
+<div class="fam-t">
 <p>The published simulator is the Push-T code of the paper <a class="pl" data-label="Diffusion-Policy" href="https://arxiv.org/abs/2303.04137" title="Diffusion Policy: Visuomotor Policy Learning via Action Diffusion — Chi et al., 2023-03" target="_blank" rel="noopener">Diffusion Policy</a>. <a class="pl" data-label="DINO-WM" href="https://arxiv.org/abs/2411.04983" title="DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning — Zhou et al., 2024-11" target="_blank" rel="noopener">DINO-WM</a> and <a class="pl" data-label="SWM" href="https://arxiv.org/abs/2605.21800" title="stable-worldmodel — Maes et al., 2026-05" target="_blank" rel="noopener">stable-worldmodel</a> each keep a copy of this code, and <a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Maes et al., 2026-03" target="_blank" rel="noopener">LeWM</a> uses the copy of stable-worldmodel. The copies take relative actions, which are displacements from the pusher, and Diffusion Policy's own environment takes the position of the target itself. This guide measures how the simulator moves the pusher and the T.</p>
-<p class="fails">More: <a href="https://hadivafaii.github.io/results-push-t-family.html#legacy" data-doc="legacy" data-frag="top" class="pub" target="_blank" rel="noopener">Published Push-T tab</a></p>
+<dl class="fam-f"><div><dt>Walls</dt><dd>the pusher passes through</dd></div><div><dt>Rooms</dt><dd>one</dd></div><div><dt><a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-friction" data-doc="glossary" data-frag="g-friction" target="_blank" rel="noopener" data-gloss-auto="">Friction</a></dt><dd>none</dd></div></dl>
+<p class="fam-go"><a href="https://hadivafaii.github.io/results-push-t-family.html#summary/fig-play" data-play="legacy" target="_blank" rel="noopener">Play with <samp class="vn m-legacy">legacy</samp> in Figure 1</a><a href="https://hadivafaii.github.io/results-push-t-family.html#legacy" data-doc="legacy" data-frag="top" class="pub" target="_blank" rel="noopener">Published Push-T tab</a></p>
+</div>
+</div>
 </section>
-<section class="pcard" id="pc-legacy" tabindex="-1" aria-labelledby="pc-title-legacy" hidden>
-<header><h4 id="pc-title-legacy"><samp class="vn m-legacy">legacy</samp></h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p><samp class="vn m-legacy">legacy</samp> is our copy of the published simulator, which we ported from the copy of stable-worldmodel. The released data is the <span class="cn" data-n="pub episodes">18,685</span> training episodes that DINO-WM recorded with its own copy and LeWM released again. We replayed all of them in <samp class="vn m-legacy">legacy</samp>, and <samp class="vn m-legacy">legacy</samp> gives every state of the released data bit for bit, which means that every stored number is identical. We did not run Diffusion Policy's own code.</p>
-<p>A released version is <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-frozen" data-doc="glossary" data-frag="g-frozen" target="_blank" rel="noopener" data-gloss-auto="">frozen</a>, which means that we never change what it computes. <samp class="vn m-legacy">legacy</samp> has a second <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-frozen" data-doc="glossary" data-frag="g-frozen" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">frozen version</a>, <samp class="vn m-legacy">legacy-numpy2</samp>. The two differ only when an action arrives as 32-bit numbers (<a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-float32" data-doc="glossary" data-frag="g-float32" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">float32</a>). <samp class="vn m-legacy">legacy</samp> computes the target and the pusher's new velocity in 64-bit numbers (<a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-float32" data-doc="glossary" data-frag="g-float32" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">float64</a>) for every action, as NumPy 1 did when DINO-WM recorded the released data. With a <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-float32" data-doc="glossary" data-frag="g-float32" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">float32</a> action, <samp class="vn m-legacy">legacy-numpy2</samp> computes both in <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-float32" data-doc="glossary" data-frag="g-float32" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">float32</a>, as stable-worldmodel's evaluation code does under NumPy 2. That code is the copy of the published simulator that evaluates LeWM's models. We count <samp class="vn m-legacy">legacy-numpy2</samp> as a version of <samp class="vn m-legacy">legacy</samp> and not as a third simulator.</p>
-<p class="fails">More: <a href="https://hadivafaii.github.io/results-push-t-family.html#legacy" data-doc="legacy" data-frag="top" class="pub" target="_blank" rel="noopener">Published Push-T tab</a></p>
+<section class="pcard fam-card m-legacy" id="pc-legacy" role="tabpanel" aria-labelledby="fam-legacy" tabindex="-1" hidden>
+<header><h4><samp class="vn m-legacy">legacy</samp></h4></header>
+<div class="fam-in">
+<div class="fam-img"><img src="data:image/webp;base64,UklGRpoFAABXRUJQVlA4TI4FAAAv38A3AFcFO7Jt09a4Nv/0mITzz8X2e2uOhyTgRpKk2KrHTBIZ8Bx6/stPpM9/d7rcRpKkSH34LDOT/zaxzLjTNf91UKqopSzCQKGSXvlqD989KBwmabnEEvv+TyIak+TrSyLSTQTw3YNBexVao8JhjJh/X1QQQVDBvy8r+P9D+7MCFaxABXvi74d/X1EeftpeRh8X/7n2a+jmq+vtCoAICkAERaEQAFAEKAKEiELxn0QAUEQAiMREBCgNxGEQoCg0QwSgAhBhgMZAINOkwCBT/U8EAFABYEYEAJAMYjTE83fPZy+8PgZ2aGgM8N4qn4eJ13sfQgQQTa2SACqh8iemIqYWTa0xDK1RaTGfOrpdLVdPtbsQ+W7Jx++PQWIVQ6kyxdd/AlCkUBUSGKuy82Ph7rLUG+50Z5nxvrAa7jGpNBYtDYRZQ3PZBmq3th2bmyu2jffNvDOTDK/yjm3btnW0qYO6fWLbGPVvvs97P/cTXPe3TkT/J0AieFzUisi4sVE7rmxo/2gdmtZforV/p/86/dfpv//BsuV25NyEo1ujBnYdBgZGy0Bwzq0GbkQKKW7qPOB5jziZV1Z+HOjVNTa2gvPdCIwaFBfHWOvl3JLD8OxeRNyGqRmcmwGceB0NjzjtQh7cC9sHRkE/WBbEuQWrgRsRMApc8MlrgOfmg+Phyo8DvWz3DJbk4txGYIzlZBSwMRfnlgAv+9hNpBdwfHEezs0Azty2m4g8B/bOzME5twGgr91Ehu0DVubh3JzdwA27iQy8A+zKwzm3FE48t5uI9DwAzJiSg3PuONDLbiJyD1iSi3MbAQwnjwF2TsvDuSWw1XCwcBbAqjzmgZjjv/dnAMx2zu0CTs0LhkGKWvfe7OOgS11wFFi9LNRAa5RUtfF9gZlpzk1eA+yaHeA4iDEKWt78fjwA57uZ8hlTs8BNYxQ0vf69gLVe8FzuASsWeW0EsUVJK9e/ByPB+c6HISIy6hns2ehxhOe2KKpvc35kOA2S2nMwcDxtMfQwxXj1b8yrF8zwmQwv0spfAPOcc2tALFHUrHU5Ac53HXTzkX43gPVT4ZYlSpq9Ma8lXoBkHUh5V0vUBNDmPJ6D850OwzOJyFbuiiWkJoDW5wAbvXaBfDw/YlIVQOuDDQPnDfdNJNUBtDnUPk56rQWxkdQG0MYw3cF5w1YrSXUArQtyJ8M8EDPJhADaGAKWeu01ldQE0OZsPWGuFwy0lNQE0PpMB9jjfBeDmEqqAmh9FljrdZaHxpLqANrsdx+cN3SzltQG0EYv2OB1iP1iLqkOoHUeI8D5zoHRBpMJAbSxEhmWgFisEEKb03rBDC/YZrGChq1PAZzvDOhlsJKGrk9b4gWIvYoavlnkCUzNMNJe4zXPRoFNzncXiLmKmu8rWOwF98xV0py/4ZTzXQ59rFXQnD8D5w1bxVgFzfvLDDNAjFXSgFUZYLXXIXMVNWCHVPt9Acd9YLCtxmvAVhGp9VL99tw55qXNhb6mKmrAFimv9vk6Kf+O1WXHeSqWKmnAdkmfUOnHJPnt0qUkuQy7nIOblipowDapXJP2Q/Lv1fJ/kmQHwAkxVEEDtohvTdnnSXI1/c/kmtyD54YqacBW8a9S1a+S8xWuJomIjBI7FTVgh2StVk2Sq5V/L/tYf5TGa8BWyV5ruKIGbJGQ1d8nP1f6y1QlDdguYa8nf1e4mFiqoAHbJPSV5HzKL0nyzk4FDdgi4a8kf1y4evXXJHkjZippwFbJM0l/K2YqasAOybf3T0nSu4uYabwGbJVP/kelqAFbJCZKGrBdokKasrVJZMikLC0SHTLRr1UiRBp8OiRKpKFSq0SKTExrkWiRSWXtEjHSpNomUSOTWiRyjNnpv07/dfrv/3QM7R+tQ9OidpyIjItaiWA=" alt="A frame of legacy, which equals a frame of the published simulator"><small>A second version, <samp class="vn m-legacy">legacy-numpy2</samp>, gives the states of stable-worldmodel's evaluation code under NumPy 2 when the actions are 32-bit numbers.</small></div>
+<div class="fam-t">
+<p><samp class="vn m-legacy">legacy</samp> is our copy of the published simulator, which we ported from the copy of stable-worldmodel. The released data is the <span class="cn" data-n="pub episodes">18,685</span> training episodes that DINO-WM recorded with its own copy and LeWM released again. We replayed all of them in <samp class="vn m-legacy">legacy</samp>, and <samp class="vn m-legacy">legacy</samp> gives every state of the released data bit for bit, which means that every stored number is identical. We did not run Diffusion Policy's own code. A released version is <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-frozen" data-doc="glossary" data-frag="g-frozen" target="_blank" rel="noopener" data-gloss-auto="">frozen</a>: we never change what it computes.</p>
+<dl class="fam-f"><div><dt>Walls</dt><dd>the pusher passes through</dd></div><div><dt>Rooms</dt><dd>one</dd></div><div><dt>Friction</dt><dd>none</dd></div></dl>
+<p class="fam-go"><a href="https://hadivafaii.github.io/results-push-t-family.html#summary/fig-play" data-play="legacy" target="_blank" rel="noopener">Play with it in Figure 1</a><a href="https://hadivafaii.github.io/results-push-t-family.html#legacy" data-doc="legacy" data-frag="top" class="pub" target="_blank" rel="noopener">Published Push-T tab</a></p>
+</div>
+</div>
 </section>
-<section class="pcard" id="pc-solid" tabindex="-1" aria-labelledby="pc-title-solid" hidden>
-<header><h4 id="pc-title-solid"><samp class="vn m-solid">solid</samp></h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p><samp class="vn m-solid">solid</samp> keeps the actions and the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-controller" data-doc="glossary" data-frag="g-controller" target="_blank" rel="noopener" data-gloss-auto="">controller</a> of <samp class="vn m-legacy">legacy</samp> and changes how bodies touch. The pusher of <samp class="vn m-solid">solid</samp> has a mass, and the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-guard" data-doc="glossary" data-frag="g-guard" target="_blank" rel="noopener" data-gloss-auto="">overlap guard</a> limits how deeply two bodies can overlap. Therefore, the walls of <samp class="vn m-solid">solid</samp> stop the pusher and the T. A run that restarts from a <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-stored-state" data-doc="glossary" data-frag="g-stored-state" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">stored state</a> equals the uninterrupted run bit for bit.</p>
-<p class="fails">More: <a href="https://hadivafaii.github.io/results-push-t-family.html#contact" data-doc="contact" data-frag="top" class="pub" target="_blank" rel="noopener">Contact tab</a></p>
+<section class="pcard fam-card m-solid" id="pc-solid" role="tabpanel" aria-labelledby="fam-solid" tabindex="-1" hidden>
+<header><h4><samp class="vn m-solid">solid</samp></h4></header>
+<div class="fam-in">
+<div class="fam-img"><img src="data:image/webp;base64,UklGRgwEAABXRUJQVlA4TP8DAAAv/8A/ANfmIJIkSamZ3TtwgH8vCEHC/8NUBLsiYEWy7VpZJ72EBvz/IgcFOMhhNcRGkhRJ2cf0FqD/7jFPzL+AoFggNyRiQkAMiAkwISiIMCACMShAmCAGixCICahisIgqApgg1UUowGQKCIWggCoEZQAsCkEZgioEG0IVUYWgEJAqoroIRVgIVYSiBRFVhBh+u0xKxFAFGQFhMRFjbP61TKTCuBoSxPD/nRYNiAFp6+j4du/38SxcxEzOkSuRxBw5EzO5Rt+JOfpJ2yNn2h6b+4g52srueW9zH5vbRj/ZPm20PXKln7F9jLZH3yNXlsuIkX5GzLQ9YiRGYozr+4vX9zdxe39XXZ5fX4SfV4fXD/uXO9iqUg3y++P3H2GjQMJt26be7Fi1bdu2bdu2bdt82bVt27a+v5Mv73x5xa5fRP8nAPrHP3kq/GMAT14q/wLA05fPnsr+8mWQp5Dd95/vP99/vv98SnTsnEe7NBuZOLpKlHCNmXRpu2yyzQxC7hhcNkyy4nQ7v3l6wfq7Irf0KapWpm0GktMapJKqJUO5vls+nSIWhoTkuOoxIpVn6Fd0yC7RsBQgnWHlI+TJ4aQIyYUtM4nTgSm/rX9xZaJXeIDkzMZpZEHBXhu9QG7sWUAVIG2TWV4gOal2nChAWIkB27xAru6cWxQAmVst8gKZOLpylChAZIXhjgdILmmXVRQAOTuu8AK5Y1CZMFGA2BrjvUByXrP0ogDI332DF8jNfYqoAqTu4QmSU+tHioIRXuF0iJLT8UxDVTrSq+tTixK7yjPdIUpNeja/KhNMnbqsCdF4iJKf1s3pkVBnckhqqNLd1AdJC/baZFoRK0rqDabCQYC0TWcbOkKURrROhcuwkgO2u3ByqjLDVM8NgMytFyUzHKIUo3VdKgMQWXG4k6SCKn1NXRHKnB1XclGkKBm3mvKFBIitWROitKB1LL7NPzARC0zV1CpH6/IYtYaYOkCs7DstO7Or1Z7WoRArepmpnFpVaV0QodYYU0uIlTfRsjWTWl1o7QexEtaaiqlVl9YZUGuKqbFahWjdkEat3qYeECvdJlMBtZrSOhFihc0x1VKrFK2r4tQaaOoEsbJstzi51WpD6yiIFbnYVEmtSrQujlJrpKktxMrlWLZnVStDq0WGgVALiHw1wnFTWq1HF098DHzas3tXMnPDxLp5NBD8zevxQZpCq1tvA8l/vJa/+3puSq9V+PGA2733kLphK2h1OeD+PL6TPxRnDEcEO2T48kCvd4bAXb0OGz4/1Ouc4Rj0umq4IBhOuTp4X7E7B1x8uA7FcPtkMkduQDPgytn97/edvvQIsn2Hff/5/vP95/vP99//hUgP4PEL5Z7jN0AA" alt="A frame of solid: the pusher and the T"></div>
+<div class="fam-t">
+<p><samp class="vn m-solid">solid</samp> keeps the actions and the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-controller" data-doc="glossary" data-frag="g-controller" target="_blank" rel="noopener" data-gloss-auto="">controller</a> of <samp class="vn m-legacy">legacy</samp> and changes how bodies touch. The pusher of <samp class="vn m-solid">solid</samp> has a mass, and the <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-guard" data-doc="glossary" data-frag="g-guard" target="_blank" rel="noopener" data-gloss-auto="">overlap guard</a> limits how deeply two bodies can overlap. Therefore, the walls of <samp class="vn m-solid">solid</samp> stop the pusher and the T. A <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-wedged-t" data-doc="glossary" data-frag="g-wedged-t" target="_blank" rel="noopener" data-gloss-auto="">wedged T</a>, which is a T held between the pusher and a wall, stops the pusher too. A run that restarts from a <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-stored-state" data-doc="glossary" data-frag="g-stored-state" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">stored state</a> equals the uninterrupted run bit for bit.</p>
+<dl class="fam-f"><div><dt>Walls</dt><dd>stop the pusher and the T</dd></div><div><dt>Rooms</dt><dd>one</dd></div><div><dt>Friction</dt><dd>none</dd></div></dl>
+<p class="fam-go"><a href="https://hadivafaii.github.io/results-push-t-family.html#summary/fig-play" data-play="solid" target="_blank" rel="noopener">Play with it in Figure 1</a><a href="https://hadivafaii.github.io/results-push-t-family.html#contact" data-doc="contact" data-frag="top" class="pub" target="_blank" rel="noopener">Contact tab</a></p>
+</div>
+</div>
 </section>
-<section class="pcard" id="pc-walled" tabindex="-1" aria-labelledby="pc-title-walled" hidden>
-<header><h4 id="pc-title-walled"><samp class="vn m-walled">Walled Push-T</samp></h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<section class="pcard fam-card m-walled" id="pc-walled" role="tabpanel" aria-labelledby="fam-walled" tabindex="-1" hidden>
+<header><h4><samp class="vn m-walled">Walled Push-T</samp></h4></header>
+<div class="fam-in">
+<div class="fam-img"><img src="data:image/webp;base64,UklGRigEAABXRUJQVlA4TBsEAAAv/8A/AP8FMZIkR0rP3msB/vuBbRo6UUY4cNvGkZzM9V7efl/d3WsShEaSHEnZdxQO2PPn4U3F/JtN22ZPUvUNGiNJiBH+cpIEJkaIEWJkwiGEMBwmPf2FIRFGAKSAkcRwGMKQSAWUIUBCYsoQhgBCSIEDCoQQElMgZQoJTIQUCMOJIcyfBVRAGSAwkV/EP3kZUMEwf5I/pxAikBgiiUj+fXr6vdmtz1RWZ43z+HxanelMZbc+t+vTdKYyyW5zprJbn9XZb8/02a2yrU4q2zhTmc5+faZzOjyskd36bOPMyDYydXbrTJ1UXuZ3z9MH8vX/V+b986PM1//fx/cXeXq9IEjh40PM+5vXaUqQ/imBRNm2TTtasW3btpO2bdu29d5u27ZtI+/jcPfLDVb7RvR/AsB/yLPnxCcDePaO+bcAnr979bzXfunizfPe+907F8/Raz918Qq9t+U/y3+WSx5fOnLw0PEr3rRd/eJw+eEWaec6HW6/X6bsRqfD4LfbjH1wGD5M2E2H8c57fJ1UOC7ydUxzhq8TmrN8XdDc4Ov+D2Nfn/CFo8ZOgbCHn4zsf8IY7r53d+ABKMOj05+dPp73BmkA7ly7fhc9a5+rB7b891e8ktnV/txNE1k/LJW42F0iIva5tUGsdYjbjcPTKfNa6U7EPr8umK9iUW7qT9dkjQxmK2anZl8iW+2inQl14FPnaF5WqCp0vX9PVyjadb5sTVQNAVlROzS2JLbaRDsLbC1XVbGVJ9r1/myNVw0FWZHbNbYUtlpFOwdsLVXVspUj2g0BbI1TDQNZEds09lS2mkU7H2wtVtWxlS3ajUFsjVENB1lhW1UZbDWKdiHYWqSqZytLtJuC2RqtGgWygjerslgpiPBUvWgXgZTQLdvG5XhmoaqRlQYRkWWtkbpM0W4JZWWhk8j28fmaEaoxICVTDC5vizIStFGVzcpIIyI7JhW6qxPtYpAStMmYiKxoj3ExX9XESp14cOeUYi+k2TXbwlmZ7wkRWdkxVrTjQEq63UOezGFluJh1CUgJ2GCaFlZqxazbI1mZa5rxICVogWkmJJICpA/faA7ZN7PCjxMgqG6e3Qwism5IEicAUodtMIWIbVa1PydAQM1smxlEZP3QFE4ApAxdbwoR29zaAE4A/8pZNjOIyIZhaZwASBqy1hQi9vl1QZwAvhUz95lBRDYOD+UEQOKgNaaQlV60AD7lM/aaoAPEAEgYsLqrdseSA/iUTd/TJdNAD4C4fqu6oJQiwKt06i4PrfIiCUBsx0qP9ANPgFfR5J2qPfFUAYhpX6GYDrYAFEzcYaSMMSCqbbmb1T6cAcgdv91pIGgDIluXyN4E5gDktIK8vmjvF/3K+QVxT985v7L8Z/nP8p/lP8t//wlHPYDkt8y9xm+AAA==" alt="A frame of walled Push-T: a wall with a doorway splits the arena"></div>
+<div class="fam-t">
 <p><samp class="vn m-walled">Walled Push-T</samp> is <samp class="vn m-solid">solid</samp> in a <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-layout" data-doc="glossary" data-frag="g-layout" target="_blank" rel="noopener" data-gloss-auto="">layout</a> with two rooms. One wall splits the arena, and its doorway is <span class="cn" data-n="door width">126</span> units wide. The T fits through the doorway only at some angles.</p>
-<p class="fails">More: <a href="https://hadivafaii.github.io/results-push-t-family.html#walled" data-doc="walled" data-frag="top" class="pub" target="_blank" rel="noopener"><samp class="vn m-walled">Walled Push-T</samp> tab</a></p>
+<dl class="fam-f"><div><dt>Walls</dt><dd>stop the pusher and the T</dd></div><div><dt>Rooms</dt><dd>two, joined by a doorway</dd></div><div><dt>Friction</dt><dd>none</dd></div></dl>
+<p class="fam-go"><a href="https://hadivafaii.github.io/results-push-t-family.html#summary/fig-play" data-play="walled" target="_blank" rel="noopener">Play with it in Figure 1</a><a href="https://hadivafaii.github.io/results-push-t-family.html#walled" data-doc="walled" data-frag="top" class="pub" target="_blank" rel="noopener"><samp class="vn m-walled">Walled Push-T</samp> tab</a></p>
+</div>
+</div>
 </section>
-<section class="pcard" id="pc-tgate" tabindex="-1" aria-labelledby="pc-title-tgate" hidden>
-<header><h4 id="pc-title-tgate"><samp class="vn m-tgate">T-Gate</samp></h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<section class="pcard fam-card m-tgate" id="pc-tgate" role="tabpanel" aria-labelledby="fam-tgate" tabindex="-1" hidden>
+<header><h4><samp class="vn m-tgate">T-Gate</samp></h4></header>
+<div class="fam-in">
+<div class="fam-img"><img src="data:image/webp;base64,UklGRsADAABXRUJQVlA4TLQDAAAv/8A/AIflOrZtJzkYG8h2Yv/t5PDncNfoA2pwHEmSo9QhfdCYg/9/fID3cZOuIkmylLr3AdLwb4BPLBBMzj/BJM0BY25nYEREREQJRESJCIhARBAIlAgkiKEJiDAARBQIFEOCAAGIiAgAEDMKkQRpgABIA7ScAaCGBERIAkjNIGb8kROuVlAIlNrGjz3YSKBmQAQUgAhApDAYRxJgUAwCIqMblEBpxsfn7fMb/Z/z+2V7PWwuu9Pr4PS1PB66ZbE+X+b7Ta23yOX7UTP67e+7/gAkSrZt2s5+tm3btm3btm37vdjJfra/8WrdnKpbM3q5Ef2H5DaSI4kaP7N7c5Uo1AMY/rSvLoF3LXL1jLwnkcvn+0uF7ULCowLfPz9LuGQK242Ee6a4Kf2nTIiip/Tf//w9S/XyD/7/O5X++/8f/OcuKP33wsrt2enp2S1udydHx6KOTu5AOz88lurwHLK7w2MZHd4hdnIssxPAbo9kO7rF6+yY6AyvU8opfvif4P8I/G+E//8u+P93w193oV934587Kf334gT+cwdeNmkpdVeBzuw751t1wRq4pXCJXnfEGoLWz6X7MphhBZjeRy6zHzOFLmhFcbr16gA1pFq5XO23RumhpLbP5e1jf4oZRAH8Z/o+me+ITzX/2VYqfVSxWecCtNsUroOLCxeo9z2JJqAUcuH6Np5rh8gMF7bFck8VMNQ7XnGh264P1cTyEY2guk0udK+74g3BzF3cS+e50H0dzrQGM3eyyR77ygXux1yxA5i5m3FC9zsucPl45o5aYQ07gnKENHdV9a5YFswKrrnzmFAqYTH4LBQfWGK4QHZVYekQSiNDReMVZW36u5zCYQnilBxmmT7wWZ6luA4stSRbJko/uv2A0sNg2aQsyPh5DKzZlCkRFjdOKWMycy2ekx7DmMBSQvKgV2iZI19Fxhks85QtFSZHhvFdb3JhseGUOrlXaLqwZJFC4O67GSVnbBpoGX2ldDK04jklDq5uyhdDtLTeUoYYWmGckgFXAzlbt0JLZYcyy9Dy4pQiuCpILnAtUTYYWvacUg1XHikArgnKgRpapt8obQytZE6JgquP8kkfLZ0PlH6GViSnpMLVTG66NkdLbY8yydDyozdVwVVFcoJ77sAqvakKLWd6UxVcBSRfuKboTVVoWXynNDG00jglAq4BelMVXN6VK7L1Qj53yDF/8ru0JNTnLpml9H+U3FQF/NwpvajWfT4B/twtNf8A/OeuKf2HCPAkXD8h98B+/2M=" alt="A frame of T-Gate: a wall with two gates, the upper one shut by a small square"><small>Here a blocker of 8 × 8 pixels shuts the upper gate.</small></div>
+<div class="fam-t">
 <p><samp class="vn m-tgate">T-Gate</samp> is <samp class="vn m-solid">solid</samp> in the two rooms of <samp class="vn m-walled">walled Push-T</samp>, with two gates in the wall in place of the one doorway. Each gate is <span class="cn" data-n="tgate gate width">126</span> units wide, as wide as that doorway. A gate is open, walled up, or shut by a blocker. A blocker is a square piece of wall in the middle of the gate, and its side is 1, 2, 4, 8 or 16 pixels of the frame. At most one gate is shut, which gives <span class="cn" data-n="tgate layouts each">13</span> gate settings.</p>
-<p class="fails">More: <a href="https://hadivafaii.github.io/results-push-t-family.html#tgate" data-doc="tgate" data-frag="top" class="pub" target="_blank" rel="noopener"><samp class="vn m-tgate">T-Gate</samp> tab</a></p>
+<dl class="fam-f"><div><dt>Walls</dt><dd>stop the pusher and the T</dd></div><div><dt>Rooms</dt><dd>two, joined by two gates</dd></div><div><dt>Friction</dt><dd>none</dd></div></dl>
+<p class="fam-go"><a href="https://hadivafaii.github.io/results-push-t-family.html#summary/fig-play" data-play="tgate" target="_blank" rel="noopener">Play with it in Figure 1</a><a href="https://hadivafaii.github.io/results-push-t-family.html#tgate" data-doc="tgate" data-frag="top" class="pub" target="_blank" rel="noopener"><samp class="vn m-tgate">T-Gate</samp> tab</a></p>
+</div>
+</div>
 </section>
-<section class="pcard" id="pc-tgatep" tabindex="-1" aria-labelledby="pc-title-tgatep" hidden>
-<header><h4 id="pc-title-tgatep"><samp class="vn m-tgate">T-Gate</samp> without the T</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<section class="pcard fam-card m-tgate" id="pc-tgatep" role="tabpanel" aria-labelledby="fam-tgatep" tabindex="-1" hidden>
+<header><h4><samp class="vn m-tgate">T-Gate</samp> without the T</h4></header>
+<div class="fam-in">
+<div class="fam-img"><img src="data:image/webp;base64,UklGRhgBAABXRUJQVlA4TAwBAAAv/8A/AKegKAAIh95yKsFzc6OGmjaSHP4gDtHhyF99eVlpIykQngqw9F8b+u745j/+/dOjg+4sXAdnqsu/t9Um5e25s7bav1cvKQ+hxgj2z+1HEOC4kSRFqmFcXv+N5ddcHXdE/92wkaRIrmOK7x5z8E/5QDyz8R3z6iZ0KTRbPCgNz7vuIKDZ9EFCu4n/xH/iv2ut98dHd+r3D//7zp8//N93E/+J//6tsf0w9JY3N87L1jw60tZpOTWtlLlpuWhyjI3LZSNhdr42W7765aaer+HOwB//Ff6H0L8Q//su+vfd9J+72D9383/dSfwn/vsjCQAAiP+Avz//uy7+E/+J/x4C4h2YylzG6x8A" alt="A frame of T-Gate without the T: the pusher alone and two narrow gates"><small>Here too a blocker of 8 × 8 pixels shuts the upper gate.</small></div>
+<div class="fam-t">
 <p>In <samp class="vn m-tgate">T-Gate</samp> without the T, the pusher is alone in the arena, and a task asks it to reach a point in the other room. The gates are <span class="cn" data-n="tgate gate width alone">50</span> units wide. A one-pixel blocker then leaves <span class="cn" data-n="tgate gap alone">24</span> units on each side, and the pusher is <span class="cn" data-n="pusher diameter">30</span> units wide.</p>
-<p class="fails">More: <a href="https://hadivafaii.github.io/results-push-t-family.html#tgate" data-doc="tgate" data-frag="top" class="pub" target="_blank" rel="noopener"><samp class="vn m-tgate">T-Gate</samp> tab</a></p>
+<dl class="fam-f"><div><dt>Walls</dt><dd>stop the pusher</dd></div><div><dt>Rooms</dt><dd>two, joined by two narrower gates</dd></div><div><dt>Friction</dt><dd>none</dd></div></dl>
+<p class="fam-go"><a href="https://hadivafaii.github.io/results-push-t-family.html#summary/fig-play" data-play="alone" target="_blank" rel="noopener">Play with it in Figure 1</a><a href="https://hadivafaii.github.io/results-push-t-family.html#tgate" data-doc="tgate" data-frag="top" class="pub" target="_blank" rel="noopener"><samp class="vn m-tgate">T-Gate</samp> tab</a></p>
+</div>
+</div>
 </section>
-<section class="pcard" id="pc-pro" tabindex="-1" aria-labelledby="pc-title-pro" hidden>
-<header><h4 id="pc-title-pro">Push-T Pro's engine</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p><a class="pl" data-label="Push-T-Pro" href="https://haddyalchaer.com/pusht-pro" title="Push-T Pro — Alchaer, 2026" target="_blank" rel="noopener">Push-T Pro</a> is another group's Push-T benchmark, with its own physics code. We call this code <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-pro-engine" data-doc="glossary" data-frag="g-pro-engine" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">Push-T Pro's engine</a>. Its contacts have <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-friction" data-doc="glossary" data-frag="g-friction" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">friction</a>, and its walls stop the pusher. Our <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-adapter" data-doc="glossary" data-frag="g-adapter" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">adapter</a> imports the engine and gives it the functions of <samp class="vn m-solid">solid</samp>: set a state, send a command, read the next state. <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-adapter" data-doc="glossary" data-frag="g-adapter" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">The adapter</a> only translates states and commands. The engine's own code computes all the physics, and we copy none of it.</p>
-<p class="fails">More: <a href="https://hadivafaii.github.io/results-push-t-family.html#pro" data-doc="pro" data-frag="top" class="pub" target="_blank" rel="noopener">Push-T Pro tab</a></p>
+<section class="pcard fam-card m-pro" id="pc-pro" role="tabpanel" aria-labelledby="fam-pro" tabindex="-1" hidden>
+<header><h4>Push-T Pro's engine</h4></header>
+<div class="fam-in">
+<div class="fam-img"><img src="data:image/webp;base64,UklGRhQEAABXRUJQVlA4TAcEAAAv/8A/AFfmMJJkVdnvHycS8k/M5bqKRxCOG0lSpNrdY3qdNee/SQxTAbGRJEVSLBx5d/67wfDfOf9ncKCBJJBFkAwhIiSBgBCNJBBIBCRBEiBEI5BAEoHqaJVqklRTY5REgBACJGBAkyJC5DsGgSSgSUKgOiAJCapJUk37aH651qiOtgwkARE0/xGhxiDA0BAhaJ8Sovll//qBhASBJJAEQkSICK26fK9qpArc7iOopgafX77/wPsTACABwOV2Ma4Xmegm9pfNuGFcL/p5kYndedUvDKvFtFkMK87X3bRdjCv6ZTGsGFaLYVl0M91Ev9DPi3m36GZuz5vn54NcHw/V8Xi/EUi4rcmQpG9s21rbtm3btm17tzvWtm1bf2t7Kqqjz4lYV0T/JwD2j//02fAfAXz6bvlvAD5///LZ7N+/B/gMs3v+8/zn+c/zn+c/z3+e/zz//bmR1HZ6tOVqjNxF1MhsaZ1X0I/TbBZeZ8IBCnwo22B5vdaQ057istWXPN1HzleHi4ptOttXpj2sIG5tQeWDNhPRIPV1Zo2TktR2AQXcHKu9tAOc/akiaozcRZU31R4mcKhT8NI6LyfHs9RXh7UsSOF1xh8gpi9fe+FrOFQ9GHm91pCLfbSHXqzhrsU0nu4jV9dGaC/Px9mZ6E7xwI3kej3tYTqH2riQ2HoeBXOS+hqz5rOqDd9BwT2Yob2YjRwqdZTScRkFv6v2MJA1sLKw2mP3kcSV6ithbYoJkNV9NQndW6Q9zONQEyC64dRDJHRJ+2SorzVrRmG/DSR0+9Cq0KukxB0cv59k+ue2TIBmJWE4R+iG/kVQrqhq8g5NaxQN9YrCMmGre+ZAw7I6Sto/rnY4dCwrZb+YZZ1SoWZZGCtj54jq0LSw2hLmt0mEroWFrQ7WpoGlULcw9AiKb2aTGChcWtYh99b0zoPOpWGqSwcm1g2H1sU1dGVFl3QoXlz0BtbuUTWhe3HozxoM7csr9HO2xFoLcznUzFwtWHPMlbCN4yuwFoZwqI+5qrDWRVgLizlU31ztWZPNlbyHczDTWhjDoW7mqsVaGWatsFUcqmUtdGONNlfmQc6eZGthCofamasBa5G5ItZzqMJa6MsaYq4CP2dbnLUwh0MtzNWcsbRDirlitzrYMawaFB86GFzJvFaJUH0Ilf+wcUAxtB9CWOib3jga+g+lqrkwYShZ0fOf57+/Inx49c5ykY+OXLp69fStl1Z7fexq4PMPbfbu5FWHD0x286rTi88N9vyKo6s3DHbvqvPz7+11jXH1mb0Oc57Y6wbnhb3uM85G2uvNBWe3YS/cdXTmrcWirjk49wQWw4fblwOdeAqbAS/uHD11/PrjDzCbgSsxPYCP3yz3Fb8BAgA=" alt="A frame of the start of one of Push-T Pro's tasks"><small>The start of one of its tasks.</small></div>
+<div class="fam-t">
+<p><a class="pl" data-label="Push-T-Pro" href="https://haddyalchaer.com/pusht-pro" title="Push-T Pro — Alchaer, 2026" target="_blank" rel="noopener">Push-T Pro</a> is another group's Push-T benchmark, with its own physics code. We call this code <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-pro-engine" data-doc="glossary" data-frag="g-pro-engine" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">Push-T Pro's engine</a>. In our package, an <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-adapter" data-doc="glossary" data-frag="g-adapter" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">adapter</a> imports the engine and gives it the functions of <samp class="vn m-solid">solid</samp>: set a state, send a command, read the next state. <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-adapter" data-doc="glossary" data-frag="g-adapter" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">The adapter</a> only translates states and commands. The engine's own code computes all the physics.</p>
+<dl class="fam-f"><div><dt>Walls</dt><dd>stop the pusher and the T</dd></div><div><dt>Rooms</dt><dd>one</dd></div><div><dt>Friction</dt><dd>yes</dd></div></dl>
+<p class="fam-go"><a href="https://hadivafaii.github.io/results-push-t-family.html#summary/fig-play" data-play="pro" target="_blank" rel="noopener">Play with it in Figure 1</a><a href="https://hadivafaii.github.io/results-push-t-family.html#pro" data-doc="pro" data-frag="top" class="pub" target="_blank" rel="noopener">Push-T Pro tab</a></p>
+</div>
+</div>
 </section>
 </div>
+<figcaption><b>Select a member</b> to read about it. The sign = says that <samp class="vn m-legacy"><a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-legacy" data-doc="glossary" data-frag="g-legacy" target="_blank" rel="noopener" data-gloss-auto="">legacy</a></samp> gives the same states as the published simulator. An arrow leads from a simulator to what we built on it. <a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-pro-engine" data-doc="glossary" data-frag="g-pro-engine" target="_blank" rel="noopener" data-gloss-auto="">Push-T Pro's engine</a> stands apart, because we only run it. The names <samp class="vn m-legacy">legacy</samp>, <samp class="vn m-solid">solid</samp>, <samp class="vn m-walled"><a class="gl" href="https://hadivafaii.github.io/results-push-t-family.html#glossary/g-walled" data-doc="glossary" data-frag="g-walled" target="_blank" rel="noopener" data-gloss-auto="">walled Push-T</a></samp> and <samp class="vn m-tgate">T-Gate</samp> keep this style and these colors throughout the guide.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-push-t-family.html#summary/fig-study" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script>/* Flow figures (the map of a page). Each .flow holds plain HTML boxes and
-   labels, an SVG layer for the arrows, and a JSON spec with one or more layouts in
-   abstract units. The widest layout that the container can hold is used, and every
-   coordinate and font size scales with the container, so the boxes, the text and
-   the arrows stay aligned at any width. Boxes are HTML rather than SVG foreignObject
-   because WebKit misplaces positioned HTML (and so KaTeX) inside foreignObject.
-   A box opens its card; click again, press Close or Escape to close it. */
-(function(){
-  'use strict';
-  const NS = 'http://www.w3.org/2000/svg';
-
-  document.querySelectorAll('.flow').forEach(flow => {
-    const spec = JSON.parse(flow.querySelector('script.flow-spec').textContent);
-    const svg = flow.querySelector('svg.wires');
-    const boxes = {}, labels = {};
-    flow.querySelectorAll('.fn').forEach(n => { boxes[n.dataset.id] = n; });
-    flow.querySelectorAll('.fl').forEach(n => { labels[n.dataset.id] = n; });
-    let current = null;
-
-    function marker(id, cls){
-      const m = document.createElementNS(NS, 'marker');
-      m.setAttribute('id', id);
-      m.setAttribute('viewBox', '0 0 10 10');
-      m.setAttribute('refX', '9');
-      m.setAttribute('refY', '5');
-      m.setAttribute('markerUnits', 'userSpaceOnUse');
-      m.setAttribute('markerWidth', '10');
-      m.setAttribute('markerHeight', '10');
-      m.setAttribute('orient', 'auto-start-reverse');
-      const p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', 'M0,0 L10,5 L0,10 z');
-      p.setAttribute('class', cls);
-      m.appendChild(p);
-      return m;
-    }
-    function drawWires(L, uid){
-      svg.textContent = '';
-      svg.setAttribute('viewBox', '0 0 ' + L.w + ' ' + L.h);
-      const defs = document.createElementNS(NS, 'defs');
-      const plain = uid + '-m', accent = uid + '-a';
-      defs.append(marker(plain, 'f-arrowhead'), marker(accent, 'f-arrowacc'));
-      svg.appendChild(defs);
-      L.edges.forEach(e => {
-        const p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', e[0]);
-        p.setAttribute('class', 'f-' + e[1]);
-        p.setAttribute('marker-end', 'url(#' + (e[1] === 'acc' ? accent : plain) + ')');
-        svg.appendChild(p);
-      });
-    }
-    function place(el, x, y, w, h, k){
-      el.style.left = (x * k) + 'px';
-      el.style.top = (y * k) + 'px';
-      if(w !== undefined) el.style.width = (w * k) + 'px';
-      if(h !== undefined) el.style.height = (h * k) + 'px';
-    }
-    function layout(){
-      const W = flow.clientWidth;
-      if(!W) return;
-      const L = spec.layouts.find(l => W >= l.min) || spec.layouts[spec.layouts.length - 1];
-      const k = W / L.w;
-      flow.style.height = (L.h * k) + 'px';
-      flow.style.setProperty('--k', k.toFixed(4));
-      if(current !== L){
-        current = L;
-        drawWires(L, 'flow-' + spec.id);
-      }
-      Object.keys(L.nodes).forEach(id => {
-        const b = L.nodes[id];
-        place(boxes[id], b[0], b[1], b[2], b[3], k);
-      });
-      Object.keys(labels).forEach(id => {
-        const a = L.labels[id], el = labels[id];
-        el.hidden = !a;
-        if(!a) return;
-        // [x, y, anchor (l, c or r), optional wrap width]
-        el.style.width = a[3] ? (a[3] * k) + 'px' : 'auto';
-        el.style.whiteSpace = a[3] ? 'normal' : 'nowrap';
-        el.style.textAlign = a[2] === 'c' ? 'center' : a[2] === 'r' ? 'right' : 'left';
-        el.style.transform = a[2] === 'c' ? 'translate(-50%,-50%)' : a[2] === 'r' ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
-        place(el, a[0], a[1], undefined, undefined, k);
-      });
-    }
-    flow.classList.add('ready');
-    layout();
-    if(window.ResizeObserver) new ResizeObserver(layout).observe(flow);
-    else window.addEventListener('resize', layout);
-  });
-
-  // Match only the three diagram macros, including when a formula uses two colours.
-  // Both the macro table and KaTeX supply colours in the document's own CSS notation.
-  const colours = new Map();
-  const sample = document.createElement('span');
-  for(const role of ['enc', 'fwd', 'dec']){
-    const macro = (window.KIT_MACROS || {})['\\' + role];
-    const match = /\\color\{##([a-f0-9]{6})\}/i.exec(macro);
-    if(!match) continue;
-    sample.style.color = '#' + match[1];
-    colours.set(sample.style.color, role);
+<script data-outline-script data-outline-for="fig-study">
+(() => {
+  // The tiles of the family choose the card under them. The card's box keeps the height of the longest card, so nothing below it moves.
+  const fig = document.getElementById('fig-study');
+  if (!fig) return;
+  const tiles = Array.from(fig.querySelectorAll('.fam-tile')), box = fig.querySelector('.fam-cards');
+  const card = t => document.getElementById(t.getAttribute('aria-controls'));
+  function choose(tile) {
+    tiles.forEach(t => {
+      const on = t === tile;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      card(t).hidden = !on;
+    });
   }
-
-  // A figure can have several panels. Keep a single card open within that figure.
-  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('figure.map').forEach(fig => {
-    fig.querySelectorAll('.katex [style*="color:"]').forEach(el => {
-      const role = colours.get(el.style.color);
-      if(role) el.style.color = 'color-mix(in srgb, var(--' + role + ') 75%, var(--fg))';
+  function level() {
+    const open = tiles.map(t => !card(t).hidden);
+    box.style.minHeight = '';
+    const heights = tiles.map((t, i) => {
+      tiles.forEach((u, j) => { card(u).hidden = i !== j; });
+      return box.offsetHeight;
     });
-
-    let active;
-    function hide(restore){
-      if(!active) return;
-      const {node, card} = active;
-      active = null;
-      node.classList.remove('active');
-      node.setAttribute('aria-expanded', 'false');
-      card.hidden = true;
-      if(restore){
-        node.focus({preventScroll:true});
-        node.scrollIntoView({block:'nearest', behavior:'instant'});
-      }
-    }
-    fig.querySelectorAll('.fn-b[data-card]').forEach(node => {
-      const card = document.getElementById(node.getAttribute('aria-controls') || 'pc-' + node.dataset.card);
-      if(!card || !fig.contains(card)) return;
-      node.addEventListener('click', e => {
-        const closing = active && active.node === node;
-        hide(false);
-        if(closing) return;
-        active = {node, card};
-        node.classList.add('active');
-        node.setAttribute('aria-expanded', 'true');
-        card.hidden = false;
-        // Let the keyboard reach Close and the links. A script can test every card in place.
-        if(!e.isTrusted) return;
-        (e.detail === 0 ? card : node).focus({preventScroll:true});
-        card.scrollIntoView({block:'nearest', behavior:calm && calm.matches ? 'instant' : 'smooth'});
-      });
-      const close = card.querySelector('.pc-close');
-      if(close) close.addEventListener('click', e => hide(e.isTrusted));
-    });
-    fig.addEventListener('keydown', e => {
-      if(e.key !== 'Escape' || e.defaultPrevented || !active) return;
+    tiles.forEach((t, i) => { card(t).hidden = !open[i]; });
+    box.style.minHeight = Math.max(...heights) + 'px';
+  }
+  tiles.forEach((t, i) => {
+    t.addEventListener('click', () => choose(t));
+    t.addEventListener('keydown', e => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tiles.length - 1 }[e.key];
+      if (to === undefined || !tiles[to]) return;
       e.preventDefault();
-      hide(true);
+      choose(tiles[to]);
+      tiles[to].focus();
     });
   });
+  choose(tiles[0]);
+  let width = 0;
+  new ResizeObserver(() => { if (box.offsetWidth !== width) { width = box.offsetWidth; requestAnimationFrame(level); } }).observe(box);
+  document.fonts.ready.then(level);
 })();
 </script><script data-outline-script>
 /* Videos on this page loop without sound. Each plays only while it is on screen, so a long page stays light. */
