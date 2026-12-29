@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Factorized latents · Synthesis</title>
-<meta name="description" content="As an addition to a latent without reconstruction, inverse dynamics is the clearest fix in the review for a latent that ignores the action (SLIM, SMWM, CF-JEPA, H-JEPA)." data-kit-preview="">
+<title>Factorized latents · Testing whether action prediction improves control</title>
+<meta name="description" content="To test whether training on actions improved a forward model, start from the same scene, try different pushes and compare the predicted positions with the actual ones." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Factorized latents · Synthesis" data-kit-preview="">
-<meta property="og:description" content="As an addition to a latent without reconstruction, inverse dynamics is the clearest fix in the review for a latent that ignores the action (SLIM, SMWM, CF-JEPA, H-JEPA)." data-kit-preview="">
+<meta property="og:title" content="Factorized latents · Testing whether action prediction improves control" data-kit-preview="">
+<meta property="og:description" content="To test whether training on actions improved a forward model, start from the same scene, try different pushes and compare the predicted positions with the actual ones." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--fz--synthesis-counter-evidence-4.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--fz--synthesis-counter-evidence-4.png" data-kit-preview="">
-<meta property="og:image:alt" content="Factorized latents · Synthesis" data-kit-preview="">
+<meta property="og:image:alt" content="Factorized latents · Testing whether action prediction improves control" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -481,7 +481,7 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .motion-frame.left { --position: 22%; }
 .motion-frame.center { --position: 50%; border-color: var(--muted); }
 .motion-frame.right { --position: 78%; }
-.motion-evidence .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
+main .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
 .motion-scores :is(th, td) { padding-inline: clamp(.27rem, 1.7vw, .75rem); }
 @media (max-width: 440px) {
   .strip-grid { gap: .3rem; font-size: .78rem; }
@@ -492,6 +492,62 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .l0{--l:var(--muted)}.l1{--l:var(--doc)}.l2{--l:color-mix(in srgb,var(--doc) 48%,var(--card))}
 .hline path{fill:none;stroke:var(--l);stroke-width:2.4}.hline circle{fill:var(--l)}.legend i.l0,.legend i.l1,.legend i.l2{background:var(--l)}
 #fig-hierarchy-and-distance .legend{margin:.1em 0 .6em}
+
+/* Teaching diagrams. Positive angles are counterclockwise. */
+.fz-pairs,.fz-turn,.fz-split{margin:1.25rem auto;max-width:40rem;container-type:inline-size}
+.fz-matrix,.fz-seq,.fz-dial{font: .92rem/1.3 var(--font-ui);text-align:center;font-variant-numeric:tabular-nums}
+.fz-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:.6rem;overflow:hidden}
+.fz-matrix b,.pair{background:var(--card);padding:.48rem .25rem}
+.fz-matrix b{font-size:.91rem}
+.pair{display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--muted)}
+.pair svg{width:60%;max-width:10rem}
+.pair.held,.fz-pose.now{background:var(--accent-soft);color:var(--doc);font-weight:650}
+.letter{fill:var(--fg);stroke-linejoin:round}
+.held svg g:nth-last-child(1) .letter,.now .letter{fill:var(--doc)}
+.fz-seq{display:grid;grid-template-columns:repeat(2,1.2fr .9fr) 1.2fr;align-items:center;gap:.35rem;max-width:34rem;margin:0 auto}
+.fz-head{margin-bottom:.35rem;color:var(--muted)}
+.fz-step{color:var(--doc)}
+.fz-step svg{width:85%;max-width:3.8rem;margin:auto}
+.fz-pose{padding:.35rem 0 .45rem}
+.fz-pose svg{max-width:5rem;margin:auto}
+.fz-head+.fz-seq .now{border-radius:.55rem .55rem 0 0}
+.fz-seq+.fz-seq+.fz-seq .now{border-radius:0 0 .55rem .55rem}
+.fz-dial{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.85rem auto;max-width:31rem}
+.fz-dial output{font-weight:650;color:var(--doc);min-width:2.3em}
+.fz-dial input{accent-color:var(--doc);min-width:0;flex:1;cursor:pointer;height:1.7rem}
+.fz-split svg{max-width:27rem;margin:auto}
+@container(max-width:28rem){
+ .fz-matrix,.fz-matrix b,.fz-seq,.fz-dial{font-size:.81rem}
+ .pair{flex-direction:column;gap:0;padding:.05rem 0 .5rem}
+ .pair svg{width:82%}
+ .fz-seq{gap:.2rem}
+}
+#fig-hierarchy-and-distance .l2{--l:light-dark(#086f82,#60d8e6)}
+#fig-hierarchy-and-distance .hline.l2 path{stroke-dasharray:6 3}
+#fig-hierarchy-and-distance .hline.l0 path{stroke-dasharray:2 2}
+#fig-hierarchy-and-distance .hline circle{stroke:var(--card);stroke-width:1}
+#fig-hierarchy-and-distance .fz-offset{fill:transparent;cursor:pointer}
+#fig-hierarchy-and-distance .fz-offset:is(:focus-visible,:hover,[aria-pressed=true]){fill:color-mix(in srgb,var(--doc) 10%,transparent);stroke:var(--doc);outline:0}
+.fz-readout{font: .84rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums;min-height:2.8em;color:var(--muted)}
+@container(max-width:50rem){
+ .fz-dist.pgrid.c3 .pp-row{display:flex;flex-direction:column;gap:.7rem}
+ .fz-dist.pgrid.c3 .pp{display:block;width:100%;max-width:22rem;margin:auto}
+ .fz-readout{min-height:4.2em}
+}
+/* The reading path and its optional comparisons. */
+details.fz-supp,details.fz-paper{margin:.55rem 0;padding:.45rem .85rem;border-radius:.48rem}
+details.fz-supp > summary,details.fz-paper > summary{line-height:1.4}
+details.fz-supp[open],details.fz-paper[open]{margin-bottom:1.25rem}
+details.fz-supp[open]>h3:first-of-type,details.fz-supp[open]>h4:first-of-type{margin-top:1.1rem}
+details.fz-paper > summary .sumnote{display:block;margin:.2rem 0 .04rem 1rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+details.fz-paper .sumnote > span{display:inline-block;margin-right:.9em}
+details.fz-paper .count{margin:1.05rem 0}
+@media(max-width:590px){
+ details.fz-supp,details.fz-paper{padding-inline:.65rem}
+}
+@media(max-width:480px){
+ main .eq:not(.key){font-size:.88em}
+}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -814,16 +870,10 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">Factorized latents · Box</div>
-<h1>Synthesis</h1>
-<div class="box bridge" id="synthesis-counter-evidence-4">
-<ul>
-<li><b>As an addition to a latent without reconstruction,</b> inverse dynamics is the clearest fix in the review for a latent that ignores the action (<a class="pl" data-label="SLIM" href="https://arxiv.org/abs/2610.03137" title="Keeping JEPA World Models Plannable When Little of the Frame Moves — Florian Strohm et al., 2 Oct 2026" target="_blank" rel="noopener">SLIM</a>, <a class="pl" data-label="SMWM" href="https://arxiv.org/abs/2606.20104" title="Sensorimotor World Models: Perception for Action via Inverse Dynamics — Petr Ivashkov et al., 18 Jun 2026" target="_blank" rel="noopener">SMWM</a>, <a class="pl" data-label="CF-JEPA" href="https://arxiv.org/abs/2610.00727" title="CF-JEPA: Improving Robustness of JEPA World Models via Controllability Factorization — Morgan Byrd et al., 30 Sep 2026" target="_blank" rel="noopener">CF-JEPA</a>, <a class="pl" data-label="H-JEPA" href="https://arxiv.org/abs/2610.06805" title="H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning — Wancong Zhang et al., 5 Oct 2026" target="_blank" rel="noopener">H-JEPA</a>). It is a partial fix, because it can drop the rest of the scene.</li>
-<li><b>As a replacement for reconstruction,</b> inverse dynamics does worse in <a class="pl" data-label="TIA" href="https://arxiv.org/abs/2106.15612" title="Learning Task Informed Abstractions — Xiang Fu et al., 29 Jun 2021" target="_blank" rel="noopener">TIA</a>. In <a class="pl" data-label="ReWAM" href="https://arxiv.org/abs/2609.38163" title="Rethinking Representations for World-Action Modeling — Haoyi Jiang et al., 29 Sep 2026" target="_blank" rel="noopener">ReWAM</a>, a related signal does better. A bottleneck trained by the loss on the policy's actions beats one that reconstructs images (<a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5t" target="_blank" rel="noopener">Chapter 5</a>).</li>
-<li><b>Latent actions help when labels are scarce,</b> and fail when the video holds motion that the agent did not cause (<a class="pl" data-label="LAOM" href="https://arxiv.org/abs/2502.00379" title="Latent Action Learning Requires Supervision in the Presence of Distractors — Alexander Nikulin et al., 1 Feb 2025" target="_blank" rel="noopener">LAOM</a>, <a class="pl" data-label="What-LAMs-Learn" href="https://arxiv.org/abs/2506.15691" title="What Do Latent Action Models Actually Learn? — Chuheng Zhang et al., 27 May 2025" target="_blank" rel="noopener">What-LAMs-Learn</a>). This is the problem of <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" target="_blank" rel="noopener">Chapter 5</a> in another form.</li>
-<li><b>The emergent view has support here.</b> Large visual models hold more information about actions than models built to extract it (<a class="pl" data-label="LARY" href="https://arxiv.org/abs/2604.11689" title="LARY: A Latent Action Representation Yielding Benchmark for Generalizable Vision-to-Action Alignment — Dujun Nie et al., 13 Apr 2026" target="_blank" rel="noopener">LARY</a>).</li>
-</ul>
-<p>An <b>efference copy</b> is a copy of the motor command, which an animal uses to predict and subtract the sensory effect of its own movement. No paper here tests that subtraction. The closest is <a class="pl" data-label="PSP" href="https://arxiv.org/abs/2412.05766" title="Policy-shaped prediction: avoiding distractions in model-based reinforcement learning — Miles Hutson et al., 8 Dec 2024" target="_blank" rel="noopener">PSP</a>, which trains the encoder to make the previous action hard to predict from the latent. A skeptic can answer that every world model here already receives the action as input, so an explicit subtraction may add nothing.</p>
+<div class="origin">Factorized latents · Synthesis</div>
+<h1>Testing whether action prediction improves control</h1>
+<div class="box bridge" id="synthesis-counter-evidence-4" data-outline-title="Testing whether action prediction improves control">
+<p>To test whether training on actions improved a forward model, start from the same scene, try different pushes and compare the predicted positions with the actual ones. Then check whether the planner chooses a push that brings the block closer to the target.</p>
 </div>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#fz/synthesis-counter-evidence-4" target="_blank" rel="noopener">Open the original box ↗</a>
 </main>

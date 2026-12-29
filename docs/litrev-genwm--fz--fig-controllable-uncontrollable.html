@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Factorized latents · The two parts of a split state</title>
-<meta name="description" content="Only the controllable part receives the action, and a planner needs only that part." data-kit-preview="">
+<title>Factorized latents · A one-way interaction</title>
+<meta name="description" content="In this example a moving barrier can stop the block, but the block cannot slow the barrier. The robot can choose when to push." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Factorized latents · The two parts of a split state" data-kit-preview="">
-<meta property="og:description" content="Only the controllable part receives the action, and a planner needs only that part." data-kit-preview="">
+<meta property="og:title" content="Factorized latents · A one-way interaction" data-kit-preview="">
+<meta property="og:description" content="In this example a moving barrier can stop the block, but the block cannot slow the barrier. The robot can choose when to push." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--fz--fig-controllable-uncontrollable.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--fz--fig-controllable-uncontrollable.png" data-kit-preview="">
-<meta property="og:image:alt" content="Factorized latents · The two parts of a split state" data-kit-preview="">
+<meta property="og:image:alt" content="Factorized latents · A one-way interaction" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -481,7 +481,7 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .motion-frame.left { --position: 22%; }
 .motion-frame.center { --position: 50%; border-color: var(--muted); }
 .motion-frame.right { --position: 78%; }
-.motion-evidence .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
+main .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
 .motion-scores :is(th, td) { padding-inline: clamp(.27rem, 1.7vw, .75rem); }
 @media (max-width: 440px) {
   .strip-grid { gap: .3rem; font-size: .78rem; }
@@ -492,6 +492,62 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .l0{--l:var(--muted)}.l1{--l:var(--doc)}.l2{--l:color-mix(in srgb,var(--doc) 48%,var(--card))}
 .hline path{fill:none;stroke:var(--l);stroke-width:2.4}.hline circle{fill:var(--l)}.legend i.l0,.legend i.l1,.legend i.l2{background:var(--l)}
 #fig-hierarchy-and-distance .legend{margin:.1em 0 .6em}
+
+/* Teaching diagrams. Positive angles are counterclockwise. */
+.fz-pairs,.fz-turn,.fz-split{margin:1.25rem auto;max-width:40rem;container-type:inline-size}
+.fz-matrix,.fz-seq,.fz-dial{font: .92rem/1.3 var(--font-ui);text-align:center;font-variant-numeric:tabular-nums}
+.fz-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:.6rem;overflow:hidden}
+.fz-matrix b,.pair{background:var(--card);padding:.48rem .25rem}
+.fz-matrix b{font-size:.91rem}
+.pair{display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--muted)}
+.pair svg{width:60%;max-width:10rem}
+.pair.held,.fz-pose.now{background:var(--accent-soft);color:var(--doc);font-weight:650}
+.letter{fill:var(--fg);stroke-linejoin:round}
+.held svg g:nth-last-child(1) .letter,.now .letter{fill:var(--doc)}
+.fz-seq{display:grid;grid-template-columns:repeat(2,1.2fr .9fr) 1.2fr;align-items:center;gap:.35rem;max-width:34rem;margin:0 auto}
+.fz-head{margin-bottom:.35rem;color:var(--muted)}
+.fz-step{color:var(--doc)}
+.fz-step svg{width:85%;max-width:3.8rem;margin:auto}
+.fz-pose{padding:.35rem 0 .45rem}
+.fz-pose svg{max-width:5rem;margin:auto}
+.fz-head+.fz-seq .now{border-radius:.55rem .55rem 0 0}
+.fz-seq+.fz-seq+.fz-seq .now{border-radius:0 0 .55rem .55rem}
+.fz-dial{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.85rem auto;max-width:31rem}
+.fz-dial output{font-weight:650;color:var(--doc);min-width:2.3em}
+.fz-dial input{accent-color:var(--doc);min-width:0;flex:1;cursor:pointer;height:1.7rem}
+.fz-split svg{max-width:27rem;margin:auto}
+@container(max-width:28rem){
+ .fz-matrix,.fz-matrix b,.fz-seq,.fz-dial{font-size:.81rem}
+ .pair{flex-direction:column;gap:0;padding:.05rem 0 .5rem}
+ .pair svg{width:82%}
+ .fz-seq{gap:.2rem}
+}
+#fig-hierarchy-and-distance .l2{--l:light-dark(#086f82,#60d8e6)}
+#fig-hierarchy-and-distance .hline.l2 path{stroke-dasharray:6 3}
+#fig-hierarchy-and-distance .hline.l0 path{stroke-dasharray:2 2}
+#fig-hierarchy-and-distance .hline circle{stroke:var(--card);stroke-width:1}
+#fig-hierarchy-and-distance .fz-offset{fill:transparent;cursor:pointer}
+#fig-hierarchy-and-distance .fz-offset:is(:focus-visible,:hover,[aria-pressed=true]){fill:color-mix(in srgb,var(--doc) 10%,transparent);stroke:var(--doc);outline:0}
+.fz-readout{font: .84rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums;min-height:2.8em;color:var(--muted)}
+@container(max-width:50rem){
+ .fz-dist.pgrid.c3 .pp-row{display:flex;flex-direction:column;gap:.7rem}
+ .fz-dist.pgrid.c3 .pp{display:block;width:100%;max-width:22rem;margin:auto}
+ .fz-readout{min-height:4.2em}
+}
+/* The reading path and its optional comparisons. */
+details.fz-supp,details.fz-paper{margin:.55rem 0;padding:.45rem .85rem;border-radius:.48rem}
+details.fz-supp > summary,details.fz-paper > summary{line-height:1.4}
+details.fz-supp[open],details.fz-paper[open]{margin-bottom:1.25rem}
+details.fz-supp[open]>h3:first-of-type,details.fz-supp[open]>h4:first-of-type{margin-top:1.1rem}
+details.fz-paper > summary .sumnote{display:block;margin:.2rem 0 .04rem 1rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+details.fz-paper .sumnote > span{display:inline-block;margin-right:.9em}
+details.fz-paper .count{margin:1.05rem 0}
+@media(max-width:590px){
+ details.fz-supp,details.fz-paper{padding-inline:.65rem}
+}
+@media(max-width:480px){
+ main .eq:not(.key){font-size:.88em}
+}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -815,8 +871,8 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Factorized latents · Figure</div>
-<h1>The two parts of a split state</h1>
-<figure class="pgrid c2 " id="fig-controllable-uncontrollable" data-evidence><figcaption>The two parts of a split state. Only the controllable part receives the action, and a planner needs only that part.</figcaption><div class="pp-row"><div class="pp "><p class="pp-h"><b>Controllable state</b></p><svg class="pic" viewBox="0 0 300 98" role="img" aria-label="The part state changes with the action"><rect class="pm" x="4" y="22" width="62" height="30" rx="6"/><text x="35.0" y="40.8" text-anchor="middle" font-size="10.8" class="pt b">part now</text><rect class="pn" x="124" y="22" width="62" height="30" rx="6"/><text x="155.0" y="40.8" text-anchor="middle" font-size="10.8" class="pt b">model</text><rect class="pm" x="232" y="22" width="64" height="30" rx="6"/><text x="264.0" y="40.8" text-anchor="middle" font-size="10.8" class="pt b">part next</text><path class="pw" d="M67 37 L117.9 37.0"/><polygon class="pwh" points="123,37 117.2,33.6 117.2,40.4"/><path class="pw" d="M187 37 L225.9 37.0"/><polygon class="pwh" points="231,37 225.2,33.6 225.2,40.4"/><path class="pc" d="M155 80 L155.0 59.1"/><polygon class="pch" points="155,54 151.6,59.8 158.4,59.8"/><text x="155" y="92" text-anchor="middle" font-size="10.8" class="pt acc">action</text></svg><p class="pp-t">The agent's body, and what it can move.</p></div><div class="pp "><p class="pp-h"><b>Uncontrollable state</b></p><svg class="pic" viewBox="0 0 300 98" role="img" aria-label="The part state changes without the action"><rect class="pn" x="4" y="22" width="62" height="30" rx="6"/><text x="35.0" y="40.8" text-anchor="middle" font-size="10.8" class="pt b">part now</text><rect class="pn" x="124" y="22" width="62" height="30" rx="6"/><text x="155.0" y="40.8" text-anchor="middle" font-size="10.8" class="pt b">model</text><rect class="pn" x="232" y="22" width="64" height="30" rx="6"/><text x="264.0" y="40.8" text-anchor="middle" font-size="10.8" class="pt b">part next</text><path class="pw" d="M67 37 L117.9 37.0"/><polygon class="pwh" points="123,37 117.2,33.6 117.2,40.4"/><path class="pw" d="M187 37 L225.9 37.0"/><polygon class="pwh" points="231,37 225.2,33.6 225.2,40.4"/><text x="155" y="80" text-anchor="middle" font-size="10.8" class="pt mut">no action</text></svg><p class="pp-t">Other agents, a moving background, noise.</p></div></div></figure>
+<h1>A one-way interaction</h1>
+<figure class="fz-split" id="fig-controllable-uncontrollable"><svg class="pic" viewBox="0 0 324 143" role="img" aria-label="The obstacle’s current state affects both forecasts. A push acts on the block alone."><rect class="pn" x="6" y="7" width="102" height="32" rx="6"/><text x="57.0" y="27.6" text-anchor="middle" font-size="13" class="pt b">Obstacle</text><rect class="pm" x="6" y="75" width="102" height="32" rx="6"/><text x="57.0" y="95.5" text-anchor="middle" font-size="13" class="pt b">Block</text><rect class="pn" x="215" y="7" width="102" height="32" rx="6"/><text x="266.0" y="27.6" text-anchor="middle" font-size="13" class="pt b">Next obstacle</text><rect class="pm" x="215" y="75" width="102" height="32" rx="6"/><text x="266.0" y="95.5" text-anchor="middle" font-size="13" class="pt b">Next block</text><path class="pw" d="M109 23 L207.9 23.0"/><polygon class="pwh" points="213,23 207.2,19.6 207.2,26.4"/><path class="pc" d="M109 91 L207.9 91.0"/><polygon class="pch" points="213,91 207.2,87.6 207.2,94.4"/><path class="pw" d="M109 30 L208.4 79.7"/><polygon class="pwh" points="213,82 209.4,76.4 206.3,82.5"/><path class="pc" d="M162 126 L217.1 110.4"/><polygon class="pch" points="222,109 215.5,107.3 217.4,113.8"/><text x="140" y="134" text-anchor="middle" font-size="13" class="pt acc">Push</text></svg><figcaption>A one-way interaction. In this example a moving barrier can stop the block, but the block cannot slow the barrier. The robot can choose when to push.</figcaption></figure>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#fz/fig-controllable-uncontrollable" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
 

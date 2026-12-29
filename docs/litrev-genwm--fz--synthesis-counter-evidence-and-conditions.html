@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Factorized latents · Synthesis</title>
-<meta name="description" content="The failure is real, and it is not limited to one way of training. Reconstruction and joint embedding both fail, for different reasons." data-kit-preview="">
+<title>Factorized latents · How to tell what the model lost</title>
+<meta name="description" content="A latent can encode both the robot and the background." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Factorized latents · Synthesis" data-kit-preview="">
-<meta property="og:description" content="The failure is real, and it is not limited to one way of training. Reconstruction and joint embedding both fail, for different reasons." data-kit-preview="">
+<meta property="og:title" content="Factorized latents · How to tell what the model lost" data-kit-preview="">
+<meta property="og:description" content="A latent can encode both the robot and the background." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--fz--synthesis-counter-evidence-and-conditions.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--fz--synthesis-counter-evidence-and-conditions.png" data-kit-preview="">
-<meta property="og:image:alt" content="Factorized latents · Synthesis" data-kit-preview="">
+<meta property="og:image:alt" content="Factorized latents · How to tell what the model lost" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -481,7 +481,7 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .motion-frame.left { --position: 22%; }
 .motion-frame.center { --position: 50%; border-color: var(--muted); }
 .motion-frame.right { --position: 78%; }
-.motion-evidence .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
+main .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
 .motion-scores :is(th, td) { padding-inline: clamp(.27rem, 1.7vw, .75rem); }
 @media (max-width: 440px) {
   .strip-grid { gap: .3rem; font-size: .78rem; }
@@ -492,6 +492,62 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .l0{--l:var(--muted)}.l1{--l:var(--doc)}.l2{--l:color-mix(in srgb,var(--doc) 48%,var(--card))}
 .hline path{fill:none;stroke:var(--l);stroke-width:2.4}.hline circle{fill:var(--l)}.legend i.l0,.legend i.l1,.legend i.l2{background:var(--l)}
 #fig-hierarchy-and-distance .legend{margin:.1em 0 .6em}
+
+/* Teaching diagrams. Positive angles are counterclockwise. */
+.fz-pairs,.fz-turn,.fz-split{margin:1.25rem auto;max-width:40rem;container-type:inline-size}
+.fz-matrix,.fz-seq,.fz-dial{font: .92rem/1.3 var(--font-ui);text-align:center;font-variant-numeric:tabular-nums}
+.fz-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:.6rem;overflow:hidden}
+.fz-matrix b,.pair{background:var(--card);padding:.48rem .25rem}
+.fz-matrix b{font-size:.91rem}
+.pair{display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--muted)}
+.pair svg{width:60%;max-width:10rem}
+.pair.held,.fz-pose.now{background:var(--accent-soft);color:var(--doc);font-weight:650}
+.letter{fill:var(--fg);stroke-linejoin:round}
+.held svg g:nth-last-child(1) .letter,.now .letter{fill:var(--doc)}
+.fz-seq{display:grid;grid-template-columns:repeat(2,1.2fr .9fr) 1.2fr;align-items:center;gap:.35rem;max-width:34rem;margin:0 auto}
+.fz-head{margin-bottom:.35rem;color:var(--muted)}
+.fz-step{color:var(--doc)}
+.fz-step svg{width:85%;max-width:3.8rem;margin:auto}
+.fz-pose{padding:.35rem 0 .45rem}
+.fz-pose svg{max-width:5rem;margin:auto}
+.fz-head+.fz-seq .now{border-radius:.55rem .55rem 0 0}
+.fz-seq+.fz-seq+.fz-seq .now{border-radius:0 0 .55rem .55rem}
+.fz-dial{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.85rem auto;max-width:31rem}
+.fz-dial output{font-weight:650;color:var(--doc);min-width:2.3em}
+.fz-dial input{accent-color:var(--doc);min-width:0;flex:1;cursor:pointer;height:1.7rem}
+.fz-split svg{max-width:27rem;margin:auto}
+@container(max-width:28rem){
+ .fz-matrix,.fz-matrix b,.fz-seq,.fz-dial{font-size:.81rem}
+ .pair{flex-direction:column;gap:0;padding:.05rem 0 .5rem}
+ .pair svg{width:82%}
+ .fz-seq{gap:.2rem}
+}
+#fig-hierarchy-and-distance .l2{--l:light-dark(#086f82,#60d8e6)}
+#fig-hierarchy-and-distance .hline.l2 path{stroke-dasharray:6 3}
+#fig-hierarchy-and-distance .hline.l0 path{stroke-dasharray:2 2}
+#fig-hierarchy-and-distance .hline circle{stroke:var(--card);stroke-width:1}
+#fig-hierarchy-and-distance .fz-offset{fill:transparent;cursor:pointer}
+#fig-hierarchy-and-distance .fz-offset:is(:focus-visible,:hover,[aria-pressed=true]){fill:color-mix(in srgb,var(--doc) 10%,transparent);stroke:var(--doc);outline:0}
+.fz-readout{font: .84rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums;min-height:2.8em;color:var(--muted)}
+@container(max-width:50rem){
+ .fz-dist.pgrid.c3 .pp-row{display:flex;flex-direction:column;gap:.7rem}
+ .fz-dist.pgrid.c3 .pp{display:block;width:100%;max-width:22rem;margin:auto}
+ .fz-readout{min-height:4.2em}
+}
+/* The reading path and its optional comparisons. */
+details.fz-supp,details.fz-paper{margin:.55rem 0;padding:.45rem .85rem;border-radius:.48rem}
+details.fz-supp > summary,details.fz-paper > summary{line-height:1.4}
+details.fz-supp[open],details.fz-paper[open]{margin-bottom:1.25rem}
+details.fz-supp[open]>h3:first-of-type,details.fz-supp[open]>h4:first-of-type{margin-top:1.1rem}
+details.fz-paper > summary .sumnote{display:block;margin:.2rem 0 .04rem 1rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+details.fz-paper .sumnote > span{display:inline-block;margin-right:.9em}
+details.fz-paper .count{margin:1.05rem 0}
+@media(max-width:590px){
+ details.fz-supp,details.fz-paper{padding-inline:.65rem}
+}
+@media(max-width:480px){
+ main .eq:not(.key){font-size:.88em}
+}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -814,16 +870,11 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">Factorized latents · Box</div>
-<h1>Synthesis</h1>
-<div class="box bridge" id="synthesis-counter-evidence-and-conditions">
-<p>The failure is real, and it is not limited to one way of training. Reconstruction and <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-joint-embedding" data-doc="glossary" data-frag="g-joint-embedding" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">joint embedding</a> both fail, for different reasons.</p>
-<ul>
-<li><b>Reconstruction fails when the distractor is large.</b> It spends capacity by pixel area (<a class="pl" data-label="TIA" href="https://arxiv.org/abs/2106.15612" title="Learning Task Informed Abstractions — Xiang Fu et al., 29 Jun 2021" target="_blank" rel="noopener">TIA</a>, <a class="pl" data-label="StarWM" href="https://arxiv.org/abs/2609.30667" title="StarWM: Self-Supervised Trained Attention Routing for Robust World Models — Zeqiang Zhang et al., 25 Sep 2026" target="_blank" rel="noopener">StarWM</a>).</li>
-<li><b>Prediction fails when the distractor is predictable,</b> because its loss cannot tell the agent from a background that is easy to predict (<a class="pl" data-label="Slow-Features" href="https://arxiv.org/abs/2211.10831" title="Joint Embedding Predictive Architectures Focus on Slow Features — Vlad Sobal et al., 20 Nov 2022" target="_blank" rel="noopener">Slow-Features</a>, <a class="pl" data-label="H-JEPA" href="https://arxiv.org/abs/2610.06805" title="H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning — Wancong Zhang et al., 5 Oct 2026" target="_blank" rel="noopener">H-JEPA</a>).</li>
-<li><b>Either can fail when the image already shows which action follows</b> (<a class="pl" data-label="AnyGoal" href="https://arxiv.org/abs/2610.26844" title="AnyGoal: On World Model Generalization Beyond Expert Rollouts — Heejeong Nam et al., 19 Oct 2026" target="_blank" rel="noopener">AnyGoal</a>, <a class="pl" data-label="What-LAMs-Learn" href="https://arxiv.org/abs/2506.15691" title="What Do Latent Action Models Actually Learn? — Chuheng Zhang et al., 27 May 2025" target="_blank" rel="noopener">What-LAMs-Learn</a>).</li>
-</ul>
-<p>The next chapters take up the remedies. A model can separate the controllable state or keep only what the task needs (both in <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" target="_blank" rel="noopener">Chapter 5</a>), or make the latent predict the action (<a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c8" target="_blank" rel="noopener">Chapter 8</a>). A proponent of flat latents can answer that more varied actions in the data prevent the last of these failures without any change to the model, as in the toy setting of <a class="pl" data-label="What-LAMs-Learn" href="https://arxiv.org/abs/2506.15691" title="What Do Latent Action Models Actually Learn? — Chuheng Zhang et al., 27 May 2025" target="_blank" rel="noopener">What-LAMs-Learn</a>.</p>
+<div class="origin">Factorized latents · Synthesis</div>
+<h1>How to tell what the model lost</h1>
+<div class="box bridge" id="synthesis-counter-evidence-and-conditions" data-outline-title="How to tell what the model lost">
+<p>A latent can encode both the robot and the background. To find out where control breaks down, test whether a probe can locate the robot, then whether the predictor can tell where different actions will take it (<a class="pl" data-label="Fork-JEPA" href="https://arxiv.org/abs/2611.28350" title="Two Actions from One State: Fork Futures Teach JEPA World Models to Compare — Yihao Wu et al., 20 Nov 2026" target="_blank" rel="noopener">Fork-JEPA</a>).</p>
+<p>Two different training goals can miss the robot. A large background can dominate image reconstruction (<a class="pl" data-label="TIA" href="https://arxiv.org/abs/2106.15612" title="Learning Task Informed Abstractions — Xiang Fu et al., 29 Jun 2021" target="_blank" rel="noopener">TIA</a>, <a class="pl" data-label="StarWM" href="https://arxiv.org/abs/2609.30667" title="StarWM: Self-Supervised Trained Attention Routing for Robust World Models — Zeqiang Zhang et al., 25 Sep 2026" target="_blank" rel="noopener">StarWM</a>). A predictable one can make the next latent easy to predict (<a class="pl" data-label="Slow-Features" href="https://arxiv.org/abs/2211.10831" title="Joint Embedding Predictive Architectures Focus on Slow Features — Vlad Sobal et al., 20 Nov 2022" target="_blank" rel="noopener">Slow-Features</a>, <a class="pl" data-label="H-JEPA" href="https://arxiv.org/abs/2610.06805" title="H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning — Wancong Zhang et al., 5 Oct 2026" target="_blank" rel="noopener">H-JEPA</a>). <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" target="_blank" rel="noopener">Chapter 5</a> asks how to tell the model which changes matter.</p>
 </div>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#fz/synthesis-counter-evidence-and-conditions" target="_blank" rel="noopener">Open the original box ↗</a>
 </main>

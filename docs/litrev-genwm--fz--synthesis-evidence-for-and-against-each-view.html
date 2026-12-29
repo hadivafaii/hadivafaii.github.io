@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Factorized latents · What the evidence leaves open</title>
-<meta name="description" content="Each view holds under its own conditions." data-kit-preview="">
+<title>Factorized latents · Which part of a problem changed at test time?</title>
+<meta name="description" content="A result on an unfamiliar scene is easier to interpret when we say exactly what changed." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Factorized latents · What the evidence leaves open" data-kit-preview="">
-<meta property="og:description" content="Each view holds under its own conditions." data-kit-preview="">
+<meta property="og:title" content="Factorized latents · Which part of a problem changed at test time?" data-kit-preview="">
+<meta property="og:description" content="A result on an unfamiliar scene is easier to interpret when we say exactly what changed." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--fz--synthesis-evidence-for-and-against-each-view.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--fz--synthesis-evidence-for-and-against-each-view.png" data-kit-preview="">
-<meta property="og:image:alt" content="Factorized latents · What the evidence leaves open" data-kit-preview="">
+<meta property="og:image:alt" content="Factorized latents · Which part of a problem changed at test time?" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -481,7 +481,7 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .motion-frame.left { --position: 22%; }
 .motion-frame.center { --position: 50%; border-color: var(--muted); }
 .motion-frame.right { --position: 78%; }
-.motion-evidence .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
+main .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
 .motion-scores :is(th, td) { padding-inline: clamp(.27rem, 1.7vw, .75rem); }
 @media (max-width: 440px) {
   .strip-grid { gap: .3rem; font-size: .78rem; }
@@ -492,6 +492,62 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .l0{--l:var(--muted)}.l1{--l:var(--doc)}.l2{--l:color-mix(in srgb,var(--doc) 48%,var(--card))}
 .hline path{fill:none;stroke:var(--l);stroke-width:2.4}.hline circle{fill:var(--l)}.legend i.l0,.legend i.l1,.legend i.l2{background:var(--l)}
 #fig-hierarchy-and-distance .legend{margin:.1em 0 .6em}
+
+/* Teaching diagrams. Positive angles are counterclockwise. */
+.fz-pairs,.fz-turn,.fz-split{margin:1.25rem auto;max-width:40rem;container-type:inline-size}
+.fz-matrix,.fz-seq,.fz-dial{font: .92rem/1.3 var(--font-ui);text-align:center;font-variant-numeric:tabular-nums}
+.fz-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:.6rem;overflow:hidden}
+.fz-matrix b,.pair{background:var(--card);padding:.48rem .25rem}
+.fz-matrix b{font-size:.91rem}
+.pair{display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--muted)}
+.pair svg{width:60%;max-width:10rem}
+.pair.held,.fz-pose.now{background:var(--accent-soft);color:var(--doc);font-weight:650}
+.letter{fill:var(--fg);stroke-linejoin:round}
+.held svg g:nth-last-child(1) .letter,.now .letter{fill:var(--doc)}
+.fz-seq{display:grid;grid-template-columns:repeat(2,1.2fr .9fr) 1.2fr;align-items:center;gap:.35rem;max-width:34rem;margin:0 auto}
+.fz-head{margin-bottom:.35rem;color:var(--muted)}
+.fz-step{color:var(--doc)}
+.fz-step svg{width:85%;max-width:3.8rem;margin:auto}
+.fz-pose{padding:.35rem 0 .45rem}
+.fz-pose svg{max-width:5rem;margin:auto}
+.fz-head+.fz-seq .now{border-radius:.55rem .55rem 0 0}
+.fz-seq+.fz-seq+.fz-seq .now{border-radius:0 0 .55rem .55rem}
+.fz-dial{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.85rem auto;max-width:31rem}
+.fz-dial output{font-weight:650;color:var(--doc);min-width:2.3em}
+.fz-dial input{accent-color:var(--doc);min-width:0;flex:1;cursor:pointer;height:1.7rem}
+.fz-split svg{max-width:27rem;margin:auto}
+@container(max-width:28rem){
+ .fz-matrix,.fz-matrix b,.fz-seq,.fz-dial{font-size:.81rem}
+ .pair{flex-direction:column;gap:0;padding:.05rem 0 .5rem}
+ .pair svg{width:82%}
+ .fz-seq{gap:.2rem}
+}
+#fig-hierarchy-and-distance .l2{--l:light-dark(#086f82,#60d8e6)}
+#fig-hierarchy-and-distance .hline.l2 path{stroke-dasharray:6 3}
+#fig-hierarchy-and-distance .hline.l0 path{stroke-dasharray:2 2}
+#fig-hierarchy-and-distance .hline circle{stroke:var(--card);stroke-width:1}
+#fig-hierarchy-and-distance .fz-offset{fill:transparent;cursor:pointer}
+#fig-hierarchy-and-distance .fz-offset:is(:focus-visible,:hover,[aria-pressed=true]){fill:color-mix(in srgb,var(--doc) 10%,transparent);stroke:var(--doc);outline:0}
+.fz-readout{font: .84rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums;min-height:2.8em;color:var(--muted)}
+@container(max-width:50rem){
+ .fz-dist.pgrid.c3 .pp-row{display:flex;flex-direction:column;gap:.7rem}
+ .fz-dist.pgrid.c3 .pp{display:block;width:100%;max-width:22rem;margin:auto}
+ .fz-readout{min-height:4.2em}
+}
+/* The reading path and its optional comparisons. */
+details.fz-supp,details.fz-paper{margin:.55rem 0;padding:.45rem .85rem;border-radius:.48rem}
+details.fz-supp > summary,details.fz-paper > summary{line-height:1.4}
+details.fz-supp[open],details.fz-paper[open]{margin-bottom:1.25rem}
+details.fz-supp[open]>h3:first-of-type,details.fz-supp[open]>h4:first-of-type{margin-top:1.1rem}
+details.fz-paper > summary .sumnote{display:block;margin:.2rem 0 .04rem 1rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+details.fz-paper .sumnote > span{display:inline-block;margin-right:.9em}
+details.fz-paper .count{margin:1.05rem 0}
+@media(max-width:590px){
+ details.fz-supp,details.fz-paper{padding-inline:.65rem}
+}
+@media(max-width:480px){
+ main .eq:not(.key){font-size:.88em}
+}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -815,10 +871,15 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Factorized latents · Synthesis</div>
-<h1>What the evidence leaves open</h1>
-<div class="box bridge" id="synthesis-evidence-for-and-against-each-view" data-outline-title="What the evidence leaves open">
-<p>Each view holds under its own conditions. Four conditions decide most results on this page: whether a distractor moves on its own or follows the agent, how much of the frame the agent changes, how far away the goal is, and whether the test recombines what training held apart. Standard benchmarks often lack these conditions, so they rarely separate the views.</p>
-<p>The cleanest test runs the same model with and without one split, at the same size and on the same data, and judges it by control on new combinations. <a class="pl" data-label="C-SWM" href="https://arxiv.org/abs/1911.12247" title="Contrastive Learning of Structured World Models — Thomas Kipf et al., 27 Nov 2019" target="_blank" rel="noopener">C-SWM</a>, <a class="pl" data-label="HWM" href="https://arxiv.org/abs/2604.03208" title="Hierarchical Planning with Latent World Models — Wancong Zhang et al., 3 Apr 2026" target="_blank" rel="noopener">HWM</a> and <a class="pl" data-label="Dual-Latent" href="https://arxiv.org/abs/2609.37644" title="Beyond a single latent space: a dual-latent world model for long-horizon planning — Delin Zhao et al., 29 Sep 2026" target="_blank" rel="noopener">Dual-Latent</a> come closest. In all three, the authors test a structure that they proposed, so independent tests are missing.</p>
+<h1>Which part of a problem changed at test time?</h1>
+<div class="box bridge" id="synthesis-evidence-for-and-against-each-view" data-outline-title="Which part of a problem changed at test time?">
+<p>A result on an unfamiliar scene is easier to interpret when we say exactly what changed. A new pairing of familiar parts, a new speed and an extra object ask different things of the model.</p>
+<ul>
+<li><b>A familiar shape turns a new way.</b> The model can reuse a rotation if it has learned to apply that rotation to different shapes. In a related video task, predicting pixel motion helped especially on unfamiliar objects (<a class="pl" data-label="Finn16" href="https://arxiv.org/abs/1605.07157" title="Unsupervised Learning for Physical Interaction through Video Prediction — Chelsea Finn et al., 23 May 2016" target="_blank" rel="noopener">Finn16</a>, <a href="https://arxiv.org/html/1605.07157v4#S5.F4" target="_blank" rel="noopener">Fig. 4</a>). That study tested video prediction.</li>
+<li><b>A new speed.</b> A designer can include a velocity the training videos never showed. <a class="pl" data-label="FERNN" href="https://arxiv.org/abs/2507.14793" title="Flow Equivariant Recurrent Neural Networks — T. Anderson Keller, 20 Jul 2025" target="_blank" rel="noopener">FERNN</a> could then predict future frames of digits moving at that speed (<a href="https://arxiv.org/html/2507.14793v2#S5" target="_blank" rel="noopener">Sec. 5</a>). Going beyond the designer’s list is a further test. FloWM struggled with it in <a class="pl" data-label="Grid-or-Nodes" href="https://arxiv.org/abs/2610.18637" title="Grid or Nodes? Probing Object Memory in World Models Under Partial Observability — Justin McMillen et al., 13 Oct 2026" target="_blank" rel="noopener">Grid-or-Nodes</a> (<a href="https://arxiv.org/html/2610.18637v1#A6.SS2" target="_blank" rel="noopener">App. F.2</a>).</li>
+<li><b>An extra object.</b> Finding another object in an image, predicting how it interacts with its neighbors and choosing an action that stacks it on a tower are separate achievements. Compare the image decompositions in <a class="pl" data-label="IODINE" href="https://arxiv.org/abs/1903.00450" title="Multi-Object Representation Learning with Iterative Variational Inference — Klaus Greff et al., 1 Mar 2019" target="_blank" rel="noopener">IODINE</a> with the tower task in <a class="pl" data-label="OP3" href="https://arxiv.org/abs/1910.12827" title="Entity Abstraction in Visual Model-Based Reinforcement Learning — Rishi Veerapaneni et al., 28 Oct 2019" target="_blank" rel="noopener">OP3</a> (<a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c7" target="_blank" rel="noopener">Chapter 7</a>).</li>
+</ul>
+<p>Other tests change the decision the robot has to make. If a light follows each push, keeping everything the robot controls can retain the light while losing the target. If the goal lies beyond a doorway, the difficulty can be finding a sequence of pushes even when every individual move is familiar.</p>
 </div>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#fz/synthesis-evidence-for-and-against-each-view" target="_blank" rel="noopener">Open the original box ↗</a>
 </main>

@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Factorized latents · Two ways to encode an observation for control</title>
-<meta name="description" content="A flat latent holds everything in one vector. A factorized latent uses one or more of the splits in the frame. A planner or policy can act on either." data-kit-preview="">
+<title>Factorized latents · How a world model uses its latent state</title>
+<meta name="description" content="A separate predictor called a probe tests what information we can recover from either one. Select a box for an example or a chapter number for the evidence." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Factorized latents · Two ways to encode an observation for control" data-kit-preview="">
-<meta property="og:description" content="A flat latent holds everything in one vector. A factorized latent uses one or more of the splits in the frame. A planner or policy can act on either." data-kit-preview="">
+<meta property="og:title" content="Factorized latents · How a world model uses its latent state" data-kit-preview="">
+<meta property="og:description" content="A separate predictor called a probe tests what information we can recover from either one. Select a box for an example or a chapter number for the evidence." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--fz--ga-main.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--fz--ga-main.png" data-kit-preview="">
-<meta property="og:image:alt" content="Factorized latents · Two ways to encode an observation for control" data-kit-preview="">
+<meta property="og:image:alt" content="Factorized latents · How a world model uses its latent state" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -481,7 +481,7 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .motion-frame.left { --position: 22%; }
 .motion-frame.center { --position: 50%; border-color: var(--muted); }
 .motion-frame.right { --position: 78%; }
-.motion-evidence .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
+main .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
 .motion-scores :is(th, td) { padding-inline: clamp(.27rem, 1.7vw, .75rem); }
 @media (max-width: 440px) {
   .strip-grid { gap: .3rem; font-size: .78rem; }
@@ -492,6 +492,62 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .l0{--l:var(--muted)}.l1{--l:var(--doc)}.l2{--l:color-mix(in srgb,var(--doc) 48%,var(--card))}
 .hline path{fill:none;stroke:var(--l);stroke-width:2.4}.hline circle{fill:var(--l)}.legend i.l0,.legend i.l1,.legend i.l2{background:var(--l)}
 #fig-hierarchy-and-distance .legend{margin:.1em 0 .6em}
+
+/* Teaching diagrams. Positive angles are counterclockwise. */
+.fz-pairs,.fz-turn,.fz-split{margin:1.25rem auto;max-width:40rem;container-type:inline-size}
+.fz-matrix,.fz-seq,.fz-dial{font: .92rem/1.3 var(--font-ui);text-align:center;font-variant-numeric:tabular-nums}
+.fz-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:.6rem;overflow:hidden}
+.fz-matrix b,.pair{background:var(--card);padding:.48rem .25rem}
+.fz-matrix b{font-size:.91rem}
+.pair{display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--muted)}
+.pair svg{width:60%;max-width:10rem}
+.pair.held,.fz-pose.now{background:var(--accent-soft);color:var(--doc);font-weight:650}
+.letter{fill:var(--fg);stroke-linejoin:round}
+.held svg g:nth-last-child(1) .letter,.now .letter{fill:var(--doc)}
+.fz-seq{display:grid;grid-template-columns:repeat(2,1.2fr .9fr) 1.2fr;align-items:center;gap:.35rem;max-width:34rem;margin:0 auto}
+.fz-head{margin-bottom:.35rem;color:var(--muted)}
+.fz-step{color:var(--doc)}
+.fz-step svg{width:85%;max-width:3.8rem;margin:auto}
+.fz-pose{padding:.35rem 0 .45rem}
+.fz-pose svg{max-width:5rem;margin:auto}
+.fz-head+.fz-seq .now{border-radius:.55rem .55rem 0 0}
+.fz-seq+.fz-seq+.fz-seq .now{border-radius:0 0 .55rem .55rem}
+.fz-dial{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.85rem auto;max-width:31rem}
+.fz-dial output{font-weight:650;color:var(--doc);min-width:2.3em}
+.fz-dial input{accent-color:var(--doc);min-width:0;flex:1;cursor:pointer;height:1.7rem}
+.fz-split svg{max-width:27rem;margin:auto}
+@container(max-width:28rem){
+ .fz-matrix,.fz-matrix b,.fz-seq,.fz-dial{font-size:.81rem}
+ .pair{flex-direction:column;gap:0;padding:.05rem 0 .5rem}
+ .pair svg{width:82%}
+ .fz-seq{gap:.2rem}
+}
+#fig-hierarchy-and-distance .l2{--l:light-dark(#086f82,#60d8e6)}
+#fig-hierarchy-and-distance .hline.l2 path{stroke-dasharray:6 3}
+#fig-hierarchy-and-distance .hline.l0 path{stroke-dasharray:2 2}
+#fig-hierarchy-and-distance .hline circle{stroke:var(--card);stroke-width:1}
+#fig-hierarchy-and-distance .fz-offset{fill:transparent;cursor:pointer}
+#fig-hierarchy-and-distance .fz-offset:is(:focus-visible,:hover,[aria-pressed=true]){fill:color-mix(in srgb,var(--doc) 10%,transparent);stroke:var(--doc);outline:0}
+.fz-readout{font: .84rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums;min-height:2.8em;color:var(--muted)}
+@container(max-width:50rem){
+ .fz-dist.pgrid.c3 .pp-row{display:flex;flex-direction:column;gap:.7rem}
+ .fz-dist.pgrid.c3 .pp{display:block;width:100%;max-width:22rem;margin:auto}
+ .fz-readout{min-height:4.2em}
+}
+/* The reading path and its optional comparisons. */
+details.fz-supp,details.fz-paper{margin:.55rem 0;padding:.45rem .85rem;border-radius:.48rem}
+details.fz-supp > summary,details.fz-paper > summary{line-height:1.4}
+details.fz-supp[open],details.fz-paper[open]{margin-bottom:1.25rem}
+details.fz-supp[open]>h3:first-of-type,details.fz-supp[open]>h4:first-of-type{margin-top:1.1rem}
+details.fz-paper > summary .sumnote{display:block;margin:.2rem 0 .04rem 1rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+details.fz-paper .sumnote > span{display:inline-block;margin-right:.9em}
+details.fz-paper .count{margin:1.05rem 0}
+@media(max-width:590px){
+ details.fz-supp,details.fz-paper{padding-inline:.65rem}
+}
+@media(max-width:480px){
+ main .eq:not(.key){font-size:.88em}
+}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -816,89 +872,94 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Factorized latents · Figure</div>
-<h1>Two ways to encode an observation for control</h1>
-<figure class="map" id="ga-main">
-<div class="flow" role="group" aria-label="Two ways to encode an observation for control. A flat latent holds the whole observation in one vector, and a probe tests what can be read from it. A factorized latent uses one or more splits: controllable and uncontrollable state, form and motion, separate objects, the agent&#x27;s own action, and a slower higher level. A planner or policy acts on either kind of latent.">
-  <script type="application/json" class="flow-spec">{"id":"main","layouts":[{"min":600,"w":800,"h":492,"nodes":{"obs":[12,260,126,72],"flat":[190,12,190,72],"probe":[414,12,176,72],"ctrl":[190,160,192,62],"unc":[398,160,192,62],"form":[190,242,192,62],"motion":[398,242,192,62],"obj":[190,324,192,62],"act":[398,324,192,62],"hier":[190,406,400,58],"plan":[652,257,138,78]},"labels":{"group":[390,131,"c"]},"edges":[["M174,112 H606 V480 H174 Z","frame"],["M75,260 V48 H188","line"],["M138,296 H172","line"],["M380,48 H412","dash"],["M606,296 H650","line"],["M285,84 V98 H721 V255","line"]]},{"min":0,"w":420,"h":716,"nodes":{"obs":[14,10,170,68],"flat":[226,10,170,68],"probe":[226,104,170,68],"ctrl":[20,250,168,64],"unc":[208,250,190,64],"form":[20,334,168,64],"motion":[208,334,190,64],"obj":[20,418,168,64],"act":[208,418,190,64],"hier":[20,502,378,64],"plan":[110,630,200,72]},"labels":{"group":[24,213,"l",340]},"edges":[["M10,186 H410 V582 H10 Z","frame"],["M184,44 H224","line"],["M99,78 V184","line"],["M311,78 V102","dash"],["M210,582 V628","line"],["M396,44 H417 V666 H312","line"]]}]}</script>
+<h1>How a world model uses its latent state</h1>
+<figure class="map" id="ga-main" data-outline-title="How a world model uses its latent state">
+<div class="flow" role="group" aria-label="Frames enter either a flat or a factorized model. A planner uses its predictions. A separate probe can test either latent. The lower boxes show possible roles for different parts of a factorized model.">
+  <script type="application/json" class="flow-spec">{"id":"main","layouts":[{"min":590,"w":770,"h":424,"nodes":{"obs":[4,69,152,68],"flat":[208,10,200,68],"fact":[208,126,200,68],"plan":[580,126,178,68],"probe":[580,10,178,68],"ctrl":[19,257,169,62],"unc":[207,257,169,62],"form":[395,257,169,62],"motion":[583,257,169,62],"obj":[19,342,232,62],"act":[269,342,232,62],"hier":[519,342,232,62]},"labels":{"group":[385,230,"c"]},"edges":[["M156,103 H182 V44 H206","line"],["M156,103 H182 V160 H206","line"],["M408,44 H462 V160 H578","line"],["M408,160 H578","line"],["M462,102 H520 V44 H578","dash"],["M4,212 H766 V418 H4 Z","frame"]]},{"min":0,"w":380,"h":665,"nodes":{"obs":[104,9,172,55],"flat":[10,91,163,60],"fact":[207,91,163,60],"plan":[10,195,163,60],"probe":[207,195,163,60],"ctrl":[12,328,167,62],"unc":[202,328,167,62],"form":[12,414,167,62],"motion":[202,414,167,62],"obj":[12,500,167,62],"act":[202,500,167,62],"hier":[75,586,230,62]},"labels":{"group":[190,291,"c"]},"edges":[["M190,64 V75 H92 V89","line"],["M190,64 V75 H288 V89","line"],["M92,151 V193","line"],["M288,151 V173 H92 V193","line"],["M288,173 V193","dash"],["M2,272 H378 V660 H2 Z","frame"]]}]}</script>
   <svg class="wires" aria-hidden="true"></svg>
-  <div class="fn square" data-id="obs"><button type="button" class="fn-b" data-card="obs" aria-controls="pc-obs" aria-expanded="false"><span class="nt">Observation</span><span class="nm">\(\bx_t\)</span></button></div>
-  <div class="fn enc" data-id="flat"><button type="button" class="fn-b" data-card="flat" aria-controls="pc-flat" aria-expanded="false"><span class="nt">Flat latent</span><span class="nm">\(\bz_t = \enc{E}(\bx_t)\)</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c4" title="Chapter 4: What a flat latent keeps and loses" aria-label="Chapter 4: What a flat latent keeps and loses" target="_blank" rel="noopener">4</a></span></div>
-  <div class="fn " data-id="probe"><button type="button" class="fn-b" data-card="probe" aria-controls="pc-probe" aria-expanded="false"><span class="nt">Probe</span><span class="ns">what can be read from it?</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c10" title="Chapter 10: Structure that emerges without a built-in split" aria-label="Chapter 10: Structure that emerges without a built-in split" target="_blank" rel="noopener">10</a></span></div>
-  <div class="fn enc" data-id="form"><button type="button" class="fn-b" data-card="form" aria-controls="pc-form" aria-expanded="false"><span class="nt">Form</span><span class="ns">what is there</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c6" title="Chapter 6: Form and motion" aria-label="Chapter 6: Form and motion" target="_blank" rel="noopener">6</a></span></div>
-  <div class="fn fwd" data-id="motion"><button type="button" class="fn-b" data-card="motion" aria-controls="pc-motion" aria-expanded="false"><span class="nt">Motion</span><span class="ns">how it moves</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c6" title="Chapter 6: Form and motion" aria-label="Chapter 6: Form and motion" target="_blank" rel="noopener">6</a></span></div>
-  <div class="fn " data-id="obj"><button type="button" class="fn-b" data-card="obj" aria-controls="pc-obj" aria-expanded="false"><span class="nt">Objects</span><span class="nm">\(\{\bz^k_t\}_{k=1}^{K}\)</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c7" title="Chapter 7: Object-level latents" aria-label="Chapter 7: Object-level latents" target="_blank" rel="noopener">7</a></span></div>
-  <div class="fn " data-id="unc"><button type="button" class="fn-b" data-card="unc" aria-controls="pc-unc" aria-expanded="false"><span class="nt">Uncontrollable state</span><span class="nm">\(\bu_t\)</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" title="Chapter 5: The controllable and the uncontrollable state" aria-label="Chapter 5: The controllable and the uncontrollable state" target="_blank" rel="noopener">5</a></span></div>
-  <div class="fn " data-id="ctrl"><button type="button" class="fn-b" data-card="ctrl" aria-controls="pc-ctrl" aria-expanded="false"><span class="nt">Controllable state</span><span class="nm">\(\bc_t\)</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" title="Chapter 5: The controllable and the uncontrollable state" aria-label="Chapter 5: The controllable and the uncontrollable state" target="_blank" rel="noopener">5</a></span></div>
-  <div class="fn " data-id="act"><button type="button" class="fn-b" data-card="act" aria-controls="pc-act" aria-expanded="false"><span class="nt">Own action</span><span class="ns">and its effect</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c8" title="Chapter 8: The agent&#x27;s action and its effect" aria-label="Chapter 8: The agent&#x27;s action and its effect" target="_blank" rel="noopener">8</a></span></div>
-  <div class="fn " data-id="hier"><button type="button" class="fn-b" data-card="hier" aria-controls="pc-hier" aria-expanded="false"><span class="nt">Higher level</span><span class="ns">a slower timescale</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c9" title="Chapter 9: Hierarchy and timescales" aria-label="Chapter 9: Hierarchy and timescales" target="_blank" rel="noopener">9</a></span></div>
-  <div class="fn " data-id="plan"><button type="button" class="fn-b" data-card="plan" aria-controls="pc-plan" aria-expanded="false"><span class="nt">Planner or policy</span><span class="ns">chooses actions</span></button></div>
-  <span class="fl" data-id="group">Factorized latent: a model uses one or more of these splits</span>
+  <div class="fn square" data-id="obs"><button type="button" class="fn-b" data-card="obs" aria-controls="pc-obs" aria-expanded="false"><span class="nt">Camera</span><span class="ns">one or more frames</span></button></div>
+  <div class="fn enc" data-id="flat"><button type="button" class="fn-b" data-card="flat" aria-controls="pc-flat" aria-expanded="false"><span class="nt">Flat latent</span><span class="ns">roles left open</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c4" title="Chapter 4: When the model loses track of the agent" aria-label="Chapter 4: When the model loses track of the agent" target="_blank" rel="noopener">4</a></span></div>
+  <div class="fn enc" data-id="fact"><button type="button" class="fn-b" data-card="fact" aria-controls="pc-fact" aria-expanded="false"><span class="nt">Factorized latent</span><span class="ns">roles assigned</span></button></div>
+  <div class="fn " data-id="plan"><button type="button" class="fn-b" data-card="plan" aria-controls="pc-plan" aria-expanded="false"><span class="nt">Planner</span><span class="ns">compare actions</span></button></div>
+  <div class="fn " data-id="probe"><button type="button" class="fn-b" data-card="probe" aria-controls="pc-probe" aria-expanded="false"><span class="nt">Probe</span><span class="ns">test a property</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c10" title="Chapter 10: What the model encodes and what it uses" aria-label="Chapter 10: What the model encodes and what it uses" target="_blank" rel="noopener">10</a></span></div>
+  <div class="fn " data-id="ctrl"><button type="button" class="fn-b" data-card="ctrl" aria-controls="pc-ctrl" aria-expanded="false"><span class="nt">Controllable</span><span class="ns">what a push can change</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" title="Chapter 5: What the agent controls and what affects success" aria-label="Chapter 5: What the agent controls and what affects success" target="_blank" rel="noopener">5</a></span></div>
+  <div class="fn " data-id="unc"><button type="button" class="fn-b" data-card="unc" aria-controls="pc-unc" aria-expanded="false"><span class="nt">Uncontrollable</span><span class="ns">what a push cannot change</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" title="Chapter 5: What the agent controls and what affects success" aria-label="Chapter 5: What the agent controls and what affects success" target="_blank" rel="noopener">5</a></span></div>
+  <div class="fn enc" data-id="form"><button type="button" class="fn-b" data-card="form" aria-controls="pc-form" aria-expanded="false"><span class="nt">Form</span><span class="ns">scene at one instant</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c6" title="Chapter 6: How motion transforms a scene" aria-label="Chapter 6: How motion transforms a scene" target="_blank" rel="noopener">6</a></span></div>
+  <div class="fn fwd" data-id="motion"><button type="button" class="fn-b" data-card="motion" aria-controls="pc-motion" aria-expanded="false"><span class="nt">Motion</span><span class="ns">change over one step</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c6" title="Chapter 6: How motion transforms a scene" aria-label="Chapter 6: How motion transforms a scene" target="_blank" rel="noopener">6</a></span></div>
+  <div class="fn " data-id="obj"><button type="button" class="fn-b" data-card="obj" aria-controls="pc-obj" aria-expanded="false"><span class="nt">Objects</span><span class="ns">one state per block</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c7" title="Chapter 7: How a model represents several objects" aria-label="Chapter 7: How a model represents several objects" target="_blank" rel="noopener">7</a></span></div>
+  <div class="fn " data-id="act"><button type="button" class="fn-b" data-card="act" aria-controls="pc-act" aria-expanded="false"><span class="nt">Action</span><span class="ns">command and effect</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c8" title="Chapter 8: Predicting an action and predicting its effect" aria-label="Chapter 8: Predicting an action and predicting its effect" target="_blank" rel="noopener">8</a></span></div>
+  <div class="fn " data-id="hier"><button type="button" class="fn-b" data-card="hier" aria-controls="pc-hier" aria-expanded="false"><span class="nt">Timescales</span><span class="ns">several steps at once</span></button><span class="badges"><a class="badge" href="https://hadivafaii.github.io/litrev-genwm.html#fz/c9" title="Chapter 9: How a planner uses different timescales" aria-label="Chapter 9: How a planner uses different timescales" target="_blank" rel="noopener">9</a></span></div>
+  <span class="fl" data-id="group">Choices for a factorized model</span>
 </div>
-<figcaption>Two ways to encode an observation for control. A flat latent holds everything in one vector. A <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-factorized-latent" data-doc="glossary" data-frag="g-factorized-latent" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">factorized latent</a> uses one or more of the splits in the frame. A <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-planner" data-doc="glossary" data-frag="g-planner" target="_blank" rel="noopener" data-gloss-auto="">planner</a> or <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-policy" data-doc="glossary" data-frag="g-policy" target="_blank" rel="noopener" data-gloss-auto="">policy</a> can act on either. Select a box for its description and equations, or a numbered badge for its chapter.</figcaption>
+<figcaption>A planner can use either kind of latent. A separate predictor called a <b><a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-probe" data-doc="glossary" data-frag="g-probe" target="_blank" rel="noopener" data-gloss-auto="">probe</a></b> tests what information we can recover from either one. Select a box for an example or a chapter number for the evidence.</figcaption>
 <div class="map-cards">
-<section class="pcard" id="pc-obs" aria-labelledby="pc-obs-title" tabindex="-1" data-outline-description="The model uses a camera frame to observe the current scene." hidden>
-<header><h4 id="pc-obs-title">Observation</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>What the agent sees at time \(t\), usually a camera frame. An action \(\ba_t\) follows each observation.</p>
-<div class="eq">\[ \bx_t \;\in\; \RR^{H \times W \times 3}~. \]</div>
+<section class="pcard" id="pc-obs" aria-labelledby="pc-obs-title" tabindex="-1" data-outline-description="A camera records a sequence of frames before the agent takes an action." hidden>
+<header><h4 id="pc-obs-title">Camera</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>At time \(t\) the robot has seen the frames \(\bx_1,\ldots,\bx_t\). The last frame tells us where the T is. Two frames can also tell us how far it just turned. The next action is \(\ba_t\).</p>
 </section>
-<section class="pcard enc" id="pc-flat" aria-labelledby="pc-flat-title" tabindex="-1" hidden>
+<section class="pcard enc" id="pc-flat" aria-labelledby="pc-flat-title" tabindex="-1" data-outline-description="A flat latent can learn distinct features without an assigned role for each one." hidden>
 <header><h4 id="pc-flat-title">Flat latent</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>One vector for the whole frame, with no part assigned to any aspect of the scene. Most world models in the review use a flat latent.</p>
-<div class="eq">\[ \bz_t \;=\; \enc{E}(\bx_t) \;\in\; \RR^{d}~. \]</div>
-<p class="fails">What a flat latent keeps and loses: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c4" target="_blank" rel="noopener">Chapter 4</a></p>
+<p>If the encoder produces \(d\) numbers, we can write \(\bz_t\in\RR^d\). Training can make some of those numbers informative about angle even if the designer never set any of them aside for angle.</p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c4" target="_blank" rel="noopener">Chapter 4</a> shows what the training objective can miss.</p>
 </section>
-<section class="pcard" id="pc-probe" aria-labelledby="pc-probe-title" tabindex="-1" data-outline-description="A probe tests which quantities a small model can recover from a fixed representation." hidden>
+<section class="pcard enc" id="pc-fact" aria-labelledby="pc-fact-title" tabindex="-1" data-outline-description="Structure can specify which variables enter each prediction." hidden>
+<header><h4 id="pc-fact-title">Factorized latent</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>A model can assign two sets of numbers to the scene, one for each block. When the blocks trade places, the same rule for predicting motion still applies to each one. The model must learn which pixels belong to which block.</p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c2" target="_blank" rel="noopener">Chapter 2</a> asks how the model learns these roles.</p>
+</section>
+<section class="pcard" id="pc-probe" aria-labelledby="pc-probe-title" tabindex="-1" data-outline-description="A probe tries to recover a known property from a frozen representation." hidden>
 <header><h4 id="pc-probe-title">Probe</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>A small model, often linear, trained to decode a quantity \(y\) from a frozen latent. The quantity can be a position, a velocity or an object's identity. If the probe succeeds, the latent holds the quantity, whether or not the model was built to hold it.</p>
-<div class="eq">\[ \hat y \;=\; \bW \bz_t~. \]</div>
-<p class="fails">Structure that emerges without a built-in split: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c10" target="_blank" rel="noopener">Chapter 10</a></p>
+<p>Keep the encoder fixed. Fit a small predictor \(P\) to recover a measured angle \(\theta_t\) from \(\bz_t\), then test it on new frames.</p>
+<div class="eq">\[ \widehat{\theta}_t \;=\; P(\bz_t)~. \]</div>
+<p>Success tells us that the probe can recover the angle. To test whether the planner uses it, we have to examine the planner’s decisions.</p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c10" target="_blank" rel="noopener">Chapter 10</a> compares these tests.</p>
 </section>
-<section class="pcard enc" id="pc-form" aria-labelledby="pc-form-title" tabindex="-1" hidden>
+<section class="pcard enc" id="pc-form" aria-labelledby="pc-form-title" tabindex="-1" data-outline-description="Form represents what the current frame shows, including pose." hidden>
 <header><h4 id="pc-form-title">Form</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>What is there: the appearance, shape and identity of the content, which persists from frame to frame.</p>
-<div class="eq">\[ \mathbf{f}_{t+1} \;\approx\; \mathbf{f}_t~. \]</div>
-<p class="fails">Form and motion: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c6" target="_blank" rel="noopener">Chapter 6</a></p>
+<p>The <b>form latent</b> \(\mathbf f_t\) describes the scene at one instant. For a rigid T, it might specify the shape, the center \((x_t,y_t)\) and the angle \(\theta_t\). If the T turns in place, its shape and center stay fixed while its angle changes.</p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c6" target="_blank" rel="noopener">Chapter 6</a> illustrates a constant motion that changes form at every step.</p>
 </section>
-<section class="pcard fwd" id="pc-motion" aria-labelledby="pc-motion-title" tabindex="-1" hidden>
+<section class="pcard fwd" id="pc-motion" aria-labelledby="pc-motion-title" tabindex="-1" data-outline-description="Motion transforms the current configuration into the next one." hidden>
 <header><h4 id="pc-motion-title">Motion</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>How the content moves: a velocity, a flow field or a transformation, which acts on the form to produce the next frame.</p>
-<div class="eq">\[ \bx_{t+1} \;\approx\; \dec{D}\big(\mathbf{f}_t, \mathbf{m}_{t+1}\big)~. \]</div>
-<p class="fails">Form and motion: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c6" target="_blank" rel="noopener">Chapter 6</a></p>
+<p>The motion \(\mathbf m_t\) acts on form over the interval from \(t\) to \(t+1\). In a rotation, the motion is the change in angle. In a push, the model first has to estimate what movement the action will cause.</p>
+<div class="eq">\[ \widehat{\mathbf f}_{t+1} \;=\; \fwd{F}(\mathbf f_t,\mathbf m_t)~. \]</div>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c6" target="_blank" rel="noopener">Chapter 6</a> distinguishes asking for a turn from asking for a push.</p>
 </section>
-<section class="pcard" id="pc-obj" aria-labelledby="pc-obj-title" tabindex="-1" hidden>
+<section class="pcard" id="pc-obj" aria-labelledby="pc-obj-title" tabindex="-1" data-outline-description="The same interaction rule can apply to each pair of blocks." hidden>
 <header><h4 id="pc-obj-title">Objects</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>One latent per object. The transition applies the same rule to every object and sums each object's interactions with the others.</p>
-<div class="eq wide">\[ \bz^k_{t+1} \;=\; \fwd{F}\Big(\bz^k_t,\ \textstyle\sum_{j \neq k} \phi\big(\bz^k_t, \bz^j_t\big),\ \ba_t\Big)~. \]</div>
-<p class="fails">Object-level latents: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c7" target="_blank" rel="noopener">Chapter 7</a></p>
+<p>Give block \(k\) a state \(\bz_t^k\). For every other block \(j\), use the same function \(\phi\) to estimate its influence on \(k\). Add those influences before updating the block.</p>
+<div class="eq wide">\[ \mathbf s_t^k \;=\; \sum_{j\ne k}\phi(\bz_t^j,\bz_t^k)~. \]</div>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c7" target="_blank" rel="noopener">Chapter 7</a> adds a fourth block to the scene.</p>
 </section>
-<section class="pcard" id="pc-unc" aria-labelledby="pc-unc-title" tabindex="-1" hidden>
-<header><h4 id="pc-unc-title">Uncontrollable state</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The part of the state that changes on its own, whatever the agent does: other agents, a moving background, noise.</p>
+<section class="pcard" id="pc-unc" aria-labelledby="pc-unc-title" tabindex="-1" data-outline-description="An obstacle can affect a decision even if the agent cannot steer it." hidden>
+<header><h4 id="pc-unc-title">Uncontrollable</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>Suppose an obstacle travels along a fixed route regardless of the robot’s command. Its state \(\bu_t\) evolves on its own.</p>
 <div class="eq">\[ \bu_{t+1} \;=\; \fwd{F}_u(\bu_t)~. \]</div>
-<p class="fails">The controllable and the uncontrollable state: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" target="_blank" rel="noopener">Chapter 5</a></p>
+<p>The obstacle can still block a push. The planner may have to wait for it to pass.</p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" target="_blank" rel="noopener">Chapter 5</a> separates control from relevance to the task.</p>
 </section>
-<section class="pcard" id="pc-ctrl" aria-labelledby="pc-ctrl-title" tabindex="-1" hidden>
-<header><h4 id="pc-ctrl-title">Controllable state</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The part of the state that the agent's actions change. A planner needs only this part and whatever the reward depends on.</p>
-<div class="eq">\[ \bc_{t+1} \;=\; \fwd{F}_c(\bc_t, \ba_t)~. \]</div>
-<p class="fails">The controllable and the uncontrollable state: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" target="_blank" rel="noopener">Chapter 5</a></p>
+<section class="pcard" id="pc-ctrl" aria-labelledby="pc-ctrl-title" tabindex="-1" data-outline-description="A push can change the block’s position, and an obstacle can constrain that change." hidden>
+<header><h4 id="pc-ctrl-title">Controllable</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>Let \(\bc_t\) describe a block that the robot can push. Its next position may depend on the action \(\ba_t\) and on the state \(\bu_t\) of an obstacle.</p>
+<div class="eq">\[ \widehat{\bc}_{t+1} \;=\; \fwd{F}_c(\bc_t,\bu_t,\ba_t)~. \]</div>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c5" target="_blank" rel="noopener">Chapter 5</a> asks which variables the planner can safely ignore.</p>
 </section>
-<section class="pcard" id="pc-act" aria-labelledby="pc-act-title" tabindex="-1" hidden>
-<header><h4 id="pc-act-title">Own action</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>A model of the agent's own action and its effect. An inverse-dynamics model infers the action from two consecutive states. An efference copy is the copy of the command the agent sent, which lets it predict the sensory change its own action causes.</p>
-<div class="eq">\[ \hat\ba_t \;=\; I\big(\bz_t, \bz_{t+1}\big)~. \]</div>
-<p class="fails">The agent's action and its effect: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c8" target="_blank" rel="noopener">Chapter 8</a></p>
+<section class="pcard" id="pc-act" aria-labelledby="pc-act-title" tabindex="-1" data-outline-description="Predict the outcome of a push, or infer which push produced the recorded outcome." hidden>
+<header><h4 id="pc-act-title">Action</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>A forward model takes the command and predicts the result. An inverse model \(I\) gets the states before and after the movement and guesses the command.</p>
+<div class="eq">\[ \widehat{\ba}_t \;=\; I(\bz_t,\bz_{t+1})~. \]</div>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c8" target="_blank" rel="noopener">Chapter 8</a> shows how a model can guess correctly from the starting state alone.</p>
 </section>
-<section class="pcard" id="pc-hier" aria-labelledby="pc-hier-title" tabindex="-1" data-outline-description="A slower representation supplies subgoals for the lower level." hidden>
-<header><h4 id="pc-hier-title">Higher level</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>A second latent that changes only every \(k\) steps and sets subgoals for the level below, so that a long task becomes a few short ones. The upper level acts through a macro-action \(\mathbf{u}_t\), which summarizes \(k\) actions.</p>
-<div class="eq">\[ \bz^{(2)}_{t+k} \;=\; \fwd{F}^{(2)}\big(\bz^{(2)}_t, \mathbf{u}_t\big)~. \]</div>
-<p class="fails">Hierarchy and timescales: <a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c9" target="_blank" rel="noopener">Chapter 9</a></p>
+<section class="pcard" id="pc-hier" aria-labelledby="pc-hier-title" tabindex="-1" data-outline-description="A higher level can predict where a sequence of actions will end." hidden>
+<header><h4 id="pc-hier-title">Timescales</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>For a sequence of \(k\) pushes, a planner can compare candidate endpoints \(\widehat{\bz}_{t+k}\). The upper level might choose a doorway as an intermediate goal. The lower level then searches for individual pushes that reach it.</p>
+<p class="fails"><a href="https://hadivafaii.github.io/litrev-genwm.html#fz/c9" target="_blank" rel="noopener">Chapter 9</a> asks when the lower level can reach the proposed goal.</p>
 </section>
-<section class="pcard" id="pc-plan" aria-labelledby="pc-plan-title" tabindex="-1" hidden>
-<header><h4 id="pc-plan-title">Planner or policy</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The planner chooses actions by searching over action sequences, or acts with a learned policy. With a <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-factorized-latent" data-doc="glossary" data-frag="g-factorized-latent" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">factorized latent</a>, the planner can score <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-rollout" data-doc="glossary" data-frag="g-rollout" target="_blank" rel="noopener" data-gloss-auto="">rollouts</a> of the controllable state alone.</p>
-<div class="eq wide">\[ \ba^\star_{t:t+H-1} \;=\; \argmin{\ba_{t:t+H-1}} \, c\big(\hat\bc_{t+H}, \bc_g\big)~. \]</div>
+<section class="pcard" id="pc-plan" aria-labelledby="pc-plan-title" tabindex="-1" data-outline-description="Compare candidate pushes by how close their predicted outcomes come to the target." hidden>
+<header><h4 id="pc-plan-title">Planner</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>Suppose a push would move the block’s center to \(\widehat{\mathbf p}\) and the target is at \(\mathbf g\). A planner can score each candidate by its squared distance from the target.</p>
+<div class="eq">\[ c \;=\; \norm{\widehat{\mathbf p}-\mathbf g}^2~. \]</div>
+<p>Choose the push with the lowest cost. If the task also specifies an angle, the cost should penalize an incorrect angle too.</p>
 </section>
 </div>
 </figure>

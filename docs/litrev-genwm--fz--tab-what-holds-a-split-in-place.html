@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Factorized latents · Splits that separate only under a specific setting</title>
-<meta name="description" content="Paper and split · What holds the split in place · Without it" data-kit-preview="">
+<title>Factorized latents · What determines the role of each part of a latent</title>
+<meta name="description" content="A higher task score alone cannot tell us what each part represents." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Factorized latents · Splits that separate only under a specific setting" data-kit-preview="">
-<meta property="og:description" content="Paper and split · What holds the split in place · Without it" data-kit-preview="">
+<meta property="og:title" content="Factorized latents · What determines the role of each part of a latent" data-kit-preview="">
+<meta property="og:description" content="A higher task score alone cannot tell us what each part represents." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--fz--tab-what-holds-a-split-in-place.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--fz--tab-what-holds-a-split-in-place.png" data-kit-preview="">
-<meta property="og:image:alt" content="Factorized latents · Splits that separate only under a specific setting" data-kit-preview="">
+<meta property="og:image:alt" content="Factorized latents · What determines the role of each part of a latent" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -481,7 +481,7 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .motion-frame.left { --position: 22%; }
 .motion-frame.center { --position: 50%; border-color: var(--muted); }
 .motion-frame.right { --position: 78%; }
-.motion-evidence .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
+main .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
 .motion-scores :is(th, td) { padding-inline: clamp(.27rem, 1.7vw, .75rem); }
 @media (max-width: 440px) {
   .strip-grid { gap: .3rem; font-size: .78rem; }
@@ -492,6 +492,62 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .l0{--l:var(--muted)}.l1{--l:var(--doc)}.l2{--l:color-mix(in srgb,var(--doc) 48%,var(--card))}
 .hline path{fill:none;stroke:var(--l);stroke-width:2.4}.hline circle{fill:var(--l)}.legend i.l0,.legend i.l1,.legend i.l2{background:var(--l)}
 #fig-hierarchy-and-distance .legend{margin:.1em 0 .6em}
+
+/* Teaching diagrams. Positive angles are counterclockwise. */
+.fz-pairs,.fz-turn,.fz-split{margin:1.25rem auto;max-width:40rem;container-type:inline-size}
+.fz-matrix,.fz-seq,.fz-dial{font: .92rem/1.3 var(--font-ui);text-align:center;font-variant-numeric:tabular-nums}
+.fz-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:.6rem;overflow:hidden}
+.fz-matrix b,.pair{background:var(--card);padding:.48rem .25rem}
+.fz-matrix b{font-size:.91rem}
+.pair{display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--muted)}
+.pair svg{width:60%;max-width:10rem}
+.pair.held,.fz-pose.now{background:var(--accent-soft);color:var(--doc);font-weight:650}
+.letter{fill:var(--fg);stroke-linejoin:round}
+.held svg g:nth-last-child(1) .letter,.now .letter{fill:var(--doc)}
+.fz-seq{display:grid;grid-template-columns:repeat(2,1.2fr .9fr) 1.2fr;align-items:center;gap:.35rem;max-width:34rem;margin:0 auto}
+.fz-head{margin-bottom:.35rem;color:var(--muted)}
+.fz-step{color:var(--doc)}
+.fz-step svg{width:85%;max-width:3.8rem;margin:auto}
+.fz-pose{padding:.35rem 0 .45rem}
+.fz-pose svg{max-width:5rem;margin:auto}
+.fz-head+.fz-seq .now{border-radius:.55rem .55rem 0 0}
+.fz-seq+.fz-seq+.fz-seq .now{border-radius:0 0 .55rem .55rem}
+.fz-dial{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.85rem auto;max-width:31rem}
+.fz-dial output{font-weight:650;color:var(--doc);min-width:2.3em}
+.fz-dial input{accent-color:var(--doc);min-width:0;flex:1;cursor:pointer;height:1.7rem}
+.fz-split svg{max-width:27rem;margin:auto}
+@container(max-width:28rem){
+ .fz-matrix,.fz-matrix b,.fz-seq,.fz-dial{font-size:.81rem}
+ .pair{flex-direction:column;gap:0;padding:.05rem 0 .5rem}
+ .pair svg{width:82%}
+ .fz-seq{gap:.2rem}
+}
+#fig-hierarchy-and-distance .l2{--l:light-dark(#086f82,#60d8e6)}
+#fig-hierarchy-and-distance .hline.l2 path{stroke-dasharray:6 3}
+#fig-hierarchy-and-distance .hline.l0 path{stroke-dasharray:2 2}
+#fig-hierarchy-and-distance .hline circle{stroke:var(--card);stroke-width:1}
+#fig-hierarchy-and-distance .fz-offset{fill:transparent;cursor:pointer}
+#fig-hierarchy-and-distance .fz-offset:is(:focus-visible,:hover,[aria-pressed=true]){fill:color-mix(in srgb,var(--doc) 10%,transparent);stroke:var(--doc);outline:0}
+.fz-readout{font: .84rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums;min-height:2.8em;color:var(--muted)}
+@container(max-width:50rem){
+ .fz-dist.pgrid.c3 .pp-row{display:flex;flex-direction:column;gap:.7rem}
+ .fz-dist.pgrid.c3 .pp{display:block;width:100%;max-width:22rem;margin:auto}
+ .fz-readout{min-height:4.2em}
+}
+/* The reading path and its optional comparisons. */
+details.fz-supp,details.fz-paper{margin:.55rem 0;padding:.45rem .85rem;border-radius:.48rem}
+details.fz-supp > summary,details.fz-paper > summary{line-height:1.4}
+details.fz-supp[open],details.fz-paper[open]{margin-bottom:1.25rem}
+details.fz-supp[open]>h3:first-of-type,details.fz-supp[open]>h4:first-of-type{margin-top:1.1rem}
+details.fz-paper > summary .sumnote{display:block;margin:.2rem 0 .04rem 1rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+details.fz-paper .sumnote > span{display:inline-block;margin-right:.9em}
+details.fz-paper .count{margin:1.05rem 0}
+@media(max-width:590px){
+ details.fz-supp,details.fz-paper{padding-inline:.65rem}
+}
+@media(max-width:480px){
+ main .eq:not(.key){font-size:.88em}
+}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -815,17 +871,17 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Factorized latents · Table</div>
-<h1>Splits that separate only under a specific setting</h1>
-<div class="tblwrap"><table class="tbl stack h2h" id="tab-what-holds-a-split-in-place">
-<caption>Splits that separate only under a specific setting.</caption>
-<thead><tr><th scope="col">Paper and split</th><th scope="col">What holds the split in place</th><th scope="col">Without it</th></tr></thead>
+<h1>What determines the role of each part of a latent</h1>
+<div class="tblwrap"><table class="tbl stack h2h" id="tab-what-holds-a-split-in-place" data-outline-title="What determines the role of each part of a latent">
+<caption>Changes to training or architecture that affected what the parts learned or how well the agent performed. A higher task score alone cannot tell us what each part represents.</caption>
+<thead><tr><th scope="col">Paper and split</th><th scope="col">What the designers chose</th><th scope="col">What changed in the comparison</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a class="pl" data-label="TIA" href="https://arxiv.org/abs/2106.15612" title="Learning Task Informed Abstractions — Xiang Fu et al., 29 Jun 2021" target="_blank" rel="noopener">TIA</a> (<a href="https://arxiv.org/html/2106.15612v2#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a>, <a href="https://arxiv.org/html/2106.15612v2#A1.SS4" target="_blank" rel="noopener">App. A.4</a>)<br> <span class="ui">Task and distractor branches</span></th><td data-h="What holds the split in place">Loss weights tuned for each environment</td><td data-h="Without it">One branch takes over, and the policy may stay near random.</td></tr>
-<tr><th scope="row"><a class="pl" data-label="StarWM" href="https://arxiv.org/abs/2609.30667" title="StarWM: Self-Supervised Trained Attention Routing for Robust World Models — Zeqiang Zhang et al., 25 Sep 2026" target="_blank" rel="noopener">StarWM</a> (<a href="https://arxiv.org/html/2609.30667v2#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>)<br> <span class="ui">Attention that selects what matters</span></th><td data-h="What holds the split in place">Reconstruction gradients kept away from the attention: 872.94 on Walker Walk</td><td data-h="Without it">The score is 181.08.</td></tr>
-<tr><th scope="row"><a class="pl" data-label="AC-State" href="https://arxiv.org/abs/2207.08229" title="Guaranteed Discovery of Control-Endogenous Latent States with Multi-Step Inverse Models — Alex Lamb et al., 17 Jul 2022" target="_blank" rel="noopener">AC-State</a> (<a href="https://arxiv.org/html/2207.08229v2#S4" target="_blank" rel="noopener">Sec. 4</a>, <a href="https://arxiv.org/html/2207.08229v2#A1.SS2" target="_blank" rel="noopener">App. A.2</a>)<br> <span class="ui">The controllable state</span></th><td data-h="What holds the split in place">A bottleneck with more codes than true states: with 80 codes, the model finds all 68 states</td><td data-h="Without it">Without a bottleneck, the encoder could keep everything.</td></tr>
-<tr><th scope="row"><a class="pl" data-label="THICK" href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/13b45b44e26c353c64cba9529bf4724f-Abstract-Conference.html" title="Learning Hierarchical World Models with Adaptive Temporal Abstractions from Discrete Latent Dynamics — Christian Gumbsch et al., May 2024" target="_blank" rel="noopener">THICK</a> (Sec. 5, App. F.8)<br> <span class="ui">A slow context</span></th><td data-h="What holds the split in place">A sparsity weight that is neither too weak nor too strong</td><td data-h="Without it">If the weight is too weak, the context changes at almost every step. If it is too strong, the model predicts an average.</td></tr>
-<tr><th scope="row"><a class="pl" data-label="VTA" href="https://arxiv.org/abs/1910.00775" title="Variational Temporal Abstraction — Taesup Kim et al., 2 Oct 2019" target="_blank" rel="noopener">VTA</a> (<a href="https://arxiv.org/html/1910.00775v1#S2.SS3" target="_blank" rel="noopener">Sec. 2.3</a>, <a href="https://arxiv.org/html/1910.00775v1#S5.SS1" target="_blank" rel="noopener">Sec. 5.1</a>)<br> <span class="ui">Segments of time</span></th><td data-h="What holds the split in place">A prior on the number and length of the segments</td><td data-h="Without it">The model turns into a flat one.</td></tr>
-<tr><th scope="row"><a class="pl" data-label="IODINE" href="https://arxiv.org/abs/1903.00450" title="Multi-Object Representation Learning with Iterative Variational Inference — Klaus Greff et al., 1 Mar 2019" target="_blank" rel="noopener">IODINE</a> (<a href="https://arxiv.org/html/1903.00450v3#A4" target="_blank" rel="noopener">App. D</a>, <a href="https://arxiv.org/html/1903.00450v3#A1.SS1" target="_blank" rel="noopener">App. A.1</a>)<br> <span class="ui">Object slots</span></th><td data-h="What holds the split in place">A decoder that broadcasts each slot over the image: segmentation score 0.99</td><td data-h="Without it">The score is 0.67 with an ordinary decoder.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="TIA" href="https://arxiv.org/abs/2106.15612" title="Learning Task Informed Abstractions — Xiang Fu et al., 29 Jun 2021" target="_blank" rel="noopener">TIA</a> (<a href="https://arxiv.org/html/2106.15612v2#S4.SS5" target="_blank" rel="noopener">Sec. 4.5</a>, <a href="https://arxiv.org/html/2106.15612v2#A1.SS4" target="_blank" rel="noopener">App. A.4</a>)<br> <span class="ui">Separate codes for the task and distractions</span></th><td data-h="What the designers chose">The authors varied the loss weights across DeepMind Control domains and kept one setting across Atari games (<a href="https://arxiv.org/html/2106.15612v2#S6" target="_blank" rel="noopener">Sec. 6</a>).</td><td data-h="What changed in the comparison">With poorly balanced weights, one branch could reconstruct the whole scene. When the distractor branch took over, the agent could do little better than random actions.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="StarWM" href="https://arxiv.org/abs/2609.30667" title="StarWM: Self-Supervised Trained Attention Routing for Robust World Models — Zeqiang Zhang et al., 25 Sep 2026" target="_blank" rel="noopener">StarWM</a> (<a href="https://arxiv.org/html/2609.30667v2#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/2609.30667v2#A5.T8" target="_blank" rel="noopener">Tab. 8</a>)<br> <span class="ui">Attention that selects parts of the scene</span></th><td data-h="What the designers chose">The model trained attention to infer actions and match features across consecutive frames (<a href="https://arxiv.org/html/2609.30667v2#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>). On Walker Walk with a random video frame as the background at each step (<a href="https://arxiv.org/html/2609.30667v2#A3.SS3" target="_blank" rel="noopener">App. C.3</a>), the agent earned an average reward of 872.94 per episode.</td><td data-h="What changed in the comparison">When image reconstruction and state prediction also trained attention, the average fell to 181.08.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="AC-State" href="https://arxiv.org/abs/2207.08229" title="Guaranteed Discovery of Control-Endogenous Latent States with Multi-Step Inverse Models — Alex Lamb et al., 17 Jul 2022" target="_blank" rel="noopener">AC-State</a> (<a href="https://arxiv.org/html/2207.08229v2#A1.T3" target="_blank" rel="noopener">Tab. 3</a>)<br> <span class="ui">A code for each state the agent can control</span></th><td data-h="What the designers chose">With 80 possible codes the agent explored all 68 states of a four-room maze.</td><td data-h="What changed in the comparison">With 50 codes the agent explored 80.9% of the states in the same number of samples.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="THICK" href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/13b45b44e26c353c64cba9529bf4724f-Abstract-Conference.html" title="Learning Hierarchical World Models with Adaptive Temporal Abstractions from Discrete Latent Dynamics — Christian Gumbsch et al., May 2024" target="_blank" rel="noopener">THICK</a> (Sec. 5, <a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/13b45b44e26c353c64cba9529bf4724f-Paper-Conference.pdf#page=35" target="_blank" rel="noopener">App. F.8</a>)<br> <span class="ui">A slowly changing context</span></th><td data-h="What the designers chose">A penalty discourages the model from updating its context too often.</td><td data-h="What changed in the comparison">On VisualPinPadFour a weak penalty allowed updates at most steps. With a very strong penalty the model predicted an average of different outcomes.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="VTA" href="https://arxiv.org/abs/1910.00775" title="Variational Temporal Abstraction — Taesup Kim et al., 2 Oct 2019" target="_blank" rel="noopener">VTA</a> (<a href="https://arxiv.org/html/1910.00775v1#S2.SS3" target="_blank" rel="noopener">Sec. 2.3</a>, <a href="https://arxiv.org/html/1910.00775v1#S5.SS1" target="_blank" rel="noopener">Sec. 5.1</a>)<br> <span class="ui">Segments of a video</span></th><td data-h="What the designers chose">The model limits how many segments it can use and how long each can last.</td><td data-h="What changed in the comparison">Without these limits the model failed to divide videos of bouncing balls into meaningful segments.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="IODINE" href="https://arxiv.org/abs/1903.00450" title="Multi-Object Representation Learning with Iterative Variational Inference — Klaus Greff et al., 1 Mar 2019" target="_blank" rel="noopener">IODINE</a> (<a href="https://arxiv.org/html/1903.00450v3#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>, <a href="https://arxiv.org/html/1903.00450v3#A4" target="_blank" rel="noopener">App. D</a>)<br> <span class="ui">One slot per object</span></th><td data-h="What the designers chose">The decoder sees each slot at every image location alongside the pixel coordinates (<a href="https://arxiv.org/html/1903.00450v3#S2.SS1" target="_blank" rel="noopener">Sec. 2.1</a>). The score for grouping foreground pixels by object on CLEVR6 was 0.99, where 1 means perfect agreement (<a href="https://arxiv.org/html/1903.00450v3#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>).</td><td data-h="What changed in the comparison">A decoder that gradually enlarges a small feature map (<a href="https://arxiv.org/html/1903.00450v3#A3.SS1" target="_blank" rel="noopener">App. C.1</a>) scored 0.67 on the same measure, the adjusted Rand index. The authors did little tuning of this decoder.</td></tr>
 </tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#fz/tab-what-holds-a-split-in-place" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>

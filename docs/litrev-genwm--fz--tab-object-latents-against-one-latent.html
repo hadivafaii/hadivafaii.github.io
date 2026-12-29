@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Factorized latents · One latent per object against one latent for the scene</title>
-<meta name="description" content="Numbers are success rates unless the row says otherwise." data-kit-preview="">
+<title>Factorized latents · Each row compares a model that uses objects with its baseline</title>
+<meta name="description" content="Most baselines encode the scene in one latent. Values are success rates unless the row specifies another measure." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="Factorized latents · One latent per object against one latent for the scene" data-kit-preview="">
-<meta property="og:description" content="Numbers are success rates unless the row says otherwise." data-kit-preview="">
+<meta property="og:title" content="Factorized latents · Each row compares a model that uses objects with its baseline" data-kit-preview="">
+<meta property="og:description" content="Most baselines encode the scene in one latent. Values are success rates unless the row specifies another measure." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-genwm--fz--tab-object-latents-against-one-latent.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-genwm--fz--tab-object-latents-against-one-latent.png" data-kit-preview="">
-<meta property="og:image:alt" content="Factorized latents · One latent per object against one latent for the scene" data-kit-preview="">
+<meta property="og:image:alt" content="Factorized latents · Each row compares a model that uses objects with its baseline" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -481,7 +481,7 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .motion-frame.left { --position: 22%; }
 .motion-frame.center { --position: 50%; border-color: var(--muted); }
 .motion-frame.right { --position: 78%; }
-.motion-evidence .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
+main .tbl.cmp.motion-scores { min-width: min(100%, 34rem); margin: .5rem 0 0; }
 .motion-scores :is(th, td) { padding-inline: clamp(.27rem, 1.7vw, .75rem); }
 @media (max-width: 440px) {
   .strip-grid { gap: .3rem; font-size: .78rem; }
@@ -492,6 +492,62 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 .l0{--l:var(--muted)}.l1{--l:var(--doc)}.l2{--l:color-mix(in srgb,var(--doc) 48%,var(--card))}
 .hline path{fill:none;stroke:var(--l);stroke-width:2.4}.hline circle{fill:var(--l)}.legend i.l0,.legend i.l1,.legend i.l2{background:var(--l)}
 #fig-hierarchy-and-distance .legend{margin:.1em 0 .6em}
+
+/* Teaching diagrams. Positive angles are counterclockwise. */
+.fz-pairs,.fz-turn,.fz-split{margin:1.25rem auto;max-width:40rem;container-type:inline-size}
+.fz-matrix,.fz-seq,.fz-dial{font: .92rem/1.3 var(--font-ui);text-align:center;font-variant-numeric:tabular-nums}
+.fz-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:.6rem;overflow:hidden}
+.fz-matrix b,.pair{background:var(--card);padding:.48rem .25rem}
+.fz-matrix b{font-size:.91rem}
+.pair{display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--muted)}
+.pair svg{width:60%;max-width:10rem}
+.pair.held,.fz-pose.now{background:var(--accent-soft);color:var(--doc);font-weight:650}
+.letter{fill:var(--fg);stroke-linejoin:round}
+.held svg g:nth-last-child(1) .letter,.now .letter{fill:var(--doc)}
+.fz-seq{display:grid;grid-template-columns:repeat(2,1.2fr .9fr) 1.2fr;align-items:center;gap:.35rem;max-width:34rem;margin:0 auto}
+.fz-head{margin-bottom:.35rem;color:var(--muted)}
+.fz-step{color:var(--doc)}
+.fz-step svg{width:85%;max-width:3.8rem;margin:auto}
+.fz-pose{padding:.35rem 0 .45rem}
+.fz-pose svg{max-width:5rem;margin:auto}
+.fz-head+.fz-seq .now{border-radius:.55rem .55rem 0 0}
+.fz-seq+.fz-seq+.fz-seq .now{border-radius:0 0 .55rem .55rem}
+.fz-dial{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.85rem auto;max-width:31rem}
+.fz-dial output{font-weight:650;color:var(--doc);min-width:2.3em}
+.fz-dial input{accent-color:var(--doc);min-width:0;flex:1;cursor:pointer;height:1.7rem}
+.fz-split svg{max-width:27rem;margin:auto}
+@container(max-width:28rem){
+ .fz-matrix,.fz-matrix b,.fz-seq,.fz-dial{font-size:.81rem}
+ .pair{flex-direction:column;gap:0;padding:.05rem 0 .5rem}
+ .pair svg{width:82%}
+ .fz-seq{gap:.2rem}
+}
+#fig-hierarchy-and-distance .l2{--l:light-dark(#086f82,#60d8e6)}
+#fig-hierarchy-and-distance .hline.l2 path{stroke-dasharray:6 3}
+#fig-hierarchy-and-distance .hline.l0 path{stroke-dasharray:2 2}
+#fig-hierarchy-and-distance .hline circle{stroke:var(--card);stroke-width:1}
+#fig-hierarchy-and-distance .fz-offset{fill:transparent;cursor:pointer}
+#fig-hierarchy-and-distance .fz-offset:is(:focus-visible,:hover,[aria-pressed=true]){fill:color-mix(in srgb,var(--doc) 10%,transparent);stroke:var(--doc);outline:0}
+.fz-readout{font: .84rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums;min-height:2.8em;color:var(--muted)}
+@container(max-width:50rem){
+ .fz-dist.pgrid.c3 .pp-row{display:flex;flex-direction:column;gap:.7rem}
+ .fz-dist.pgrid.c3 .pp{display:block;width:100%;max-width:22rem;margin:auto}
+ .fz-readout{min-height:4.2em}
+}
+/* The reading path and its optional comparisons. */
+details.fz-supp,details.fz-paper{margin:.55rem 0;padding:.45rem .85rem;border-radius:.48rem}
+details.fz-supp > summary,details.fz-paper > summary{line-height:1.4}
+details.fz-supp[open],details.fz-paper[open]{margin-bottom:1.25rem}
+details.fz-supp[open]>h3:first-of-type,details.fz-supp[open]>h4:first-of-type{margin-top:1.1rem}
+details.fz-paper > summary .sumnote{display:block;margin:.2rem 0 .04rem 1rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+details.fz-paper .sumnote > span{display:inline-block;margin-right:.9em}
+details.fz-paper .count{margin:1.05rem 0}
+@media(max-width:590px){
+ details.fz-supp,details.fz-paper{padding-inline:.65rem}
+}
+@media(max-width:480px){
+ main .eq:not(.key){font-size:.88em}
+}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -815,22 +871,22 @@ try{
 </script></head>
 <body><main class="excerpt">
 <div class="origin">Factorized latents · Table</div>
-<h1>One latent per object against one latent for the scene</h1>
+<h1>Each row compares a model that uses objects with its baseline</h1>
 <div class="tblwrap"><table class="tbl stack h2h" id="tab-object-latents-against-one-latent">
-<caption>One latent per object against one latent for the scene. Numbers are success rates unless the row says otherwise.</caption>
-<thead><tr><th scope="col">Paper and test</th><th scope="col">Object latents</th><th scope="col">One latent</th><th scope="col">What else to know</th></tr></thead>
+<caption>Each row compares a model that uses objects with its baseline. Most baselines encode the scene in one latent. Values are success rates unless the row specifies another measure.</caption>
+<thead><tr><th scope="col">Paper and test</th><th scope="col">Object latents</th><th scope="col">One latent or other baseline</th><th scope="col">What else to know</th></tr></thead>
 <tbody>
-<tr class="grp"><th scope="rowgroup" colspan="4">Scenes with more objects, or tasks that compare objects</th></tr>
-<tr id="where-object-latents-helped-c-swmsec-4-6-tab-1-app-d-5"><th scope="row"><a class="pl" data-label="C-SWM" href="https://arxiv.org/abs/1911.12247" title="Contrastive Learning of Structured World Models — Thomas Kipf et al., 27 Nov 2019" target="_blank" rel="noopener">C-SWM</a> (<a href="https://arxiv.org/html/1911.12247v2#S4.SS6" target="_blank" rel="noopener">Sec. 4.6</a>, <a href="https://arxiv.org/html/1911.12247v2#S4.T1" target="_blank" rel="noopener">Tab. 1</a>)<br> <span class="ui">Predicting ten steps ahead in two block worlds, held-out scenes</span></th><td data-h="Object latents"><b>99.9%, 99.9%</b></td><td data-h="One latent">24.1%, 65.8%<br> same total size</td><td data-h="What else to know">Share of cases in which the true state ranks first. Without interactions between objects, the share is 89.7% and 86.0%.</td></tr>
-<tr id="where-object-latents-helped-op3sec-5-1-5-2-tabs-1-2-app-h-tab-3"><th scope="row"><a class="pl" data-label="OP3" href="https://arxiv.org/abs/1910.12827" title="Entity Abstraction in Visual Model-Based Reinforcement Learning — Rishi Veerapaneni et al., 28 Oct 2019" target="_blank" rel="noopener">OP3</a> (<a href="https://arxiv.org/html/1910.12827v5#S5.SS1" target="_blank" rel="noopener">Sec. 5.1</a>, <a href="https://arxiv.org/html/1910.12827v5#S5.T1" target="_blank" rel="noopener">Tab. 1</a>, <a href="https://arxiv.org/html/1910.12827v5#A8" target="_blank" rel="noopener">App. H</a>)<br> <span class="ui">Building towers of up to 9 blocks after training on up to 5</span></th><td data-h="Object latents"><b>82%</b></td><td data-h="One latent">0%</td><td data-h="What else to know">A video model reaches 24%. If the planner scores the whole image and not each object, OP3 falls to 5%.</td></tr>
-<tr id="where-object-latents-helped-soldsec-4-2-tab-1-fig-4"><th scope="row"><a class="pl" data-label="SOLD" href="https://arxiv.org/abs/2410.08822" title="SOLD: Slot Object-Centric Latent Dynamics Models for Relational Manipulation Learning from Pixels — Malte Mosbach et al., 11 Oct 2024" target="_blank" rel="noopener">SOLD</a> (<a href="https://arxiv.org/html/2410.08822v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2410.08822v2#S4.T1.6" target="_blank" rel="noopener">Tab. 1</a>)<br> <span class="ui">Manipulation, first with a given target, then with one that the agent must tell apart</span></th><td data-h="Object latents"><b>89.4, 74.6</b></td><td data-h="One latent">55.1, 6.9</td><td data-h="What else to know">The flat model is about five times larger.</td></tr>
-<tr><th scope="row"><a class="pl" data-label="OCR-Pretraining-RL" href="https://arxiv.org/abs/2302.04419" title="An Investigation into Pre-Training Object-Centric Representations for Reinforcement Learning — Jaesik Yoon et al., 9 Feb 2023" target="_blank" rel="noopener">OCR-Pretraining-RL</a> (<a href="https://arxiv.org/html/2302.04419v3#S4" target="_blank" rel="noopener">Sec. 4</a>)<br> <span class="ui">Finding the object that differs from the others</span></th><td data-h="Object latents"><b>0.979</b></td><td data-h="One latent">0.225<br> a CNN trained end to end</td><td data-h="What else to know">–</td></tr>
+<tr class="grp"><th scope="rowgroup" colspan="4">Predicting interactions, building towers and choosing a target</th></tr>
+<tr id="where-object-latents-helped-c-swmsec-4-6-tab-1-app-d-5"><th scope="row"><a class="pl" data-label="C-SWM" href="https://arxiv.org/abs/1911.12247" title="Contrastive Learning of Structured World Models — Thomas Kipf et al., 27 Nov 2019" target="_blank" rel="noopener">C-SWM</a> (<a href="https://arxiv.org/html/1911.12247v2#S4.SS6" target="_blank" rel="noopener">Sec. 4.6</a>, <a href="https://arxiv.org/html/1911.12247v2#S4.T1" target="_blank" rel="noopener">Tab. 1</a>)<br> <span class="ui">Ranking future states ten steps ahead on 2D Shapes, then 3D Blocks</span></th><td data-h="Object latents">99.9%, 99.9%</td><td data-h="One latent or other baseline">24.1%, 65.8%<br>same latent size, different predictor</td><td data-h="What else to know">Share of trials where the prediction ranks closest to the true state (<a href="https://arxiv.org/html/1911.12247v2#A3.SS1" target="_blank" rel="noopener">App. C.1</a>, <a href="https://arxiv.org/html/1911.12247v2#A4.SS5" target="_blank" rel="noopener">App. D.5</a>). Keeping slots but removing interactions gives 89.7% and 86.0%. On 3D Blocks the paper gives the flat model a mean reciprocal rank of 49.6%. This conflicts with the 65.8% above because a first-place prediction contributes the full score to both measures (<a href="https://arxiv.org/html/1911.12247v2#A3.SS2" target="_blank" rel="noopener">App. C.2</a>).</td></tr>
+<tr id="where-object-latents-helped-op3sec-5-1-5-2-tabs-1-2-app-h-tab-3"><th scope="row"><a class="pl" data-label="OP3" href="https://arxiv.org/abs/1910.12827" title="Entity Abstraction in Visual Model-Based Reinforcement Learning — Rishi Veerapaneni et al., 28 Oct 2019" target="_blank" rel="noopener">OP3</a> (<a href="https://arxiv.org/html/1910.12827v5#S5.SS1" target="_blank" rel="noopener">Sec. 5.1</a>, <a href="https://arxiv.org/html/1910.12827v5#S5.T1" target="_blank" rel="noopener">Tab. 1</a>, <a href="https://arxiv.org/html/1910.12827v5#A8" target="_blank" rel="noopener">App. H</a>, <a href="https://arxiv.org/html/1910.12827v5#A8.T3" target="_blank" rel="noopener">Tab. 3</a>)<br> <span class="ui">Building towers of up to 9 blocks after training on up to 5</span></th><td data-h="Object latents"><b>82%</b></td><td data-h="One latent or other baseline">0%<br>unfactorized model</td><td data-h="What else to know">The video model SAVP scores 24%. With the same OP3 predictor, scoring the whole image gives 5%.</td></tr>
+<tr id="where-object-latents-helped-soldsec-4-2-tab-1-fig-4"><th scope="row"><a class="pl" data-label="SOLD" href="https://arxiv.org/abs/2410.08822" title="SOLD: Slot Object-Centric Latent Dynamics Models for Relational Manipulation Learning from Pixels — Malte Mosbach et al., 11 Oct 2024" target="_blank" rel="noopener">SOLD</a> (<a href="https://arxiv.org/html/2410.08822v2#S4.SS2" target="_blank" rel="noopener">Sec. 4.2</a>, <a href="https://arxiv.org/html/2410.08822v2#S4.T1.6" target="_blank" rel="noopener">Tab. 1</a>, <a href="https://arxiv.org/html/2410.08822v2#A5" target="_blank" rel="noopener">App. E</a>)<br> <span class="ui">Mean success (%) on reaching and manipulation tasks. The robot targets a red object or the reddest object in the first group. In the second group it targets the only object of its color.</span></th><td data-h="Object latents">89.4, 74.6</td><td data-h="One latent or other baseline">55.1, 6.9</td><td data-h="What else to know">The flat baseline has about five times as many parameters as SOLD.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="OCR-Pretraining-RL" href="https://arxiv.org/abs/2302.04419" title="An Investigation into Pre-Training Object-Centric Representations for Reinforcement Learning — Jaesik Yoon et al., 9 Feb 2023" target="_blank" rel="noopener">OCR-Pretraining-RL</a> (<a href="https://arxiv.org/html/2302.04419v3#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>, <a href="https://arxiv.org/html/2302.04419v3#S4" target="_blank" rel="noopener">Sec. 4</a>, <a href="https://arxiv.org/html/2302.04419v3#A5.T12" target="_blank" rel="noopener">Tab. 12</a>)<br> <span class="ui">Reaching the object with no duplicate</span></th><td data-h="Object latents"><b>0.979</b></td><td data-h="One latent or other baseline">0.225<br>convolutional network</td><td data-h="What else to know">SLATE uses pretrained slots. The authors train the convolutional network from scratch.</td></tr>
 <tr class="grp"><th scope="rowgroup" colspan="4">Objects or tracks from another model</th></tr>
-<tr><th scope="row"><a class="pl" data-label="HistDP" href="https://arxiv.org/abs/2509.17141" title="History-Aware Visuomotor Policy Learning via Point Tracking — Jingjing Chen et al., 21 Sep 2025" target="_blank" rel="noopener">HistDP</a> (<a href="https://arxiv.org/html/2509.17141v2#S4.SS2" target="_blank" rel="noopener">Sec. IV-B</a>, <a href="https://arxiv.org/html/2509.17141v2#S4.T1" target="_blank" rel="noopener">Tab. I</a>)<br> <span class="ui">A real scooping task that needs memory</span></th><td data-h="Object latents"><b>80%</b><br> tracks of the objects</td><td data-h="One latent">0–10%<br> no object tracks</td><td data-h="What else to know">Both sides are <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-diffusion" data-doc="glossary" data-frag="g-diffusion" target="_blank" rel="noopener" data-gloss-auto="">diffusion policies</a>.</td></tr>
-<tr><th scope="row"><a class="pl" data-label="OC-STORM" href="https://arxiv.org/abs/2501.16443" title="Object-Centric World Models from Few-Shot Annotations for Sample-Efficient Reinforcement Learning — Weipu Zhang et al., 27 Jan 2025" target="_blank" rel="noopener">OC-STORM</a> (<a href="https://arxiv.org/html/2501.16443v2#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>)<br> <span class="ui"><a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-atari" data-doc="glossary" data-frag="g-atari" target="_blank" rel="noopener" data-gloss-auto="">Atari</a> 100k (games with little training data), mean score relative to people</span></th><td data-h="Object latents"><b>134.8%</b></td><td data-h="One latent">114.2%</td><td data-h="What else to know">Object masks in place of object vectors do no better than pixels.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="HistDP" href="https://arxiv.org/abs/2509.17141" title="History-Aware Visuomotor Policy Learning via Point Tracking — Jingjing Chen et al., 21 Sep 2025" target="_blank" rel="noopener">HistDP</a> (<a href="https://arxiv.org/html/2509.17141v2#S4.SS2" target="_blank" rel="noopener">Sec. IV-B</a>, <a href="https://arxiv.org/html/2509.17141v2#S4.T1" target="_blank" rel="noopener">Tab. I</a>)<br> <span class="ui">Three-Scoop on a real robot</span></th><td data-h="Object latents"><b>80%</b><br> tracks of the objects</td><td data-h="One latent or other baseline">0–10%<br>shorter histories</td><td data-h="What else to know">HistDP and its baselines use <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-diffusion" data-doc="glossary" data-frag="g-diffusion" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">diffusion policies</a>. HistDP also sees a longer history.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="OC-STORM" href="https://arxiv.org/abs/2501.16443" title="Object-Centric World Models from Few-Shot Annotations for Sample-Efficient Reinforcement Learning — Weipu Zhang et al., 27 Jan 2025" target="_blank" rel="noopener">OC-STORM</a> (<a href="https://arxiv.org/html/2501.16443v2#S4.SS1" target="_blank" rel="noopener">Sec. 4.1</a>, <a href="https://arxiv.org/html/2501.16443v2#S4.T1" target="_blank" rel="noopener">Tab. 1</a>)<br> <span class="ui">Atari 100k, mean normalized score (random play scores 0% and human play scores 100%)</span></th><td data-h="Object latents"><b>134.8%</b><br>pixels and object vectors</td><td data-h="One latent or other baseline">114.2%<br>pixels alone</td><td data-h="What else to know">The model with object masks scores below the model with pixels alone.</td></tr>
 <tr class="grp"><th scope="rowgroup" colspan="4">Simple tasks and contact</th></tr>
-<tr id="counter-evidence-3-ocr-pretraining-rlsec-4-questions-1-4-6-tab-2"><th scope="row"><a class="pl" data-label="OCR-Pretraining-RL" href="https://arxiv.org/abs/2302.04419" title="An Investigation into Pre-Training Object-Centric Representations for Reinforcement Learning — Jaesik Yoon et al., 9 Feb 2023" target="_blank" rel="noopener">OCR-Pretraining-RL</a> (<a href="https://arxiv.org/html/2302.04419v3#S4" target="_blank" rel="noopener">Sec. 4</a>, <a href="https://arxiv.org/html/2302.04419v3#S4.T2" target="_blank" rel="noopener">Tab. 2</a>)<br> <span class="ui">Reaching one object</span></th><td data-h="Object latents">0.985</td><td data-h="One latent">0.987<br> a CNN trained end to end</td><td data-h="What else to know">With new numbers of objects, the CNN generalizes about as well.</td></tr>
-<tr id="counter-evidence-3-dlpwmsec-4-figs-1-2"><th scope="row"><a class="pl" data-label="DLPWM" href="https://arxiv.org/abs/2511.06136" title="When Object-Centric World Models Meet Policy Learning: From Pixels to Policies, and Where It Breaks — Stefano Ferraro et al., 8 Nov 2025" target="_blank" rel="noopener">DLPWM</a> (<a href="https://arxiv.org/html/2511.06136v2#S4" target="_blank" rel="noopener">Sec. 4</a>, <a href="https://arxiv.org/html/2511.06136v2#S4.F1" target="_blank" rel="noopener">Fig. 1</a>)<br> <span class="ui">Lifting a cube</span></th><td data-h="Object latents">Struggles to grasp and lift</td><td data-h="One latent"><b>Ahead</b><br> DreamerV3</td><td data-h="What else to know">The object's latent moves about 10 frames before the arm touches it.</td></tr>
+<tr id="counter-evidence-3-ocr-pretraining-rlsec-4-questions-1-4-6-tab-2"><th scope="row"><a class="pl" data-label="OCR-Pretraining-RL" href="https://arxiv.org/abs/2302.04419" title="An Investigation into Pre-Training Object-Centric Representations for Reinforcement Learning — Jaesik Yoon et al., 9 Feb 2023" target="_blank" rel="noopener">OCR-Pretraining-RL</a> (<a href="https://arxiv.org/html/2302.04419v3#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>, <a href="https://arxiv.org/html/2302.04419v3#S4" target="_blank" rel="noopener">Sec. 4</a>, <a href="https://arxiv.org/html/2302.04419v3#A5.T12" target="_blank" rel="noopener">Tab. 12</a>)<br> <span class="ui">Reaching a blue square while avoiding other objects</span></th><td data-h="Object latents">0.985</td><td data-h="One latent or other baseline"><strong>0.987</strong><br>convolutional network</td><td data-h="What else to know">In a separate comparison with six objects, SLATE scores 0.950 and the convolutional network 0.746 (<a href="https://arxiv.org/html/2302.04419v3#A4.T5" target="_blank" rel="noopener">Table 5</a>).</td></tr>
+<tr id="counter-evidence-3-dlpwmsec-4-figs-1-2"><th scope="row"><a class="pl" data-label="DLPWM" href="https://arxiv.org/abs/2511.06136" title="When Object-Centric World Models Meet Policy Learning: From Pixels to Policies, and Where It Breaks — Stefano Ferraro et al., 8 Nov 2025" target="_blank" rel="noopener">DLPWM</a> (<a href="https://arxiv.org/html/2511.06136v2#S4" target="_blank" rel="noopener">Sec. 4</a>, <a href="https://arxiv.org/html/2511.06136v2#S4.F1" target="_blank" rel="noopener">Fig. 1</a>, <a href="https://arxiv.org/html/2511.06136v2#S4.F2" target="_blank" rel="noopener">Fig. 2</a>)<br> <span class="ui">Lifting a cube, reward per episode</span></th><td data-h="Object latents">Struggles to grasp and lift</td><td data-h="One latent or other baseline">Higher reward<br> DreamerV3</td><td data-h="What else to know">The cube's position code changes up to 10 frames before contact.</td></tr>
 </tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#fz/tab-object-latents-against-one-latent" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>
