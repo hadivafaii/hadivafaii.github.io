@@ -86,9 +86,10 @@ nav.toc .docmark span{text-wrap:balance}
 #term-peek .peek-panel{overflow:auto;background:var(--card);border:1px solid var(--border);color:var(--fg);border-radius:11px;box-shadow:0 8px 32px #15191820,0 2px 4px #15191809;padding:15px 18px;font:400 16px/1.45 var(--font-body);text-wrap:pretty;overflow-wrap:anywhere}
 #term-peek a{display:block;width:fit-content;max-width:100%;color:var(--doc);text-underline-offset:3px;font:700 18px/1.2 var(--font-body);margin-bottom:5px}
 #term-peek a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+#term-peek .peek-eq{margin:.5em 0 .1em;font-size:.92em;overflow-x:auto;overflow-y:hidden}#term-peek .peek-eq .katex-display{margin:0}
 #term-peek-text{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-#term-peek span{display:flex;gap:6px;align-items:center;margin-top:11px;color:var(--muted);font:500 12px/1.35 var(--font-ui)}
-#term-peek span::before{content:"";flex:none;width:14px;height:14px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
+#term-peek .peek-panel > span{display:flex;gap:6px;align-items:center;margin-top:11px;color:var(--muted);font:500 12px/1.35 var(--font-ui)}
+#term-peek .peek-panel > span::before{content:"";flex:none;width:14px;height:14px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
 a.gl:is(:hover,:focus-visible){color:var(--doc);text-decoration:underline;text-underline-offset:3px}
 @media print{#term-peek{display:none}}
 
@@ -439,19 +440,36 @@ table.nums .pct{color:var(--muted);margin-left:.25em}
 @media print{.totop{display:none}}
 /* rules that only this page needs; everything shared is in kit/page.css */
 
-/* Chapter 7: the bound on the error of a rollout */
+/* Chapter 1: two choices, drawn as a square of example systems */
+.choice .two{display:grid;grid-template-columns:minmax(0,1fr) 6.4rem minmax(0,1fr);gap:.35rem .6rem;align-items:stretch;font-family:var(--font-ui);font-size:14px;line-height:1.5}
+.choice .th{font-weight:700;text-align:center}.choice .tr{grid-column:1/-1;color:var(--muted);margin-top:.25rem}.choice .tr b{color:var(--fg)}
+.choice .tc{border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:10px;background:var(--card);padding:.65rem .85rem}.choice .tc p{margin:0}
+.choice .tc.none{border:1px dashed var(--border);background:none;color:var(--muted)}
+.choice .ta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;text-align:center;font-size:12.5px}
+.choice .ta svg{width:42px;height:auto;stroke:var(--doc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.choice .ta.v{flex-direction:row;gap:.6rem}.choice .ta.v svg{width:12px}.choice .ta.d svg{width:34px;stroke:var(--muted)}
+.choice .dn{color:var(--muted);font-size:13px;align-self:center}
+@media (max-width:640px){.choice .two{grid-template-columns:minmax(0,1fr)}.choice .th,.choice .ta,.choice .two>div:empty{display:none}.choice .tc::before{display:block;font-weight:700;font-size:12.5px;content:"Trained to generate frames"}.choice .tc.n::before,.choice .tc.none::before{content:"Trained without reconstruction"}}
+/* Chapter 2: reverse water-filling */
+.water .wl{fill:color-mix(in srgb,var(--muted) 15%,var(--card))}.water .wline,.winner .wline,.bound .wline{fill:none;stroke:var(--fg);stroke-width:1.3;stroke-dasharray:4 3}
+.water .wt{fill:var(--doc)}.water .wv{fill:var(--muted)}.water .wt.lost,.water .wv.lost{fill-opacity:.28}
+/* Chapter 7: the search selects errors, and the frames of the three routes */
+.winner .dotc{fill:var(--card);stroke:var(--muted);stroke-width:1.6}.winner .bestc{fill:var(--doc)}.winner .ge.thin{stroke:var(--border);stroke-width:1.2;fill:none}
+.winner .curve{fill:none;stroke:var(--doc);stroke-width:2.2;stroke-linejoin:round}.winner .ax{fill:none;stroke:var(--muted);stroke-width:1.2}.winner .gl{stroke:var(--border);stroke-width:1}
+.pic .grip{fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pic .wall{fill:var(--muted)}
+/* Chapter 8: a correction step. Chapter 10: the bound on the error of a rollout */
 .plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}.plot-s>.pic{max-width:29rem}
-.bound .ax{fill:none;stroke:var(--muted);stroke-width:1.2}.bound .gl{stroke:var(--border);stroke-width:1}
+.bound .ax{fill:none;stroke:var(--muted);stroke-width:1.2}.bound .gl{stroke:var(--border);stroke-width:1}.bound .harm{fill:color-mix(in srgb,var(--warn) 9%,transparent)}
 .b-up{--l:var(--warn)}.b-one{--l:var(--muted)}.b-down{--l:var(--accent)}
 .bline path{fill:none;stroke:var(--l);stroke-width:2.2}.bline circle{fill:var(--l)}.legend i[class^="b-"]{background:var(--l)}
-/* Chapter 8: three routes, and one planner under four kinds of guidance */
-.pic .wall{fill:var(--muted)}.pic .grip{fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-/* Chapter 10: two bars per task */
+/* Chapter 11: two costs in a maze, and two bars per task */
+.detour .hc{fill:var(--doc)}.detour .way{fill:none;stroke:var(--fg);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.detour .stp{fill:var(--fg)}.detour .glp{fill:var(--card);stroke:var(--fg);stroke-width:2.6}.detour .stuck{fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round}
 .endpoint .legend{margin:0 0 .7em}.ep{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.3rem .8rem;align-items:center;padding:.4rem 0}
 .ep-r{display:grid;grid-template-columns:minmax(0,1fr) 3rem;gap:.8rem;align-items:center;padding:.08rem 0}.ep-r .hb-t{height:13px}.ep-r b{font-variant-numeric:tabular-nums}
 @media (max-width:560px){.ep{grid-template-columns:minmax(0,1fr);gap:.15rem}}
 .hb-t i.predicted,.legend i.predicted{background:none;border:1.6px solid var(--doc)}.hb-t i.observed,.legend i.observed{background:var(--doc)}
-/* Chapter 12: colored shapes. Chapter 13: real and predicted end points of two plans */
+/* Chapter 5: colored shapes. Chapter 12: real and predicted end points of two plans */
 .pic .sh-r{fill:#d2553f;stroke:#7a2a1c;stroke-width:1.1}.pic .sh-b{fill:#4c80d6;stroke:#1d4380;stroke-width:1.1}
 .pic .goal{fill:none;stroke:var(--fg);stroke-width:1.4;stroke-dasharray:4 3}.pic .rp{fill:var(--fg)}.pic .pt.inv{fill:var(--bg);font-weight:700}.pic .pp-c{fill:var(--card);stroke:var(--doc);stroke-width:1.8}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
@@ -719,6 +737,10 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 .hb-t i.bad{background:var(--warn)}.hb-t i.none{background:color-mix(in srgb,var(--muted) 60%,var(--bg))}.hb b{font-variant-numeric:tabular-nums}.hb-l small{display:block;color:var(--muted);font-size:12.5px}
 @media (max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 2.6rem}.hb-l{grid-column:1/-1}}
 .plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}
+/* line plots: axes, grid lines and up to three series, from muted to the accent of the page */
+.pic.lines{max-width:27rem}.lines .ax{fill:none;stroke:var(--muted);stroke-width:1.2}.lines .gl{stroke:var(--border);stroke-width:1}
+.kline.k0,.legend i.k0{--l:var(--muted)}.kline.k1,.legend i.k1{--l:color-mix(in srgb,var(--doc) 52%,var(--card))}.kline.k2,.legend i.k2{--l:var(--doc)}
+.kline path{fill:none;stroke:var(--l);stroke-width:2.4}.kline circle{fill:var(--l)}.legend i:is(.k0,.k1,.k2){background:var(--l)}
 
 /* ---- pictures (kit/pictures.py): one drawn scene for every page ---- */
 .pic{display:block;width:100%;height:auto;overflow:visible}
@@ -743,6 +765,93 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 @container (min-width:39.01rem) and (max-width:50rem){.pgrid.c3 .pp-row{grid-template-columns:1fr;gap:1.2rem}
   .pgrid.c3 .pp{grid-row:auto;grid-template-columns:18rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:.35rem 1.3rem}
   .pgrid.c3 .pp>svg{grid-column:1;grid-row:1/3}.pgrid.c3 .pp-h{grid-column:2;grid-row:1}.pgrid.c3 .pp-t{grid-column:2;grid-row:2}}
+
+/* ---------- Key ideas and closed evidence (December 29, 2026) ----------
+   .idea      one finding a reader should take away: the claim, its formula, why it holds
+   .ideas     the grid of key ideas that opens a tab, one card per idea, linked to its chapter
+   .evidence  the closed boxes at the end of a chapter: comparisons, study details, one row per paper */
+.idea{margin:1.55em 0 1.75em;padding:14px 22px 15px 21px;border-radius:12px;border:1px solid color-mix(in srgb,var(--doc) 30%,var(--border));border-left:5px solid var(--doc);background:color-mix(in srgb,var(--doc) 7%,var(--card))}
+.idea > .tag{display:block;font:700 11.5px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--doc);margin:0 0 5px}
+.idea .claim{font-size:1.17em;line-height:1.4;font-weight:700;letter-spacing:-.1px;margin:0 0 .5em;text-wrap:pretty}
+.idea .eq{margin:.65em 0 .75em}
+.idea > p:last-child,.idea > :last-child{margin-bottom:0}
+.ideas{list-style:none;margin:1.3em 0 1.8em;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:idea}
+.ideas > li{counter-increment:idea;display:flex;flex-direction:column;min-width:0;margin:0;padding:13px 17px 11px;border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:10px;background:var(--card)}
+.ideas-h{margin:1.5em 0 .2em}.ideas-h + .ideas{margin-top:.7em}
+.ideas .claim{font-weight:700;font-size:1em;line-height:1.38;margin:0 0 .4em;text-wrap:pretty}
+.ideas .claim::before{content:counter(idea);display:inline-block;min-width:1em;margin-right:.4em;color:var(--doc);font-variant-numeric:tabular-nums}
+.ideas .eq{font-size:.92em;margin:.25em 0 .45em}
+.ideas p{font-size:.89em;line-height:1.5;margin:0 0 .55em}
+.ideas .go{margin:auto 0 0;font:600 13px/1.5 var(--font-ui)}
+/* An odd last card fills its row. */
+@media (min-width:761px){.ideas > li:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}.idea{padding:12px 15px 13px}}
+.evidence{margin:1.9em 0 1em;padding-top:.55em;border-top:1px solid var(--border)}
+.evidence > .evhead{font:700 11.5px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 .3em}
+.evidence > details.more{margin:.35em 0}
+.evsum{display:block;margin:.15rem 0 0 1rem;line-height:1.5;font-variant-numeric:tabular-nums}.evsum > span:not(.vbar){margin-right:.7em;white-space:nowrap}
+.evidence .evtable > .count{margin:1rem 0}
+.vbar{display:inline-flex;vertical-align:middle;width:92px;height:8px;border-radius:4px;overflow:hidden;margin:0 .5em 0 .1em;background:var(--code)}
+.vbar i{display:block;height:100%}
+.vbar .f{background:var(--accent)}.vbar .m{background:var(--mixed)}.vbar .a{background:var(--warn)}
+
+/* Two dots per row: a baseline and a method (pictures.duel). HTML, so that labels keep their size on a phone. */
+.duel,.hbars{margin:1.5em 0 1.6em;font-family:var(--font-ui);container-type:inline-size}
+.duel figcaption,.hbars figcaption{margin-top:.7em}
+.duel-key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13.5px;margin:0 0 .5em}
+.duel-key span{display:inline-flex;align-items:center;gap:7px}
+.duel .d0,.duel .d1{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.duel .d0{background:var(--card);border:2.5px solid var(--muted)}
+.duel .d1{background:var(--doc)}
+.duel :is(.dr,.dhead){display:grid;grid-template-columns:minmax(0,16.5rem) minmax(0,1fr) 9.4rem;gap:0 16px;align-items:center}
+.duel .dhead{font-size:12px;line-height:1.3;color:var(--muted);align-items:end}.duel .dhead .dv{white-space:normal}
+.duel .dg{border-top:1px solid var(--border);padding:7px 0 8px}
+/* Three dots per row (pictures.trio): none, features, generated. */
+.duel :is(.t0,.t1,.t2){display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}.duel .t0{background:var(--card);border:2.5px solid var(--muted)}.duel .t1{background:var(--doc)}.duel .t2{background:var(--card);border:3.5px solid var(--doc)}
+.duel.trio :is(.dr,.dhead){grid-template-columns:minmax(0,14.5rem) minmax(0,1fr) 13.4rem}.duel.trio .dv{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duel .dh{font-size:14px;margin:0 0 3px}.duel .dh span{color:var(--muted);font-size:13px}
+.duel .dr{padding:3px 0;font-size:13.5px;line-height:1.35}
+.duel .dl small{color:var(--muted);font-size:12.5px}
+.duel .dt{position:relative;height:18px;border-radius:4px;background:linear-gradient(var(--border),var(--border)) center/100% 1px no-repeat}
+.duel .dt i{position:absolute;top:7.5px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--doc) 45%,var(--card))}
+.duel .dr.down .dt i{background:color-mix(in srgb,var(--muted) 45%,var(--card))}
+.duel .dt b{position:absolute;top:3px;margin-left:-6px}
+.duel .dv{display:grid;grid-template-columns:1fr 1fr;gap:8px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+@container (max-width:600px){
+  .duel .dr{padding:5px 0}
+  .duel :is(.dr,.dhead){grid-template-columns:minmax(0,1fr) 8.9rem}
+  .duel.trio :is(.dr,.dhead){grid-template-columns:minmax(0,1fr) 9.6rem}
+  .duel .dt{grid-column:1/-1;grid-row:2}
+  /* The heading of each column of numbers is its mark from the key. */
+  .duel .dhead{padding:0 0 4px}
+  .duel .dhead > span:not(.dv){display:none}
+  .duel .dhead .dv{grid-column:2;font-size:0;line-height:0}
+  .duel .dhead .dv > span::before{content:"";display:inline-block;box-sizing:border-box;width:11px;height:11px;border-radius:50%;background:var(--card);border:2.3px solid var(--muted)}
+  .duel .dhead .dv > span:nth-child(2)::before{background:var(--doc);border-color:var(--doc)}
+  .duel .dhead .dv > span:nth-child(3)::before{background:var(--card);border:3px solid var(--doc)}
+}
+.hbars .hgs{display:grid;gap:12px 28px}
+.hbars .hg > b{display:block;font-size:14px;margin:0 0 3px}
+.hbars .hr{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) 3.4rem;gap:0 12px;align-items:center;font-size:13.5px;line-height:1.3;padding:2.5px 0}
+.hbars .hn small{display:block;color:var(--muted);font-size:12.5px}
+.hbars .ht{height:12px;border-radius:3px;background:var(--code)}
+.hbars .ht i{display:block;height:100%;border-radius:3px}
+.hbars .hv{text-align:right;font-variant-numeric:tabular-nums}
+.k0{background:var(--doc)}.k1{background:color-mix(in srgb,var(--muted) 62%,var(--card))}.k2{background:color-mix(in srgb,var(--muted) 34%,var(--card))}
+.duel-key .sq{display:inline-block;width:12px;height:12px;border-radius:3px}
+.hbars .hgs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.hbars .hgs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hbars :is(.n2,.n3) .hr{grid-template-columns:minmax(0,1fr) 3.4rem}.hbars :is(.n2,.n3) .ht{grid-column:1/-1;grid-row:2;margin:2px 0 3px}
+@container (max-width:560px){.hbars :is(.hgs.n2,.hgs.n3){grid-template-columns:minmax(0,1fr)}}
+@container (max-width:460px){.hbars .hr{grid-template-columns:minmax(0,8.6rem) minmax(0,1fr) 3rem}}
+/* Small graphs of a model's variables (pictures.node, pictures.edge). */
+.gn{fill:var(--card);stroke:var(--muted);stroke-width:1.4}
+.gn.hi{fill:color-mix(in srgb,var(--doc) 20%,var(--card));stroke:var(--doc)}
+.gn.ac{fill:var(--code);stroke:var(--faint);stroke-dasharray:3 2.4}
+.gt{font-family:var(--font-body);font-style:italic;font-weight:600;fill:var(--fg)}.gt .su{font-style:normal}
+.ge{fill:none;stroke:color-mix(in srgb,var(--muted) 85%,var(--card));stroke-width:1.5}.geh{fill:color-mix(in srgb,var(--muted) 85%,var(--card))}
+.gl1{fill:none;stroke:color-mix(in srgb,var(--muted) 42%,var(--card));stroke-width:1.1}.gl1h{fill:color-mix(in srgb,var(--muted) 42%,var(--card))}
+.gd{fill:none;stroke:var(--doc);stroke-width:1.9}.gdh{fill:var(--doc)}
+.gx{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3.5 3}.gxh{fill:var(--muted)}
 </style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-rc);--doc-solid:#0b8567}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
@@ -783,11 +892,11 @@ try{
 <thead><tr><th scope="col">Paper and test</th><th scope="col">Less in the plan</th><th scope="col">More in the plan</th><th scope="col">What else to know</th></tr></thead>
 <tbody>
 <tr class="grp"><th scope="rowgroup" colspan="4">The smaller plan ahead</th></tr>
-<tr><th scope="row"><a class="pl" data-label="SuSIE" href="https://arxiv.org/abs/2310.10639" title="Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models — Kevin Black et al., 16 Oct 2023" target="_blank" rel="noopener">SuSIE</a> (<a href="https://arxiv.org/html/2310.10639v1#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>)<br> <span class="ui">Chains of CALVIN instructions</span></th><td data-h="Less in the plan"><b>0.26</b><br> one subgoal image</td><td data-h="More in the plan">0.04<br> full video, UniPi</td><td data-h="What else to know">SuSIE also wins in three real scenes. The UniPi versions differ in <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-backbone" data-doc="glossary" data-frag="g-backbone" target="_blank" rel="noopener" data-gloss-auto="">backbone</a> and pretraining.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="SuSIE" href="https://arxiv.org/abs/2310.10639" title="Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models — Kevin Black et al., 16 Oct 2023" target="_blank" rel="noopener">SuSIE</a> (<a href="https://arxiv.org/html/2310.10639v1#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a>)<br> <span class="ui">Chains of CALVIN instructions</span></th><td data-h="Less in the plan"><b>0.26</b><br> one subgoal image</td><td data-h="More in the plan">0.04<br> full video, UniPi</td><td data-h="What else to know">SuSIE also wins in three real scenes. The UniPi versions differ in backbone and pretraining.</td></tr>
 <tr><th scope="row"><a class="pl" data-label="ATM" href="https://arxiv.org/abs/2401.00025" title="Any-point Trajectory Modeling for Policy Learning — Chuan Wen et al., 28 Dec 2023" target="_blank" rel="noopener">ATM</a> (<a href="https://arxiv.org/html/2401.00025v3#S5.SS1" target="_blank" rel="noopener">Sec. V-A</a>)<br> <span class="ui">Four LIBERO suites</span></th><td data-h="Less in the plan"><b>Better on three of four</b><br> point tracks</td><td data-h="More in the plan">Video subgoals</td><td data-h="What else to know">The two generators differ in architecture. The paper credits the structured subgoal, and the fact that tracks are fast enough to replan.</td></tr>
 <tr><th scope="row"><a class="pl" data-label="VPP" href="https://arxiv.org/abs/2412.14803" title="Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations — Yucheng Hu et al., 19 Dec 2024" target="_blank" rel="noopener">VPP</a> (<a href="https://arxiv.org/html/2412.14803v2#A3.SS2" target="_blank" rel="noopener">App. C.2</a>)<br> <span class="ui">Average length on CALVIN (instructions completed in a row)</span></th><td data-h="Less in the plan"><b>4.33</b><br> features after one denoising step</td><td data-h="More in the plan">4.19<br> features after two steps</td><td data-h="What else to know">The second step nearly doubles the inference time.</td></tr>
 <tr class="grp"><th scope="rowgroup" colspan="4">The fuller plan ahead</th></tr>
-<tr><th scope="row"><a class="pl" data-label="Gen2Act" href="https://arxiv.org/abs/2409.16283" title="Gen2Act: Human Video Generation in Novel Scenarios enables Generalizable Robot Manipulation — Homanga Bharadhwaj et al., 24 Sep 2024" target="_blank" rel="noopener">Gen2Act</a> (<a href="https://arxiv.org/html/2409.16283v1#S4.SS5" target="_blank" rel="noopener">Sec. IV-E</a>)<br> <span class="ui">Average success of a video-conditioned policy</span></th><td data-h="Less in the plan">26<br> last frame of the generated video</td><td data-h="More in the plan"><b>60</b><br> the whole video</td><td data-h="What else to know">Same data. The policy that sees only the last frame has a different architecture.</td></tr>
+<tr><th scope="row"><a class="pl" data-label="Gen2Act" href="https://arxiv.org/abs/2409.16283" title="Gen2Act: Human Video Generation in Novel Scenarios enables Generalizable Robot Manipulation — Homanga Bharadhwaj et al., 24 Sep 2024" target="_blank" rel="noopener">Gen2Act</a> (<a href="https://arxiv.org/html/2409.16283v1#S4.SS5" target="_blank" rel="noopener">Sec. IV-E</a>, <a href="https://arxiv.org/html/2409.16283v1#S4.T1" target="_blank" rel="noopener">Tab. I</a>)<br> <span class="ui">Average success of a video-conditioned policy</span></th><td data-h="Less in the plan">26<br> last frame of the generated video</td><td data-h="More in the plan"><b>60</b><br> the whole video</td><td data-h="What else to know">Same data. The policy that sees only the last frame has a different architecture.</td></tr>
 <tr><th scope="row"><a class="pl" data-label="WAM-Visual-Reps" href="https://arxiv.org/abs/2610.13024" title="What Visual Representations Do World Action Models Need? — Kai Liu et al., 9 Oct 2026" target="_blank" rel="noopener">WAM-Visual-Reps</a> (<a href="https://arxiv.org/html/2610.13024v1#S4.SS3" target="_blank" rel="noopener">Sec. 4.3</a>)<br> <span class="ui">LIBERO-Plus</span></th><td data-h="Less in the plan">74.7%<br> generated VAE latents</td><td data-h="More in the plan"><b>81.9%</b><br> the same latents, with predicted future DINOv3 features added</td><td data-h="What else to know">Adding features of the current frame as well gives 84.0%.</td></tr>
 </tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/litrev-genwm.html#rc/tab-what-a-plan-contains" target="_blank" rel="noopener">Open the original table ↗</a>

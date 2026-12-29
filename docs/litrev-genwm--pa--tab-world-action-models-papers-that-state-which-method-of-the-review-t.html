@@ -86,9 +86,10 @@ nav.toc .docmark span{text-wrap:balance}
 #term-peek .peek-panel{overflow:auto;background:var(--card);border:1px solid var(--border);color:var(--fg);border-radius:11px;box-shadow:0 8px 32px #15191820,0 2px 4px #15191809;padding:15px 18px;font:400 16px/1.45 var(--font-body);text-wrap:pretty;overflow-wrap:anywhere}
 #term-peek a{display:block;width:fit-content;max-width:100%;color:var(--doc);text-underline-offset:3px;font:700 18px/1.2 var(--font-body);margin-bottom:5px}
 #term-peek a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+#term-peek .peek-eq{margin:.5em 0 .1em;font-size:.92em;overflow-x:auto;overflow-y:hidden}#term-peek .peek-eq .katex-display{margin:0}
 #term-peek-text{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-#term-peek span{display:flex;gap:6px;align-items:center;margin-top:11px;color:var(--muted);font:500 12px/1.35 var(--font-ui)}
-#term-peek span::before{content:"";flex:none;width:14px;height:14px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
+#term-peek .peek-panel > span{display:flex;gap:6px;align-items:center;margin-top:11px;color:var(--muted);font:500 12px/1.35 var(--font-ui)}
+#term-peek .peek-panel > span::before{content:"";flex:none;width:14px;height:14px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 4.5V18c3.5 0 7 .5 9 2 2-1.5 5.5-2 9-2V4.5c-4 0-7 .5-9 2zm0 0V20'/%3E%3C/svg%3E") center/contain no-repeat}
 a.gl:is(:hover,:focus-visible){color:var(--doc);text-decoration:underline;text-underline-offset:3px}
 @media print{#term-peek{display:none}}
 
@@ -463,6 +464,30 @@ a.ln-d:hover,a.ln-d:focus-visible{outline:2px solid var(--fg);outline-offset:1px
   .ln{grid-template-columns:repeat(9,minmax(0,1fr))}.ln-n{grid-column:1/-1;padding:0 0 .25rem}
   .ln-h>span:first-child{display:none}.ln-h{font-size:.75rem}.ln-c,.ln-h span+span{padding-left:2px}
 }
+
+/* What each model receives and generates (figures.queries). */
+.qfig i.qg,.qfig i.qs{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px}
+.qfig i.qg{background:color-mix(in srgb,var(--muted) 45%,var(--card))}
+.qfig i.qs{background:var(--doc)}
+.qtab :is(.qc){text-align:center}.qtab thead th:nth-child(n+2):nth-child(-n+5){text-align:center}
+.qtab .qm{display:block;white-space:nowrap;font-weight:400}
+@media (max-width:560px){.qtab :is(td,th){padding-inline:5px}}
+.qfig .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* The flow from noise to two outcomes, and the cross-entropy method. */
+.fl{fill:none;stroke:color-mix(in srgb,var(--doc) 62%,var(--card));stroke-width:1.3}
+.fn{fill:color-mix(in srgb,var(--muted) 26%,var(--card));stroke:var(--muted);stroke-width:1.1}
+.fd{fill:color-mix(in srgb,var(--doc) 24%,var(--card));stroke:var(--doc);stroke-width:1.1}
+.fr{fill:var(--card);stroke:var(--fg);stroke-width:2.4}
+.legend i.lfl{background:none;border-top:2.5px solid var(--doc);height:0;border-radius:0;width:16px}
+.legend i.lfr{background:var(--card);border:2.4px solid var(--fg);border-radius:50%}
+.cempic .ring{fill:none;stroke:color-mix(in srgb,var(--muted) 40%,var(--card));stroke-width:1.1}
+.cempic .ga{fill:color-mix(in srgb,var(--doc) 9%,transparent);stroke:var(--doc);stroke-width:1.6}
+.cempic .sa{fill:color-mix(in srgb,var(--muted) 65%,var(--card))}
+.cempic .el{fill:var(--doc)}
+/* Policies that a learned simulator overrates (figures.overrated). */
+.lines .seen{fill:color-mix(in srgb,var(--muted) 11%,var(--card))}
+.lines .pick{fill:var(--card);stroke:var(--fg);stroke-width:2.2}
+@media (max-width:420px){.qtab th,.qtab td{padding-left:4px!important;padding-right:4px!important}.qtab thead th{font-size:12px}}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -728,6 +753,10 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 .hb-t i.bad{background:var(--warn)}.hb-t i.none{background:color-mix(in srgb,var(--muted) 60%,var(--bg))}.hb b{font-variant-numeric:tabular-nums}.hb-l small{display:block;color:var(--muted);font-size:12.5px}
 @media (max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 2.6rem}.hb-l{grid-column:1/-1}}
 .plot-s{max-width:36rem}.plot-s .legend{margin:.6em 0 .5em}
+/* line plots: axes, grid lines and up to three series, from muted to the accent of the page */
+.pic.lines{max-width:27rem}.lines .ax{fill:none;stroke:var(--muted);stroke-width:1.2}.lines .gl{stroke:var(--border);stroke-width:1}
+.kline.k0,.legend i.k0{--l:var(--muted)}.kline.k1,.legend i.k1{--l:color-mix(in srgb,var(--doc) 52%,var(--card))}.kline.k2,.legend i.k2{--l:var(--doc)}
+.kline path{fill:none;stroke:var(--l);stroke-width:2.4}.kline circle{fill:var(--l)}.legend i:is(.k0,.k1,.k2){background:var(--l)}
 
 /* ---- pictures (kit/pictures.py): one drawn scene for every page ---- */
 .pic{display:block;width:100%;height:auto;overflow:visible}
@@ -752,6 +781,93 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 @container (min-width:39.01rem) and (max-width:50rem){.pgrid.c3 .pp-row{grid-template-columns:1fr;gap:1.2rem}
   .pgrid.c3 .pp{grid-row:auto;grid-template-columns:18rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:.35rem 1.3rem}
   .pgrid.c3 .pp>svg{grid-column:1;grid-row:1/3}.pgrid.c3 .pp-h{grid-column:2;grid-row:1}.pgrid.c3 .pp-t{grid-column:2;grid-row:2}}
+
+/* ---------- Key ideas and closed evidence (December 29, 2026) ----------
+   .idea      one finding a reader should take away: the claim, its formula, why it holds
+   .ideas     the grid of key ideas that opens a tab, one card per idea, linked to its chapter
+   .evidence  the closed boxes at the end of a chapter: comparisons, study details, one row per paper */
+.idea{margin:1.55em 0 1.75em;padding:14px 22px 15px 21px;border-radius:12px;border:1px solid color-mix(in srgb,var(--doc) 30%,var(--border));border-left:5px solid var(--doc);background:color-mix(in srgb,var(--doc) 7%,var(--card))}
+.idea > .tag{display:block;font:700 11.5px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--doc);margin:0 0 5px}
+.idea .claim{font-size:1.17em;line-height:1.4;font-weight:700;letter-spacing:-.1px;margin:0 0 .5em;text-wrap:pretty}
+.idea .eq{margin:.65em 0 .75em}
+.idea > p:last-child,.idea > :last-child{margin-bottom:0}
+.ideas{list-style:none;margin:1.3em 0 1.8em;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:idea}
+.ideas > li{counter-increment:idea;display:flex;flex-direction:column;min-width:0;margin:0;padding:13px 17px 11px;border:1px solid var(--border);border-top:3px solid var(--doc);border-radius:10px;background:var(--card)}
+.ideas-h{margin:1.5em 0 .2em}.ideas-h + .ideas{margin-top:.7em}
+.ideas .claim{font-weight:700;font-size:1em;line-height:1.38;margin:0 0 .4em;text-wrap:pretty}
+.ideas .claim::before{content:counter(idea);display:inline-block;min-width:1em;margin-right:.4em;color:var(--doc);font-variant-numeric:tabular-nums}
+.ideas .eq{font-size:.92em;margin:.25em 0 .45em}
+.ideas p{font-size:.89em;line-height:1.5;margin:0 0 .55em}
+.ideas .go{margin:auto 0 0;font:600 13px/1.5 var(--font-ui)}
+/* An odd last card fills its row. */
+@media (min-width:761px){.ideas > li:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}.idea{padding:12px 15px 13px}}
+.evidence{margin:1.9em 0 1em;padding-top:.55em;border-top:1px solid var(--border)}
+.evidence > .evhead{font:700 11.5px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 .3em}
+.evidence > details.more{margin:.35em 0}
+.evsum{display:block;margin:.15rem 0 0 1rem;line-height:1.5;font-variant-numeric:tabular-nums}.evsum > span:not(.vbar){margin-right:.7em;white-space:nowrap}
+.evidence .evtable > .count{margin:1rem 0}
+.vbar{display:inline-flex;vertical-align:middle;width:92px;height:8px;border-radius:4px;overflow:hidden;margin:0 .5em 0 .1em;background:var(--code)}
+.vbar i{display:block;height:100%}
+.vbar .f{background:var(--accent)}.vbar .m{background:var(--mixed)}.vbar .a{background:var(--warn)}
+
+/* Two dots per row: a baseline and a method (pictures.duel). HTML, so that labels keep their size on a phone. */
+.duel,.hbars{margin:1.5em 0 1.6em;font-family:var(--font-ui);container-type:inline-size}
+.duel figcaption,.hbars figcaption{margin-top:.7em}
+.duel-key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13.5px;margin:0 0 .5em}
+.duel-key span{display:inline-flex;align-items:center;gap:7px}
+.duel .d0,.duel .d1{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.duel .d0{background:var(--card);border:2.5px solid var(--muted)}
+.duel .d1{background:var(--doc)}
+.duel :is(.dr,.dhead){display:grid;grid-template-columns:minmax(0,16.5rem) minmax(0,1fr) 9.4rem;gap:0 16px;align-items:center}
+.duel .dhead{font-size:12px;line-height:1.3;color:var(--muted);align-items:end}.duel .dhead .dv{white-space:normal}
+.duel .dg{border-top:1px solid var(--border);padding:7px 0 8px}
+/* Three dots per row (pictures.trio): none, features, generated. */
+.duel :is(.t0,.t1,.t2){display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}.duel .t0{background:var(--card);border:2.5px solid var(--muted)}.duel .t1{background:var(--doc)}.duel .t2{background:var(--card);border:3.5px solid var(--doc)}
+.duel.trio :is(.dr,.dhead){grid-template-columns:minmax(0,14.5rem) minmax(0,1fr) 13.4rem}.duel.trio .dv{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duel .dh{font-size:14px;margin:0 0 3px}.duel .dh span{color:var(--muted);font-size:13px}
+.duel .dr{padding:3px 0;font-size:13.5px;line-height:1.35}
+.duel .dl small{color:var(--muted);font-size:12.5px}
+.duel .dt{position:relative;height:18px;border-radius:4px;background:linear-gradient(var(--border),var(--border)) center/100% 1px no-repeat}
+.duel .dt i{position:absolute;top:7.5px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--doc) 45%,var(--card))}
+.duel .dr.down .dt i{background:color-mix(in srgb,var(--muted) 45%,var(--card))}
+.duel .dt b{position:absolute;top:3px;margin-left:-6px}
+.duel .dv{display:grid;grid-template-columns:1fr 1fr;gap:8px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+@container (max-width:600px){
+  .duel .dr{padding:5px 0}
+  .duel :is(.dr,.dhead){grid-template-columns:minmax(0,1fr) 8.9rem}
+  .duel.trio :is(.dr,.dhead){grid-template-columns:minmax(0,1fr) 9.6rem}
+  .duel .dt{grid-column:1/-1;grid-row:2}
+  /* The heading of each column of numbers is its mark from the key. */
+  .duel .dhead{padding:0 0 4px}
+  .duel .dhead > span:not(.dv){display:none}
+  .duel .dhead .dv{grid-column:2;font-size:0;line-height:0}
+  .duel .dhead .dv > span::before{content:"";display:inline-block;box-sizing:border-box;width:11px;height:11px;border-radius:50%;background:var(--card);border:2.3px solid var(--muted)}
+  .duel .dhead .dv > span:nth-child(2)::before{background:var(--doc);border-color:var(--doc)}
+  .duel .dhead .dv > span:nth-child(3)::before{background:var(--card);border:3px solid var(--doc)}
+}
+.hbars .hgs{display:grid;gap:12px 28px}
+.hbars .hg > b{display:block;font-size:14px;margin:0 0 3px}
+.hbars .hr{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) 3.4rem;gap:0 12px;align-items:center;font-size:13.5px;line-height:1.3;padding:2.5px 0}
+.hbars .hn small{display:block;color:var(--muted);font-size:12.5px}
+.hbars .ht{height:12px;border-radius:3px;background:var(--code)}
+.hbars .ht i{display:block;height:100%;border-radius:3px}
+.hbars .hv{text-align:right;font-variant-numeric:tabular-nums}
+.k0{background:var(--doc)}.k1{background:color-mix(in srgb,var(--muted) 62%,var(--card))}.k2{background:color-mix(in srgb,var(--muted) 34%,var(--card))}
+.duel-key .sq{display:inline-block;width:12px;height:12px;border-radius:3px}
+.hbars .hgs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.hbars .hgs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hbars :is(.n2,.n3) .hr{grid-template-columns:minmax(0,1fr) 3.4rem}.hbars :is(.n2,.n3) .ht{grid-column:1/-1;grid-row:2;margin:2px 0 3px}
+@container (max-width:560px){.hbars :is(.hgs.n2,.hgs.n3){grid-template-columns:minmax(0,1fr)}}
+@container (max-width:460px){.hbars .hr{grid-template-columns:minmax(0,8.6rem) minmax(0,1fr) 3rem}}
+/* Small graphs of a model's variables (pictures.node, pictures.edge). */
+.gn{fill:var(--card);stroke:var(--muted);stroke-width:1.4}
+.gn.hi{fill:color-mix(in srgb,var(--doc) 20%,var(--card));stroke:var(--doc)}
+.gn.ac{fill:var(--code);stroke:var(--faint);stroke-dasharray:3 2.4}
+.gt{font-family:var(--font-body);font-style:italic;font-weight:600;fill:var(--fg)}.gt .su{font-style:normal}
+.ge{fill:none;stroke:color-mix(in srgb,var(--muted) 85%,var(--card));stroke-width:1.5}.geh{fill:color-mix(in srgb,var(--muted) 85%,var(--card))}
+.gl1{fill:none;stroke:color-mix(in srgb,var(--muted) 42%,var(--card));stroke-width:1.1}.gl1h{fill:color-mix(in srgb,var(--muted) 42%,var(--card))}
+.gd{fill:none;stroke:var(--doc);stroke-width:1.9}.gdh{fill:var(--doc)}
+.gx{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3.5 3}.gxh{fill:var(--muted)}
 </style><style>:root{--doc-guide:#00668f;--doc-pa:#2a5fcb;--doc-rb:#c2342c;--doc-rc:#0b8567;--doc-fz:#b4560b;--doc-dt:#7a5230;--doc-glossary:#3d4654;--doc:var(--doc-pa);--doc-solid:#2a5fcb}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-guide:#52d3ff;--doc-pa:#8fb2ff;--doc-rb:#ff8f86;--doc-rc:#5fd6b0;--doc-fz:#f5ab6a;--doc-dt:#d6ab82;--doc-glossary:#c3c9d2;}[data-doc="guide"]{--c:var(--doc-guide)}[data-doc="pa"]{--c:var(--doc-pa)}[data-doc="rb"]{--c:var(--doc-rb)}[data-doc="rc"]{--c:var(--doc-rc)}[data-doc="fz"]{--c:var(--doc-fz)}[data-doc="dt"]{--c:var(--doc-dt)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style><style>/* Reserve one readout across the grid. No changes to the bar scale or row layout. */
 .census .census-readout{grid-column:1/-1;position:relative;height:1.5em;min-width:0;pointer-events:none}
 .census .result-line{position:absolute;inset:0 0 auto;font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;color:var(--fg)}
@@ -828,7 +944,7 @@ try{
 <tr><th scope="row" class="lab"><a class="pl" data-label="CWM" href="https://arxiv.org/abs/2306.01828" title="Unifying (Machine) Vision via Counterfactual World Modeling — Daniel M. Bear et al., 2 Jun 2023" target="_blank" rel="noopener">CWM</a></th><td class="where" data-h="Location in paper">App. A.3</td><td data-h="What it shows">Builds on <a class="pl" data-label="MAE" href="https://arxiv.org/abs/2111.06377" title="Masked Autoencoders Are Scalable Vision Learners — Kaiming He et al., 11 Nov 2021" target="_blank" rel="noopener">MAE</a>: CWM keeps MAE-style masked prediction. It replaces MAE's uniform masking with a temporally factored policy that masks almost all of the second frame.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="DAS" href="https://arxiv.org/abs/2611.28919" title="When Do Better Visual World Models Make Better Plans? Decision-Aligned Selection for Latent Planning — Chan Aristella Lu et al., 21 Nov 2026" target="_blank" rel="noopener">DAS</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2611.28919v1#S5.SS1" target="_blank" rel="noopener">Sec. 5.1</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Lucas Maes et al., 13 Mar 2026" target="_blank" rel="noopener">LeWM</a>: DAS uses the released LeWM checkpoints and LeWM's CEM settings, trained further with three recipes. DAS changes only how candidates are scored. Builds on <a class="pl" data-label="DINO-WM" href="https://arxiv.org/abs/2411.04983" title="DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning — Gaoyue Zhou et al., 7 Nov 2024" target="_blank" rel="noopener">DINO-WM</a>: DAS uses the released DINO-WM checkpoints and CEM on PushT and Wall.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="DayDreamer" href="https://arxiv.org/abs/2206.14176" title="DayDreamer: World Models for Physical Robot Learning — Philipp Wu et al., 28 Jun 2022" target="_blank" rel="noopener">DayDreamer</a></th><td class="where" data-h="Location in paper">Sec. 2; Sec. 2 (World Model Learning); Sec. 3, Implementation</td><td data-h="What it shows">Builds on <a class="pl" data-label="Dreamer" href="https://arxiv.org/abs/1912.01603" title="Dream to Control: Learning Behaviors by Latent Imagination — Danijar Hafner et al., 3 Dec 2019" target="_blank" rel="noopener">Dreamer</a>: DayDreamer runs the full Dreamer agent (world model plus actor-critic in imagination) on physical robots, without simulators. Builds on <a class="pl" data-label="PlaNet" href="https://arxiv.org/abs/1811.04551" title="Learning Latent Dynamics for Planning from Pixels — Danijar Hafner et al., 12 Nov 2018" target="_blank" rel="noopener">PlaNet</a>: it uses PlaNet's RSSM world model. Builds on <a class="pl" data-label="DreamerV2" href="https://arxiv.org/abs/2010.02193" title="Mastering Atari with Discrete World Models — Danijar Hafner et al., 5 Oct 2020" target="_blank" rel="noopener">DreamerV2</a>: it builds on DreamerV2's official implementation and adds an asynchronous actor and learner setup for real robots.</td></tr>
-<tr><th scope="row" class="lab"><a class="pl" data-label="DBC" href="https://arxiv.org/abs/2006.10742" title="Learning Invariant Representations for Reinforcement Learning without Reconstruction — Amy Zhang et al., 18 Jun 2020" target="_blank" rel="noopener">DBC</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2006.10742v2#A5" target="_blank" rel="noopener">App. E</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="SAC-AE" href="https://arxiv.org/abs/1910.01741" title="Improving Sample Efficiency in Model-Free Reinforcement Learning from Images — Denis Yarats et al., 2 Oct 2019" target="_blank" rel="noopener">SAC-AE</a>: DBC takes SAC-AE's convolutional pixel encoder (50-dim tanh output) and replaces SAC-AE's reconstruction loss with the <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-bisimulation" data-doc="glossary" data-frag="g-bisimulation" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">bisimulation</a> loss.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="DBC" href="https://arxiv.org/abs/2006.10742" title="Learning Invariant Representations for Reinforcement Learning without Reconstruction — Amy Zhang et al., 18 Jun 2020" target="_blank" rel="noopener">DBC</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2006.10742v2#A5" target="_blank" rel="noopener">App. E</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="SAC-AE" href="https://arxiv.org/abs/1910.01741" title="Improving Sample Efficiency in Model-Free Reinforcement Learning from Images — Denis Yarats et al., 2 Oct 2019" target="_blank" rel="noopener">SAC-AE</a>: DBC takes SAC-AE's convolutional pixel encoder (50-dim tanh output) and replaces SAC-AE's reconstruction loss with the <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-bisimulation" data-doc="glossary" data-frag="g-bisimulation" target="_blank" rel="noopener" data-gloss-auto="">bisimulation</a> loss.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="Decision-Diffuser" href="https://arxiv.org/abs/2211.15657" title="Is Conditional Generative Modeling all you need for Decision-Making? — Anurag Ajay et al., 28 Nov 2022" target="_blank" rel="noopener">Decision-Diffuser</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2211.15657v4#S3.SS4" target="_blank" rel="noopener">Sec. 3.4</a> (Architecture); <a href="https://arxiv.org/html/2211.15657v4#A2" target="_blank" rel="noopener">App. B</a>; <a href="https://arxiv.org/html/2211.15657v4#A5" target="_blank" rel="noopener">App. E</a>; <a href="https://arxiv.org/html/2211.15657v4#S5" target="_blank" rel="noopener">Sec. 5</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="Diffuser" href="https://arxiv.org/abs/2205.09991" title="Planning with Diffusion for Flexible Behavior Synthesis — Michael Janner et al., 20 May 2022" target="_blank" rel="noopener">Diffuser</a>: Decision-Diffuser takes Diffuser's temporal U-Net and warm-start trick. It diffuses states only, replaces value-gradient guidance with classifier-free guidance on returns, and infers actions with inverse dynamics.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="Denoised-MDP" href="https://arxiv.org/abs/2206.15477" title="Denoised MDPs: Learning World Models Better Than the World Itself — Tongzhou Wang et al., 30 Jun 2022" target="_blank" rel="noopener">Denoised-MDP</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2206.15477v6#S3" target="_blank" rel="noopener">Sec. 3</a>; <a href="https://arxiv.org/html/2206.15477v6#A2.SS1.SSS2" target="_blank" rel="noopener">App. B.1.2</a>-<a href="https://arxiv.org/html/2206.15477v6#A2.SS1.SSS3" target="_blank" rel="noopener">B.1.3</a>; <a href="https://arxiv.org/html/2206.15477v6#A2.SS1.SSS2" target="_blank" rel="noopener">App. B.1.2</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="Dreamer" href="https://arxiv.org/abs/1912.01603" title="Dream to Control: Learning Behaviors by Latent Imagination — Danijar Hafner et al., 3 Dec 2019" target="_blank" rel="noopener">Dreamer</a>: Denoised-MDP takes Dreamer's RSSM, variational objective, training schedule and imagination-based policy optimization. It factorizes the latent and adds a mutual-information penalty on x. Builds on <a class="pl" data-label="TIA" href="https://arxiv.org/abs/2106.15612" title="Learning Task Informed Abstractions — Xiang Fu et al., 29 Jun 2021" target="_blank" rel="noopener">TIA</a>: like TIA and Dreamer, it uses the same training schedule and free nats (3 free nats, on the x KL only).</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="DIAMOND" href="https://arxiv.org/abs/2405.12399" title="Diffusion for World Modeling: Visual Details Matter in Atari — Eloi Alonso et al., 20 May 2024" target="_blank" rel="noopener">DIAMOND</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2405.12399v2#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="IRIS" href="https://arxiv.org/abs/2209.00588" title="Transformers are Sample-Efficient World Models — Vincent Micheli et al., 1 Sep 2022" target="_blank" rel="noopener">IRIS</a>: DIAMOND trains the agent in imagination with RL objectives and a training loop similar to IRIS's, but with a diffusion world model instead of a token-based one.</td></tr>
@@ -843,7 +959,7 @@ try{
 <tr><th scope="row" class="lab"><a class="pl" data-label="Dreaming" href="https://arxiv.org/abs/2007.14535" title="Dreaming: Model-based Reinforcement Learning by Latent Imagination without Reconstruction — Masashi Okada et al., 29 Jul 2020" target="_blank" rel="noopener">Dreaming</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2007.14535v2#S4.SS4" target="_blank" rel="noopener">Sec. IV-D</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="Dreamer" href="https://arxiv.org/abs/1912.01603" title="Dream to Control: Learning Behaviors by Latent Imagination — Danijar Hafner et al., 3 Dec 2019" target="_blank" rel="noopener">Dreamer</a>: Dreaming takes Dreamer's RSSM, policy optimization and hyperparameters. It replaces the decoder likelihood with a multi-step contrastive objective that uses linear dynamics and random crops.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="Dual-Latent" href="https://arxiv.org/abs/2609.37644" title="Beyond a single latent space: a dual-latent world model for long-horizon planning — Delin Zhao et al., 29 Sep 2026" target="_blank" rel="noopener">Dual-Latent</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2609.37644v1#S3.SS3" target="_blank" rel="noopener">Sec. 3.3</a>, Eq. 7</td><td data-h="What it shows">Builds on <a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Lucas Maes et al., 13 Mar 2026" target="_blank" rel="noopener">LeWM</a>: Dual-Latent takes LeWM's isotropic Gaussian state regularizer against collapse and applies it at both levels of a dual-latent model.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="EDELINE" href="https://arxiv.org/abs/2502.00466" title="EDELINE: Enhancing Memory in Diffusion-based World Models via Linear-Time Sequence Modeling — Jia-Hua Lee et al., 1 Feb 2025" target="_blank" rel="noopener">EDELINE</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2502.00466v2#S5.SS1.SSS2" target="_blank" rel="noopener">Sec. 5.1.2</a>; <a href="https://arxiv.org/html/2502.00466v2#S5.SS2" target="_blank" rel="noopener">Sec. 5.2</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="DIAMOND" href="https://arxiv.org/abs/2405.12399" title="Diffusion for World Modeling: Visual Details Matter in Atari — Eloi Alonso et al., 20 May 2024" target="_blank" rel="noopener">DIAMOND</a>: EDELINE takes DIAMOND's EDM next-frame diffusion world model and agent training. It adds a Mamba memory embedding, cross-attention conditioning and shared reward and termination heads.</td></tr>
-<tr><th scope="row" class="lab"><a class="pl" data-label="EfficientMORL" href="https://arxiv.org/abs/2106.03630" title="Efficient Iterative Amortized Inference for Learning Symmetric and Disentangled Multi-Object Representations — Patrick Emami et al., 7 Jun 2021" target="_blank" rel="noopener">EfficientMORL</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2106.03630v1#S3" target="_blank" rel="noopener">Sec. 3</a>; <a href="https://arxiv.org/html/2106.03630v1#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>, Stage 2 refinement network</td><td data-h="What it shows">Builds on <a class="pl" data-label="IODINE" href="https://arxiv.org/abs/1903.00450" title="Multi-Object Representation Learning with Iterative Variational Inference — Klaus Greff et al., 1 Mar 2019" target="_blank" rel="noopener">IODINE</a>: EfficientMORL takes IODINE's symmetric product of K Gaussian slot posteriors and its gradient-based refinement. It replaces most of the refinement with a hierarchical bottom-up encoder and a refiner without image-sized inputs. Builds on <a class="pl" data-label="Iterative-Amortized" href="https://arxiv.org/abs/1807.09356" title="Iterative Amortized Inference — Joseph Marino et al., 24 Jul 2018" target="_blank" rel="noopener">Iterative-Amortized</a>: it uses iterative <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-amortized" data-doc="glossary" data-frag="g-amortized" target="_blank" rel="noopener" data-gloss-auto="" data-repeat="">amortized inference</a> as a short second stage, refining from the ELBO gradient, layer-normed with stopped gradients, after Marino et al., 2018.</td></tr>
+<tr><th scope="row" class="lab"><a class="pl" data-label="EfficientMORL" href="https://arxiv.org/abs/2106.03630" title="Efficient Iterative Amortized Inference for Learning Symmetric and Disentangled Multi-Object Representations — Patrick Emami et al., 7 Jun 2021" target="_blank" rel="noopener">EfficientMORL</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2106.03630v1#S3" target="_blank" rel="noopener">Sec. 3</a>; <a href="https://arxiv.org/html/2106.03630v1#S3.SS2" target="_blank" rel="noopener">Sec. 3.2</a>, Stage 2 refinement network</td><td data-h="What it shows">Builds on <a class="pl" data-label="IODINE" href="https://arxiv.org/abs/1903.00450" title="Multi-Object Representation Learning with Iterative Variational Inference — Klaus Greff et al., 1 Mar 2019" target="_blank" rel="noopener">IODINE</a>: EfficientMORL takes IODINE's symmetric product of K Gaussian slot posteriors and its gradient-based refinement. It replaces most of the refinement with a hierarchical bottom-up encoder and a refiner without image-sized inputs. Builds on <a class="pl" data-label="Iterative-Amortized" href="https://arxiv.org/abs/1807.09356" title="Iterative Amortized Inference — Joseph Marino et al., 24 Jul 2018" target="_blank" rel="noopener">Iterative-Amortized</a>: it uses iterative <a class="gl" href="https://hadivafaii.github.io/litrev-genwm.html#glossary/g-amortized" data-doc="glossary" data-frag="g-amortized" target="_blank" rel="noopener" data-gloss-auto="">amortized inference</a> as a short second stage, refining from the ELBO gradient, layer-normed with stopped gradients, after Marino et al., 2018.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="Evo-World" href="https://arxiv.org/abs/2610.12936" title="Evo-World: A Lightweight Vision-Language-Action Model with Future Motion Prediction via Optical-Flow Supervision — Zile Zhong et al., 9 Oct 2026" target="_blank" rel="noopener">Evo-World</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2610.12936v1#S3.SS4" target="_blank" rel="noopener">Sec. 3.4</a>; <a href="https://arxiv.org/html/2610.12936v1#A1.SS2" target="_blank" rel="noopener">App. A.2</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="LeJEPA" href="https://arxiv.org/abs/2511.08544" title="LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics — Randall Balestriero et al., 11 Nov 2025" target="_blank" rel="noopener">LeJEPA</a>: Evo-World takes LeJEPA's SIGReg regulariser against collapse and applies it to the current embeddings and the optical-flow target embeddings.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="FACT" href="https://arxiv.org/abs/2608.01402" title="Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them — Carlota Parés-Morlans et al., 2 Aug 2026" target="_blank" rel="noopener">FACT</a></th><td class="where" data-h="Location in paper"><a href="https://arxiv.org/html/2608.01402v2#S3" target="_blank" rel="noopener">Sec. 3</a>; <a href="https://arxiv.org/html/2608.01402v2#S7" target="_blank" rel="noopener">Sec. 7</a></td><td data-h="What it shows">Builds on <a class="pl" data-label="pi0" href="https://arxiv.org/abs/2410.24164" title="$π_0$: A Vision-Language-Action Flow Model for General Robot Control — Kevin Black et al., 31 Oct 2024" target="_blank" rel="noopener">pi0</a>: FACT also applies its Logit-Normal schedule and force injection to the pi0 flow-matching backbone. FACT's main backbone is pi0.5.</td></tr>
 <tr><th scope="row" class="lab"><a class="pl" data-label="FactorWorld" href="https://arxiv.org/abs/2611.32228" title="Disentangling Visual Dynamics for World Model Planning — Yuhong Shi et al., 24 Nov 2026" target="_blank" rel="noopener">FactorWorld</a></th><td class="where" data-h="Location in paper">Sec. 4.1</td><td data-h="What it shows">Builds on <a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Lucas Maes et al., 13 Mar 2026" target="_blank" rel="noopener">LeWM</a>: FactorWorld uses a frozen LeWM encoder per environment as the full representation. It adds the CCRF factorizer and routed task readouts instead of planning by latent distance.</td></tr>
