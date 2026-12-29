@@ -36,10 +36,6 @@ def build(name, key):
         head, count = re.subn(r'(<meta (?:name|property)="' + field + r'" content=")[^"]*"',
                               lambda m: m[1] + value + '"', head)
         assert count == 1, field
-    if name == "preview-jepa-optimizer":
-        body = body.replace('<a class="original"',
-                            '<p>Each row uses one paper’s runs and budgets. Compare the planners within each row.</p>\n'
-                            '<a class="original"', 1)
     (HERE / f"{name}.html").write_text(head + "</head>" + body)
 
 
