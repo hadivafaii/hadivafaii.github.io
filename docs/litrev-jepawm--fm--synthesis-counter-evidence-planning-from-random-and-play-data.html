@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>JEPA planning · Data: expert trajectories and coverage</title>
-<meta name="description" content="Does the predictor use the action? If an expert always takes the same action in a given state, a predictor can learn to forecast the next frame from the state alone (AnyGoal, §3.1)." data-kit-preview="">
+<meta name="description" content="Dependence of the prediction on the action." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="JEPA planning · Data: expert trajectories and coverage" data-kit-preview="">
-<meta property="og:description" content="Does the predictor use the action? If an expert always takes the same action in a given state, a predictor can learn to forecast the next frame from the state alone (AnyGoal, §3.1)." data-kit-preview="">
+<meta property="og:description" content="Dependence of the prediction on the action." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-jepawm--fm--synthesis-counter-evidence-planning-from-random-and-play-data.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-jepawm--fm--synthesis-counter-evidence-planning-from-random-and-play-data.png" data-kit-preview="">
 <meta property="og:image:alt" content="JEPA planning · Data: expert trajectories and coverage" data-kit-preview="">
@@ -410,7 +410,7 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
 /* Local document links and chapter chips from the three reading passes. */
-.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8{color:var(--accent);background:var(--accent-soft)}
+.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8,.chip.tbl9{color:var(--accent);background:var(--accent-soft)}
 .chip.tbl7{color:var(--bridge);background:var(--bridge-soft)}
 .linkmode{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-family:var(--font-ui);font-size:12.5px;vertical-align:middle}
 .linkmode button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:3px 10px;cursor:pointer}
@@ -563,6 +563,14 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (max-width:425px) {
   .distance-goal-word{font-size:15px}
 }
+
+/* The planner is not the observation model, which is blue in both reviews, so its boxes and its loop are purple here. */
+#ga-fm .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-fm .f-acc{stroke:var(--bridge)}
+#ga-fm .f-arrowacc{fill:var(--bridge)}
+#ga-diagnosis .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-diagnosis .f-acc{stroke:var(--bridge)}
+#ga-diagnosis .f-arrowacc{fill:var(--bridge)}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -880,8 +888,9 @@ try{
 <div class="origin">JEPA planning · Synthesis</div>
 <h1>Data: expert trajectories and coverage</h1>
 <div class="box bridge" id="synthesis-counter-evidence-planning-from-random-and-play-data" data-outline-title="Data: expert trajectories and coverage">
-<p><b>Does the predictor use the action?</b> If an expert always takes the same action in a given state, a predictor can learn to forecast the next frame from the state alone (<a class="pl" data-label="AnyGoal" href="https://arxiv.org/abs/2610.26844" title="AnyGoal: On World Model Generalization Beyond Expert Rollouts — Heejeong Nam et al., 19 Oct 2026" target="_blank" rel="noopener">AnyGoal</a>, <a href="https://arxiv.org/html/2610.26844v2#S3.SS1" target="_blank" rel="noopener">§3.1</a>). Varying the action in that state tests whether the model can predict the difference (<a href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c6" target="_blank" rel="noopener">Chapter 6</a>).</p>
-<p><b>Which moves did the predictor see?</b> A planner can try actions missing from the training data (<a class="pl" data-label="Control-Theory" href="https://arxiv.org/abs/2607.10362" title="A Control Theory of Predictability in Latent World Models — Hanzhe You et al., 11 Jul 2026" target="_blank" rel="noopener">Control-Theory</a>). Its route can also pass through states that the data cover poorly (<a class="pl" data-label="EFE-Stop" href="https://arxiv.org/abs/2610.28011" title="Knowing When to Stop Thinking: A Dissection of Expected Free Energy as a Test-Time Compute Controller for Latent World-Model Planning — Tong Zhang et al., 20 Oct 2026" target="_blank" rel="noopener">EFE-Stop</a>, <a class="pl" data-label="ATLAS" href="https://arxiv.org/abs/2609.36333" title="ATLAS: Aligned Transport of Latent Structure for Reliable World Model Planning — Ke Fang et al., 28 Sep 2026" target="_blank" rel="noopener">ATLAS</a>). In Push-T, <a class="pl" data-label="PhysiCalWorld" href="https://arxiv.org/abs/2610.30125" title="PhysiCalWorld: In-Context Physics Calibration for World Models — Yunhao Luo et al., 21 Oct 2026" target="_blank" rel="noopener">PhysiCalWorld</a> used a trained policy because random actions could leave too few contacts with the block (<a href="https://arxiv.org/html/2610.30125v1#A2.SS1" target="_blank" rel="noopener">App. B.1</a>). Play data, failed plans and alternative moves from recorded states can supplement demonstrations.</p>
+<p><b>Dependence of the prediction on the action.</b> If an expert always takes the same action in a given state, a predictor can learn to forecast the next frame from the state alone (<a class="pl" data-label="AnyGoal" href="https://arxiv.org/abs/2610.26844" title="AnyGoal: On World Model Generalization Beyond Expert Rollouts — Heejeong Nam et al., 19 Oct 2026" target="_blank" rel="noopener">AnyGoal</a>, <a href="https://arxiv.org/html/2610.26844v2#S3.SS1" target="_blank" rel="noopener">§3.1</a>). Varying the action in that state tests whether the model can predict the difference (<a href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c6" target="_blank" rel="noopener">Chapter 6</a>).</p>
+<p><b>Coverage of the actions in the training data.</b> A planner can try actions missing from the training data (<a class="pl" data-label="Control-Theory" href="https://arxiv.org/abs/2607.10362" title="A Control Theory of Predictability in Latent World Models — Hanzhe You et al., 11 Jul 2026" target="_blank" rel="noopener">Control-Theory</a>). Its route can also pass through states that the data cover poorly (<a class="pl" data-label="EFE-Stop" href="https://arxiv.org/abs/2610.28011" title="Knowing When to Stop Thinking: A Dissection of Expected Free Energy as a Test-Time Compute Controller for Latent World-Model Planning — Tong Zhang et al., 20 Oct 2026" target="_blank" rel="noopener">EFE-Stop</a>, <a class="pl" data-label="ATLAS" href="https://arxiv.org/abs/2609.36333" title="ATLAS: Aligned Transport of Latent Structure for Reliable World Model Planning — Ke Fang et al., 28 Sep 2026" target="_blank" rel="noopener">ATLAS</a>). In Push-T, <a class="pl" data-label="PhysiCalWorld" href="https://arxiv.org/abs/2610.30125" title="PhysiCalWorld: In-Context Physics Calibration for World Models — Yunhao Luo et al., 21 Oct 2026" target="_blank" rel="noopener">PhysiCalWorld</a> used a trained policy because random actions could leave too few contacts with the block (<a href="https://arxiv.org/html/2610.30125v1#A2.SS1" target="_blank" rel="noopener">App. B.1</a>). Play data, the planner’s own executed plans and alternative moves from recorded states can supplement demonstrations.</p>
+<p><b>Does the task require planning?</b> When start and goal lie on one demonstration, a policy that copies the demonstration can win. On Push-T, goals from another trajectory separate the two abilities. On Cube, whose data cover the goals densely, imitation still solves 91.2% of them (<a class="pl" data-label="Plan-from-Imitation" href="https://arxiv.org/abs/2612.22322v1" title="Planning from Imitation: Slow Features and On-Policy Data for JEPA World Models — Zihao Ren et al., 14 Dec 2026" target="_blank" rel="noopener">Plan-from-Imitation</a>).</p>
 </div>
 <a class="original" href="https://hadivafaii.github.io/litrev-jepawm.html#fm/synthesis-counter-evidence-planning-from-random-and-play-data" target="_blank" rel="noopener">Open the original box ↗</a>
 </main>

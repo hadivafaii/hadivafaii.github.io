@@ -410,7 +410,7 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
 /* Local document links and chapter chips from the three reading passes. */
-.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8{color:var(--accent);background:var(--accent-soft)}
+.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8,.chip.tbl9{color:var(--accent);background:var(--accent-soft)}
 .chip.tbl7{color:var(--bridge);background:var(--bridge-soft)}
 .linkmode{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-family:var(--font-ui);font-size:12.5px;vertical-align:middle}
 .linkmode button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:3px 10px;cursor:pointer}
@@ -563,6 +563,14 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (max-width:425px) {
   .distance-goal-word{font-size:15px}
 }
+
+/* The planner is not the observation model, which is blue in both reviews, so its boxes and its loop are purple here. */
+#ga-fm .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-fm .f-acc{stroke:var(--bridge)}
+#ga-fm .f-arrowacc{fill:var(--bridge)}
+#ga-diagnosis .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-diagnosis .f-acc{stroke:var(--bridge)}
+#ga-diagnosis .f-arrowacc{fill:var(--bridge)}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -882,8 +890,8 @@ try{
 <h1>Current frame</h1>
 <section class="pcard" id="pc-frame" tabindex="-1" data-outline-description="The model receives one rendered frame per step. The predictor can also use earlier observations.">
 
-<p>The model sees one rendered image \(\bx_t\) per step, and LeWM's predictor also gets the two frames before it. A single image shows where things are. It does not show their velocities, hidden physical parameters such as mass and friction, or a goal behind an occluder.</p>
-<p>When the frame leaves the next state open, a predictor trained with squared error learns the conditional mean</p>
+<p>The model sees one rendered image \(\bx_t\) per step, and LeWM's predictor also gets the two frames before it. A single image shows the positions of objects, but it does not show their velocities, hidden physical parameters such as mass and friction, or a goal behind an occluder.</p>
+<p>When the frame does not determine the next state, a predictor trained with squared error learns the conditional mean</p>
 <div class="eq">\[ \fwd{P}^\star(\bz_t,\ba_t) \;=\; \EE\!\left[\bz_{t+1} \,\middle|\, \bz_t,\ba_t\right]~, \]</div>
 <p>which lies between the possible futures and may match none of them. Two states with opposite velocities then receive identical predictions (<a class="pl" data-label="Velocity-Blind-Spot" href="https://arxiv.org/abs/2610.04585" title="Frozen in a Frame: The Velocity Blind Spot in JEPA World Models — Tinghe Zhang et al., 3 Oct 2026" target="_blank" rel="noopener">Velocity-Blind-Spot</a>).</p>
 <p class="fails">How it fails: <a href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c5" target="_blank" rel="noopener">Chapter 5</a></p>

@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>JEPA planners · What the 152 papers use</title>
-<meta name="description" content="On a harder Push-T task, replay the planner’s actions in the simulator to check the model’s predictions. Then repeat the search with the simulator in place of the model." data-kit-preview="">
+<title>JEPA planning · Predictor: dependence on the action</title>
+<meta name="description" content="The two simulator tests agree if one error hides the other. As long as the cost cannot rank far states, exact predictions have little to improve." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="JEPA planners · What the 152 papers use" data-kit-preview="">
-<meta property="og:description" content="On a harder Push-T task, replay the planner’s actions in the simulator to check the model’s predictions. Then repeat the search with the simulator in place of the model." data-kit-preview="">
-<meta property="og:url" content="https://hadivafaii.github.io/litrev-jepawm--prelim--what-the-152-papers-use-track-1.html" data-kit-preview="">
-<meta property="og:image" content="https://hadivafaii.github.io/litrev-jepawm--prelim--what-the-152-papers-use-track-1.png" data-kit-preview="">
-<meta property="og:image:alt" content="JEPA planners · What the 152 papers use" data-kit-preview="">
+<meta property="og:title" content="JEPA planning · Predictor: dependence on the action" data-kit-preview="">
+<meta property="og:description" content="The two simulator tests agree if one error hides the other. As long as the cost cannot rank far states, exact predictions have little to improve." data-kit-preview="">
+<meta property="og:url" content="https://hadivafaii.github.io/litrev-jepawm--fm--synthesis-prediction-or-distance.html" data-kit-preview="">
+<meta property="og:image" content="https://hadivafaii.github.io/litrev-jepawm--fm--synthesis-prediction-or-distance.png" data-kit-preview="">
+<meta property="og:image:alt" content="JEPA planning · Predictor: dependence on the action" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -410,7 +410,7 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
 /* Local document links and chapter chips from the three reading passes. */
-.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8{color:var(--accent);background:var(--accent-soft)}
+.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8,.chip.tbl9{color:var(--accent);background:var(--accent-soft)}
 .chip.tbl7{color:var(--bridge);background:var(--bridge-soft)}
 .linkmode{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-family:var(--font-ui);font-size:12.5px;vertical-align:middle}
 .linkmode button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:3px 10px;cursor:pointer}
@@ -424,122 +424,153 @@ details.production-notes > :last-child{margin-bottom:0}
 .tbl.ev th.lab,.tbl.idx th.lab{min-width:min(13ch,35vw)}
 .tbl.ev td:last-child{min-width:min(30ch,65vw)}
 .box.track{background:var(--project-soft);border-color:transparent}.box.track .tag{color:var(--project)}
-/* planner and sim colours */
-:root{--agent:#2f6fe0;--block:#59616f;--goal:#2f9e5b;--elite:#e07a1f;--sample:#8a94a6;--wall:#3a3f48;--path:#1d1d1f}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--agent:#6f9dff;--block:#a9b1bf;--goal:#5fd08c;--elite:#ffa64f;--sample:#7f899b;--wall:#c9ced8;--path:#e8e6e1}}
-:root[data-theme="dark"]{--agent:#6f9dff;--block:#a9b1bf;--goal:#5fd08c;--elite:#ffa64f;--sample:#7f899b;--wall:#c9ced8;--path:#e8e6e1}
-.f-agent{fill:var(--agent)}.f-block{fill:var(--block)}
-.f-elite{stroke:var(--elite);stroke-width:2.5;fill:none}
-.f-warn{stroke:var(--warn);stroke-width:2.5;fill:none}
-/* algorithm boxes, in the manner of LaTeX's algorithm package */
-.alg{margin:1.5em 0;border-top:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);font-size:.95em;line-height:1.5;overflow-x:auto}
-.alg-title{padding:.3em .1em;border-bottom:.75px solid var(--fg)}
-.alg-io{padding:.4em .1em 0}
-.alg ol{list-style:none;margin:0;padding:.3em 0 .5em;counter-reset:alg}
-.alg li{counter-increment:alg;position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.5em;margin:0;padding:.14em .1em .14em 1.9em}
-.alg li::before{content:counter(alg) ":";position:absolute;left:0;width:1.5em;text-align:right;font-size:.86em;color:var(--faint)}
-.alg li.in{padding-left:3.2em}
-.alg li.in::after{content:"";position:absolute;left:2.25em;top:0;bottom:0;border-left:1px solid var(--faint);opacity:.6}
-.alg .cm{margin-left:auto;color:var(--muted);font-size:.94em}
-.sim{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:14px;margin:1.6em 0;font-family:var(--font-ui);font-size:14px}
-.sim .simhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.sim .simhead b{font-size:15px}
-.sim .simhead span{color:var(--muted);font-size:12.5px}
-.sim canvas{display:block;width:100%;border-radius:8px;background:var(--bg);touch-action:none}
-.sim canvas.fixed{height:auto}
-.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.ctrls .grp{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.ctrls .grp button{border:0;border-radius:0;border-right:1px solid var(--border)}
-.ctrls .grp button:last-child{border-right:0}
-.sim button{font:inherit;font-size:13.5px;padding:6px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer;touch-action:manipulation}
-.sim button:hover{border-color:var(--accent)}
-.sim button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.sim button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.sim label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
-.sim input[type=range]{width:120px}
-.readout{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
-.readout b{color:var(--fg);font-weight:600}
-.sim .legend{margin:8px 0 0}
-.try{margin-top:12px;font-size:14px;line-height:1.5}
-.simsplit{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:16px;align-items:start}
-.simsplit .ctrls{flex-direction:column;align-items:flex-start;margin-top:0}
-@media (max-width:730px),(min-width:901px) and (max-width:1040px){.simsplit{grid-template-columns:minmax(0,1fr)}.simsplit canvas{max-width:390px;margin:0 auto}}
-.try ol{margin:.3em 0 0;padding-left:1.3em}
-/* full derivations open from a card */
-details.deriv{border:1px solid var(--border);border-left:4px solid var(--bridge);border-radius:10px;padding:8px 16px;margin:1.1em 0;background:var(--card)}
-details.deriv > summary{cursor:pointer;font-family:var(--font-ui);font-size:14.5px;font-weight:600;padding:4px 0}
-details.deriv > summary::marker{color:var(--bridge)}
-details.deriv[open] > summary{margin-bottom:6px;color:var(--bridge)}
-.labels{font-family:var(--font-ui);font-size:13px;color:var(--muted);line-height:1.6;margin:.3em 0 1em}
-
-/* Chapter diagrams use a compact second layout below the wide breakpoint. */
-figure.lesson{container-type:inline-size;margin:1.65em 0}
-figure.lesson .flow{margin-inline:auto}
-figure.lesson .map-heading{justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
-figure.lesson .map-heading b{color:var(--fg)}
-figure.lesson .map-heading span{font-size:12.5px}
-figure.lesson .fn.aux .fn-b{border-color:var(--bridge);background:var(--bridge-soft)}
-figure.lesson .fn.aux .fn-b.active{box-shadow:0 0 0 2px var(--bridge)}
-@container (max-width:599px){figure.lesson .flow{max-width:430px}}
-
-/* One map for endpoint scores, waypoint tracking and Bellman updates. */
-.room-demo{padding:clamp(10px,2vw,20px);margin:1.2em 0;background:var(--card);border:1px solid var(--border);border-radius:12px;font:14px/1.48 var(--font-ui);container-type:inline-size}
-.room-demo [hidden]{display:none}
-.room-demo button,.room-demo select{color:var(--fg);background:var(--bg);font:inherit;border:1px solid var(--border);border-radius:7px;min-height:36px;cursor:pointer;padding:5px 10px}
-.room-demo :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.room-demo button:disabled{opacity:.5;cursor:default}
-.room-demo button:hover:not(:disabled),.room-demo button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.room-demo button[aria-pressed=true]{font-weight:650}
-.rd-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.rd-modes button{line-height:1.25;padding:7px 2px}
-.rd-graph,.rd-slider{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:10px 0;flex-wrap:wrap}
-.rd-graph select{margin-left:4px;max-width:100%}
-.rd-slider input{min-width:0;width:50px;flex:1;accent-color:var(--accent)}
-.rd-slider button{min-width:36px}
-.rd-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(205px,1fr);gap:16px;align-items:start;padding:5px 0}
-#rd-svg{width:100%;max-width:485px;margin:auto;display:block}
-#rd-svg text{fill:var(--fg);font:600 14px var(--font-ui);text-anchor:middle;stroke:var(--card);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
-#rd-svg .rd-number{stroke:none;font-size:15px;font-variant-numeric:tabular-nums}
-#rd-svg path,#rd-svg polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
-#rd-svg .rd-floor{fill:var(--card);stroke:var(--muted);stroke-width:2}
-#rd-svg .rd-wall{stroke:var(--fg);stroke-width:6}
-#rd-svg .rd-link{stroke:var(--border);stroke-width:2}
-#rd-svg .rd-node{fill:var(--faint)}
-#rd-svg .rd-blue,#rd-svg .rd-ochre{stroke:var(--accent);stroke-width:5}
-#rd-svg .rd-ochre{stroke:var(--project)}
-#rd-svg .rd-route{stroke:var(--bridge);stroke-width:4;stroke-dasharray:3 8}
-#rd-svg .rd-error{stroke:var(--warn);stroke-width:5}
-#rd-svg .rd-goal,#rd-svg .rd-start,#rd-svg .rd-way,#rd-svg .rd-amber{stroke-width:3;fill:var(--key-soft);stroke:var(--key)}
-#rd-svg .rd-start{fill:var(--accent-soft);stroke:var(--accent)}
-#rd-svg .rd-amber{fill:var(--project-soft);stroke:var(--project)}
-#rd-svg .rd-way{fill:var(--bridge-soft);stroke:var(--bridge)}
-#rd-svg .rd-purple{fill:var(--bridge)}
-#rd-svg text.rd-start,#rd-svg text.rd-amber{stroke:var(--card);fill:var(--fg);font-size:16px}
-#rd-svg .rd-finite{fill:var(--accent-soft)}
-#rd-svg .rd-unknown{fill:var(--code)}
-#rd-svg .rd-arrow{stroke:var(--accent);stroke-width:2.5}
-.rd-notes strong{font-size:16px;display:block}
-.rd-notes p{margin:.55em 0 0;font:inherit}
-.rd-notes table{width:100%;font:inherit;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:8px 0}
-.rd-notes th,.rd-notes td{text-align:right;padding:.3em;border-bottom:1px solid var(--border)}
-.rd-notes th:first-child{text-align:left;font-weight:500}
-.rd-alert{color:var(--warn)}
-#rd-control{margin-bottom:.8em}
-#rd-label{font-weight:600}
-@container (max-width:555px){.rd-layout{display:block} .rd-notes{margin-top:.8em} .rd-modes,.rd-graph{font-size:13px} .rd-graph button,.rd-graph select{padding:4px}}
-.rd-modes button span{display:block;font-size:.92em;font-weight:400;margin-top:3px;color:var(--muted)}
-.rd-modes button b{margin-right:.2em}
-.rd-trace{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:.8em}
-.rd-trace button{padding-inline:3px}
-#rd-svg .rd-step{fill:var(--bridge-soft);stroke:var(--bridge);stroke-width:1.5}
-#rd-svg .rd-direct{stroke:var(--muted);stroke-dasharray:7 5;stroke-width:2}
-.rd-notes th:not(:first-child){white-space:nowrap}
-.rd-notes tr:last-child :is(td,th){font-weight:650}
-@container (max-width:365px){.rd-modes button{font-size:12px}.rd-modes button b{display:block}.rd-modes button span{font-size:11px}}
-
-@container (max-width:340px) {
-  #rd-svg text{font-size:15px}
+.goal-results {
+  min-width: 43rem;
+  margin-bottom: .4em;
 }
+.goal-results colgroup + colgroup {
+  border-left: 1px solid var(--border);
+}
+.goal-results thead th {
+  vertical-align: bottom;
+}
+.goal-results th[scope="colgroup"] {
+  text-align: center;
+  color: var(--fg);
+}
+.goal-results thead tr + tr th {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.goal-notes {
+  margin: .5em 0 1em;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Two drawings of one piece of floor. They share a height and a length per unit,
+   so the columns of the two drawings stay in the ratio 1 to 3. */
+.plan-distances {
+  --pd-a: #f47230;
+  --pd-b: #6a4ce2;
+  padding: .9em 0;
+  border-block: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .plan-distances {--pd-a: #e76624; --pd-b: #9887ef}
+}
+:root[data-theme="dark"] .plan-distances {--pd-a: #e76624; --pd-b: #9887ef}
+.distance-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 3fr);
+  column-gap: .9rem;
+  align-items: start;
+}
+.distance-panel {display: contents}
+.distance-key {
+  grid-area: 1 / 1 / auto / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35em 1.25em;
+  margin-bottom: .9em;
+  font: 13.5px/1.4 var(--font-ui);
+  color: var(--muted);
+}
+.distance-key span {display: inline-flex; align-items: center; gap: .45em}
+.distance-key svg {flex: none; width: 15px; height: 15px; overflow: visible}
+.distance-label {margin-bottom: .45em; font: 700 16px/1.35 var(--font-body)}
+.distance-world .distance-label {grid-area: 2 / 1 / auto / span 2}
+.distance-world .distance-view {grid-area: 3 / 1}
+.distance-world .distance-result {grid-area: 4 / 1 / auto / span 2}
+.distance-step {grid-area: 3 / 2}
+.distance-latent .distance-label {grid-area: 2 / 3}
+.distance-latent .distance-view {grid-area: 3 / 3}
+.distance-latent .distance-result {grid-area: 4 / 3}
+.distance-view svg {display: block; width: 100%; height: auto}
+.distance-frame {fill: var(--card); stroke: var(--border)}
+.distance-grid {fill: none; stroke: var(--faint); stroke-opacity: .42; stroke-width: 1}
+.distance-spread {fill: var(--faint); fill-opacity: .13}
+.distance-data {fill: none; stroke: var(--faint); stroke-width: 3.4; stroke-linecap: round}
+.distance-line {fill: none; stroke-width: 4; stroke-linecap: round}
+.distance-a {stroke: var(--pd-a)}
+.distance-b {stroke: var(--pd-b)}
+.distance-mark {stroke: var(--card); stroke-width: 2}
+.distance-mark-a {fill: var(--pd-a)}
+.distance-mark-b {fill: var(--pd-b)}
+.distance-goal {fill: var(--card); stroke: var(--fg); stroke-width: 2.2}
+.distance-goal-dot {fill: var(--fg)}
+.distance-win {fill: none; stroke: var(--fg); stroke-width: 1.7}
+.distance-text {
+  font: 700 16px var(--font-ui);
+  fill: var(--fg);
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.distance-goal-word {font-weight: 500; font-size: 14px}
+.distance-num {font-variant-numeric: tabular-nums}
+.distance-result {margin-top: .6em; font: 14px/1.45 var(--font-ui); color: var(--muted)}
+.distance-result b {display: block; font-size: 15px; color: var(--fg)}
+.distance-step {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3em;
+  font: 600 13px/1.25 var(--font-ui);
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+.distance-step svg {width: 58px; height: 11px}
+.distance-step .distance-down {display: none; width: 11px; height: 28px}
+.distance-step path {fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round}
+.plan-distances figcaption {margin-top: .9em}
+@media (max-width: 650px) {
+  /* On a phone the world's strip stands beside its own words, and the latent drawing follows below. */
+  .distance-comparison {grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 0}
+  .distance-world .distance-view {grid-area: 2 / 1 / span 2}
+  .distance-world .distance-label {grid-area: 2 / 2; align-self: end; padding-left: .9rem}
+  .distance-world .distance-result {grid-area: 3 / 2; align-self: start; margin-top: 0; padding-left: .9rem}
+  .distance-step {grid-area: 4 / 1 / auto / -1; flex-direction: row; justify-self: center; gap: .6em; margin: .8em 0 .5em}
+  .distance-step .distance-right {display: none}
+  .distance-step .distance-down {display: block}
+  .distance-latent .distance-label {grid-area: 5 / 1 / auto / -1}
+  .distance-latent .distance-view {grid-area: 6 / 1 / auto / -1}
+  .distance-latent .distance-result {grid-area: 7 / 1 / auto / -1}
+}
+
+/* The inset diagnostic has less room than the full-width pipeline. */
+#diagnosis .map{margin-top:1em}
+#diagnosis .fn{font-size:max(13.5px,calc(var(--k) * 16.5px))}
+#diagnosis .fl{font-size:max(12px,calc(var(--k) * 14.5px))}
+@media (max-width:480px){
+  #diagnosis{padding-inline:10px}
+  #diagnosis .ns{font-size:12px}
+}
+
+/* Compare planners in aligned columns even when the task names wrap. */
+.paper .tbl[aria-labelledby^="graph-"]{width:100%}
+.paper .tbl[aria-labelledby^="graph-"] th{font-family:var(--font-ui);vertical-align:middle}
+.paper .tbl[aria-labelledby^="graph-"] thead th{vertical-align:bottom}
+.paper .tbl[aria-labelledby^="graph-"] td{vertical-align:middle}
+.paper .tbl[aria-labelledby^="graph-"] a[data-frag="g-pusht"]{white-space:nowrap}
+@media (max-width:520px){
+  .paper .tbl[aria-labelledby^="graph-"] :is(th,td){font-size:13px;padding:6px 3px}
+}
+
+@media (max-width:425px) {
+  .distance-goal-word{font-size:15px}
+}
+
+/* The planner is not the observation model, which is blue in both reviews, so its boxes and its loop are purple here. */
+#ga-fm .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-fm .f-acc{stroke:var(--bridge)}
+#ga-fm .f-arrowacc{fill:var(--bridge)}
+#ga-diagnosis .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-diagnosis .f-acc{stroke:var(--bridge)}
+#ga-diagnosis .f-arrowacc{fill:var(--bridge)}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -801,7 +832,7 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
-</style><style>:root{--doc-overview:#7a3db8;--doc-prelim:#2a5fcb;--doc-fm:#c2342c;--doc-de:#0b8567;--doc-glossary:#3d4654;--doc:var(--doc-prelim);--doc-solid:#2a5fcb}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-overview:#c7a2f2;--doc-prelim:#8fb2ff;--doc-fm:#ff8f86;--doc-de:#5fd6b0;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-overview:#c7a2f2;--doc-prelim:#8fb2ff;--doc-fm:#ff8f86;--doc-de:#5fd6b0;--doc-glossary:#c3c9d2;}[data-doc="overview"]{--c:var(--doc-overview)}[data-doc="prelim"]{--c:var(--doc-prelim)}[data-doc="fm"]{--c:var(--doc-fm)}[data-doc="de"]{--c:var(--doc-de)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style><style>/* Reserve one readout across the grid. No changes to the bar scale or row layout. */
+</style><style>:root{--doc-overview:#7a3db8;--doc-prelim:#2a5fcb;--doc-fm:#c2342c;--doc-de:#0b8567;--doc-glossary:#3d4654;--doc:var(--doc-fm);--doc-solid:#c2342c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-overview:#c7a2f2;--doc-prelim:#8fb2ff;--doc-fm:#ff8f86;--doc-de:#5fd6b0;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-overview:#c7a2f2;--doc-prelim:#8fb2ff;--doc-fm:#ff8f86;--doc-de:#5fd6b0;--doc-glossary:#c3c9d2;}[data-doc="overview"]{--c:var(--doc-overview)}[data-doc="prelim"]{--c:var(--doc-prelim)}[data-doc="fm"]{--c:var(--doc-fm)}[data-doc="de"]{--c:var(--doc-de)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style><style>/* Reserve one readout across the grid. No changes to the bar scale or row layout. */
 .census .census-readout{grid-column:1/-1;position:relative;height:1.5em;min-width:0;pointer-events:none}
 .census .result-line{position:absolute;inset:0 0 auto;font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;color:var(--fg)}
 .census .result-line[hidden]{display:none}
@@ -854,12 +885,12 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">JEPA planners · Track 1</div>
-<h1>What the 152 papers use</h1>
-<div class="box track" id="what-the-152-papers-use-track-1" data-outline-title="What the 152 papers use">
-<p>On a harder Push-T task, replay the planner’s actions in the simulator to check the model’s predictions. Then repeat the search with the simulator in place of the model. If the planner still fails, check which actions it considered and how it scored them.</p>
+<div class="origin">JEPA planning · Synthesis</div>
+<h1>Predictor: dependence on the action</h1>
+<div class="box bridge" id="synthesis-prediction-or-distance" data-outline-title="Predictor: dependence on the action">
+<p>The two simulator tests agree if one error hides the other. As long as the cost cannot rank far states, exact predictions have little to improve. Once the cost and the starting plans are better, the predictor limits success. A test with exact predictions is informative only together with the cost it used.</p>
 </div>
-<a class="original" href="https://hadivafaii.github.io/litrev-jepawm.html#prelim/what-the-152-papers-use-track-1" target="_blank" rel="noopener">Open the original box ↗</a>
+<a class="original" href="https://hadivafaii.github.io/litrev-jepawm.html#fm/synthesis-prediction-or-distance" target="_blank" rel="noopener">Open the original box ↗</a>
 </main>
 
 <a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>

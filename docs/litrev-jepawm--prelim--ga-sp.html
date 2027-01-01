@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>JEPA planners · How CEM and MPPI update their proposals</title>
-<meta name="description" content="The predictor in green simulates each plan. CEM keeps the best plans. MPPI gives more weight to plans with lower costs." data-kit-preview="">
+<meta name="description" content="The predictor in green simulates each plan. CEM keeps the best plans, whereas MPPI gives more weight to plans with lower costs." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="JEPA planners · How CEM and MPPI update their proposals" data-kit-preview="">
-<meta property="og:description" content="The predictor in green simulates each plan. CEM keeps the best plans. MPPI gives more weight to plans with lower costs." data-kit-preview="">
+<meta property="og:description" content="The predictor in green simulates each plan. CEM keeps the best plans, whereas MPPI gives more weight to plans with lower costs." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-jepawm--prelim--ga-sp.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-jepawm--prelim--ga-sp.png" data-kit-preview="">
 <meta property="og:image:alt" content="JEPA planners · How CEM and MPPI update their proposals" data-kit-preview="">
@@ -410,7 +410,7 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
 /* Local document links and chapter chips from the three reading passes. */
-.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8{color:var(--accent);background:var(--accent-soft)}
+.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8,.chip.tbl9{color:var(--accent);background:var(--accent-soft)}
 .chip.tbl7{color:var(--bridge);background:var(--bridge-soft)}
 .linkmode{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-family:var(--font-ui);font-size:12.5px;vertical-align:middle}
 .linkmode button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:3px 10px;cursor:pointer}
@@ -540,6 +540,11 @@ figure.lesson .fn.aux .fn-b.active{box-shadow:0 0 0 2px var(--bridge)}
 @container (max-width:340px) {
   #rd-svg text{font-size:15px}
 }
+
+/* The planner is not the observation model, which is blue in both reviews, so its boxes and its loop are purple here. */
+#ga-sp .fn.hl .fn-b,#fig-agent-loop .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-sp .f-acc,#fig-agent-loop .f-acc{stroke:var(--bridge)}
+#ga-sp .f-arrowacc,#fig-agent-loop .f-arrowacc{fill:var(--bridge)}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -870,27 +875,27 @@ try{
   <span class="fl" data-id="rep">repeat \(L\) times</span>
   <span class="fl" data-id="done">done</span>
 </div>
-<figcaption>The blue boxes show how a sampling planner updates its proposal. The predictor in green simulates each plan. CEM keeps the best plans. MPPI gives more weight to plans with lower costs. <b>Click a box</b> for the equations or a red badge to go to the chapter.</figcaption>
+<figcaption>The purple boxes show how a sampling planner updates its proposal. The predictor in green simulates each plan. CEM keeps the best plans, whereas MPPI gives more weight to plans with lower costs. <b>Click a box</b> for the equations or a red badge to go to the chapter.</figcaption>
 <div class="map-cards">
 <section class="pcard" id="pc-prop" tabindex="-1" hidden data-outline-description="The planner represents candidate action sequences with a Gaussian distribution.">
 <header><h4>Proposal</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The planner keeps a Gaussian over plans, almost always with a diagonal covariance \(\bSigma = \diag\bsigma^2\). Each of the \(n\) numbers in the plan then has its own mean and standard deviation. <a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Maes et al., 2026" target="_blank" rel="noopener">LeWM</a> (<a href="https://arxiv.org/html/2603.19312v3#A2" target="_blank" rel="noopener">App. B</a>) starts from \(\bmu = \mathbf 0\) and \(\bsigma = \mathbf 1\). For CEM, the census records the first starting spread each paper reports outside ablations. The initial standard deviation is 1 in <span class="cn" data-n="init_std.1">37</span> papers.</p>
+<p>The planner keeps a Gaussian over plans, almost always with a diagonal covariance \(\bSigma = \diag\bsigma^2\). Each of the \(n\) numbers in the plan then has its own mean and standard deviation. <a class="pl" data-label="LeWM" href="https://arxiv.org/abs/2603.19312" title="LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels — Maes et al., 2026" target="_blank" rel="noopener">LeWM</a> (<a href="https://arxiv.org/html/2603.19312v3#A2" target="_blank" rel="noopener">App. B</a>) starts from \(\bmu = \mathbf 0\) and \(\bsigma = \mathbf 1\). For CEM, the census records the first initial standard deviation that each paper reports outside ablations. The initial standard deviation is 1 in <span class="cn" data-n="init_std.1">40</span> papers.</p>
 </section>
 <section class="pcard" id="pc-samp" tabindex="-1" hidden data-outline-description="The planner samples sequences by adding scaled Gaussian noise to the current mean.">
 <header><h4>Sample plans</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>Each plan is \(\ba^{(i)} = \bmu + \bsigma \odot \bepsilon^{(i)}\) with standard normal \(\bepsilon^{(i)}\). Independent noise per time step gives jittery plans, and <a class="pl" data-label="iCEM" href="https://arxiv.org/abs/2008.06389" title="Sample-efficient Cross-Entropy Method for Real-time Planning — Pinneri et al., 2020" target="_blank" rel="noopener">iCEM</a> replaces it with temporally correlated noise.</p>
+<p>Each plan is \(\ba^{(i)} = \bmu + \bsigma \odot \bepsilon^{(i)}\) with standard normal \(\bepsilon^{(i)}\). Independent noise per time step gives jittery plans, so <a class="pl" data-label="iCEM" href="https://arxiv.org/abs/2008.06389" title="Sample-efficient Cross-Entropy Method for Real-time Planning — Pinneri et al., 2020" target="_blank" rel="noopener">iCEM</a> replaces it with temporally correlated noise.</p>
 </section>
 <section class="pcard fwd" id="pc-roll" tabindex="-1" hidden data-outline-description="The predictor simulates each candidate sequence from the current state.">
 <header><h4>Roll out</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>Each plan is pushed through the predictor for \(H\) steps from the current latent: \(\hat\bz_{k+1} = \fwd{P_\phi}(\hat\bz_k, \ba_k)\). All plans run as one batch, so sampling parallelizes well on a GPU. This step takes nearly all of the planning time.</p>
+<p>The predictor rolls out each plan for \(H\) steps from the current latent: \(\hat\bz_{k+1} = \fwd{P_\phi}(\hat\bz_k, \ba_k)\). All plans run as one batch, so sampling parallelizes well on a GPU. This step takes nearly all of the planning time.</p>
 </section>
 <section class="pcard" id="pc-scor" tabindex="-1" hidden data-outline-description="The planner scores a rollout by comparing its predicted endpoint with the goal.">
 <header><h4>Score</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>Each rollout gets a number, usually \(C = \norm{\hat\bz_H - \bz_g}^2\). The planner never sees why a plan scored well. It sees only the numbers.</p>
+<p>The cost assigns a scalar to each rollout, usually \(C = \norm{\hat\bz_H - \bz_g}^2\). The planner receives only these scalars and no information about why a plan scored well.</p>
 </section>
 <section class="pcard" id="pc-tilt" tabindex="-1" hidden>
-<header><h4>Tilt, then refit</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The scores define a target distribution that favors low cost. CEM's target keeps only the best plans. MPPI's target reweights every plan by \(e^{-C/\lambda}\). Both planners then fit a new Gaussian to the target by minimizing the forward KL divergence, which means matching its moments:</p>
+<header><h4>Target distribution and refit</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
+<p>The scores define a target distribution that favors low cost. CEM's target keeps only the best plans, whereas MPPI's target reweights every plan by \(e^{-C/\lambda}\). Both planners then fit a new Gaussian to the target by minimizing the forward KL divergence, which means matching its moments:</p>
 <div class="eq">\[ g(\ba) \;\propto\; q(\ba)\, w\!\left(C(\ba)\right)~, \]</div>
 <div class="eq">\[ q^{+} \;=\; \argmin{q'}\; \kl{g}{q'}~. \]</div>
 <p>Chapters <a href="https://hadivafaii.github.io/litrev-jepawm.html#prelim/c6" target="_blank" rel="noopener">6</a> and <a href="https://hadivafaii.github.io/litrev-jepawm.html#prelim/c7" target="_blank" rel="noopener">7</a> derive this for each planner.</p>

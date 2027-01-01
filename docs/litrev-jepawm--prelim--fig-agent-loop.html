@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>JEPA planners · How a planner picks its next action</title>
-<meta name="description" content="At each replanning step the planner asks the predictor &quot;what if?&quot; many times, scores each imagined outcome with the cost, and sends actions to the environment." data-kit-preview="">
+<meta name="description" content="At each replanning step, the planner rolls out many candidate action sequences with the predictor, scores each predicted outcome with the cost, and sends actions to the environment." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="JEPA planners · How a planner picks its next action" data-kit-preview="">
-<meta property="og:description" content="At each replanning step the planner asks the predictor &quot;what if?&quot; many times, scores each imagined outcome with the cost, and sends actions to the environment." data-kit-preview="">
+<meta property="og:description" content="At each replanning step, the planner rolls out many candidate action sequences with the predictor, scores each predicted outcome with the cost, and sends actions to the environment." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-jepawm--prelim--fig-agent-loop.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-jepawm--prelim--fig-agent-loop.png" data-kit-preview="">
 <meta property="og:image:alt" content="JEPA planners · How a planner picks its next action" data-kit-preview="">
@@ -410,7 +410,7 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
 /* Local document links and chapter chips from the three reading passes. */
-.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8{color:var(--accent);background:var(--accent-soft)}
+.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8,.chip.tbl9{color:var(--accent);background:var(--accent-soft)}
 .chip.tbl7{color:var(--bridge);background:var(--bridge-soft)}
 .linkmode{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-family:var(--font-ui);font-size:12.5px;vertical-align:middle}
 .linkmode button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:3px 10px;cursor:pointer}
@@ -540,6 +540,11 @@ figure.lesson .fn.aux .fn-b.active{box-shadow:0 0 0 2px var(--bridge)}
 @container (max-width:340px) {
   #rd-svg text{font-size:15px}
 }
+
+/* The planner is not the observation model, which is blue in both reviews, so its boxes and its loop are purple here. */
+#ga-sp .fn.hl .fn-b,#fig-agent-loop .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-sp .f-acc,#fig-agent-loop .f-acc{stroke:var(--bridge)}
+#ga-sp .f-arrowacc,#fig-agent-loop .f-arrowacc{fill:var(--bridge)}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -878,11 +883,11 @@ try{
 </section>
 <section class="pcard enc" id="pc-loop-encoder" tabindex="-1" aria-labelledby="pc-title-loop-encoder" hidden>
 <header><h4 id="pc-title-loop-encoder">Encoder</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The encoder compresses the latest image into features. A small change in the angle of the T can matter as much as a large change in its position.</p>
+<p>The encoder compresses the latest image into features. For the task, a small change in the angle of the T can matter as much as a large change in its position.</p>
 </section>
 <section class="pcard" id="pc-loop-state" tabindex="-1" aria-labelledby="pc-title-loop-state" hidden>
 <header><h4 id="pc-title-loop-state">Latent state</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The planner starts every candidate from the same representation. A single image can show the block’s pose while leaving its velocity uncertain.</p>
+<p>The planner starts every candidate from the same representation. This representation can lack part of the state, because a single image can show the block’s pose while leaving its velocity uncertain.</p>
 </section>
 <section class="pcard" id="pc-loop-plan" tabindex="-1" aria-labelledby="pc-title-loop-plan" hidden>
 <header><h4 id="pc-title-loop-plan">Planner</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
@@ -894,10 +899,10 @@ try{
 </section>
 <section class="pcard" id="pc-loop-cost" tabindex="-1" aria-labelledby="pc-title-loop-cost" hidden>
 <header><h4 id="pc-title-loop-cost">Cost to goal</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header>
-<p>The cost compares the predicted outcome with the goal. A small distance between two images in feature space can hide a large difference in the actions needed to reach one from the other.</p>
+<p>The cost compares the predicted outcome with the goal. However, a small distance between two images in feature space can hide a large difference in the actions that lead from one to the other.</p>
 </section>
 </div>
-<figcaption>The agent loop with a sampling planner. At each replanning step the planner asks the <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-predictor" data-doc="glossary" data-frag="g-predictor" target="_blank" rel="noopener">predictor</a> "what if?" many times, scores each imagined outcome with the cost, and sends actions to the environment. A <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-policy" data-doc="glossary" data-frag="g-policy" target="_blank" rel="noopener">policy</a> network would replace the planner, predictor and cost with a single forward pass from latent to action.</figcaption>
+<figcaption>The agent loop with a sampling planner. At each replanning step, the planner rolls out many candidate action sequences with the <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-predictor" data-doc="glossary" data-frag="g-predictor" target="_blank" rel="noopener">predictor</a>, scores each predicted outcome with the cost, and sends actions to the environment. A <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-policy" data-doc="glossary" data-frag="g-policy" target="_blank" rel="noopener">policy</a> network would replace the planner, predictor and cost with a single forward pass from latent to action.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/litrev-jepawm.html#prelim/fig-agent-loop" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>

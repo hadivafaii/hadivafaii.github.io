@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>JEPA planning · What the 152 papers leave untested</title>
-<meta name="description" content="Find non-expert training data that works on plain Push-T. Every Track 1 test trains without expert data." data-kit-preview="">
+<title>JEPA planning · Failures hidden by the standard evaluation</title>
+<meta name="description" content="Exclude tasks that start solved, and report the do-nothing and random floors next to every success rate. Sweep the goal offset (25, 50, 100) instead of reporting only 25." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="JEPA planning · What the 152 papers leave untested" data-kit-preview="">
-<meta property="og:description" content="Find non-expert training data that works on plain Push-T. Every Track 1 test trains without expert data." data-kit-preview="">
-<meta property="og:url" content="https://hadivafaii.github.io/litrev-jepawm--overview--what-the-152-papers-leave-untested-track-1-a-suggested-order-for-the-f.html" data-kit-preview="">
-<meta property="og:image" content="https://hadivafaii.github.io/litrev-jepawm--overview--what-the-152-papers-leave-untested-track-1-a-suggested-order-for-the-f.png" data-kit-preview="">
-<meta property="og:image:alt" content="JEPA planning · What the 152 papers leave untested" data-kit-preview="">
+<meta property="og:title" content="JEPA planning · Failures hidden by the standard evaluation" data-kit-preview="">
+<meta property="og:description" content="Exclude tasks that start solved, and report the do-nothing and random floors next to every success rate. Sweep the goal offset (25, 50, 100) instead of reporting only 25." data-kit-preview="">
+<meta property="og:url" content="https://hadivafaii.github.io/litrev-jepawm--fm--c12-track-1-checklist-for-a-harness.html" data-kit-preview="">
+<meta property="og:image" content="https://hadivafaii.github.io/litrev-jepawm--fm--c12-track-1-checklist-for-a-harness.png" data-kit-preview="">
+<meta property="og:image:alt" content="JEPA planning · Failures hidden by the standard evaluation" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -410,7 +410,7 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
 /* Local document links and chapter chips from the three reading passes. */
-.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8{color:var(--accent);background:var(--accent-soft)}
+.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8,.chip.tbl9{color:var(--accent);background:var(--accent-soft)}
 .chip.tbl7{color:var(--bridge);background:var(--bridge-soft)}
 .linkmode{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-family:var(--font-ui);font-size:12.5px;vertical-align:middle}
 .linkmode button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:3px 10px;cursor:pointer}
@@ -424,50 +424,153 @@ details.production-notes > :last-child{margin-bottom:0}
 .tbl.ev th.lab,.tbl.idx th.lab{min-width:min(13ch,35vw)}
 .tbl.ev td:last-child{min-width:min(30ch,65vw)}
 .box.track{background:var(--project-soft);border-color:transparent}.box.track .tag{color:var(--project)}
-main.guide .pagecard h3{font-size:1.2em;margin:.1em 0 .35em}
-.tbl:not(.compact) th[scope="row"]{min-width:7.5em}
-.box ol{padding-left:1.3em;margin:.4em 0}
-.box ol li{margin:.45em 0}
-@media (max-width:700px){
-  .gaps thead{display:none}
-  .gaps tr{display:block;padding:10px 0;border-bottom:1px solid var(--border)}
-  .gaps tbody :is(th,td){display:block;border:0;padding:2px 0;min-width:0}
-  .gaps td.near::before{content:"Nearest result. ";font-weight:650;color:var(--muted)}
+.goal-results {
+  min-width: 43rem;
+  margin-bottom: .4em;
+}
+.goal-results colgroup + colgroup {
+  border-left: 1px solid var(--border);
+}
+.goal-results thead th {
+  vertical-align: bottom;
+}
+.goal-results th[scope="colgroup"] {
+  text-align: center;
+  color: var(--fg);
+}
+.goal-results thead tr + tr th {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.goal-notes {
+  margin: .5em 0 1em;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-/* Compare the two scores on the same sketch. With neither score selected,
-   show the winning path for each. All distances start at the predicted stops. */
-#detour{margin:1em 0 1.35em}
-#detour .room{display:block;width:100%;height:7.8em}
-#detour .room text{font:600 14px var(--font-ui);fill:currentColor}
-#detour .floor{fill:var(--bg);stroke:var(--border)}
-#detour .wall{stroke:var(--muted);stroke-width:8}
-#detour .predicted{color:var(--accent);stroke:var(--accent);stroke-width:2.5}
-#detour .room circle.target{fill:var(--card);stroke:currentColor;stroke-width:2}
-#detour .near,#detour [data-card="straight"] b{color:var(--warn)}
-#detour .short,#detour [data-card="walk"] b{color:var(--key)}
-#detour .room circle{fill:currentColor}
-#detour .room path{fill:none}
-#detour :is(.distances,.routes) path{stroke:currentColor;stroke-width:3;stroke-linejoin:round}
-#detour .distances{stroke-dasharray:6 4}
-#detour .room .other{display:none;color:var(--muted);stroke-width:1.8}
-#detour:has([data-card="straight"].active) .routes,
-#detour:has([data-card="walk"].active) .distances{display:none}
-#detour:has([data-card="straight"].active) .distances .other,
-#detour:has([data-card="walk"].active) .routes .other{display:block}
-#detour [data-card="straight"]{border-color:var(--warn)}
-#detour [data-card="walk"]{border-color:var(--key)}
-#detour [data-card="straight"].active{background:var(--warn-soft)}
-#detour [data-card="walk"].active{background:var(--key-soft)}
-#pc-straight{border-left-color:var(--warn)}
-#pc-walk{border-left-color:var(--key)}
-@media (max-width:400px){
-  #detour .ns{font-size:12px}
+/* Two drawings of one piece of floor. They share a height and a length per unit,
+   so the columns of the two drawings stay in the ratio 1 to 3. */
+.plan-distances {
+  --pd-a: #f47230;
+  --pd-b: #6a4ce2;
+  padding: .9em 0;
+  border-block: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .plan-distances {--pd-a: #e76624; --pd-b: #9887ef}
+}
+:root[data-theme="dark"] .plan-distances {--pd-a: #e76624; --pd-b: #9887ef}
+.distance-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 3fr);
+  column-gap: .9rem;
+  align-items: start;
+}
+.distance-panel {display: contents}
+.distance-key {
+  grid-area: 1 / 1 / auto / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35em 1.25em;
+  margin-bottom: .9em;
+  font: 13.5px/1.4 var(--font-ui);
+  color: var(--muted);
+}
+.distance-key span {display: inline-flex; align-items: center; gap: .45em}
+.distance-key svg {flex: none; width: 15px; height: 15px; overflow: visible}
+.distance-label {margin-bottom: .45em; font: 700 16px/1.35 var(--font-body)}
+.distance-world .distance-label {grid-area: 2 / 1 / auto / span 2}
+.distance-world .distance-view {grid-area: 3 / 1}
+.distance-world .distance-result {grid-area: 4 / 1 / auto / span 2}
+.distance-step {grid-area: 3 / 2}
+.distance-latent .distance-label {grid-area: 2 / 3}
+.distance-latent .distance-view {grid-area: 3 / 3}
+.distance-latent .distance-result {grid-area: 4 / 3}
+.distance-view svg {display: block; width: 100%; height: auto}
+.distance-frame {fill: var(--card); stroke: var(--border)}
+.distance-grid {fill: none; stroke: var(--faint); stroke-opacity: .42; stroke-width: 1}
+.distance-spread {fill: var(--faint); fill-opacity: .13}
+.distance-data {fill: none; stroke: var(--faint); stroke-width: 3.4; stroke-linecap: round}
+.distance-line {fill: none; stroke-width: 4; stroke-linecap: round}
+.distance-a {stroke: var(--pd-a)}
+.distance-b {stroke: var(--pd-b)}
+.distance-mark {stroke: var(--card); stroke-width: 2}
+.distance-mark-a {fill: var(--pd-a)}
+.distance-mark-b {fill: var(--pd-b)}
+.distance-goal {fill: var(--card); stroke: var(--fg); stroke-width: 2.2}
+.distance-goal-dot {fill: var(--fg)}
+.distance-win {fill: none; stroke: var(--fg); stroke-width: 1.7}
+.distance-text {
+  font: 700 16px var(--font-ui);
+  fill: var(--fg);
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.distance-goal-word {font-weight: 500; font-size: 14px}
+.distance-num {font-variant-numeric: tabular-nums}
+.distance-result {margin-top: .6em; font: 14px/1.45 var(--font-ui); color: var(--muted)}
+.distance-result b {display: block; font-size: 15px; color: var(--fg)}
+.distance-step {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3em;
+  font: 600 13px/1.25 var(--font-ui);
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+.distance-step svg {width: 58px; height: 11px}
+.distance-step .distance-down {display: none; width: 11px; height: 28px}
+.distance-step path {fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round}
+.plan-distances figcaption {margin-top: .9em}
+@media (max-width: 650px) {
+  /* On a phone the world's strip stands beside its own words, and the latent drawing follows below. */
+  .distance-comparison {grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 0}
+  .distance-world .distance-view {grid-area: 2 / 1 / span 2}
+  .distance-world .distance-label {grid-area: 2 / 2; align-self: end; padding-left: .9rem}
+  .distance-world .distance-result {grid-area: 3 / 2; align-self: start; margin-top: 0; padding-left: .9rem}
+  .distance-step {grid-area: 4 / 1 / auto / -1; flex-direction: row; justify-self: center; gap: .6em; margin: .8em 0 .5em}
+  .distance-step .distance-right {display: none}
+  .distance-step .distance-down {display: block}
+  .distance-latent .distance-label {grid-area: 5 / 1 / auto / -1}
+  .distance-latent .distance-view {grid-area: 6 / 1 / auto / -1}
+  .distance-latent .distance-result {grid-area: 7 / 1 / auto / -1}
 }
 
-@media (max-width:720px) {
-  #detour .room text{font-size:15px}
+/* The inset diagnostic has less room than the full-width pipeline. */
+#diagnosis .map{margin-top:1em}
+#diagnosis .fn{font-size:max(13.5px,calc(var(--k) * 16.5px))}
+#diagnosis .fl{font-size:max(12px,calc(var(--k) * 14.5px))}
+@media (max-width:480px){
+  #diagnosis{padding-inline:10px}
+  #diagnosis .ns{font-size:12px}
 }
+
+/* Compare planners in aligned columns even when the task names wrap. */
+.paper .tbl[aria-labelledby^="graph-"]{width:100%}
+.paper .tbl[aria-labelledby^="graph-"] th{font-family:var(--font-ui);vertical-align:middle}
+.paper .tbl[aria-labelledby^="graph-"] thead th{vertical-align:bottom}
+.paper .tbl[aria-labelledby^="graph-"] td{vertical-align:middle}
+.paper .tbl[aria-labelledby^="graph-"] a[data-frag="g-pusht"]{white-space:nowrap}
+@media (max-width:520px){
+  .paper .tbl[aria-labelledby^="graph-"] :is(th,td){font-size:13px;padding:6px 3px}
+}
+
+@media (max-width:425px) {
+  .distance-goal-word{font-size:15px}
+}
+
+/* The planner is not the observation model, which is blue in both reviews, so its boxes and its loop are purple here. */
+#ga-fm .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-fm .f-acc{stroke:var(--bridge)}
+#ga-fm .f-arrowacc{fill:var(--bridge)}
+#ga-diagnosis .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-diagnosis .f-acc{stroke:var(--bridge)}
+#ga-diagnosis .f-arrowacc{fill:var(--bridge)}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -729,7 +832,27 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 :is(.panels,.clip2,.imgrid,.pagecard,.term) .kit-link-label{padding-inline-start:32px}
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
-</style><style>:root{--doc-overview:#7a3db8;--doc-prelim:#2a5fcb;--doc-fm:#c2342c;--doc-de:#0b8567;--doc-glossary:#3d4654;--doc:var(--doc-overview);--doc-solid:#7a3db8}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-overview:#c7a2f2;--doc-prelim:#8fb2ff;--doc-fm:#ff8f86;--doc-de:#5fd6b0;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-overview:#c7a2f2;--doc-prelim:#8fb2ff;--doc-fm:#ff8f86;--doc-de:#5fd6b0;--doc-glossary:#c3c9d2;}[data-doc="overview"]{--c:var(--doc-overview)}[data-doc="prelim"]{--c:var(--doc-prelim)}[data-doc="fm"]{--c:var(--doc-fm)}[data-doc="de"]{--c:var(--doc-de)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+</style><style>:root{--doc-overview:#7a3db8;--doc-prelim:#2a5fcb;--doc-fm:#c2342c;--doc-de:#0b8567;--doc-glossary:#3d4654;--doc:var(--doc-fm);--doc-solid:#c2342c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-overview:#c7a2f2;--doc-prelim:#8fb2ff;--doc-fm:#ff8f86;--doc-de:#5fd6b0;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-overview:#c7a2f2;--doc-prelim:#8fb2ff;--doc-fm:#ff8f86;--doc-de:#5fd6b0;--doc-glossary:#c3c9d2;}[data-doc="overview"]{--c:var(--doc-overview)}[data-doc="prelim"]{--c:var(--doc-prelim)}[data-doc="fm"]{--c:var(--doc-fm)}[data-doc="de"]{--c:var(--doc-de)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style><style>/* Reserve one readout across the grid. No changes to the bar scale or row layout. */
+.census .census-readout{grid-column:1/-1;position:relative;height:1.5em;min-width:0;pointer-events:none}
+.census .result-line{position:absolute;inset:0 0 auto;font:600 14px/1.35 var(--font-ui);font-variant-numeric:tabular-nums;color:var(--fg)}
+.census .result-line[hidden]{display:none}
+.census .result-value{display:flex;align-items:baseline;gap:6px;overflow-wrap:anywhere}
+.census .result-swatch{flex:none;display:inline-block;width:10px;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 16%,transparent)}
+.census .result-value::after{content:"";flex:none;width:11px;height:12px;background:currentColor;visibility:hidden;
+  clip-path:polygon(17% 0,83% 0,83% 12%,74% 12%,74% 43%,96% 62%,96% 69%,56% 69%,50% 100%,44% 69%,4% 69%,4% 62%,26% 43%,26% 12%,17% 12%)}
+.census .is-pinned .result-value::after{visibility:visible}
+.census [data-census-mark]{cursor:pointer;touch-action:manipulation}
+/* The gray segment can match its track. Trace it when selected without changing the bar size. */
+@media screen{
+  .census .kit-series-hit{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 65%,transparent)}
+  .census .fill2.kit-series-hit{opacity:1;background:color-mix(in srgb,var(--accent) 35%,var(--code))}
+  .census + .legend .is-selected{color:var(--fg)}
+}
+.census [data-census-mark]:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.census .lab.is-pinned,.census + .legend .is-pinned{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+@media(max-width:560px){.census .census-readout{height:2.9em}}
+@media print{.census .census-readout{display:none}}
+</style>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -762,18 +885,12 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">JEPA planning · Track 1 · a suggested order for the first runs</div>
-<h1>What the 152 papers leave untested</h1>
-<div class="box project" id="what-the-152-papers-leave-untested-track-1-a-suggested-order-for-the-f" data-outline-title="What the 152 papers leave untested">
-<ol>
-<li><b>Find non-expert training data that works on plain Push-T.</b> Every Track 1 test trains without expert data. In <a class="pl" data-label="JEPA-TTT" href="https://arxiv.org/abs/2610.00722" title="JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts — Zheyuan Zhang et al., 30 Sep 2026" target="_blank" rel="noopener">JEPA-TTT</a>, training on heuristic exploration alone led to 0% strict success on a fixed-target version of Push-T (see the table above). To measure the drop that an obstacle or a new shape causes, the baseline must first work. Compare three kinds of training data: random actions, heuristic exploration near the block, and undirected play. Keep one on which the baseline clearly beats random actions.</li>
-<li><b>Run reference agents in the same harness.</b> Doing nothing and acting at random set the floor. The planner tested above shows what the search can achieve when its model matches the dynamics used to execute the plan. LeWM and <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-dinowm" data-doc="glossary" data-frag="g-dinowm" target="_blank" rel="noopener">DINO-WM</a> at LeWM's CEM setting tie the results to published numbers. Train a cost on frozen <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-latent" data-doc="glossary" data-frag="g-latent" data-repeat target="_blank" rel="noopener">latents</a> to predict the number of steps to the goal. Compare it with <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-latent-distance" data-doc="glossary" data-frag="g-latent-distance" data-repeat target="_blank" rel="noopener">latent distance</a> under the same model and search settings to measure how much the choice of cost matters (<a href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c7" data-doc="fm" data-frag="c7" class="pub" target="_blank" rel="noopener">Failures 7</a>).</li>
-<li><b>Then change the size and shape of the block.</b> <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-swm" data-doc="glossary" data-frag="g-swm" target="_blank" rel="noopener">stable-worldmodel</a> already offers both as factors of variation. Use one set of training shapes for every model, and report held-out sizes and held-out shapes separately (<a href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c9" data-doc="fm" data-frag="c9" class="pub" target="_blank" rel="noopener">Failures 9</a>).</li>
-<li><b>Test the same T with and without a barrier.</b> Keep the start and goal poses, model and local controller fixed. Compare the final goal, a graph cost and a graph <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-subgoal" data-doc="glossary" data-frag="g-subgoal" data-repeat target="_blank" rel="noopener">waypoint</a>, and report which links the controller can cross. If using <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-value-iteration" data-doc="glossary" data-frag="g-value-iteration" data-repeat target="_blank" rel="noopener">value iteration</a>, report which recorded actions it has available.</li>
-</ol>
-<p>Every run should follow the harness checklists in <a href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c11" data-doc="fm" data-frag="c11" class="pub" target="_blank" rel="noopener">Failures 11</a> and <a href="https://hadivafaii.github.io/litrev-jepawm.html#de/c8" data-doc="de" data-frag="c8" class="pub" target="_blank" rel="noopener">Tests 8</a>.</p>
+<div class="origin">JEPA planning · Track 1 · checklist for a harness</div>
+<h1>Failures hidden by the standard evaluation</h1>
+<div class="box track" id="c12-track-1-checklist-for-a-harness" data-outline-title="Failures hidden by the standard evaluation">
+<p>Exclude tasks that start solved, and report the do-nothing and random floors next to every <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-success-rate" data-doc="glossary" data-frag="g-success-rate" data-repeat target="_blank" rel="noopener">success rate</a>. Sweep the goal offset (25, 50, 100) instead of reporting only 25. Draw starts and goals from held-out episodes, and include goals from a different trajectory than the start. Report the released checkpoint's number next to any retrain, with the CEM samples, elites and iterations used. Fix the reset seeds and report planning once as well as with replanning. For a graph planner, exclude both source episodes from memory and report <a href="https://hadivafaii.github.io/litrev-jepawm.html#de/graph-controls" data-doc="de" data-frag="graph-controls" class="pub" target="_blank" rel="noopener">route availability and execution success</a> separately.</p>
 </div>
-<a class="original" href="https://hadivafaii.github.io/litrev-jepawm.html#overview/what-the-152-papers-leave-untested-track-1-a-suggested-order-for-the-f" target="_blank" rel="noopener">Open the original box ↗</a>
+<a class="original" href="https://hadivafaii.github.io/litrev-jepawm.html#fm/c12-track-1-checklist-for-a-harness" target="_blank" rel="noopener">Open the original box ↗</a>
 </main>
 
 <a id="site-home" href="artifacts.html" title="All pages" aria-label="All pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7M6.5 9.8V19h4v-5h3v5h4V9.8"/></svg></a>

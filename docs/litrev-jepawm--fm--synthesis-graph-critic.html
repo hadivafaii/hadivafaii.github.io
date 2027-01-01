@@ -2,14 +2,14 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>JEPA planning · Search, routes and control</title>
+<title>JEPA planning · What the route adds to a learned score</title>
 <meta name="description" content="On Push-T, adding the critic helps even when the planner aims straight at the goal." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
-<meta property="og:title" content="JEPA planning · Search, routes and control" data-kit-preview="">
+<meta property="og:title" content="JEPA planning · What the route adds to a learned score" data-kit-preview="">
 <meta property="og:description" content="On Push-T, adding the critic helps even when the planner aims straight at the goal." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/litrev-jepawm--fm--synthesis-graph-critic.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/litrev-jepawm--fm--synthesis-graph-critic.png" data-kit-preview="">
-<meta property="og:image:alt" content="JEPA planning · Search, routes and control" data-kit-preview="">
+<meta property="og:image:alt" content="JEPA planning · What the route adds to a learned score" data-kit-preview="">
 <link rel="icon" type="image/png" sizes="192x192" href="https://hadivafaii.github.io/icon.png">
 <style>
 :root{
@@ -410,7 +410,7 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
 /* Local document links and chapter chips from the three reading passes. */
-.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8{color:var(--accent);background:var(--accent-soft)}
+.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8,.chip.tbl9{color:var(--accent);background:var(--accent-soft)}
 .chip.tbl7{color:var(--bridge);background:var(--bridge-soft)}
 .linkmode{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-family:var(--font-ui);font-size:12.5px;vertical-align:middle}
 .linkmode button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:3px 10px;cursor:pointer}
@@ -563,6 +563,14 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (max-width:425px) {
   .distance-goal-word{font-size:15px}
 }
+
+/* The planner is not the observation model, which is blue in both reviews, so its boxes and its loop are purple here. */
+#ga-fm .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-fm .f-acc{stroke:var(--bridge)}
+#ga-fm .f-arrowacc{fill:var(--bridge)}
+#ga-diagnosis .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-diagnosis .f-acc{stroke:var(--bridge)}
+#ga-diagnosis .f-arrowacc{fill:var(--bridge)}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -877,11 +885,11 @@ try{
 }catch{}
 </script></head>
 <body><main class="excerpt">
-<div class="origin">JEPA planning · Synthesis · what the comparison isolates</div>
-<h1>Search, routes and control</h1>
-<div class="box bridge" id="synthesis-graph-critic" data-outline-title="Search, routes and control">
+<div class="origin">JEPA planning · Synthesis · effects isolated by the comparison</div>
+<h1>What the route adds to a learned score</h1>
+<div class="box bridge" id="synthesis-graph-critic" data-outline-title="What the route adds to a learned score">
 <p>On Push-T, adding the critic helps even when the planner aims straight at the goal. With a graph waypoint and the critic in place, switching to latent distance near the goal raises success again. On Cube, the best of these choices is simply to minimize the learned temporal distance to the goal.</p>
-<p>Why can a graph cost miss a detour? One control in <a class="pl" data-label="Graph-Guided-MPC" href="https://openreview.net/forum?id=cE83kTIlZu" title="Graph-Guided Long-Horizon MPC with LeWorldModel — Anonymous, Sep 2026" target="_blank" rel="noopener">Graph-Guided-MPC</a> (<a href="https://openreview.net/pdf?id=cE83kTIlZu#page=13" target="_blank" rel="noopener">Table 6</a>) takes the smaller of the direct distance and the route length. If both use the same metric and the route includes the cost of joining the graph, the route cannot be shorter (<a href="https://openreview.net/pdf?id=cE83kTIlZu#page=22" target="_blank" rel="noopener">Lemma 7</a>). In the <a href="https://hadivafaii.github.io/litrev-jepawm.html#prelim/two-room-graph" data-doc="prelim" data-frag="two-room-graph" class="pub" target="_blank" rel="noopener">TwoRoom example</a>, this rule would still favor A across the wall.</p></div>
+<p>A graph cost can miss a detour. One control in <a class="pl" data-label="Graph-Guided-MPC" href="https://openreview.net/forum?id=cE83kTIlZu" title="Graph-Guided Long-Horizon MPC with LeWorldModel — Anonymous, Sep 2026" target="_blank" rel="noopener">Graph-Guided-MPC</a> (<a href="https://openreview.net/pdf?id=cE83kTIlZu#page=13" target="_blank" rel="noopener">Table 6</a>) takes the smaller of the direct distance and the route length. If both use the same metric and the route includes the cost of joining the graph, the route cannot be shorter (<a href="https://openreview.net/pdf?id=cE83kTIlZu#page=22" target="_blank" rel="noopener">Lemma 7</a>). In the <a href="https://hadivafaii.github.io/litrev-jepawm.html#prelim/two-room-graph" data-doc="prelim" data-frag="two-room-graph" class="pub" target="_blank" rel="noopener">TwoRoom example</a>, this rule would still favor plan A across the wall.</p></div>
 <a class="original" href="https://hadivafaii.github.io/litrev-jepawm.html#fm/synthesis-graph-critic" target="_blank" rel="noopener">Open the original box ↗</a>
 </main>
 

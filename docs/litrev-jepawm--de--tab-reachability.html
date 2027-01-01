@@ -410,7 +410,7 @@ details.production-notes > :last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.totop,.totop.show{transform:none;transition:none}}
 @media print{.totop{display:none}}
 /* Local document links and chapter chips from the three reading passes. */
-.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8{color:var(--accent);background:var(--accent-soft)}
+.chip.tbl1,.chip.tbl2,.chip.tbl3,.chip.tbl4,.chip.tbl5,.chip.tbl6,.chip.tbl7,.chip.tbl8,.chip.tbl9{color:var(--accent);background:var(--accent-soft)}
 .chip.tbl7{color:var(--bridge);background:var(--bridge-soft)}
 .linkmode{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-family:var(--font-ui);font-size:12.5px;vertical-align:middle}
 .linkmode button{font:inherit;border:0;background:var(--card);color:var(--muted);padding:3px 10px;cursor:pointer}
@@ -604,6 +604,11 @@ details.production-notes > :last-child{margin-bottom:0}
 
 /* Leave room for the chapter badges and their wider touch targets. */
 .map .flow{width:calc(100% - 8px)}
+
+/* The planner is not the observation model, which is blue in both reviews, so its boxes and its loop are purple here. */
+#ga-de .fn.hl .fn-b{background:var(--bridge-soft);border-color:var(--bridge)}
+#ga-de .f-acc{stroke:var(--bridge)}
+#ga-de .f-arrowacc{fill:var(--bridge)}
 dl.spec{display:grid;grid-template-columns:minmax(8em,max-content) minmax(0,1fr);gap:4px 16px;font-family:var(--font-ui);font-size:14px;margin:1em 0}
 .spec dt{color:var(--muted)}.spec dd{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden}
 /* measured tag and pass/fail marks */
@@ -927,6 +932,7 @@ try{
 <tr><th scope="row">How should a route be scored?</th><td><a class="pl" data-label="Short-Hops" href="https://arxiv.org/abs/2612.11606v1" title="Short Hops, Long Plans: Training-Free Long-Horizon Planning with JEPA World Models — Tal Oved et al., 7 Dec 2026" target="_blank" rel="noopener">Short-Hops</a> (<a href="https://arxiv.org/html/2612.11606v1#S5" target="_blank" rel="noopener">§5</a>, <a href="https://arxiv.org/html/2612.11606v1#S6" target="_blank" rel="noopener">§6</a>, <a href="https://arxiv.org/html/2612.11606v1#S6.T4" target="_blank" rel="noopener">Table 4</a>) keeps the graph, local planner and held-out tasks fixed.</td><td>One search sums <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-latent-distance" data-doc="glossary" data-frag="g-latent-distance" target="_blank" rel="noopener">latent distances</a>. The other counts five-step blocks and charges two blocks to switch to a neighbor.</td></tr>
 <tr><th scope="row">Where does the goal come from?</th><td><a class="pl" data-label="Graph-Guided-MPC" href="https://openreview.net/forum?id=cE83kTIlZu" title="Graph-Guided Long-Horizon MPC with LeWorldModel — Anonymous, Sep 2026" target="_blank" rel="noopener">Graph-Guided-MPC</a> (<a href="https://openreview.net/pdf?id=cE83kTIlZu#page=6" target="_blank" rel="noopener">§5.1</a>) also pairs frames from different episodes. It rejects pairs that start solved and applies no further test of distance or reachability. The authors exclude both episodes when learning the <a class="gl" href="https://hadivafaii.github.io/litrev-jepawm.html#glossary/g-temporal-distance" data-doc="glossary" data-frag="g-temporal-distance" target="_blank" rel="noopener">temporal distance</a>, graph and critic. Five seeds repeat the same 50 tasks.</td><td>The seeds vary training of the distance model and critic, graph construction and action sampling. For the terminal-distance baseline, only action sampling varies. This measures <a href="https://hadivafaii.github.io/litrev-jepawm.html#fm/graph-critic" data-doc="fm" data-frag="graph-critic" class="pub" target="_blank" rel="noopener">variation across runs on those pairs</a>, leaving uncertainty across new pairs open.</td></tr>
 <tr><th scope="row">Does a path imply success?</th><td><a class="pl" data-label="JEPA-CTS" href="https://arxiv.org/abs/2612.09657v1" title="Zero-Shot Control from Latent World Models via Compiled Transition Memory — Yong Zhao et al., 6 Dec 2026" target="_blank" rel="noopener">JEPA-CTS</a> (<a href="https://arxiv.org/html/2612.09657v1#S5.T4" target="_blank" rel="noopener">Table 4</a>) uses the same action budget for the graph reachability check and the controller, twice the usual budget.</td><td>On Reacher, the graph connects 96.5% of 200 cross-episode pairs. The controller solves 29.0% of the tasks.</td></tr>
+<tr><th scope="row">Do the data contain another way around?</th><td><a class="pl" data-label="Preplay" href="https://arxiv.org/abs/2612.21260v1" title="Don’t Shoot from One End: A Preplay Planner for Frozen JEPA World Models — Zihan Jin et al., 14 Dec 2026" target="_blank" rel="noopener">Preplay</a> (<a href="https://arxiv.org/html/2612.21260v1#S5.SS4" target="_blank" rel="noopener">§5.4</a>, <a href="https://arxiv.org/html/2612.21260v1#S5.T6" target="_blank" rel="noopener">Table 6</a>) keeps the frozen model and puts an obstacle that the image does not show in the way. The planner detects the collision and searches the graph again.</td><td>The TwoRoom data are exploratory, and replanning raises success from 2% to 66%. The Push-T data come from an expert, and success stays at 10%. The two tasks differ in more than their data.</td></tr>
 </tbody></table></div>
 <a class="original" href="https://hadivafaii.github.io/litrev-jepawm.html#de/tab-reachability" target="_blank" rel="noopener">Open the original table ↗</a>
 </main>
