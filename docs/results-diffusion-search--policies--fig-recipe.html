@@ -1344,6 +1344,178 @@ table caption.kit-link-label{text-align:left;font:400 14px/1.45 var(--font-ui);p
 .gloss .kit-copy-link{color:var(--term-accent)}
 @media print{button.kit-copy-link,.kit-wash,.kit-link-status,.kit-link-options{display:none}}
 </style><style>:root{--doc-summary:#000000;--doc-methods:#5f6670;--doc-alone:#2a5fcb;--doc-graph:#7a3db8;--doc-search:#0b8567;--doc-policies:#c2342c;--doc-cyclers:#8a6d00;--doc-pusht:#a8327a;--doc-glossary:#3d4654;--doc:var(--doc-policies);--doc-solid:#c2342c}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-alone:#8fb2ff;--doc-graph:#c7a2f2;--doc-search:#5fd6b0;--doc-policies:#ff8f86;--doc-cyclers:#e6c84f;--doc-pusht:#f08cc0;--doc-glossary:#c3c9d2;}}:root[data-theme="dark"]{--doc-summary:#ececec;--doc-methods:#b4bac2;--doc-alone:#8fb2ff;--doc-graph:#c7a2f2;--doc-search:#5fd6b0;--doc-policies:#ff8f86;--doc-cyclers:#e6c84f;--doc-pusht:#f08cc0;--doc-glossary:#c3c9d2;}[data-doc="summary"]{--c:var(--doc-summary)}[data-doc="methods"]{--c:var(--doc-methods)}[data-doc="alone"]{--c:var(--doc-alone)}[data-doc="graph"]{--c:var(--doc-graph)}[data-doc="search"]{--c:var(--doc-search)}[data-doc="policies"]{--c:var(--doc-policies)}[data-doc="cyclers"]{--c:var(--doc-cyclers)}[data-doc="pusht"]{--c:var(--doc-pusht)}[data-doc="glossary"]{--c:var(--doc-glossary)}</style>
+<style data-kit-legend>/* Selection changes paint only. Keep the same legend width, axes and bar geometry. */
+.kit-legend-key{cursor:pointer;touch-action:manipulation;user-select:none}
+.kit-legend-key:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.kit-legend-key.is-selected{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.kit-legend-key[aria-disabled="true"],[data-legend-key][aria-disabled="true"],.tblwrap + .legend > [aria-disabled="true"]{opacity:.55;cursor:default}
+svg .kit-legend-key.is-selected text,svg .lg.is-pinned text{text-decoration:underline}
+@media (hover:hover){.kit-legend-key:hover{color:var(--fg)}}
+@media screen{
+  .kit-series-muted:not(.kit-series-muted *){opacity:.18!important}
+  .kit-series-hit:is(rect,path,circle,line,polyline),.kit-series-hit :is(rect.bar,path.bar,.dot,.dotk),
+  .kit-series-hit:is(.fill,.fill2){filter:drop-shadow(0 0 1px color-mix(in srgb,var(--fg) 46%,transparent))}
+}
+</style>
+<script data-kit-legend>/* A legend selects a whole series. Only an individual mark can show a number. */
+(() => {
+  'use strict';
+  if (window.kitLegend) return;
+  let selected;
+  const groups = new WeakMap();
+  const keySelector = '[data-legend-key], .legend .lg, .lg[data-series]';
+  const scopeSelector = '[data-legend-scope], figure, .ic-fig';
+  function clear() {
+    if (!selected) return;
+    const {key, marks, change} = selected;
+    selected = null;
+    key.classList.remove('is-selected');
+    key.setAttribute('aria-pressed', 'false');
+    for (const mark of marks) mark.classList.remove('kit-series-hit', 'kit-series-muted');
+    change?.(null);
+  }
+  function choose(key) {
+    if (key.getAttribute('aria-disabled') === 'true') return;
+    const group = groups.get(key);
+    const toggle = selected?.key === key;
+    clear();
+    if (toggle || !group) return;
+    document.dispatchEvent(new Event('kit-legend-select'));
+    const {matches, change} = group;
+    const marks = group.marks();
+    selected = {key, marks, change};
+    key.classList.add('is-selected');
+    key.setAttribute('aria-pressed', 'true');
+    const hit = marks.filter(m => matches(key, m));
+    // A point can sit inside a bar. Never fade the ancestor of a selected point.
+    const parents = new Set();
+    for (const m of hit) {
+      m.classList.add('kit-series-hit');
+      for (let p = m.parentElement; p && p !== group.scope; p = p.parentElement) parents.add(p);
+    }
+    for (const m of marks) if (!parents.has(m) && !m.classList.contains('kit-series-hit'))
+      m.classList.add('kit-series-muted');
+    change?.(key);
+  }
+
+  function bind(scope, keys, marks, matches, change) {
+    const list = () => Array.from(typeof marks === 'function' ? marks() : marks);
+    const elements = list();
+    for (const key of keys) {
+      if (!change && !elements.some(m => matches(key, m))) {
+        if (key.hasAttribute('data-legend-key')) key.setAttribute('aria-disabled', 'true');
+        continue;
+      }
+      if (!change) key.removeAttribute('aria-disabled');
+      const known = groups.has(key);
+      groups.set(key, {scope, marks:list, matches, change});
+      if (known) continue;
+      key.classList.add('kit-legend-key');
+      if (!key.matches('button')) key.setAttribute('role', 'button');
+      key.setAttribute('tabindex', '0');
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        choose(key);
+      });
+      key.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) choose(key);
+      });
+    }
+  }
+
+  // Canvas figures redraw the current frame, without changing time or simulation state.
+  function canvas(scope, keys, repaint) {
+    const entries = Array.from(keys);
+    let index = -1;
+    bind(scope, entries, [], null, key => {
+      index = entries.indexOf(key);
+      repaint();
+    });
+    const alphaFor = (i, base = 1) => index < 0 ? base : i === index ? 1 : base * 0.16;
+    // A changing frame may hide a series. Only update the DOM on a transition.
+    alphaFor.available = (i, enabled) => {
+      const key = entries[i];
+      if (!key || (key.getAttribute('aria-disabled') === 'true') === !enabled) return;
+      key.setAttribute('aria-disabled', String(!enabled));
+      key.tabIndex = enabled ? 0 : -1;
+      if (!enabled && selected?.key === key) clear();
+    };
+    return alphaFor;
+  }
+  function ids(node) {
+    const raw = node.dataset.legendKey ?? node.dataset.legendMark ?? node.dataset.series;
+    if (raw != null) return raw.split(/\s+/).filter(Boolean);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function scan(root = document) {
+    // Evidence tables print their counts. The adjacent key selects a category across rows.
+    for (const legend of root.querySelectorAll('.tblwrap + .legend')) {
+      const table = legend.previousElementSibling.querySelector('table.tbl.map');
+      if (!table) continue;
+      const pieces = [...table.querySelectorAll('.ebar > span')].filter(mark =>
+        parseFloat(mark.style.width) > 0 && parseFloat(mark.parentElement.style.width) > 0);
+      const labels = new Map();
+      for (const key of legend.children) {
+        const chip = key.querySelector('i.for, i.ag, i.mx');
+        if (!chip) continue;
+        const series = ['for', 'ag', 'mx'].find(c => chip.classList.contains(c));
+        if (pieces.some(mark => mark.classList.contains(series))) labels.set(key, series);
+        else key.setAttribute('aria-disabled', 'true');
+      }
+      bind(table, labels.keys(), pieces, (key, mark) => mark.classList.contains(labels.get(key)));
+    }
+    const scopes = new Map();
+    for (const key of root.querySelectorAll(keySelector)) {
+      if (groups.has(key)) continue;
+      const scope = key.closest(scopeSelector);
+      if (!scope) continue;
+      if (!scopes.has(scope)) scopes.set(scope, []);
+      scopes.get(scope).push(key);
+    }
+    for (const [scope, keys] of scopes) {
+      const marks = () => Array.from(scope.querySelectorAll('[data-legend-mark],[data-series]'))
+        .filter(m => !m.closest(keySelector) && m.closest(scopeSelector) === scope);
+      const matches = (key, mark) => ids(key).some(id => ids(mark).includes(id));
+      bind(scope, keys, marks, matches);
+      // Phone layouts can show one condition at a time. A method can be absent
+      // in that condition even though its marks exist elsewhere in the figure.
+      const sets = scope.querySelectorAll('.result-set');
+      if (sets.length > 1) {
+        const update = () => {
+          const visible = marks().filter(m => m.closest('.result-set')?.style.display !== 'none');
+          for (const key of keys) {
+            if (!groups.has(key)) continue;
+            const disabled = !visible.some(m => matches(key, m));
+            if (disabled === (key.getAttribute('aria-disabled') === 'true')) continue;
+            key.setAttribute('aria-disabled', String(disabled));
+            key.tabIndex = disabled ? -1 : 0;
+            if (disabled && selected?.key === key) clear();
+          }
+        };
+        const observer = new MutationObserver(update);
+        for (const set of sets) observer.observe(set, {attributes:true, attributeFilter:['style']});
+        update();
+      }
+    }
+  }
+  window.kitLegend = {bind, canvas, clear, scan, active:() => !!selected};
+  document.addEventListener('click', event => {
+    if (selected && !event.target.closest('.kit-legend-key')) clear();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  window.addEventListener('hashchange', clear);
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+  else scan();
+})();
+</script>
 
 <style>/* An excerpt can open on its own or in a narrow document frame. */
 html.embedded #site-home{display:none}
@@ -1380,11 +1552,242 @@ try{
 <h1>Success without one part of the recipe</h1>
 <figure class="fig" id="fig-recipe" data-outline-title="Success without one part of the recipe">
 <div class="pol"><div class="pol-mid"><div class="strip dots" data-strip data-gloss-ignore><div class="result-tip result-line" hidden aria-hidden="true"><span class="result-detail"></span><span class="result-ci"></span></div><div class="st-row st-dots"><span class="st-l">Final recipe<small>mean 98%</small></span><span class="st-t"><i class="st-dot bar m-practice" style="left:92.00%;width:calc(0.00% + 9px);--lane:0" data-condition="0" data-method="0" data-detail="46 of 50 solved" role="button" tabindex="0" aria-label="Final recipe, one training. 46 of 50 solved"></i><i class="st-dot bar m-practice" style="left:98.00%;width:calc(0.00% + 9px);--lane:-0.5" data-condition="0" data-method="1" data-detail="49 of 50 solved" role="button" tabindex="-1" aria-label="Final recipe, one training. 49 of 50 solved"></i><i class="st-dot bar m-practice" style="left:98.00%;width:calc(0.00% + 9px);--lane:0.5" data-condition="0" data-method="2" data-detail="49 of 50 solved" role="button" tabindex="-1" aria-label="Final recipe, one training. 49 of 50 solved"></i><i class="st-dot bar m-practice" style="left:100.00%;width:calc(0.00% + 9px);--lane:-1" data-condition="0" data-method="3" data-detail="50 of 50 solved" role="button" tabindex="-1" aria-label="Final recipe, one training. 50 of 50 solved"></i><i class="st-dot bar m-practice" style="left:100.00%;width:calc(0.00% + 9px);--lane:0" data-condition="0" data-method="4" data-detail="50 of 50 solved" role="button" tabindex="-1" aria-label="Final recipe, one training. 50 of 50 solved"></i><i class="st-dot bar m-practice" style="left:100.00%;width:calc(0.00% + 9px);--lane:1" data-condition="0" data-method="5" data-detail="50 of 50 solved" role="button" tabindex="-1" aria-label="Final recipe, one training. 50 of 50 solved"></i></span></div><div class="st-row st-dots"><span class="st-l">Without the hand-written rule<small>mean 56%</small></span><span class="st-t"><i class="st-dot bar pol-other" style="left:0.00%;width:calc(0.00% + 9px);--lane:0" data-condition="1" data-method="0" data-detail="0 of 50 solved" role="button" tabindex="-1" aria-label="Without the hand-written rule, one training. 0 of 50 solved"></i><i class="st-dot bar pol-other" style="left:8.00%;width:calc(0.00% + 9px);--lane:0" data-condition="1" data-method="1" data-detail="4 of 50 solved" role="button" tabindex="-1" aria-label="Without the hand-written rule, one training. 4 of 50 solved"></i><i class="st-dot bar pol-other" style="left:72.00%;width:calc(0.00% + 9px);--lane:0" data-condition="1" data-method="2" data-detail="36 of 50 solved" role="button" tabindex="-1" aria-label="Without the hand-written rule, one training. 36 of 50 solved"></i><i class="st-dot bar pol-other" style="left:80.00%;width:calc(0.00% + 9px);--lane:0" data-condition="1" data-method="3" data-detail="40 of 50 solved" role="button" tabindex="-1" aria-label="Without the hand-written rule, one training. 40 of 50 solved"></i><i class="st-dot bar pol-other" style="left:88.00%;width:calc(0.00% + 9px);--lane:0" data-condition="1" data-method="4" data-detail="44 of 50 solved" role="button" tabindex="-1" aria-label="Without the hand-written rule, one training. 44 of 50 solved"></i><i class="st-dot bar pol-other" style="left:90.00%;width:calc(0.00% + 9px);--lane:0" data-condition="1" data-method="5" data-detail="45 of 50 solved" role="button" tabindex="-1" aria-label="Without the hand-written rule, one training. 45 of 50 solved"></i></span></div><div class="st-row st-dots"><span class="st-l">One network for policy and critic<small>mean 0%</small></span><span class="st-t"><i class="st-dot bar pol-other" style="left:0.00%;width:calc(0.00% + 9px);--lane:-2.5" data-condition="2" data-method="0" data-detail="0 of 50 solved" role="button" tabindex="-1" aria-label="One network for policy and critic, one training. 0 of 50 solved"></i><i class="st-dot bar pol-other" style="left:0.00%;width:calc(0.00% + 9px);--lane:-1.5" data-condition="2" data-method="1" data-detail="0 of 50 solved" role="button" tabindex="-1" aria-label="One network for policy and critic, one training. 0 of 50 solved"></i><i class="st-dot bar pol-other" style="left:0.00%;width:calc(0.00% + 9px);--lane:-0.5" data-condition="2" data-method="2" data-detail="0 of 50 solved" role="button" tabindex="-1" aria-label="One network for policy and critic, one training. 0 of 50 solved"></i><i class="st-dot bar pol-other" style="left:0.00%;width:calc(0.00% + 9px);--lane:0.5" data-condition="2" data-method="3" data-detail="0 of 50 solved" role="button" tabindex="-1" aria-label="One network for policy and critic, one training. 0 of 50 solved"></i><i class="st-dot bar pol-other" style="left:0.00%;width:calc(0.00% + 9px);--lane:1.5" data-condition="2" data-method="4" data-detail="0 of 50 solved" role="button" tabindex="-1" aria-label="One network for policy and critic, one training. 0 of 50 solved"></i><i class="st-dot bar pol-other" style="left:0.00%;width:calc(0.00% + 9px);--lane:2.5" data-condition="2" data-method="5" data-detail="0 of 50 solved" role="button" tabindex="-1" aria-label="One network for policy and critic, one training. 0 of 50 solved"></i></span></div><div class="st-row st-axis"><span></span><span class="st-t"><span style="left:0.00%">0</span><span style="left:25.00%">25</span><span style="left:50.00%">50</span><span style="left:75.00%">75</span><span style="left:100.00%">100</span></span></div><p class="st-ax">% of attempts solved, one dot per training</p></div></div></div>
-<figcaption><b class="fn">Figure 14. Without the hand-written rule some trainings fail, and with one network all of them do.</b> Large maze from above, with GCIVL’s distance. All three rows use the same six cloned policies and world models.</figcaption>
+<figcaption><b class="fn">Figure 14. Without the hand-written rule some trainings fail, and with one network for policy and critic all fail.</b> Large maze from above, with GCIVL’s distance. All three rows use the same six cloned policies and world models.</figcaption>
 </figure>
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-search.html#policies/fig-recipe" target="_blank" rel="noopener">Open the original figure ↗</a>
 </main>
-<script data-outline-script>
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip, keys} = selected;
+    for (const key of keys) key.classList.remove('is-pinned');
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('kit-legend-select', clear);
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.remove('is-hollow');
+    chip.style.backgroundImage = '';
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    // The strips draw their bars and dots as page elements, whose series color is --c.
+    const strip = mark.matches('.st-dot') ? mark : mark.querySelector('.st-b');
+    if (strip) {
+      const style = getComputedStyle(strip);
+      const hollow = strip.matches('.hl');
+      chip.classList.toggle('is-hollow', hollow);
+      chip.style.backgroundColor = hollow ? style.borderTopColor : style.getPropertyValue('--c').trim() || style.backgroundColor;
+      chip.style.backgroundImage = style.backgroundImage;   // the hatch of a variant
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
+      }
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  // Resolve series inside one figure. Two methods may use the same color,
+  // and a paired comparison may refer to both entries.
+  function seriesOf(node) {
+    if (node.dataset.series) return node.dataset.series.split(/\s+/);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function legendKeys(root) {
+    const scope = root.closest('[data-legend-scope],figure,.ic-fig');
+    const keys = new Map();
+    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
+      for (const id of seriesOf(item)) keys.set(id, item);
+    }
+    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+  }
+
+  function bind(root, tip, selector) {
+    const keysFor = legendKeys(root);
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const prefix = document.createElement('span');
+    prefix.className = 'result-ci-label';
+    prefix.textContent = '95% CI';
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      const interval = mark.dataset.ci || '';
+      if (interval.startsWith('95% CI ')) ci.replaceChildren(prefix, interval.slice(prefix.textContent.length));
+      else ci.textContent = interval;
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (window.kitLegend?.active() || selected?.pinned || selected?.mark === mark))) return;
+      if (pin) window.kitLegend?.clear();
+      clear();
+      fill(mark);
+      paint(mark);
+      const keys = pin ? keysFor(mark) : [];
+      for (const key of keys) key.classList.add('is-pinned');
+      selected = {mark, tip, keys, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
+</script><script data-outline-script>
 /* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {

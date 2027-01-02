@@ -1558,7 +1558,238 @@ try{
 
 <a class="original" href="https://hadivafaii.github.io/results-diffusion-search.html#alone/replan" target="_blank" rel="noopener">Open the original details ↗</a>
 </main>
-<script data-outline-script>
+<script data-outline-script data-result-readout>
+/* Charts and counts tables share one selection per page. The readout belongs
+   to the plot or table. It never follows the pointer or covers the data. */
+const resultReadout = (() => {
+  let selected;
+  const clear = () => {
+    if (!selected) return;
+    const {mark, tip, keys} = selected;
+    for (const key of keys) key.classList.remove('is-pinned');
+    mark.classList.remove('current');
+    mark.setAttribute('aria-pressed', 'false');
+    tip.classList.remove('is-pinned');
+    tip.hidden = true;
+    selected = null;
+  };
+  document.addEventListener('kit-legend-select', clear);
+  document.addEventListener('click', e => {
+    if (!selected?.mark.contains(e.target)) clear();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+  if (window.frameElement) new MutationObserver(clear).observe(window.frameElement,
+    {attributes:true, attributeFilter:['inert']});
+
+  // An Outline excerpt can use a different page background from the plot.
+  const base = document.createElement('i');
+  base.hidden = true;
+  base.style.backgroundColor = 'var(--bg)';
+  document.body.append(base);
+  const rowKey = mark => mark.closest('tr')?.querySelector('i.sw');
+  // Resolve custom colors where they are defined, even on a local SVG group.
+  function paintChip(chip, mark, token) {
+    chip.classList.remove('is-hollow');
+    chip.style.backgroundImage = '';
+    if (token) {
+      chip.style.backgroundColor = token.replace(/var\((--[\w-]+)\)/g,
+        (_, name) => getComputedStyle(mark).getPropertyValue(name).trim());
+      return;
+    }
+    // The strips draw their bars and dots as page elements, whose series color is --c.
+    const strip = mark.matches('.st-dot') ? mark : mark.querySelector('.st-b');
+    if (strip) {
+      const style = getComputedStyle(strip);
+      const hollow = strip.matches('.hl');
+      chip.classList.toggle('is-hollow', hollow);
+      chip.style.backgroundColor = hollow ? style.borderTopColor : style.getPropertyValue('--c').trim() || style.backgroundColor;
+      chip.style.backgroundImage = style.backgroundImage;   // the hatch of a variant
+      return;
+    }
+    const shape = mark.querySelector('.bar,.dot,.hollow,.pend,.seg,.pl-ex');
+    if (!shape && mark.dataset.fact) {
+      const swatch = rowKey(mark);
+      if (swatch) {
+        const style = getComputedStyle(swatch);
+        chip.classList.toggle('is-hollow', style.backgroundColor === 'rgba(0, 0, 0, 0)');
+        chip.style.backgroundColor = style.getPropertyValue('--c').trim() || style.backgroundColor;
+        return;
+      }
+    }
+    const glyph = shape || mark;
+    const style = getComputedStyle(glyph);
+    const empty = c => c === 'none' || c === 'rgba(0, 0, 0, 0)';
+    const hollow = empty(style.fill) || style.fillOpacity === '0' ||
+      style.fill === getComputedStyle(base).backgroundColor || glyph.matches('.hollow');
+    const outlined = hollow && !empty(style.stroke);
+    chip.classList.toggle('is-hollow', outlined);
+    chip.style.backgroundColor = outlined ? style.stroke : empty(style.fill) ? style.color : style.fill;
+  }
+  const repaint = () => selected?.paint();
+  new MutationObserver(repaint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  // Resolve series inside one figure. Two methods may use the same color,
+  // and a paired comparison may refer to both entries.
+  function seriesOf(node) {
+    if (node.dataset.series) return node.dataset.series.split(/\s+/);
+    const glyph = node.querySelector('.sw,.bar,.dot') || node;
+    return Array.from(glyph.classList).filter(c => /^(m|s)-/.test(c));
+  }
+  function legendKeys(root) {
+    const scope = root.closest('[data-legend-scope],figure,.ic-fig');
+    const keys = new Map();
+    if (scope) for (const item of scope.querySelectorAll('.legend .lg, .lg[data-series]')) {
+      for (const id of seriesOf(item)) keys.set(id, item);
+    }
+    return mark => seriesOf(mark).map(id => keys.get(id)).filter(Boolean);
+  }
+
+  function bind(root, tip, selector) {
+    const keysFor = legendKeys(root);
+    const marks = Array.from(root.querySelectorAll(selector));
+    const detail = tip.querySelector('.result-detail'), ci = tip.querySelector('.result-ci');
+    const prefix = document.createElement('span');
+    prefix.className = 'result-ci-label';
+    prefix.textContent = '95% CI';
+    const value = document.createElement('span');
+    value.className = 'result-value';
+    detail.before(value);
+    const chip = document.createElement('i'), end = document.createElement('i');
+    chip.className = 'result-swatch';
+    end.className = 'result-swatch-end';
+    value.append(chip, end, detail);
+    tip.classList.add('result-line');
+    let visible = [];
+    for (const m of marks) {
+      m.setAttribute('aria-pressed', 'false');
+      if (m.hasAttribute('data-fact')) {
+        m.setAttribute('aria-description', [m.dataset.fact, m.dataset.ci].filter(Boolean).join('. '));
+      }
+    }
+    function fill(mark) {
+      detail.textContent = mark.dataset.detail || mark.dataset.fact;
+      const interval = mark.dataset.ci || '';
+      if (interval.startsWith('95% CI ')) ci.replaceChildren(prefix, interval.slice(prefix.textContent.length));
+      else ci.textContent = interval;
+      // A plain count in a table may have no series color.
+      chip.hidden = !mark.dataset.swatch && !mark.dataset.detail && !mark.querySelector('.bar') && !rowKey(mark);
+      end.hidden = !mark.dataset.swatchEnd;
+    }
+    function paint(mark) {
+      if (!chip.hidden) paintChip(chip, mark, mark.dataset.swatch);
+      if (!end.hidden) paintChip(end, mark, mark.dataset.swatchEnd);
+    }
+    function show(mark, pin = false) {
+      if (!mark || (!pin && (window.kitLegend?.active() || selected?.pinned || selected?.mark === mark))) return;
+      if (pin) window.kitLegend?.clear();
+      clear();
+      fill(mark);
+      paint(mark);
+      const keys = pin ? keysFor(mark) : [];
+      for (const key of keys) key.classList.add('is-pinned');
+      selected = {mark, tip, keys, pinned:pin, paint:() => paint(mark)};
+      mark.classList.add('current');
+      mark.setAttribute('aria-pressed', String(pin));
+      tip.classList.toggle('is-pinned', pin);
+      tip.hidden = false;
+    }
+    function toggle(mark) {
+      if (selected?.pinned && selected.mark === mark) clear();
+      else show(mark, true);
+    }
+    function leave() {
+      if (selected?.tip === tip && !selected.pinned) clear();
+    }
+    const target = e => e.target.closest(selector);
+    root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e)); });
+    root.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'touch' && !selected?.mark.contains(e.relatedTarget)) leave();
+    });
+    root.addEventListener('pointerleave', leave);
+    root.addEventListener('focusin', e => {
+      const mark = target(e);
+      if (!mark) return;
+      for (const m of visible) m.tabIndex = m === mark ? 0 : -1;
+      show(mark);
+    });
+    root.addEventListener('focusout', leave);
+    root.addEventListener('click', e => {
+      const mark = target(e);
+      if (mark) toggle(mark);
+    });
+    root.addEventListener('keydown', e => {
+      const mark = target(e);
+      if (!mark) return;
+      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+      if (step && visible.length) {
+        const key = /Left|Right/.test(e.key) ? 'method' : 'condition';
+        const peers = visible.filter(m => m.dataset[key] === mark.dataset[key]);
+        const choices = peers.length > 1 ? peers : visible;
+        const next = choices[(choices.indexOf(mark) + step + choices.length) % choices.length];
+        const pinned = selected?.pinned;
+        next.focus({preventScroll:!!mark.dataset.detail});
+        if (pinned) show(next, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggle(mark);
+      } else return;
+      e.preventDefault();
+    });
+
+    // Size the single line before interaction, including wrapping on small screens.
+    // Preserve a selection on resize, but clear it if the group is no longer shown.
+    return function measure() {
+      visible = marks.filter(m => m.getClientRects().length);
+      const entry = visible.find(m => m.tabIndex === 0) || visible[0];
+      for (const m of marks) m.tabIndex = m === entry ? 0 : -1;
+      if (selected?.tip === tip && !visible.includes(selected.mark)) clear();
+      let reserve = 0;
+      tip.style.visibility = 'hidden';
+      tip.hidden = false;
+      for (const m of visible) {
+        fill(m);
+        reserve = Math.max(reserve, tip.offsetHeight + 3);
+      }
+      if (selected?.tip === tip) {
+        fill(selected.mark);
+        selected.paint();
+      } else tip.hidden = true;
+      tip.style.visibility = '';
+      return reserve;
+    };
+  }
+
+  function tables() {
+    for (const table of document.querySelectorAll('table')) {
+      if (!table.querySelector('[data-fact]')) continue;
+      const slot = document.createElement('div'), tip = document.createElement('div');
+      slot.className = 'table-readout';
+      tip.className = 'result-tip result-line';
+      tip.hidden = true;
+      tip.setAttribute('aria-hidden', 'true');
+      tip.innerHTML = '<span class="result-detail"></span><span class="result-ci"></span>';
+      slot.append(tip);
+      // Keep the line outside the horizontal scroller and sticky only for its table.
+      const wrap = table.closest('.tblwrap') || table;
+      const group = document.createElement('div');
+      group.className = 'result-table';
+      wrap.before(group);
+      group.append(slot, wrap);
+      const measure = bind(table, tip, '[data-fact]');
+      let width;
+      function layout() {
+        width = slot.clientWidth;
+        slot.style.height = measure() + 'px';
+      }
+      new ResizeObserver(() => { if (width !== slot.clientWidth) layout(); }).observe(slot);
+      document.fonts.ready.then(layout);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tables);
+  else tables();
+  return bind;
+})();
+</script><script data-outline-script>
 /* Size generated bars from the rendered text. Leave project-specific SVG geometry alone.
    The same script runs in the tab, the bundle and a standalone Outline excerpt. */
 (() => {

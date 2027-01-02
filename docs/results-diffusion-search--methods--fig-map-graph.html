@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Joining short episodes into long plans · The graph planner, step by step</title>
-<meta name="description" content="We build the graph once, before any attempt, from the training episodes and the learned distance." data-kit-preview="">
+<meta name="description" content="We build the graph before any attempt, from the training episodes and the learned distance. During an attempt, the planner repeats the boxes from “Images” to “6 steps”." data-kit-preview="">
 <meta property="og:type" content="article" data-kit-preview="">
 <meta property="og:title" content="Joining short episodes into long plans · The graph planner, step by step" data-kit-preview="">
-<meta property="og:description" content="We build the graph once, before any attempt, from the training episodes and the learned distance." data-kit-preview="">
+<meta property="og:description" content="We build the graph before any attempt, from the training episodes and the learned distance. During an attempt, the planner repeats the boxes from “Images” to “6 steps”." data-kit-preview="">
 <meta property="og:url" content="https://hadivafaii.github.io/results-diffusion-search--methods--fig-map-graph.html" data-kit-preview="">
 <meta property="og:image" content="https://hadivafaii.github.io/results-diffusion-search--methods--fig-map-graph.png" data-kit-preview="">
 <meta property="og:image:alt" content="Joining short episodes into long plans · The graph planner, step by step" data-kit-preview="">
@@ -1397,14 +1397,14 @@ try{
   <div class="fn " data-id="g-move"><button type="button" class="fn-b" data-card="g-move" aria-expanded="false" aria-controls="pc-g-move"><span class="nt">6 steps</span><span class="ns">in the maze</span></button></div>
   <span class="fl" data-id="again">look again</span>
 </div>
-<figcaption><b class="fn">Graphical abstract 1. The graph planner.</b> We build the graph once, before any attempt, from the training episodes and the learned distance. During an attempt, the planner repeats the steps from the images to the six steps in the maze.</figcaption>
+<figcaption><b class="fn">Graphical abstract 1. The graph planner.</b> We build the graph before any attempt, from the training episodes and the learned distance. During an attempt, the planner repeats the boxes from “Images” to “6 steps”.</figcaption>
 <div class="map-cards">
 <section class="pcard" id="pc-g-ep" tabindex="-1" aria-labelledby="pc-title-g-ep" hidden>
 <header><h4 id="pc-title-g-ep">Training episodes</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>5,000 episodes of 200 steps give <span class="cn" data-n="frames per maze">1,005,000</span> images per maze. All of them stay in memory, because the planner uses them in every attempt.</p></section>
 <section class="pcard" id="pc-g-dist" tabindex="-1" aria-labelledby="pc-title-g-dist" hidden>
 <header><h4 id="pc-title-g-dist">Learned distance</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>A network <a class="pub" style="--pub-light:#a3286f;--pub-dark:#f59cc8" href="https://hadivafaii.github.io/tutorial-planning.html#far-goals/distance-learning" target="_blank" rel="noopener">estimates how many steps lie between two images</a>. We use the distance of <a class="pl" data-label="QRL" href="https://arxiv.org/abs/2304.01203" title="Optimal Goal-Reaching Reinforcement Learning via Quasimetric Learning — Tongzhou Wang et al., 3 Apr 2023" target="_blank" rel="noopener">QRL</a>, which learned from the same episodes.</p><p class="fails"><a href="https://hadivafaii.github.io/results-diffusion-search.html#methods/distances" target="_blank" rel="noopener">Which distance we use where</a></p></section>
 <section class="pcard" id="pc-g-graph" tabindex="-1" aria-labelledby="pc-title-g-graph" hidden>
-<header><h4 id="pc-title-g-graph">Graph</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>Every training frame is a node. A link joins two frames that follow each other in an episode. Other links join a frame to the ten frames that look closest to it, but only if the learned distance puts them closer than a typical single step. These links let a route change from one episode to another.</p><p>One graph takes about <span class="cn" data-n="graph build minutes">5</span> minutes to build, and up to <span class="cn" data-n="graph build minutes giant">17</span> minutes on the giant maze.</p></section>
+<header><h4 id="pc-title-g-graph">Graph</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>Every training frame is a node. A link joins two frames that follow each other in an episode. Other links join a frame to the ten frames that are nearest to it by the learned distance, but only if they are closer than a typical single step. These links let a route change from one episode to another.</p><p>One graph takes about <span class="cn" data-n="graph build minutes">5</span> minutes to build, and up to <span class="cn" data-n="graph build minutes giant">17</span> minutes on the giant maze.</p></section>
 <section class="pcard" id="pc-g-now" tabindex="-1" aria-labelledby="pc-title-g-now" hidden>
 <header><h4 id="pc-title-g-now">Images</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>The planner sees its latest images and the goal image. It never sees a position.</p></section>
 <section class="pcard" id="pc-g-near" tabindex="-1" aria-labelledby="pc-title-g-near" hidden>
@@ -1412,7 +1412,7 @@ try{
 <section class="pcard" id="pc-g-route" tabindex="-1" aria-labelledby="pc-title-g-route" hidden>
 <header><h4 id="pc-title-g-route">Shortest route</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>One search from the goal’s frame counts the links from every frame to the goal. The planner does this once per goal. Afterwards it only follows frames with fewer and fewer links to go.</p></section>
 <section class="pcard" id="pc-g-sub" tabindex="-1" aria-labelledby="pc-title-g-sub" hidden>
-<header><h4 id="pc-title-g-sub">Subgoal</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>The planner aims at the frame that lies six steps of the training episodes ahead on the route. Links between look-alike frames do not count. Close to the goal it aims at the goal image itself. The image it aims at is the subgoal.</p></section>
+<header><h4 id="pc-title-g-sub">Subgoal</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>The subgoal is the image that the planner aims at. It is the frame that lies six steps ahead on the route, where only the links between successive frames of an episode count as steps. Close to the goal, the planner aims at the goal image itself.</p></section>
 <section class="pcard fwd" id="pc-g-drive" tabindex="-1" aria-labelledby="pc-title-g-drive" hidden>
 <header><h4 id="pc-title-g-drive">Driver</h4><button type="button" class="pc-close" aria-label="Close">Close</button></header><p>The driver moves the point to the subgoal. We use the short-goal video planner, which draws the next images toward the subgoal and turns them into actions. Other planners and policies can drive too.</p><p class="fails"><a href="https://hadivafaii.github.io/results-diffusion-search.html#methods/drivers" target="_blank" rel="noopener">All drivers and their settings</a></p></section>
 <section class="pcard" id="pc-g-move" tabindex="-1" aria-labelledby="pc-title-g-move" hidden>
