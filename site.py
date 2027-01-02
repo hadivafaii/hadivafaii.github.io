@@ -352,8 +352,16 @@ def parts(text):
     return found or {"": text}
 
 
+MODELS = re.compile(r'<script type="application/json" id="kit-models">(.*?)</script>', re.S)
+
+
 def has_id(page, name):
-    return name == "top" or re.search(r'\sid=(["\'])' + re.escape(name) + r"\1", page) is not None
+    if name == "top" or re.search(r'\sid=(["\'])' + re.escape(name) + r"\1", page) is not None:
+        return True
+    # A glossary draws the profile of a model on demand, so the page holds no such id. The kit gives each
+    # profile a stable place, "model-" and its id, and the list the place "models" (kit/check.py knows them too).
+    data = MODELS.search(page)
+    return bool(data) and name in {"models"} | {"model-" + item["id"] for item in json.loads(data.group(1))}
 
 
 def dead_links(record):
